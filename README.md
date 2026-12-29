@@ -6,4 +6,4 @@ The fortunate thing out of all those misfortunes: I just remembered I also happe
 
 That's what I'm gonna create.
 
-(PS: I recognize the coding of this tool involves AI coder (Opus 5.6 specifically), but I consider it being used as an efficiency tool instead of creation tool, therefore it does not violate my own no-AI (for writing/editing) rule. And every hardcoded ruleset built-in for the tool and every line of the code is manually reviewed to make sure the end tool does not include or utilize any AI when checking the input texts.)
+(PS: I recognize that the coding of this tool involves AI (it's Opus 5.6 specifically), but I consider it's only used as an efficiency tool instead of a creation tool, therefore it does not violate my own no-AI (for writing/editing) rule. And every hardcoded ruleset built-in for the tool and every line of code is manually reviewed to make sure the end tool does not include or utilize any AI when checking the input texts.)
