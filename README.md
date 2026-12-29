@@ -1,0 +1,7 @@
+# NAH: No-AI Hallucination Bullshit Grammar Checker
+
+I'm a writer. I'm so extremely tired of all those "AI-powered"/"AI-enhanced" grammar checkers all over the place nowadays. English is not my native language, so I really seriously do need at least one basic round of grammar check before sending it out. I just want the old-age traditional grammar checkers before this whole AI bullshits start invading the world like locust passing through the field. Sadly I just can't find any tool online nowadays I can trust or use without wondering if they *really* didn't use any AI in the background even though they *claim* they haven't used AI (but like, you can just see their webpage claiming no-AI is clearly written by AI. You'd just wonder, if they write those webpage ads lines with AI, what else might they include AI with? Or the ones that claim to be no-AI but they also have several different tiers, free plan is correctly, paid plan has something about rephrasing, and you'd just know, there's no way they don't have LLM to do the rephrasing, but then if they have AI for that, what else they might use AI for? Are their free plan really as AI-free as they claim it to be?)
+
+The fortunate thing out of all those misfortune: I just remembered I'm also an engineer. I can create a grammar checker for myself, locally, and know with confident that it would definitely not include any LLM bullshit in it.
+
+That's what I'm gonna create.
