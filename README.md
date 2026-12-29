@@ -5,3 +5,5 @@ I'm a writer. I'm so extremely tired of all those "AI-powered"/"AI-enhanced" gra
 The fortunate thing out of all those misfortunes: I just remembered I also happen to be an engineer. I can create a grammar checker for myself, locally, and know with confidence that it would definitely not include any LLM bullshit in it.
 
 That's what I'm gonna create.
+
+(PS: I recognize the coding of this tool involves AI coder (Opus 5.6 specifically), but I consider it being used as an efficiency tool instead of creation tool, therefore it does not violate my own no-AI (for writing/editing) rule. And every hardcoded ruleset built-in for the tool and every line of the code is manually reviewed to make sure the end tool does not include or utilize any AI when checking the input texts.)
