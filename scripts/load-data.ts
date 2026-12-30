@@ -32,7 +32,8 @@ function readRuleStatus(): Map<string, RuleStatus> {
 
 /** Load everything. `allRules` ignores the results of earlier rule tests. */
 export function loadData(allRules = false): EngineData {
-  const builtIn = readFileSync(join(PROJECT_DIR, "rules", "built-in.json"), "utf8");
+  const readRules = (...path: string[]): string =>
+    readFileSync(join(PROJECT_DIR, "rules", ...path), "utf8");
   return {
     wordForms: read("word-forms.tsv"),
     neverSuggested: read("never-suggested.tsv"),
@@ -47,7 +48,8 @@ export function loadData(allRules = false): EngineData {
     grammarRules: readLines("grammar-rules.jsonl"),
     roleRules: readLines("role-rules.jsonl"),
     sentenceRules: readLines("sentence-rules.jsonl"),
-    builtInChecks: JSON.parse(builtIn).checks,
+    builtInChecks: JSON.parse(readRules("built-in.json")).checks,
+    vocabulary: JSON.parse(readRules("custom", "vocabulary.json")),
     ruleStatus: allRules ? new Map() : readRuleStatus(),
   };
 }

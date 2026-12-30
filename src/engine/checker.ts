@@ -8,6 +8,7 @@ import { groupPhrases } from "./phrases.ts";
 import { RoleChooser } from "./roles.ts";
 import { SentenceSplitter, type TextRange } from "./sentences.ts";
 import { type Token, tokenize } from "./tokens.ts";
+import { TypoCheck } from "./vocabulary.ts";
 import type {
   BuiltInCheckSpec,
   EngineData,
@@ -26,6 +27,7 @@ export class Checker {
   readonly #roles: RoleChooser;
   readonly #grammar: GrammarRules;
   readonly #articleCheck: BuiltInCheckSpec;
+  readonly #typos: TypoCheck;
   /** Results per sentence, so a fix only rechecks the sentence it changed. */
   readonly #remembered = new Map<string, Issue[]>();
 
@@ -49,6 +51,7 @@ export class Checker {
     const articleCheck = data.builtInChecks.find((c) => c.id === ARTICLE_CHECK_ID);
     if (articleCheck === undefined) throw new Error(`missing ${ARTICLE_CHECK_ID}`);
     this.#articleCheck = articleCheck;
+    this.#typos = new TypoCheck(data.vocabulary.typos);
   }
 
   sentences(text: string): TextRange[] {
@@ -87,6 +90,7 @@ export class Checker {
     return [
       ...this.#grammar.check(sentence, range, tokens, variant),
       ...checkArticles(tokens, this.lexicon, this.#articleCheck),
+      ...this.#typos.check(tokens),
     ].sort((a, b) => a.start - b.start || a.end - b.end);
   }
 

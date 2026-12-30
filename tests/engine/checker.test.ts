@@ -66,6 +66,35 @@ describe("a and an", () => {
   });
 });
 
+describe("custom vocabulary", () => {
+  it("passes the examples of every typo", () => {
+    for (const { id, right, examples } of data.vocabulary.typos) {
+      for (const text of examples.wrong) assert.ok(fix(text, id).includes(right));
+      for (const text of examples.right) assert.deepEqual(flagged(text), []);
+    }
+  });
+
+  it("only changes the typo itself", () => {
+    const rule = "CUSTOM_TYPO_CASS";
+    assert.equal(fix("It is Cass’s car.", rule), "It is Cas’s car.");
+    assert.equal(fix("It is Cass' car.", rule), "It is Cas' car.");
+    assert.equal(fix("A Cass-like smile.", rule), "A Cas-like smile.");
+    assert.equal(fix("CASS!", rule), "CAS!");
+    assert.deepEqual(flagged("Cassie and Cassandra saw https://a.org/Cass today."), []);
+  });
+
+  it("accepts the listed words as correct spelling", () => {
+    for (const variant of ["en-US", "en-GB"] as const) {
+      assert.ok(checker.lexicon.isAccepted("Cas", variant));
+      assert.ok(!checker.lexicon.isAccepted("Cass", variant));
+    }
+    const vocabulary = { words: [{ word: "Zorblax", tag: "NNP" }], typos: [] };
+    const { lexicon } = new Checker({ ...data, vocabulary });
+    assert.deepEqual(lexicon.lookUp("Zorblax"), [{ lemma: "Zorblax", tag: "NNP" }]);
+    assert.ok(lexicon.isKnown("ZORBLAX"));
+  });
+});
+
 describe("a complete check", () => {
   const text = "It is fine.\n\nIt depends of you. It is fine.\nWe discuss about it.";
 

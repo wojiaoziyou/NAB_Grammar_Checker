@@ -122,6 +122,7 @@ data/sources/       downloaded originals, with licences and checksums
 data/generated/     readable files made by the scripts
 rules/selection.json  which LT rules are kept or dropped, and why
 rules/custom/       extra rules, AI-drafted and approved by the developer
+rules/custom/vocabulary.json  the developer's own words and typos
 rules/built-in.json   texts for checks that are program code, such as a/an
 scripts/            Python: convert the dictionary, rules and counts
                     TypeScript: test the rules and measure the speed
@@ -158,6 +159,15 @@ approved: false            # only the developer changes this to true
 - Drafts come in small batches. Each one shows the rule, its examples and any false alarms it caused in the test texts, so there is evidence to judge it by.
 
 LT rules already have explanations and wrong examples. More than half have no example of correct text, so each corrected example becomes the "right" case. If a rule has neither, it stays off.
+
+### Custom vocabulary
+
+`rules/custom/vocabulary.json` holds words and typos that the developer decides directly, so they need no approval step:
+
+- **Words** are always accepted, for example the name "Cas". Both possessives, "Cas's" and "Cas'", are accepted automatically.
+- **Typos** are always flagged as an error, for example "Cass", with "Cas" as the suggestion. Each one has examples that are tested.
+
+This file is part of the tool. Words added on the page later (U6) go into the personal dictionary in the browser.
 
 ### First gaps to fill from the sample testing passage
 

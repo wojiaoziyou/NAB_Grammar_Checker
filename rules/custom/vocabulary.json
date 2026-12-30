@@ -1,0 +1,19 @@
+{
+  "about": "Your own words and typos. 'words' are always accepted, with a role such as NNP (a name), NN (a noun) or NNS (a plural noun). Possessives such as Cas's and Cas' are accepted automatically. 'typos' are always flagged.",
+  "words": [
+    {"word": "Cas", "tag": "NNP"}
+  ],
+  "typos": [
+    {
+      "id": "CUSTOM_TYPO_CASS",
+      "wrong": "Cass",
+      "right": "Cas",
+      "explanation": "\"Cass\" is a typo of \"Cas\".",
+      "origin": "developer",
+      "examples": {
+        "wrong": ["Cass is here.", "This is Cass's book.", "This is Cass' book."],
+        "right": ["Cas is here.", "This is Cas's book.", "This is Cas' book."]
+      }
+    }
+  ]
+}

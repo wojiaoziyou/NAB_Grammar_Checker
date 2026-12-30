@@ -1,6 +1,6 @@
 /** Step 4: what the dictionary knows about a word. */
 
-import type { EngineData, Variant } from "./types.ts";
+import type { EngineData, Variant, VocabularySpec } from "./types.ts";
 
 /** One possible role of a word. Unknown words have no lemma and no tag. */
 export interface Reading {
@@ -100,6 +100,8 @@ export class Lexicon {
   readonly #neverSuggested: ReadonlySet<string>;
   readonly #spelling: Record<Variant, string>;
   readonly #accepted = new Map<Variant, Set<string>>();
+  readonly #vocabulary: VocabularySpec;
+  readonly #ownWords: ReadonlyMap<string, string>;
 
   constructor(data: EngineData) {
     this.#forms = new WordForms(data.wordForms);
@@ -117,16 +119,27 @@ export class Lexicon {
     }
     this.#neverSuggested = new Set(data.neverSuggested.split("\n"));
     this.#spelling = data.spelling;
+    this.#vocabulary = data.vocabulary;
+    this.#ownWords = new Map(data.vocabulary.words.map(({ word, tag }) => [word, tag]));
   }
 
   /** Return the possible roles of `word`, or an empty list if it is unknown. */
   lookUp(word: string): Reading[] {
     let readings = this.#lookedUp.get(word);
     if (readings === undefined) {
-      readings = this.#findReadings(word);
+      readings = this.#withOwnWord(word, this.#findReadings(word));
       this.#lookedUp.set(word, readings);
     }
     return readings;
+  }
+
+  /** Add the role from the developer's vocabulary, if the word is listed there. */
+  #withOwnWord(word: string, found: Reading[]): Reading[] {
+    const isUpper = word === word.toUpperCase();
+    const own = isUpper && !this.#ownWords.has(word) ? capitalise(word.toLowerCase()) : word;
+    const tag = this.#ownWords.get(own);
+    if (tag === undefined || found.some((reading) => reading.tag === tag)) return found;
+    return [...found, { lemma: own, tag }];
   }
 
   #findReadings(word: string): Reading[] {
@@ -173,6 +186,8 @@ export class Lexicon {
     let accepted = this.#accepted.get(variant);
     if (accepted === undefined) {
       accepted = new Set(this.#spelling[variant].split("\n"));
+      for (const { word } of this.#vocabulary.words) accepted.add(word);
+      for (const { wrong } of this.#vocabulary.typos) accepted.delete(wrong);
       this.#accepted.set(variant, accepted);
     }
     const lower = word.toLowerCase();

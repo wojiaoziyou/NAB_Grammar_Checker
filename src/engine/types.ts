@@ -117,6 +117,22 @@ export interface BuiltInCheckSpec {
   examples: { wrong: WrongExample[]; right: string[] };
 }
 
+/** A word the developer always wants to have corrected. */
+export interface TypoSpec {
+  id: string;
+  wrong: string;
+  right: string;
+  explanation: string;
+  origin: string;
+  examples: { wrong: string[]; right: string[] };
+}
+
+/** The developer's own words and typos. */
+export interface VocabularySpec {
+  words: { word: string; tag: string }[];
+  typos: TypoSpec[];
+}
+
 /** The contents of the files in `data/generated` and `rules`. */
 export interface EngineData {
   wordForms: string;
@@ -131,6 +147,7 @@ export interface EngineData {
   roleRules: RoleRuleSpec[];
   sentenceRules: SentenceRuleSpec[];
   builtInChecks: BuiltInCheckSpec[];
+  vocabulary: VocabularySpec;
   /** Rules that fail some of their own examples. */
   ruleStatus: ReadonlyMap<string, RuleStatus>;
 }
