@@ -16,11 +16,16 @@ export interface Mark extends TextRange {
   name: string;
 }
 
-/** Return the text that an input adds, "" if it deletes, or null for neither. */
-function insertedText({ inputType, data, dataTransfer }: InputEvent): string | null {
+/**
+ * Return the text that an input adds, "" if it deletes, or null for neither.
+ *
+ * `lineBreak` is what the Enter key adds.
+ */
+function insertedText(event: InputEvent, lineBreak: string): string | null {
+  const { inputType, data, dataTransfer } = event;
   if (inputType.startsWith("delete")) return "";
   if (!inputType.startsWith("insert")) return null;
-  if (inputType === "insertParagraph" || inputType === "insertLineBreak") return "\n";
+  if (inputType === "insertParagraph" || inputType === "insertLineBreak") return lineBreak;
   return data ?? dataTransfer?.getData("text/plain") ?? null;
 }
 
@@ -38,6 +43,8 @@ export class TextField {
   readonly #onInput: () => void;
   #formatted = new FormattedText("");
   #isRaw = false;
+  /** Whether Shift was held. The browser reports Enter and Shift+Enter alike. */
+  #hasShift = false;
   /** What each line shows, to find the ones that changed. */
   #shown: string[] = [];
 
@@ -46,6 +53,9 @@ export class TextField {
     this.#element = element;
     this.#onInput = onInput;
     this.#draw("");
+    element.addEventListener("keydown", ({ shiftKey }) => {
+      this.#hasShift = shiftKey;
+    });
     element.addEventListener("beforeinput", (event) => this.#edit(event));
     // The browser itself writes unfinished words, for example of a Chinese keyboard.
     element.addEventListener("input", () => {
@@ -85,6 +95,7 @@ export class TextField {
   /** Show the Markdown symbols, or hide them and show what they mean. */
   set isRaw(isRaw: boolean) {
     this.#isRaw = isRaw;
+    this.#element.classList.toggle("raw", isRaw);
     this.value = this.value;
   }
 
@@ -172,18 +183,20 @@ export class TextField {
     // Unfinished words cannot be stopped, see "input" above.
     if (event.isComposing || event.inputType === "insertCompositionText") return;
     event.preventDefault();
-    const text = insertedText(event);
-    if (text === null) return;
     const { selection } = this;
+    const lineBreak = this.#hasShift ? "\n" : this.#formatted.breakAt(selection.start);
+    const text = insertedText(event, lineBreak);
+    if (text === null) return;
     const isCursor = selection.start === selection.end;
     const direction = event.inputType.endsWith("Forward") ? "forward" : "back";
     if (text === "" && isCursor) {
       const isAtSymbol = direction === "back" && this.#formatted.isAfterPrefix(selection.start);
       const [target] = event.getTargetRanges();
       const range = target === undefined ? selection : this.#toTextRange(target);
-      // The browser does not always see the line break between two elements.
+      // The browser does not always see the line breaks between two elements.
+      const isAtBreak = range.start === range.end || this.value.slice(range.start, range.end).includes("\n");
       const change =
-        isAtSymbol || range.start === range.end
+        isAtSymbol || isAtBreak
           ? this.#formatted.deleteBeside(selection.start, direction)
           : this.#formatted.replace(range, "");
       if (change !== null) this.#apply(change);
@@ -193,7 +206,7 @@ export class TextField {
   }
 
   #apply({ start, end, text, cursor }: Change): void {
-    this.#draw(this.value.slice(0, start) + text + this.value.slice(end));
+    this.#draw(this.value.slice(0, start) + text + this.value.slice(end), cursor);
     this.select(cursor);
     this.#scrollToCursor();
     this.#onInput();
@@ -203,9 +216,9 @@ export class TextField {
     return this.#isRaw ? new FormattedText(text) : FormattedText.render(text);
   }
 
-  #draw(text: string): void {
+  #draw(text: string, cursor: number | null = null): void {
     this.#formatted = this.#format(text);
-    const lines = this.#formatted.lines();
+    const lines = this.#formatted.lines(cursor);
     const wanted = lines.map((line) => JSON.stringify(line));
     replaceChanged(this.#element, this.#shown, wanted, (index) => createLine(lines[index]!));
     this.#shown = wanted;
@@ -259,6 +272,8 @@ export class TextField {
     let rest = place;
     for (const line of this.#element.children) {
       const { length } = line.textContent;
+      // A gap between paragraphs has no place for the cursor.
+      if (rest === 0 && line.classList.contains("gap")) return this.#nodeAt(place - 1);
       if (rest > length) {
         rest -= length + 1;
         continue;

@@ -47,7 +47,7 @@ describe("rendered Markdown", () => {
   it("hides symbols and names the styles", () => {
     const lines = FormattedText.render("## A **b** [c](d)\n\n- e\n\n```\nf\n```\n---").lines();
     assert.deepEqual(lines.map(({ className }) => className), [
-      "heading2", "", "bullet", "", "codeblock", "codeblock", "codeblock", "rule",
+      "heading2", "gap", "bullet", "gap", "codeblock", "codeblock", "codeblock", "rule",
     ]);
     assert.equal(look("## A **b** [c](d) \\*e\\* `f` <https://g.h>").seen, "A b c *e* f https://g.h");
   });
@@ -61,6 +61,30 @@ describe("rendered Markdown", () => {
   it("hides nothing in raw text", () => {
     const [line] = new FormattedText("# **a**").lines();
     assert.deepEqual(line!.pieces, [{ text: "# **a**", className: "" }]);
+  });
+});
+
+describe("the space between paragraphs", () => {
+  const gaps = (text: string): number[] =>
+    FormattedText.render(text).lines().flatMap(({ className }, index) => {
+      return className.includes("gap") ? [index] : [];
+    });
+
+  it("replaces only the first empty line between two of them", () => {
+    assert.deepEqual(gaps("a\n\nb\n\n\nc\nd"), [1, 3]);
+    assert.deepEqual(gaps("\n\na\n"), []);
+    assert.deepEqual(gaps("```\na\n\nb\n```\n\nc"), [5]);
+    // The line of the cursor must be shown, so the next one becomes the gap.
+    const names = FormattedText.render("a\n\n\nb").lines(2).map(({ className }) => className);
+    assert.deepEqual(names, ["", "", "gap", ""]);
+    assert.ok(new FormattedText("a\n\nb").lines().every(({ className }) => className === ""));
+  });
+
+  it("needs an empty line, except in lists, quotations and code", () => {
+    const breakIn = (text: string): string => FormattedText.render(text).breakAt(text.length);
+    for (const text of ["a", "# a", "**a**"]) assert.equal(breakIn(text), "\n\n", text);
+    for (const text of ["", "- a", "1. a", "> a", "```\na"]) assert.equal(breakIn(text), "\n", text);
+    assert.equal(new FormattedText("a").breakAt(1), "\n");
   });
 });
 
@@ -155,7 +179,7 @@ describe("editing rendered Markdown", () => {
   it("removes the symbol of a line with Backspace at its start", () => {
     for (const [text, cursor, wanted] of [
       ["a\n\n# Title", 5, "a\n\nTitle"], ["- item", 2, "item"], ["> - x", 4, "> x"],
-      ["a\n\nb", 3, "a\nb"], ["**a**\n**b**", 8, "**a****b**"],
+      ["a\n\nb", 3, "ab"], ["a\n\n\nb", 3, "a\n\nb"], ["a\n\n\n\nb", 3, "a\n\nb"], ["a\nb", 2, "ab"], ["a\n\n", 3, "a"], ["**a**\n**b**", 8, "**a****b**"],
     ] as const) {
       const edit = FormattedText.render(text).deleteBeside(cursor, "back")!;
       assert.equal(text.slice(0, edit.start) + edit.text + text.slice(edit.end), wanted);

@@ -141,6 +141,7 @@ function hasContent(letters: readonly Letter[], start: number, end: number): boo
 
 export class FormattedText {
   readonly text: string;
+  readonly #isRendered: boolean;
   /** Formatting that hides symbols or styles words, sorted by its start. */
   readonly #spans: readonly Span[];
   /** Hidden parts, sorted and not overlapping. */
@@ -148,10 +149,12 @@ export class FormattedText {
   /** The same, but parts next to each other are one. */
   readonly #gaps: TextRange[] = [];
 
-  constructor(text: string, spans: readonly Span[] = []) {
+  /** Without spans, the text is shown raw. */
+  constructor(text: string, spans: readonly Span[] | null = null) {
     this.text = text;
+    this.#isRendered = spans !== null;
     // Without anything to show, the symbols themselves must be visible.
-    this.#spans = spans
+    this.#spans = (spans ?? [])
       .filter(({ contentStart, contentEnd }) => text.slice(contentStart, contentEnd).trim() !== "")
       .toSorted((a, b) => a.start - b.start || b.end - a.end);
     this.#hidden = this.#spans
@@ -177,7 +180,8 @@ export class FormattedText {
     return new FormattedText(text, [...spans, ...blocks]);
   }
 
-  lines(): LineView[] {
+  /** Return what every line looks like. The line with the cursor is always shown. */
+  lines(cursor: number | null = null): LineView[] {
     const styles = [
       ...this.#spans.map(({ kind, contentStart, contentEnd }) => {
         return { start: contentStart, end: contentEnd, className: kind as string };
@@ -188,6 +192,8 @@ export class FormattedText {
     let next = 0;
     let active: typeof styles = [];
     let start = 0;
+    /** The line before had the cursor, so this one must be the gap. */
+    let isDelayed = false;
     return this.text.split("\n").map((text) => {
       const end = start + text.length;
       while (next < styles.length && styles[next]!.start <= end) active.push(styles[next++]!);
@@ -206,10 +212,55 @@ export class FormattedText {
         if (bullets.has(from) && names.includes("hidden")) names.push("bullet");
         return { text: this.text.slice(from, to), className: [...new Set(names)].join(" ") };
       });
-      const className = [...new Set(ofLine.map((style) => style.className))].join(" ");
+      const names = ofLine.map((style) => style.className);
+      const line = { start, end };
+      const isGap = this.#isGap(line) || (isDelayed && this.#isBlank(line) && end < this.text.length);
+      isDelayed = isGap && cursor !== null && start <= cursor && cursor <= end;
+      if (isGap && !isDelayed) names.push("gap");
+      const className = [...new Set(names)].join(" ");
       start = end + 1;
       return { text, className, pieces };
     });
+  }
+
+  #lineAround(place: number): TextRange {
+    return { start: this.text.lastIndexOf("\n", place - 1) + 1, end: lineEnd(this.text, place) };
+  }
+
+  #isBlank({ start, end }: TextRange): boolean {
+    return this.text.slice(start, end).trim() === "";
+  }
+
+  /**
+   * Return whether an empty line only separates two paragraphs.
+   *
+   * The page shows a gap instead of the line. More empty lines after it are
+   * shown, and so is the last line of the text, because the cursor can be there.
+   */
+  #isGap(line: TextRange): boolean {
+    if (!this.#isRendered || !this.#isBlank(line)) return false;
+    if (line.start === 0 || line.end === this.text.length) return false;
+    if (this.#isBlank(this.#lineAround(line.start - 1))) return false;
+    return !this.#isUnformatted(line);
+  }
+
+  /** Return whether the line belongs to code or something else without paragraphs. */
+  #isUnformatted({ start, end }: TextRange): boolean {
+    return this.#spans.some(
+      (span) => /^(codeblock|faint|table)$/.test(span.kind) && span.start <= start && end <= span.end,
+    );
+  }
+
+  /** Return what Enter writes: usually a new paragraph, which needs an empty line. */
+  breakAt(place: number): string {
+    const line = this.#lineAround(place);
+    const text = this.text.slice(line.start, line.end);
+    const isPlain =
+      this.#isRendered &&
+      !this.#isBlank(line) &&
+      !this.#isUnformatted(line) &&
+      !/^\s*(?:[-*+]|\d{1,9}[.)]|>)(?:\s|$)/.test(text);
+    return isPlain ? "\n\n" : "\n";
   }
 
   /** Return the hidden part that contains or touches the place. */
@@ -380,7 +431,19 @@ export class FormattedText {
     }
     const at = direction === "back" ? this.#back(cursor) - 1 : this.#forward(cursor);
     if (at < 0 || at >= this.text.length) return null;
-    return this.replace({ start: at, end: at + 1 }, "");
+    if (this.text[at] !== "\n") return this.replace({ start: at, end: at + 1 }, "");
+
+    // Two paragraphs are joined in one step, together with their empty line.
+    const [before, after] = [this.#lineAround(at), this.#lineAround(at + 1)];
+    const gap = direction === "back" ? before : after;
+    if (!this.#isGap(gap)) return this.replace({ start: at, end: at + 1 }, "");
+    const next = this.#lineAround(gap.end + 1);
+    const hasMore = this.#isBlank(next) && next.end < this.text.length;
+    if (hasMore && !this.#isBlank(this.#lineAround(next.end + 1))) {
+      // With two empty lines, one must stay to separate the paragraphs.
+      return { start: gap.end, end: gap.end + 1, text: "", cursor: gap.start - 1 };
+    }
+    return this.replace({ start: gap.start - 1, end: gap.end + 1 }, "");
   }
 
   /** Return whether the cursor is right after the symbol of a line. */

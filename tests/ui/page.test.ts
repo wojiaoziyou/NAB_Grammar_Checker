@@ -214,54 +214,106 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
     await press("Backspace", 8);
     assert.equal(await shown(), "# Title\n\nSome  and text.\n\none");
     await press("Backspace", 8);
-    assert.equal(await shown(), "# Title\n\nSome  and text.\none");
+    assert.equal(await shown(), "# Title\n\nSome  and text.one");
     await browser.run(`getSelection().setPosition(document.querySelector("#text .line").lastChild, 5)`);
     await press("Enter", 13, { text: "\r" });
     await type("**new** x");
-    assert.equal(await shown(), "# Title\n**new** x\n\nSome  and text.\none");
+    assert.equal(await shown(), "# Title\n\n**new** x\n\nSome  and text.one");
     assert.equal(await browser.run(`document.querySelector("#text .bold").textContent`), "new");
     for (let i = 0; i < 20; i++) await press("z", 90, { modifiers: 2 });
     assert.equal(await shown(), "");
   });
 
-  it("has more space between paragraphs than between lines", async () => {
-    await paste(`${"Many words in one long paragraph. ".repeat(9)}\nNext paragraph.\n\nLast one.`);
-    const [line, next, blank] = await browser.run<number[]>(`(() => {
-      const [first, second, , last] = document.querySelectorAll("#text > *");
+  /** Return the height from the top of each line of text to the next one. */
+  const steps = (): Promise<number[]> =>
+    browser.run(`(() => {
       const range = document.createRange();
-      const topOf = (element, at) => {
-        range.setStart(element.firstChild, at);
-        range.setEnd(element.firstChild, at + 1);
-        return range.getBoundingClientRect().top;
-      };
-      const length = first.textContent.length;
-      const tops = [...new Set([...Array(length).keys()].map((at) => topOf(first, at)))];
-      return [tops[1] - tops[0], topOf(second, 0) - tops.at(-1), topOf(last, 0) - topOf(second, 0)];
-    })()`) as [number, number, number];
-    assert.ok(next > line * 1.15 && next < line * 1.6, `${line} and ${next}`);
-    assert.ok(blank > line * 1.4 && blank < line * 2.2, `${line} and ${blank}`);
+      const tops = [...document.querySelectorAll("#text .line")].flatMap((line) => {
+        if (!(line.firstChild instanceof Text)) return [];
+        range.selectNodeContents(line.firstChild);
+        return [...range.getClientRects()].map(({ top }) => top);
+      });
+      const lines = [...new Set(tops)].sort((a, b) => a - b);
+      return lines.slice(1).map((top, index) => top - lines[index]);
+    })()`);
+
+  it("shows an empty line between paragraphs as half a line", async () => {
+    const line = 17 * 1.75;
+    const long = "Many words in one long paragraph. ".repeat(3).trim();
+    const isClose = async (expected: number[]): Promise<void> => {
+      const found = await steps();
+      assert.equal(found.length, expected.length, String(found));
+      found.forEach((step, index) => {
+        assert.ok(Math.abs(step - expected[index]! * line) < 1, `${found} is not ${expected}`);
+      });
+    };
+    await paste(`${long}\n\nSecond.`);
+    await isClose([1, 1.5]);
+    // A single line break is no new paragraph, and more empty lines are shown.
+    await paste("One.\nTwo.\n\nThree.\n\n\nFour.\n\n\n\nFive.");
+    await isClose([1, 1.5, 2.5, 3.5]);
+    await paste("- one\n- two\n\n```\na\n\nb\n```");
+    assert.equal(await browser.run(`document.querySelectorAll("#text .gap").length`), 1);
+  });
+
+  it("starts a new paragraph with Enter in the rendered view", async () => {
+    await paste("One two.\n\nThree.");
+    await putCursor(0, 8);
+    await press("Enter", 13, { text: "\r" });
+    await type("New.");
+    assert.equal(await shown(), "One two.\n\nNew.\n\nThree.");
+    await press("Enter", 13, { text: "\r", modifiers: 8 });
+    await type("Same.");
+    assert.equal(await shown(), "One two.\n\nNew.\nSame.\n\nThree.");
+    // Backspace at the start joins two paragraphs in one step, and Delete at the end.
+    await putCursor(5, 0);
+    await press("Backspace", 8);
+    assert.equal(await shown(), "One two.\n\nNew.\nSame.Three.");
+    await putCursor(0, 8);
+    await press("Delete", 46);
+    assert.equal(await shown(), "One two.New.\nSame.Three.");
+    // Enter and Backspace undo each other.
+    await putCursor(1, 11);
+    for (let i = 0; i < 2; i++) await press("Enter", 13, { text: "\r" });
+    assert.equal(await shown(), "One two.New.\nSame.Three.\n\n\n");
+    for (let i = 0; i < 2; i++) await press("Backspace", 8);
+    assert.equal(await shown(), "One two.New.\nSame.Three.");
+    // A list needs no empty line between its items.
+    await paste("- one");
+    await putCursor(0, 0);
+    await browser.run(`getSelection().setPosition(document.querySelector("#text .line").lastChild, 3)`);
+    await press("Enter", 13, { text: "\r" });
+    await type("- two");
+    assert.equal(await shown(), "- one\n- two");
   });
 
   it("shows the cursor of a new paragraph where its text will be", async () => {
-    await paste("First paragraph.\n\nLast paragraph.");
-    const topOf = (line: number): Promise<number> =>
-      browser.run(`(() => {
-        const range = document.createRange();
-        range.selectNodeContents(document.querySelectorAll("#text > *")[${line}]);
-        return range.getClientRects()[0].top;
-      })()`);
-    for (const line of [0, 2]) {
-      await putCursor(line, line === 0 ? 16 : 15);
-      await press("Enter", 13, { text: "\r" });
-      const empty = await topOf(line + 1);
-      await type("x");
-      assert.equal(await topOf(line + 1), empty);
-      await press("Backspace", 8);
-      await press("Backspace", 8);
+    for (const view of ["rendered", "raw"]) {
+      await paste("First paragraph.\n\nLast paragraph.");
+      if (view === "raw") await click("Show raw Markdown");
+      const topOfCursor = (): Promise<number> =>
+        browser.run(`(() => {
+          let node = getSelection().anchorNode;
+          while (!node.classList?.contains("line")) node = node.parentNode;
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          return range.getClientRects()[0].top;
+        })()`);
+      for (const [line, end] of [[0, 16], [2, 15]] as const) {
+        await putCursor(line, end);
+        await press("Enter", 13, { text: "\r" });
+        const empty = await topOfCursor();
+        await type("x");
+        assert.equal(await topOfCursor(), empty, `${view}, line ${line}`);
+        await press("Backspace", 8);
+        await press("Backspace", 8);
+        assert.equal(await shown(), "First paragraph.\n\nLast paragraph.");
+      }
     }
   });
 
   it("can be edited like a normal text field", async () => {
+    await click("Show raw Markdown");
     await paste("One two.\r\n\r\nThree.\r\n");
     await putCursor(0, 3);
     await press("Enter", 13, { text: "\r" });
@@ -301,11 +353,12 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
     assert.equal(await shown(), "Say 你好.\n\nEnd.");
     await type("!");
     assert.equal(await shown(), "Say 你好!.\n\nEnd.");
-    await putCursor(1, 0);
+    await putCursor(0, 8);
+    await press("Enter", 13, { text: "\r" });
     await browser.send("Input.imeSetComposition", { text: "zai", selectionStart: 3, selectionEnd: 3 });
     await type("在");
-    assert.equal(await shown(), "Say 你好!.\n在\nEnd.");
-    assert.equal(await copied(), "Say 你好!.\n在\nEnd.");
+    assert.equal(await shown(), "Say 你好!.\n\n在\n\nEnd.");
+    assert.equal(await copied(), "Say 你好!.\n\n在\n\nEnd.");
   });
 
   it("copies, cuts and pastes parts of the text", async () => {

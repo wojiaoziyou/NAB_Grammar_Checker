@@ -122,7 +122,8 @@ aside {
   margin: 0 auto;
   padding: 28px 32px;
   outline: none;
-  font: 17px/1.75 "Segoe UI", system-ui, sans-serif;
+  --line-height: calc(17px * 1.75);
+  font: 17px / var(--line-height) "Segoe UI", system-ui, sans-serif;
   overflow-wrap: break-word;
   tab-size: 4;
   text-underline-offset: 4px;
@@ -136,8 +137,17 @@ aside {
   pointer-events: none;
 }
 
-/* A bit more space after each paragraph than between its lines. */
-.line {
+/* The empty line between two paragraphs is not shown. Half a line replaces it. */
+.line.gap {
+  display: none;
+}
+
+.line.gap + .line {
+  margin-top: calc(var(--line-height) / 2);
+}
+
+/* Raw text shows every line, with a bit more space after each paragraph. */
+.raw .line {
   padding-bottom: 0.5em;
 }
 
@@ -145,7 +155,7 @@ aside {
  * An empty line already separates paragraphs, so the next one moves up a little.
  * The line itself keeps its height, or the cursor would jump with the first letter.
  */
-.line.blank {
+.raw .line.blank {
   margin-bottom: -0.85em;
   padding-bottom: 0;
 }
@@ -192,14 +202,6 @@ aside {
 .line.codeblock {
   padding: 0 12px;
   background: var(--skipped);
-}
-
-.line.codeblock.blank {
-  margin-bottom: 0;
-}
-
-.line.table {
-  padding-bottom: 0;
 }
 
 .line.faint {
