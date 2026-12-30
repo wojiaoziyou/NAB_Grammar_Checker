@@ -234,4 +234,4 @@ Each milestone must pass its check before the next one starts.
 ## 12. Needed on this computer
 
 - **To use the tool:** a current version of Edge or Chrome.
-- **To build it:** a newer Node.js, because 16.4.2 is out of support. The Python scripts use only the standard library.
+- **To build it:** a newer Node.js. The Python scripts use only the standard library.
