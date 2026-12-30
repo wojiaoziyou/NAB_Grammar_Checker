@@ -95,6 +95,8 @@ describe("custom vocabulary", () => {
     const { lexicon } = new Checker({ ...data, vocabulary });
     assert.deepEqual(lexicon.lookUp("Zorblax"), [{ lemma: "Zorblax", tag: "NNP" }]);
     assert.ok(lexicon.isKnown("ZORBLAX"));
+    const roles = checker.lexicon.lookUp("Betaed").map(({ tag }) => tag);
+    assert.deepEqual(roles, ["VBD", "VBN"]);
   });
 });
 

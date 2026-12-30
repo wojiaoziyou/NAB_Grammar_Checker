@@ -102,7 +102,8 @@ export class Lexicon {
   readonly #spelling: Record<Variant, string>;
   readonly #accepted = new Map<Variant, Set<string>>();
   readonly #vocabulary: VocabularySpec;
-  readonly #ownWords: ReadonlyMap<string, string>;
+  /** The roles of each word in the developer's vocabulary. */
+  readonly #ownWords = new Map<string, string[]>();
 
   constructor(data: EngineData) {
     this.#forms = new WordForms(data.wordForms);
@@ -122,7 +123,9 @@ export class Lexicon {
     this.#neverSuggested = new Set(data.neverSuggested.split("\n"));
     this.#spelling = data.spelling;
     this.#vocabulary = data.vocabulary;
-    this.#ownWords = new Map(data.vocabulary.words.map(({ word, tag }) => [word, tag]));
+    for (const { word, tag } of data.vocabulary.words) {
+      this.#ownWords.set(word, [...(this.#ownWords.get(word) ?? []), tag]);
+    }
   }
 
   /** Return the possible roles of `word`, or an empty list if it is unknown. */
@@ -135,13 +138,18 @@ export class Lexicon {
     return readings;
   }
 
-  /** Add the role from the developer's vocabulary, if the word is listed there. */
+  /** Add the roles from the developer's vocabulary, if the word is listed there. */
   #withOwnWord(word: string, found: Reading[]): Reading[] {
+    const lower = word.toLowerCase();
     const isUpper = word === word.toUpperCase();
-    const own = isUpper && !this.#ownWords.has(word) ? capitalise(word.toLowerCase()) : word;
-    const tag = this.#ownWords.get(own);
-    if (tag === undefined || found.some((reading) => reading.tag === tag)) return found;
-    return [...found, { lemma: own, tag }];
+    const forms = [word];
+    if (isUpper) forms.push(capitalise(lower));
+    if (isUpper || word === capitalise(lower)) forms.push(lower);
+    const own = forms.find((form) => this.#ownWords.has(form));
+    if (own === undefined) return found;
+    const tags = this.#ownWords.get(own)!;
+    const missing = tags.filter((tag) => !found.some((reading) => reading.tag === tag));
+    return [...found, ...missing.map((tag) => ({ lemma: own, tag }))];
   }
 
   #findReadings(word: string): Reading[] {
