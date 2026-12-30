@@ -86,7 +86,9 @@ describe("custom vocabulary", () => {
 
   it("accepts the listed words as correct spelling", () => {
     for (const variant of ["en-US", "en-GB"] as const) {
-      assert.ok(checker.lexicon.isAccepted("Cas", variant));
+      for (const { word } of data.vocabulary.words) {
+        assert.ok(checker.lexicon.isAccepted(word, variant));
+      }
       assert.ok(!checker.lexicon.isAccepted("Cass", variant));
     }
     const vocabulary = { words: [{ word: "Zorblax", tag: "NNP" }], typos: [] };

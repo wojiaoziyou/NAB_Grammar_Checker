@@ -1,7 +1,9 @@
 {
-  "about": "Your own words and typos. 'words' are always accepted, with a role such as NNP (a name), NN (a noun) or NNS (a plural noun). Possessives such as Cas's and Cas' are accepted automatically. 'typos' are always flagged.",
+  "about": "Your own words and typos. 'words' are always accepted, with a role such as NNP (a name), NN (a noun), NN:U (a noun without a plural) or NNS (a plural noun). Possessives such as Cas's and Cas' are accepted automatically. 'typos' are always flagged.",
   "words": [
-    {"word": "Cas", "tag": "NNP"}
+    {"word": "Cas", "tag": "NNP"},
+    {"word": "Destiel", "tag": "NNP"},
+    {"word": "destiel", "tag": "NN:U"}
   ],
   "typos": [
     {
