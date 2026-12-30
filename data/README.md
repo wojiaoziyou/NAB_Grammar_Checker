@@ -1,0 +1,53 @@
+# Data
+
+Everything the checker knows comes from the files in this folder and in [`rules/`](../rules). It is all readable text.
+
+## Rebuild
+
+```powershell
+python scripts\build_data.py
+```
+
+This checks every source file against its recorded checksum, then recreates `data/generated`. It stops if a source file has changed. Add `--fetch` to download missing source files.
+
+Do not edit anything in `sources` or `generated` by hand. To keep or drop a LanguageTool rule, edit [`rules/selection.json`](../rules/selection.json) and rebuild.
+
+## Sources
+
+[`sources/sources.json`](sources/sources.json) lists the address and checksum of every file.
+
+| Source | Version | Published | Licence |
+|---|---|---|---|
+| LanguageTool | 5.9 | 2022-09-28 | LGPL 2.1 |
+| Universal Dependencies English Web Treebank | 2.11 | 2022-11-14 | CC BY-SA 4.0 |
+
+LanguageTool's word lists are built from older lists with their own terms. Keep these files with the data:
+
+| Used for | Notice | Terms |
+|---|---|---|
+| American spelling | `hunspell/README_en_US.txt` | SCOWL and others: free to use, notice must be kept |
+| British spelling | `hunspell/README_en_GB.txt` | LGPL |
+| Word roles and base forms | `resource/agid-readme.txt`, `resource/pos-readme.txt`, `resource/12dicts-readme.html` | AGID and WordNet: free to use, notice must be kept. Moby and 12Dicts: public domain |
+
+`role-counts.tsv` is made from the treebank, so it is under CC BY-SA 4.0. The other generated files follow LanguageTool's terms. The MIT licence of this repository does not cover this folder.
+
+## Generated files
+
+| File | Contents |
+|---|---|
+| `grammar-rules.jsonl` | Grammar rules in use, one per line |
+| `role-rules.jsonl` | Rules that choose between the roles of a word, such as noun or verb |
+| `dropped-rules.tsv` | Every rule that is not used, with the reason |
+| `word-forms.tsv` | Each word form with its base form and role |
+| `role-counts.tsv` | How often people labelled a word with each role |
+| `spelling-en-US.txt`, `spelling-en-GB.txt` | Accepted words |
+| `spelling-phrases-en-US.txt`, `spelling-phrases-en-GB.txt` | Accepted phrases, such as "à la carte" |
+| `us-gb.tsv` | American and British spelling pairs |
+| `spelling-variants.txt` | Spellings that should not be mixed in one text |
+| `countability.tsv` | Uncountable and partly countable nouns |
+| `articles.tsv` | Words that break the usual a/an rule |
+| `contractions.tsv` | Contractions without an apostrophe, such as "dont" |
+| `replacements.tsv` | Wrong words and phrases with suggestions |
+| `context-words.jsonl` | Confused words, recognised by the words around them |
+| `multiwords.tsv` | Fixed phrases with their role |
+| `proper-names.txt` | Names with fixed capital letters |

@@ -1,0 +1,3 @@
+# Checksums only match if these files stay byte-for-byte identical.
+data/sources/** -text
+data/generated/** text eol=lf

@@ -42,7 +42,7 @@ Highlighted text and error list
 
 **1. Markdown reader.** Text is extracted with a map back to its original position (X4). Skipped inline code and URLs become a neutral placeholder word, so "run `x` now" does not look like a missing word.
 
-**4. Word lookup.** LT's dictionary (about 311,000 word forms) converted to plain text. Unknown words get a likely role from their ending.
+**4. Word lookup.** LT's dictionary, converted to plain text (about 386,000 rows of word form, base form and role). Unknown words get a likely role from their ending.
 
 **5. Role rules.** LT's handwritten disambiguation rules run first. If a word is still unclear, the human-checked counts decide. If the counts are not clear either, any error that depends on that word is shown as "possible".
 
@@ -54,7 +54,7 @@ Highlighted text and error list
 |---|---|
 | Imported LT rules | C2 to C10, C12, C14, C20, and a few spelling rules in C1 |
 | Extra rules, AI-drafted and approved by the developer | Gaps found in testing, see section 6 |
-| Spelling | C1. Suggestions are ranked by edit distance, then word frequency |
+| Spelling | C1. Suggestions are ranked by edit distance, then by how often the word appears in the treebank |
 | Whole-text checks | C10, C11, C13, C15: brackets, quotes, full-width marks, repeats, US/UK spelling |
 
 **8. Merger.** When errors overlap, "error" wins over "possible", then the more specific rule wins. The others are hidden, not shown as separate warnings (U8).
@@ -68,15 +68,18 @@ Checking runs in a background worker so the page stays responsive. Results are k
 | Grammar and role rules | LT 5.9 | LGPL 2.1 | Handwritten |
 | Word roles and base forms | LT 5.9, built from AGID, Moby and WordNet | See their readme files | Compiled word lists |
 | Countable and uncountable nouns, a/an exceptions, US/UK pairs | LT 5.9 text files | LGPL 2.1 | Word lists |
-| Spelling lists, US and UK | LT 5.9 or ESDB/SCOWL, to be compared | To be confirmed | Word lists |
-| Word-role counts | UD English Web Treebank 2.11, about 255,000 words | CC BY-SA 4.0 | Annotations corrected by hand |
+| Spelling lists, US and UK | LT 5.9, without its word frequencies because their origin is not documented | SCOWL terms (US), LGPL (UK) | Word lists |
+| Word-role counts | UD English Web Treebank 2.11, main part, about 205,000 words. The development part is kept for testing | CC BY-SA 4.0 | Annotations corrected by hand |
 
 **Left out on purpose:**
 
 - Anything trained or online: the OpenNLP models, `spelling_correction_model.bin`, n-gram data, and rules that call remote services.
-- LT rules for things that will never be included (section 10 of the requirements): its style, redundancy, plain English, repetition, creative writing and academic tone categories, and 58 of its 71 "Semantics" rules.
+- LT rules for things that will never be included (section 10 of the requirements): its style, redundancy, plain English, repetition, creative writing and academic tone categories, and 58 of its 71 "Semantics" rules. There are two exceptions: 42 rules for informal words such as "gonna", because the writing types need them (section 7 of the requirements), and 30 rules that LT files as style or redundancy but that check grammar or spelling. The developer reviewed those 30 one by one.
+- Rules that LT ships switched off, and 4 rules that have no example of correct text.
 
-**LT's "Semantics" category**, reviewed rule by rule. The final rule count will differ slightly from the 4,710 in the experiment.
+After milestone 1, **4,958 grammar rules are kept and 680 are dropped**. The decisions are in `rules/selection.json`, and every dropped rule is listed with its reason in `data/generated/dropped-rules.tsv`.
+
+**LT's "Semantics" category**, reviewed rule by rule.
 
 | Rules | LT rule ID | Decision |
 |---|---|---|
@@ -98,13 +101,14 @@ The 5 ordinal rules call a small LT helper function, which we need to rewrite in
 
 **Webster's 1913:** not used for checking, because its usage is over a century old. It could later provide definitions for confused words.
 
-Everything is stored as readable text. The build script records the version, download address, licence and checksum of each source.
+Everything is stored as readable text. The version, download address, licence and checksum of each source are recorded in `data/sources/sources.json`.
 
 ## 5. Project layout
 
 ```text
 data/sources/       downloaded originals, with licences and checksums
 data/generated/     readable files made by the scripts
+rules/selection.json  which LT rules are kept or dropped, and why
 rules/custom/       extra rules, AI-drafted and approved by the developer
 scripts/            Python: convert the dictionary, rules and counts
 src/engine/         TypeScript: steps 1 to 8, no page code
@@ -208,7 +212,7 @@ Each milestone must pass its check before the next one starts.
 
 | # | Milestone | Done when |
 |---|---|---|
-| 1 | Data preparation | All data is readable text with recorded sources and licences |
+| 1 | Data preparation (**done**) | All data is readable text with recorded sources and licences |
 | 2 | Engine: steps 2 to 7 with LT rules | Rule examples pass and the speed target is met |
 | 3 | Phrase grouper and false-alarm tuning | No more than 1 false alarm per 1,000 words for "error" rules |
 | 4 | Markdown, spelling and whole-text checks | Markdown and position tests pass |

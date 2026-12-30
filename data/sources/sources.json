@@ -1,0 +1,229 @@
+{
+  "sources": [
+    {
+      "name": "LanguageTool",
+      "version": "5.9",
+      "published": "2022-09-28",
+      "folder": "languagetool-5.9",
+      "homepage": "https://github.com/languagetool-org/languagetool/tree/v5.9",
+      "licence": "LGPL 2.1 (COPYING.txt). The word lists have their own terms, see the readme files in resource/ and hunspell/.",
+      "files": [
+        {
+          "path": "COPYING.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/COPYING.txt",
+          "sha256": "95a62130965bddc821631fcec03abe97246f9130f11a8be6f47579f8bc016fc8"
+        },
+        {
+          "path": "hunspell/en_GB.dict",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/en_GB.dict",
+          "sha256": "1953f888c7b576bb61f14a957e1ca495896cda6bada26403b94a77cb5fb8579b"
+        },
+        {
+          "path": "hunspell/en_GB.info",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/en_GB.info",
+          "sha256": "6012f368fd5fd34258bf6ffc84f19e86077ba3a139864d5f6a6601430663b074"
+        },
+        {
+          "path": "hunspell/en_US.dict",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/en_US.dict",
+          "sha256": "5b10153555b09c55341bda82fb7f597a98aeef6963762296b3037005731845fe"
+        },
+        {
+          "path": "hunspell/en_US.info",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/en_US.info",
+          "sha256": "751759a99f9ad99981d287cceb9fafb672d1cf0c80bf182e70cfa802608c2cf9"
+        },
+        {
+          "path": "hunspell/prohibit.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/prohibit.txt",
+          "sha256": "432bfd3c819043f865d9a0b787914eb2258703b4575e54b0919dd8bc7efefda3"
+        },
+        {
+          "path": "hunspell/README_en_GB.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/README_en_GB.txt",
+          "sha256": "4fabca1e620f4df53aab6f106986a814702b425ffb2145f76ffa0d3468f3f461"
+        },
+        {
+          "path": "hunspell/README_en_US.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/README_en_US.txt",
+          "sha256": "168b4c01cb841f766a72f310b065c04d09cff46376c37a81d799593ce751c371"
+        },
+        {
+          "path": "hunspell/spelling.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/spelling.txt",
+          "sha256": "33abea275765e0136bc50a8517a6b61245ce4cce0a741f1aa9e67f0aa3587d14"
+        },
+        {
+          "path": "hunspell/spelling_en-GB.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/spelling_en-GB.txt",
+          "sha256": "0e2e25d461f03adad46100cbb6ea34391ad9c1230a67b6bec783f05063ae7ab8"
+        },
+        {
+          "path": "hunspell/spelling_en-US.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/spelling_en-US.txt",
+          "sha256": "712e6f675f8e2874925e6d79b672fad9fa94196ba4b345b7b29b4802ead83096"
+        },
+        {
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/README.md",
+          "sha256": "6820cea90f99162bff90f5a81d62bcc25d0930f5b3e1e1d7a2400de9bddafca1"
+        },
+        {
+          "path": "resource/12dicts-readme.html",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/12dicts-readme.html",
+          "sha256": "7ceb94a85d0e2c25344f34786435509544400116c8df51ddf6ecad5a90e4d7d7"
+        },
+        {
+          "path": "resource/added.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/added.txt",
+          "sha256": "ef20db7f3da27740db878fd2dec34356d7f3393a6aa534bec15bc1dc015d37b3"
+        },
+        {
+          "path": "resource/agid-readme.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/agid-readme.txt",
+          "sha256": "d985252641fc2aa7545d70cfdd4dbaf24f5f947965f4333d8b86fdcbbf7720b3"
+        },
+        {
+          "path": "resource/disambiguation.xml",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/disambiguation.xml",
+          "sha256": "e33bcc678703144f2eb655681c134effd2ebfac5713ac6d7aec3e00b4f42fc77"
+        },
+        {
+          "path": "resource/en-US-GB.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/en-US-GB.txt",
+          "sha256": "55847ca384b30438b5f5346be7e91bcfa229c50d2a063228a6e9db6d7d8d76ff"
+        },
+        {
+          "path": "resource/english.dict",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/english.dict",
+          "sha256": "76bbf72fb58eeca873459bd86e723377d543d27b9ec7c8833be48afc3903556b"
+        },
+        {
+          "path": "resource/english.info",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/english.info",
+          "sha256": "3e2d02cf73e66f14c0a596bc6baae5384eebaa548127738ab1b958ee60d9f92b"
+        },
+        {
+          "path": "resource/multiwords.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/multiwords.txt",
+          "sha256": "f90c2ea929e1c6df2d4cffbe38789742423da518b5cd0dac8a93546a701ab817"
+        },
+        {
+          "path": "resource/partlycountable.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/partlycountable.txt",
+          "sha256": "7e224d8f8af7e7ae0e532d7f7b9edf4e850119b44cf25f81936c5a03af6669d1"
+        },
+        {
+          "path": "resource/pos-readme.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/pos-readme.txt",
+          "sha256": "cda4a732ed9abf953fbfa9abab1d5dab4a2a42eb94a6a002e26ea405ae1c4340"
+        },
+        {
+          "path": "resource/removed.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/removed.txt",
+          "sha256": "2fc7993d7e975869d6e3e22dc7cb541c35751f73735a6a255162a44e31690f4e"
+        },
+        {
+          "path": "resource/specific_case.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/specific_case.txt",
+          "sha256": "662c93615832fde47c4936892d2f392e8cae0eae926e1111088c104b55cd85a1"
+        },
+        {
+          "path": "resource/tagset.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/tagset.txt",
+          "sha256": "e64d19125792926f8bd8af98b465fa5f130eb54ea322139e97e56dfe0c80f21c"
+        },
+        {
+          "path": "resource/uncountable.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/uncountable.txt",
+          "sha256": "a33960047b0626bd498bc55e87aa4f29fe66741f48c095f4070ee0e43e38e53d"
+        },
+        {
+          "path": "rules/coherency.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/coherency.txt",
+          "sha256": "b49fb375e8cabd55904cbdaed90e284882a66f1a424a4bc3986d99e7d00d1ddf"
+        },
+        {
+          "path": "rules/contractions.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/contractions.txt",
+          "sha256": "8244e543b9743c5e53b830c3e788a7b50098960c73011c0252ee1cda79daebe0"
+        },
+        {
+          "path": "rules/det_a.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/det_a.txt",
+          "sha256": "03c56f41d519ae70a2b440c534ab951716824a7d85a52e1f45ae56d9462b27ef"
+        },
+        {
+          "path": "rules/det_an.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/det_an.txt",
+          "sha256": "94d8acd4037325ab9bdf66156665d5b8ddf3f853c648f98828c3b1f694e43f90"
+        },
+        {
+          "path": "rules/en-GB/grammar.xml",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/en-GB/grammar.xml",
+          "sha256": "724df529454c50f74daea9bdbeb681bba87a0fd2c228c665142a41ab97861a09"
+        },
+        {
+          "path": "rules/en-GB/replace.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/en-GB/replace.txt",
+          "sha256": "25b9ce75b334c85210f59ead3a619a7d542f4db74b5eeb574336393816df7fe8"
+        },
+        {
+          "path": "rules/en-US/grammar.xml",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/en-US/grammar.xml",
+          "sha256": "f220462fc74e2fb4139deab996b9ab49649ed2f0bfe03f7572a1ba03efd8f34c"
+        },
+        {
+          "path": "rules/en-US/replace.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/en-US/replace.txt",
+          "sha256": "c1518c94df802d0318b611a90b361b58565c23af316eeaed32cabad8c57aa796"
+        },
+        {
+          "path": "rules/grammar.xml",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/grammar.xml",
+          "sha256": "49cef2d14f9241721d4c52405950c6103cc71c694e76100e6aef6ce2d6ca5bca"
+        },
+        {
+          "path": "rules/replace.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/replace.txt",
+          "sha256": "a996b23f68bc8d9f41e82148becdf0ee672a43b007b352e75562cc4b3411281a"
+        },
+        {
+          "path": "rules/wrongWordInContext.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/wrongWordInContext.txt",
+          "sha256": "64ef8813f5bcf9f5855dad2540e390fcd12b4545b942646379df66d6bea95671"
+        }
+      ]
+    },
+    {
+      "name": "Universal Dependencies English Web Treebank",
+      "version": "2.11",
+      "published": "2022-11-14",
+      "folder": "ud-english-ewt-2.11",
+      "homepage": "https://github.com/UniversalDependencies/UD_English-EWT/tree/r2.11",
+      "licence": "CC BY-SA 4.0 (LICENSE.txt)",
+      "files": [
+        {
+          "path": "en_ewt-ud-dev.conllu",
+          "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_English-EWT/r2.11/en_ewt-ud-dev.conllu",
+          "sha256": "3bcf2e3cd8b807237a874938d3cee839f286fcad16e814fc52a14345cd931c1f"
+        },
+        {
+          "path": "en_ewt-ud-train.conllu",
+          "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_English-EWT/r2.11/en_ewt-ud-train.conllu",
+          "sha256": "a7bd4f616116dfb6a8157fc30c5d5f0603664ba55b36127767f3566d7fefaa18"
+        },
+        {
+          "path": "LICENSE.txt",
+          "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_English-EWT/r2.11/LICENSE.txt",
+          "sha256": "b3d1b0f4c6ae151f7eb78738f46ebd5ee140f8a7f76501ba26af123140d35ae7"
+        },
+        {
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_English-EWT/r2.11/README.md",
+          "sha256": "bee88e05f982ae606fe5a1d7c3f88c7542f919b1ea66fc79d9cb5aed4c6aa0a9"
+        }
+      ]
+    }
+  ]
+}

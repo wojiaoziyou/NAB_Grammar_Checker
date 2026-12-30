@@ -1,0 +1,262 @@
+"""Tests for the scripts that prepare the checker's data."""
+
+from __future__ import annotations
+
+import json
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import pytest
+
+from dataprep import rules, sources, words
+from dataprep.fsa import Cfsa2, FsaFormatError, decode_lemma
+from dataprep.selection import Decision, Selection, SelectionError
+
+PROJECT_DIR = Path(__file__).resolve().parents[2]
+SOURCES_DIR = PROJECT_DIR / "data" / "sources"
+LANGUAGETOOL_DIR = SOURCES_DIR / "languagetool-5.9"
+KEEP = Decision(keep=True, reason="test")
+
+
+def write_selection(path: Path, overrides: list[dict[str, object]]) -> Selection:
+    """Create a selection that keeps GRAMMAR, drops STYLE and has ``overrides``."""
+    path.write_text(
+        json.dumps(
+            {
+                "categories": {
+                    "GRAMMAR": {"keep": True, "reason": "grammar"},
+                    "STYLE": {"keep": False, "reason": "style"},
+                },
+                "overrides": overrides,
+            }
+        ),
+        encoding="utf-8",
+    )
+    return Selection(path)
+
+
+def convert(xml: str) -> dict[str, rules.JsonValue]:
+    """Convert a single rule given as XML text."""
+    located = rules.LocatedRule(ET.fromstring(xml), None, "TEST", 1)
+    return rules.convert_rule(located, "GRAMMAR", KEEP)
+
+
+@pytest.fixture(scope="module")
+def converted_rules() -> rules.ConvertedRules:
+    """Return LanguageTool's main grammar file converted with the real decisions."""
+    output = rules.ConvertedRules()
+    selection = Selection(PROJECT_DIR / "rules" / "selection.json")
+    path = LANGUAGETOOL_DIR / "rules" / "grammar.xml"
+    rules.convert_grammar(path, None, selection, output)
+    return output
+
+
+def test_base_forms_are_decoded() -> None:
+    """The stored codes turn irregular forms into their base forms."""
+    assert decode_lemma("children", "D") == "child"
+    assert decode_lemma("went", "Ego") == "go"
+    assert decode_lemma("check", "A") == "check"
+    with pytest.raises(FsaFormatError):
+        decode_lemma("a", "Z")
+
+
+def test_other_binary_formats_are_rejected() -> None:
+    """A different file version must not be read as garbage words."""
+    with pytest.raises(FsaFormatError):
+        Cfsa2(b"\\fsa\x05\x00\x00\x00\x00")
+
+
+def test_dictionary_applies_additions_and_removals() -> None:
+    """The word list contains real forms, additions and no removed readings."""
+    forms = set(words.read_word_forms(LANGUAGETOOL_DIR / "resource"))
+    assert words.WordForm("went", "go", "VBD") in forms
+    assert words.WordForm("n't", "not", "RB") in forms
+    assert words.WordForm("aboves", "above", "NNS") not in forms
+
+
+def test_spelling_differs_by_variant_and_allows_swear_words() -> None:
+    """Each variant accepts its own spellings, and neither flags swear words."""
+    american = words.read_spelling(LANGUAGETOOL_DIR / "hunspell", "en-US").words
+    british = words.read_spelling(LANGUAGETOOL_DIR / "hunspell", "en-GB").words
+    assert "color" in american and "colour" not in american
+    assert "colour" in british and "color" not in british
+    for spelling in (american, british):
+        assert {"receive", "bullshit"} <= spelling
+        assert not {"recieve", "teh", "alot"} & spelling
+
+
+def test_role_counts_ignore_split_and_empty_words(tmp_path: Path) -> None:
+    """Only real words are counted, not their combined or implied forms."""
+    path = tmp_path / "sample.conllu"
+    rows = [
+        ("1-2", "don't", "_"),
+        ("1", "do", "VBP"),
+        ("2", "n't", "RB"),
+        ("2.1", "ghost", "NN"),
+        ("3", "Do", "VB"),
+        ("4", "do", "VB"),
+    ]
+    lines = ["\t".join((i, w, "_", "_", tag, *"_____")) for i, w, tag in rows]
+    path.write_text("# text\n" + "\n".join(lines) + "\n", encoding="utf-8")
+    assert words.read_role_counts(path) == [
+        ("do", "VB", 2),
+        ("do", "VBP", 1),
+        ("n't", "RB", 1),
+    ]
+
+
+def test_articles_listed_twice_allow_both(tmp_path: Path) -> None:
+    """A word in both lists accepts "a" and "an"."""
+    (tmp_path / "det_a.txt").write_text("# note\nunion\nherb\n", encoding="utf-8")
+    (tmp_path / "det_an.txt").write_text("herb\n*MBA\n", encoding="utf-8")
+    assert words.read_articles(tmp_path) == [
+        ("MBA", "an", "exact"),
+        ("herb", "both", "any"),
+        ("union", "a", "any"),
+    ]
+
+
+def test_rule_keeps_every_condition() -> None:
+    """Conditions, highlights, suggestions and examples all survive."""
+    rule = convert(
+        """
+        <rule id="TEST" name="test">
+          <antipattern><token>so</token><example>so what</example></antipattern>
+          <pattern>
+            <token/>
+            <marker><token postag="VB.*" postag_regexp="yes" skip="-1">go
+              <exception scope="next">home</exception></token></marker>
+            <or><token>a</token><token>b</token></or>
+          </pattern>
+          <message>Use <suggestion><match no="2" postag="VBZ"/></suggestion>.</message>
+          <example correction="goes|went">He <marker>go</marker> a.</example>
+          <example>He goes.</example>
+          <example type="triggers_error">Known problem.</example>
+        </rule>
+        """
+    )
+    assert rule["pattern"] == {
+        "tokens": [
+            {},
+            {
+                "text": "go",
+                "tag": "VB.*",
+                "tag_regex": True,
+                "skip": -1,
+                "exceptions": [{"text": "home", "scope": "next"}],
+            },
+            {"or": [{"text": "a"}, {"text": "b"}]},
+        ],
+        "marker": [1, 2],
+    }
+    assert rule["not_when"] == [{"tokens": [{"text": "so"}]}]
+    assert rule["message"] == [
+        "Use ",
+        {"suggestion": [{"match": {"token": 2, "postag": "VBZ"}}]},
+        ".",
+    ]
+    assert rule["examples"] == {
+        "wrong": [
+            {"text": "He go a.", "marker": [3, 5], "corrections": ["goes", "went"]}
+        ],
+        "right": ["He goes."],
+    }
+
+
+@pytest.mark.parametrize(
+    "pattern",
+    [
+        '<token surprise="yes">a</token>',
+        "<token>a</token><unify/>",
+        "<or><marker><token>a</token></marker></or>",
+    ],
+)
+def test_unknown_conditions_stop_the_build(pattern: str) -> None:
+    """A condition the converter cannot express must never be ignored."""
+    with pytest.raises(rules.RuleFormatError):
+        convert(
+            f'<rule id="T" name="t"><pattern>{pattern}</pattern>'
+            "<message>m</message></rule>"
+        )
+
+
+def test_no_token_is_lost(converted_rules: rules.ConvertedRules) -> None:
+    """The kept rules have exactly as many words as the original XML."""
+
+    def count(item: dict[str, rules.JsonValue]) -> int:
+        """Count the tokens at one position of a pattern."""
+        options = item.get("and", item.get("or"))
+        return 1 if options is None else len(options)
+
+    kept = {rule["id"]: rule for rule in converted_rules.kept}
+    root = ET.parse(LANGUAGETOOL_DIR / "rules" / "grammar.xml").getroot()
+    compared = 0
+    for category in root.iter("category"):
+        for located in rules.locate_rules(category):
+            rule = kept.get(located.label)
+            pattern = located.element.find("pattern")
+            if rule is None or pattern is None:
+                continue
+            expected = len(list(pattern.iter("token")))
+            assert sum(map(count, rule["pattern"]["tokens"])) == expected
+            compared += 1
+    assert compared > 4000
+
+
+def test_kept_rules_can_be_tested(converted_rules: rules.ConvertedRules) -> None:
+    """Every kept rule has something to flag and something to leave alone."""
+    for rule in converted_rules.kept:
+        assert rule["examples"]["wrong"], rule["id"]
+        assert rules.has_right_example(rule), rule["id"]
+
+
+def test_reviewed_rules_match_the_decisions(
+    converted_rules: rules.ConvertedRules,
+) -> None:
+    """Exactly the 13 "Semantics" rules the developer approved are kept."""
+    kept = [r["id"] for r in converted_rules.kept if r["category"] == "SEMANTICS"]
+    assert sorted(kept) == sorted(
+        [f"ORDINAL_NUMBER_SUFFIX[{number}]" for number in range(1, 6)]
+        + [f"PH_D[{number}]" for number in range(1, 4)]
+        + [f"BACHELOR_ABBR[{number}]" for number in (1, 2, 4)]
+        + ["APOSTROPHE_UPPERCASE_LETTER[1]", "BOTH_ENUM[1]"]
+    )
+
+
+def test_overrides_win_and_off_rules_stay_off(tmp_path: Path) -> None:
+    """An override beats its category, and rules shipped switched off are dropped."""
+    selection = write_selection(
+        tmp_path / "selection.json",
+        [{"ids": ["A"], "numbers": [2], "keep": True, "reason": "approved"}],
+    )
+    assert not selection.decide("A", 1, "STYLE", None, False).keep
+    assert selection.decide("A", 2, "STYLE", None, True).keep
+    assert not selection.decide("B", 1, "GRAMMAR", None, True).keep
+    assert selection.decide("B", 1, "GRAMMAR", None, False).keep
+    with pytest.raises(SelectionError):
+        selection.decide("C", 1, "NEW_CATEGORY", None, False)
+
+
+def test_misspelled_override_is_reported(tmp_path: Path) -> None:
+    """An override that matches nothing stops the build."""
+    selection = write_selection(
+        tmp_path / "selection.json",
+        [{"ids": ["TYPO_IN_ID"], "keep": True, "reason": "approved"}],
+    )
+    selection.decide("REAL_ID", 1, "GRAMMAR", None, False)
+    with pytest.raises(SelectionError, match="TYPO_IN_ID"):
+        selection.check_all_used()
+
+
+def test_changed_or_missing_sources_are_reported(tmp_path: Path) -> None:
+    """The build stops if a source is not the exact pinned version."""
+    path = tmp_path / "list.txt"
+    path.write_bytes(b"original")
+    file = sources.SourceFile(path, "https://example.org", sources.sha256_of(path))
+    sources.verify((file,))
+    path.write_bytes(b"edited")
+    with pytest.raises(sources.SourceError, match="changed"):
+        sources.verify((file,))
+    path.unlink()
+    with pytest.raises(sources.SourceError, match="missing"):
+        sources.verify((file,))
