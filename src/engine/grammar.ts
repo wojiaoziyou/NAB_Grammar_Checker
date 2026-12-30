@@ -12,6 +12,7 @@ import {
 } from "./patterns.ts";
 import { toJavaScript } from "./regex.ts";
 import type { TextRange } from "./sentences.ts";
+import type { Speller } from "./spelling.ts";
 import { changeText, fillTexts, matchedWords, type WordSource } from "./suggestions.ts";
 import { Token } from "./tokens.ts";
 import type { GrammarRuleSpec, Issue, MatchSpec, Variant } from "./types.ts";
@@ -43,7 +44,12 @@ export class GrammarRules {
   readonly #rules: GrammarRule[];
   readonly #index = new PatternIndex(true);
 
-  constructor(specs: GrammarRuleSpec[], matcher: PatternMatcher, lexicon: Lexicon) {
+  constructor(
+    specs: GrammarRuleSpec[],
+    matcher: PatternMatcher,
+    lexicon: Lexicon,
+    speller: Speller,
+  ) {
     this.#matcher = matcher;
     this.#lexicon = lexicon;
     this.#rules = specs.map((spec) => ({
@@ -57,13 +63,14 @@ export class GrammarRules {
               spec.regexp.case_sensitive ? "gu" : "giu",
             ),
       notWhen: (spec.not_when ?? []).map((pattern) => matcher.compile(pattern)),
-      filter: spec.filter === undefined ? null : createFilter(spec.filter, lexicon),
+      filter: spec.filter === undefined ? null : createFilter(spec.filter, lexicon, speller),
     }));
     this.#rules.forEach((rule, number) => this.#index.add(rule.pattern, number));
   }
 
   /**
-   * Return the errors in one analysed sentence.
+   * Return the errors in one analysed sentence. Without a variant, the rules for
+   * American or British English are left out.
    *
    * `only` limits the check to one rule, which is used to test the rules.
    */
@@ -71,7 +78,7 @@ export class GrammarRules {
     text: string,
     range: TextRange,
     tokens: readonly Token[],
-    variant: Variant,
+    variant: Variant | null,
     only: string | null = null,
   ): Issue[] {
     const sentence = wordsOf(tokens);
@@ -114,7 +121,7 @@ export class GrammarRules {
     text: string,
     sentenceTokens: readonly Token[],
     sentence: SentenceWords,
-    variant: Variant,
+    variant: Variant | null,
   ): Issue[] {
     let tokens = sentenceTokens;
     if (pattern.usesRawRoles) {
@@ -138,7 +145,7 @@ export class GrammarRules {
     match: PatternMatch,
     text: string,
     tokens: readonly Token[],
-    variant: Variant,
+    variant: Variant | null,
   ): Issue | null {
     // The first token only marks the start of the sentence.
     const markedFirst = Math.max(match.markedFirst, match.markedLast === 0 ? 0 : 1);
@@ -171,7 +178,7 @@ export class GrammarRules {
     range: TextRange,
     tokens: readonly Token[],
     sentence: SentenceWords,
-    variant: Variant,
+    variant: Variant | null,
   ): Issue[] {
     const issues: Issue[] = [];
     const matches = [...text.slice(range.start, range.end).matchAll(regexp)];
@@ -204,7 +211,7 @@ export class GrammarRules {
     words: WordSource,
     capitalise: boolean,
     marked: string,
-    variant: Variant,
+    variant: Variant | null,
     tokens: readonly (Token | null)[],
   ): { message: string; suggestions: string[] } | null {
     const { message, suggestions: all } = fillTexts(rule.spec, words, capitalise);

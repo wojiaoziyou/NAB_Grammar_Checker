@@ -69,3 +69,24 @@ export function readCorrectTexts(set: TextSet): CorrectText[] {
         ];
   return texts.filter((text) => !SPOKEN.includes(text.kind));
 }
+
+const CONTEXT = 45;
+
+/** Show where an issue is, with the words around it. */
+export function describePlace(text: string, issue: { start: number; end: number }): string {
+  const before = text.slice(Math.max(0, issue.start - CONTEXT), issue.start);
+  const marked = text.slice(issue.start, issue.end);
+  const after = text.slice(issue.end, issue.end + CONTEXT);
+  return `${before}[${marked}]${after}`.replace(/\s+/g, " ").trim();
+}
+
+/** Read which errors are real mistakes, by "rule, text and place". */
+export function readVerdicts(set: TextSet): ReadonlyMap<string, string> {
+  const path = join(PROJECT_DIR, `tests/false-alarms-${set}.tsv`);
+  const verdicts = new Map<string, string>();
+  for (const line of readFileSync(path, "utf8").trimEnd().split(/\r?\n/).slice(1)) {
+    const [verdict, rule, id, place] = line.split("\t");
+    verdicts.set(`${rule}\t${id}\t${place!.trim()}`, verdict!);
+  }
+  return verdicts;
+}

@@ -48,16 +48,23 @@ Highlighted text and error list
 
 **6. Phrase grouper.** Handwritten program code that replaces the trained chunker. To find phrases, it guesses the most likely role of each word. It starts from the human-checked counts, and written rules then remove the roles that do not fit the words before and after. On unseen texts, 94% of the guesses match the human labels. If that guess is not clear, any error that depends on the word is shown as "possible". It never reports errors itself.
 
-**7. Checks.** Four kinds:
+**7. Checks.** Five kinds:
 
 | Kind | Covers |
 |---|---|
 | Imported LT rules | C2 to C10, C12, C14, C20, and a few spelling rules in C1 |
 | Extra rules, AI-drafted and approved by the developer | Gaps found in testing, see section 6 |
-| Spelling | C1. Suggestions are ranked by edit distance, then by word frequency |
-| Whole-text checks | C10, C11, C13, C15: brackets, quotes, full-width marks, repeats, US/UK spelling |
+| Spelling | C1. Suggestions are ranked by how similar they are and how common the word is |
+| Word checks | C12 to C14: repeated words, capitals in names, confused words. LT's word lists with our own code |
+| Whole-text checks | C10, C11, C15: spaces, brackets, quotes, full-width marks, US/UK spelling |
 
-**8. Merger.** When errors overlap, "error" wins over "possible", then the more specific rule wins. The others are hidden, not shown as separate warnings (U8).
+**When is an unknown word an error?** Only if it is probably a slip: a common word is one or two letters away. Names, foreign words and made-up words such as "starfighter" are shown as "possible", and only once per text with the number of times they appear.
+
+**US or UK?** The tool counts the words that are clearly American or British. The majority decides, and the others are shown as "possible". If there is no majority, both are accepted.
+
+**8. Merger.** When errors overlap, "error" wins over "possible", then the one with a suggestion wins, then the longer one. The others are hidden, not shown as separate warnings (U8).
+
+A fix only changes the letters that differ, so bold text and links stay as they are. If a fix would remove formatting or code, the suggestion is shown but must be made by hand.
 
 Checking runs in a background worker so the page stays responsive. Results are kept per sentence. After a fix, only the changed sentence and the whole-text checks run again.
 
@@ -240,7 +247,7 @@ Each milestone must pass its check before the next one starts.
 | 1 | Data preparation (**done**) | All data is readable text with recorded sources and licences |
 | 2 | Engine: steps 2 to 7 with LT rules (**done**) | Rules that fail their examples are limited or off, and the speed target is met |
 | 3 | Phrase grouper and false-alarm tuning (**done**) | No more than 1 false alarm per 1,000 words for "error" rules |
-| 4 | Markdown, spelling and whole-text checks | Markdown and position tests pass |
+| 4 | Markdown, spelling, whole-text checks and merger (**done**) | Markdown and position tests pass |
 | 5 | The page | The developer can check a real text from start to finish |
 | 6 | Extra rules | The developer has approved or rejected every draft, and the sample testing passage gives the required results |
 | 7 | Writing types, settings and backup | All "must" requirements pass |
@@ -249,7 +256,7 @@ Each milestone must pass its check before the next one starts.
 
 | Risk | Plan |
 |---|---|
-| Speed: a first check of 5,000 words takes about 1.6 to 2 s, and the limit is 3 s. While other programs use most of the processor, it can take twice as long | The speed test runs with every change. Spelling and the other checks must fit in the rest |
+| Speed: a first check of 5,000 words takes about 1.3 to 2.3 s, and the limit is 3 s. While other programs use most of the processor, it can take twice as long | The speed test runs with every change |
 | Starting the engine takes another 1.5 to 3.5 s | Load it in the background when the page opens (milestone 5) |
 | A wrong word role causes a wrong warning | Unclear roles lower the confidence to "possible" |
 | Extra rules raise false alarms | Run the false-alarm test after every new rule |

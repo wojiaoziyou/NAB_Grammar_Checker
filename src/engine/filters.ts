@@ -1,7 +1,9 @@
 /** Extra steps that a few rules need after their pattern has matched. */
 
 import type { Lexicon } from "./lexicon.ts";
+import { wholeWord } from "./regex.ts";
 import type { Token } from "./tokens.ts";
+import { matchCase, type Speller } from "./spelling.ts";
 import type { FilterSpec, Variant } from "./types.ts";
 
 export interface FilterInput {
@@ -10,8 +12,13 @@ export interface FilterInput {
   suggestions: string[];
   /** The last token of each matched position, or null if it was left out. */
   tokens: readonly (Token | null)[];
-  variant: Variant;
+  /** Null accepts both American and British spelling. */
+  variant: Variant | null;
 }
+
+const MAX_SUGGESTIONS = 5;
+/** Look at enough similar words to find some with the right role. */
+const MANY_WORDS = 40;
 
 /** Returns the final suggestions, or null if the rule should not report. */
 export type Filter = (input: FilterInput) => string[] | null;
@@ -37,9 +44,12 @@ function adjectiveOf(adverb: string, lexicon: Lexicon): string | null {
   return candidates.find(isAdjective) ?? null;
 }
 
-export function createFilter(spec: FilterSpec, lexicon: Lexicon): Filter {
-  const accepted = (text: string, variant: Variant): boolean =>
-    text.split(/[\s-]+/).every((word) => lexicon.isAccepted(word, variant));
+export function createFilter(spec: FilterSpec, lexicon: Lexicon, speller: Speller): Filter {
+  const accepted = (text: string, variant: Variant | null): boolean => {
+    const variants: Variant[] = variant === null ? ["en-US", "en-GB"] : [variant];
+    const words = text.split(/[\s-]+/);
+    return variants.some((one) => words.every((word) => lexicon.isAccepted(word, one)));
+  };
 
   switch (spec.name) {
     case "OrdinalSuffixFilter":
@@ -80,9 +90,22 @@ export function createFilter(spec: FilterSpec, lexicon: Lexicon): Filter {
       return ({ marked, suggestions }) => (pattern.test(marked) ? null : suggestions);
     }
 
-    case "FindSuggestionsFilter":
-      // Looks for similar words, which needs the spelling step (milestone 4).
-      return () => [];
+    case "FindSuggestionsFilter": {
+      const args = /^wordFrom:(\S+) desiredPostag:(\S+)/.exec(spec.args);
+      if (args === null) throw new Error(`unknown filter arguments: ${spec.args}`);
+      const tag = wholeWord(args[2]!, true);
+      return ({ marked, tokens, variant }) => {
+        const token = args[1] === "marker" ? null : tokens[Number(args[1]) - 1];
+        const word = token?.text ?? marked;
+        const fitting = speller
+          .similar(word, variant, MANY_WORDS)
+          .filter((other) => lexicon.lookUp(other).some((r) => tag.test(r.tag!)))
+          .slice(0, MAX_SUGGESTIONS);
+        // The highlight can start with an article: "a send" -> "a seed".
+        const start = marked.slice(0, Math.max(0, marked.lastIndexOf(word)));
+        return matchCase(word, fitting).map((other) => start + other);
+      };
+    }
 
     default:
       throw new Error(`unknown filter: ${spec.name}`);

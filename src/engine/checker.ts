@@ -1,6 +1,6 @@
 /** The checking engine: turns plain text into a list of errors. */
 
-import { ARTICLE_CHECK_ID, checkArticles } from "./articles.ts";
+import { checkArticles } from "./articles.ts";
 import { GrammarRules } from "./grammar.ts";
 import { RoleGuesser } from "./guess.ts";
 import { Lexicon } from "./lexicon.ts";
@@ -8,10 +8,12 @@ import { PatternMatcher } from "./patterns.ts";
 import { groupPhrases } from "./phrases.ts";
 import { RoleChooser } from "./roles.ts";
 import { SentenceSplitter, type TextRange } from "./sentences.ts";
+import { Speller } from "./spelling.ts";
+import { BuiltInTexts } from "./texts.ts";
 import { type Token, tokenize } from "./tokens.ts";
 import { TypoCheck } from "./vocabulary.ts";
+import { WordChecks } from "./words.ts";
 import type {
-  BuiltInCheckSpec,
   EngineData,
   GrammarRuleSpec,
   Issue,
@@ -23,18 +25,24 @@ const MAX_REMEMBERED = 8000;
 
 export class Checker {
   readonly lexicon: Lexicon;
+  readonly texts: BuiltInTexts;
+  readonly speller: Speller;
   readonly #splitter: SentenceSplitter;
   readonly #matcher: PatternMatcher;
   readonly #guesser: RoleGuesser;
   readonly #roles: RoleChooser;
   readonly #grammar: GrammarRules;
-  readonly #articleCheck: BuiltInCheckSpec;
+  readonly #words: WordChecks;
   readonly #typos: TypoCheck;
   /** Results per sentence, so a fix only rechecks the sentence it changed. */
   readonly #remembered = new Map<string, Issue[]>();
 
   constructor(data: EngineData) {
     this.lexicon = new Lexicon(data);
+    this.texts = new BuiltInTexts(data.builtInChecks);
+    this.speller = new Speller(data, this.lexicon, this.texts);
+    this.speller.prepare();
+    this.#words = new WordChecks(data, this.texts);
     this.#splitter = new SentenceSplitter(data.sentenceRules);
     this.#matcher = new PatternMatcher(this.lexicon);
     this.#guesser = new RoleGuesser(this.lexicon);
@@ -50,10 +58,7 @@ export class Checker {
         ...rule,
         confidence: data.ruleStatus.get(rule.id) ?? rule.confidence,
       })) as GrammarRuleSpec[];
-    this.#grammar = new GrammarRules(enabled, this.#matcher, this.lexicon);
-    const articleCheck = data.builtInChecks.find((c) => c.id === ARTICLE_CHECK_ID);
-    if (articleCheck === undefined) throw new Error(`missing ${ARTICLE_CHECK_ID}`);
-    this.#articleCheck = articleCheck;
+    this.#grammar = new GrammarRules(enabled, this.#matcher, this.lexicon, this.speller);
     this.#typos = new TypoCheck(data.vocabulary.typos);
   }
 
@@ -69,8 +74,12 @@ export class Checker {
     return tokens;
   }
 
-  /** Return the errors in `text`, in reading order. */
-  check(text: string, variant: Variant): Issue[] {
+  /**
+   * Return the errors in plain `text`, in reading order.
+   *
+   * Without a variant, both American and British English are accepted.
+   */
+  check(text: string, variant: Variant | null): Issue[] {
     return this.sentences(text).flatMap((range) => {
       const key = `${variant}\n${text.slice(range.start, range.end)}`;
       let issues = this.#remembered.get(key);
@@ -87,13 +96,15 @@ export class Checker {
     });
   }
 
-  #checkSentence(sentence: string, variant: Variant): Issue[] {
+  #checkSentence(sentence: string, variant: Variant | null): Issue[] {
     const range = { start: 0, end: sentence.length };
     const tokens = this.analyse(sentence, range);
     return [
       ...this.#grammar.check(sentence, range, tokens, variant),
-      ...checkArticles(tokens, this.lexicon, this.#articleCheck),
+      ...checkArticles(tokens, this.lexicon, this.texts),
       ...this.#typos.check(tokens),
+      ...this.speller.check(tokens, sentence, variant),
+      ...this.#words.check(tokens, sentence, variant),
     ].sort((a, b) => a.start - b.start || a.end - b.end);
   }
 

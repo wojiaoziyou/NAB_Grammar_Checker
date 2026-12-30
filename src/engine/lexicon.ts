@@ -190,8 +190,8 @@ export class Lexicon {
     return this.#frequency.get(word) ?? this.#frequency.get(word.toLowerCase()) ?? 0;
   }
 
-  /** Return whether `word` is spelled correctly in `variant`. */
-  isAccepted(word: string, variant: Variant): boolean {
+  /** Return every correctly spelled word of `variant`. */
+  acceptedWords(variant: Variant): ReadonlySet<string> {
     let accepted = this.#accepted.get(variant);
     if (accepted === undefined) {
       accepted = new Set(this.#spelling[variant].split("\n"));
@@ -199,6 +199,12 @@ export class Lexicon {
       for (const { wrong } of this.#vocabulary.typos) accepted.delete(wrong);
       this.#accepted.set(variant, accepted);
     }
+    return accepted;
+  }
+
+  /** Return whether `word` is spelled correctly in `variant`. */
+  isAccepted(word: string, variant: Variant): boolean {
+    const accepted = this.acceptedWords(variant);
     const lower = word.toLowerCase();
     return (
       accepted.has(word) ||

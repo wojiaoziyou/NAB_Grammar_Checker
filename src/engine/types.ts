@@ -111,10 +111,24 @@ export interface BuiltInCheckSpec {
   id: string;
   name: string;
   check: string;
+  category: string;
+  confidence: Confidence;
   source: string;
   url?: string;
   messages: Record<string, string>;
   examples: { wrong: WrongExample[]; right: string[] };
+}
+
+/** Two words that are often confused, with words that show which one is meant. */
+export interface ContextWordsSpec {
+  word1: string;
+  word2: string;
+  match1: string;
+  match2: string;
+  context1: string;
+  context2: string;
+  explanation1?: string;
+  explanation2?: string;
 }
 
 /** A word the developer always wants to have corrected. */
@@ -143,6 +157,13 @@ export interface EngineData {
   articles: string;
   multiwords: string;
   spelling: Record<Variant, string>;
+  spellingPhrases: Record<Variant, string>;
+  spellingVariants: string;
+  usGb: string;
+  contractions: string;
+  replacements: string;
+  properNames: string;
+  contextWords: ContextWordsSpec[];
   grammarRules: GrammarRuleSpec[];
   roleRules: RoleRuleSpec[];
   sentenceRules: SentenceRuleSpec[];
@@ -164,6 +185,8 @@ export interface Issue {
   suggestions: string[];
   source: string;
   url?: string;
+  /** An unknown word that may be right, such as a name. */
+  unknownWord?: string;
   /** Rules with a group are switched by the writing type, such as "informal". */
   group?: string;
 }

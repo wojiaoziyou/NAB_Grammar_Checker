@@ -1,15 +1,16 @@
 /** Check C2: "a" before a vowel sound, or "an" before a consonant sound. */
 
 import { type Lexicon, startsWithCapital } from "./lexicon.ts";
+import type { BuiltInTexts } from "./texts.ts";
 import type { Token } from "./tokens.ts";
-import type { BuiltInCheckSpec, Issue } from "./types.ts";
+import type { Issue } from "./types.ts";
 
 export const ARTICLE_CHECK_ID = "EN_A_VS_AN";
 
 export function checkArticles(
   tokens: readonly Token[],
   lexicon: Lexicon,
-  spec: BuiltInCheckSpec,
+  texts: BuiltInTexts,
 ): Issue[] {
   const issues: Issue[] = [];
   tokens.forEach((token, index) => {
@@ -25,19 +26,8 @@ export function checkArticles(
     const suggestion = startsWithCapital(token.text)
       ? correct.charAt(0).toUpperCase() + correct.slice(1)
       : correct;
-    issues.push({
-      ruleId: spec.id,
-      category: "GRAMMAR",
-      confidence: "error",
-      start: token.start,
-      end: token.end,
-      message: spec.messages[correct]!
-        .replace("{right}", suggestion)
-        .replace("{wrong}", token.text),
-      suggestions: [suggestion],
-      source: spec.source,
-      ...(spec.url === undefined ? {} : { url: spec.url }),
-    });
+    const values = { right: suggestion, wrong: token.text };
+    issues.push(texts.issue(ARTICLE_CHECK_ID, correct, token, [suggestion], { values }));
   });
   return issues;
 }

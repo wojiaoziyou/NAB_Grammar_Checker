@@ -1,0 +1,153 @@
+/** Tests for complete texts: spelling, signs, consistency and merging. */
+
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import { mergeIssues, TextChecker, type TextIssue } from "../../src/engine/document.ts";
+import { loadData } from "../../scripts/load-data.ts";
+
+const checker = new TextChecker(loadData());
+const { speller } = checker.checker;
+
+/** List issues as "word -> first suggestion", with "?" for possible issues. */
+function find(source: string, variant: "auto" | "en-US" | "en-GB" = "auto"): string[] {
+  return checker.check(source, { variant }).issues.map(({ start, end, suggestions, confidence }) => {
+    const mark = confidence === "possible" ? "?" : "";
+    return `${source.slice(start, end)} -> ${suggestions[0]?.label ?? ""}${mark}`;
+  });
+}
+
+describe("spelling (C1)", () => {
+  it("suggests the right word first", () => {
+    const typos: Record<string, string> = {
+      recieve: "receive", teh: "the", alot: "a lot", infact: "in fact", definately: "definitely",
+      tommorow: "tomorrow", finaly: "finally", goverment: "government", hte: "the",
+      buyed: "bought", catched: "caught", childs: "children",
+    };
+    for (const [typo, right] of Object.entries(typos)) {
+      assert.equal(speller.similar(typo, "en-US")[0], right);
+    }
+  });
+
+  it("only suspects unknown names, once per text", () => {
+    const { issues } = checker.check("We met Khinssa. Later Khinssa left. I like Khinssa's hat.");
+    assert.deepEqual(issues.map(({ confidence, count }) => [confidence, count]), [["possible", 3]]);
+  });
+
+  it("knows Cas, but not Cass", () => {
+    assert.deepEqual(find("I saw Cas. It was Cas's hat and Cas' coat."), []);
+    assert.deepEqual(find("I saw Cass."), ["Cass -> Cas"]);
+  });
+
+  it("skips addresses, file names and tags", () => {
+    assert.deepEqual(find("See https://a.b/teh, me@teh.com, teh.txt, #teh and @adn."), []);
+  });
+
+  it("accepts forms that are not in the word lists", () => {
+    assert.deepEqual(find("He was goin' to a non-smoking LLM talk, vice versa, and she won't."), []);
+  });
+});
+
+describe("American and British English (C2)", () => {
+  it("follows the variant that the text uses", () => {
+    assert.deepEqual(find("The colour of the theatre is grey."), []);
+    assert.deepEqual(find("The color of the theater is gray."), []);
+    const mixed = "The colour of the theatre was our favourite. The center was closed.";
+    assert.deepEqual(find(mixed), ["center -> centre?"]);
+  });
+
+  it("follows the chosen variant", () => {
+    assert.deepEqual(find("The colour-coded map is here.", "en-US"), [
+      "colour-coded -> color-coded?",
+    ]);
+  });
+});
+
+describe("signs (C10)", () => {
+  it("finds brackets and quotes without a partner", () => {
+    assert.deepEqual(find('He said, "Go home. Then he left.'), ['" -> ']);
+    assert.deepEqual(find("It was late (or early. We left."), ["( -> "]);
+    assert.deepEqual(find('The rope is 6\'2" long :) and "strong", he said.'), []);
+  });
+
+  it("accepts speech over several paragraphs", () => {
+    assert.deepEqual(find("“We left early.\n\n“Then it rained,” he said."), []);
+    assert.deepEqual(find("“We left early.\n\nThen it rained,” he said."), []);
+  });
+
+  it("replaces signs of a Chinese keyboard, but not in Chinese", () => {
+    assert.deepEqual(find("It was late，and we left。"), ["， -> , ", "。 -> ."]);
+    assert.deepEqual(find("The sign says 你好，世界。"), []);
+  });
+
+  it("accepts a question inside a sentence as possible", () => {
+    assert.deepEqual(find("Hundreds of them? thought Peter."), ["thought -> Thought?"]);
+    assert.deepEqual(find('"Really?" he said. "Go!" she cried.'), []);
+  });
+
+  it("wants one style of apostrophes", () => {
+    const text = "I don't know. She can't come. He won’t go.";
+    assert.deepEqual(find(text), ["’ -> '?"]);
+  });
+});
+
+describe("merging (U8)", () => {
+  const issue = (start: number, end: number, more: Partial<TextIssue>): TextIssue => ({
+    ruleId: "X", start, end, message: "", confidence: "error", suggestions: [],
+    ...more,
+  } as TextIssue);
+
+  it("keeps the most useful issue where several overlap", () => {
+    const suggestions = [{ label: "a", fix: null }];
+    const possible = issue(0, 9, { confidence: "possible", suggestions });
+    const plain = issue(3, 8, {});
+    const helpful = issue(4, 6, { suggestions });
+    const other = issue(9, 12, {});
+    assert.deepEqual(mergeIssues([other, possible, plain, helpful]), [helpful, other]);
+  });
+
+  it("reports each mistake once", () => {
+    for (const text of ["I have a apple.", "He he left.", "I want to to go.", "I seen it , yes."]) {
+      const { issues } = checker.check(text);
+      issues.slice(1).forEach(({ start }, i) => assert.ok(issues[i]!.end <= start));
+      assert.ok(issues.length >= 1, text);
+    }
+  });
+});
+
+describe("fixes in the original text", () => {
+  /** Apply the first suggestion of every issue, from the end to the start. */
+  function fixAll(source: string): string {
+    let text = source;
+    for (const { suggestions } of checker.check(source).issues.toReversed()) {
+      const fix = suggestions[0]?.fix;
+      if (fix != null) text = text.slice(0, fix.start) + fix.text + text.slice(fix.end);
+    }
+    return text;
+  }
+
+  it("changes only the mistakes (X5)", () => {
+    const source =
+      "# My **recieve** list\r\n\r\n- I have a [apple](http://teh.example/adn).\r\n" +
+      "- Use `teh` here,  *definately*.\r\n\r\n```\r\nteh code\r\n```\r\n\r\n| a | b |\r\n" +
+      "|---|---|\r\n| teh | 1 |\r\n";
+    const expected = source
+      .replace("recieve", "receive")
+      .replace("a [apple]", "an [apple]")
+      .replace("here,  *definately*", "here, *definitely*")
+      .replace("| teh |", "| the |");
+    assert.equal(fixAll(source), expected);
+  });
+
+  it("stays fast on a long mix of names and code", () => {
+    const start = performance.now();
+    checker.check(`${"INVALID`DATE`".repeat(20)} January 10, May 20014 are here.`);
+    assert.ok(performance.now() - start < 1000);
+  });
+
+  it("leaves a correct text and an empty one alone", () => {
+    for (const source of ["", "\r\n\r\n", "# Title\r\n\r\nThis is *fine*.  \r\nSo is this.\r\n"]) {
+      assert.deepEqual(find(source), []);
+    }
+  });
+});

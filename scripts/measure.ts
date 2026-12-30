@@ -8,7 +8,7 @@
 
 import { performance } from "node:perf_hooks";
 
-import { Checker } from "../src/engine/checker.ts";
+import { TextChecker } from "../src/engine/document.ts";
 import { RoleGuesser } from "../src/engine/guess.ts";
 import type { Reading } from "../src/engine/lexicon.ts";
 import { SENTENCE_START, Token } from "../src/engine/tokens.ts";
@@ -41,7 +41,7 @@ const seconds = (milliseconds: number): string => `${(milliseconds / 1000).toFix
 
 const data = loadData();
 const texts = readCorrectTexts("final");
-const [checker, startTime] = timed(() => new Checker(data));
+const [checker, startTime] = timed(() => new TextChecker(data));
 console.log(`start the engine: ${seconds(startTime)}`);
 
 const sentences = texts.flatMap(({ text }) => text.split("\n\n"));
@@ -49,13 +49,13 @@ let next = 0;
 for (let round = 1; round <= 4; round++) {
   const [text, after] = takeText(sentences, next, TARGET_WORDS);
   next = after;
-  const [issues, time] = timed(() => checker.check(text, "en-US"));
+  const [issues, time] = timed(() => checker.check(text).issues);
   const label = round === 1 ? "first check" : `new text ${round - 1}`;
   console.log(`${label}, ${TARGET_WORDS} words: ${seconds(time)}, ${issues.length} issues`);
   if (round === 4) {
     const place = Math.floor(text.length / 2);
     const changed = `${text.slice(0, place)}x${text.slice(place)}`;
-    const [, recheck] = timed(() => checker.check(changed, "en-US"));
+    const [, recheck] = timed(() => checker.check(changed));
     console.log(`recheck after one change: ${seconds(recheck)}`);
   }
 }
@@ -66,7 +66,7 @@ function simplify({ word, tag }: LabelledWord): string {
   return tag.replace(/^NNP/, "NN");
 }
 
-const guesser = new RoleGuesser(checker.lexicon);
+const guesser = new RoleGuesser(checker.checker.lexicon);
 let words = 0;
 let correct = 0;
 let certain = 0;
@@ -74,7 +74,7 @@ let certainCorrect = 0;
 for (const sentence of texts.flatMap((text) => text.sentences)) {
   const tokens = sentence.map(({ word }) => {
     const text = word.replaceAll("’", "'");
-    const known = checker.lexicon.lookUp(text);
+    const known = checker.checker.lexicon.lookUp(text);
     return new Token(text, 0, text.length, true, known.length > 0 ? known : UNKNOWN);
   });
   const start = new Token("", 0, 0, false, [{ lemma: null, tag: SENTENCE_START }]);
