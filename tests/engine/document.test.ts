@@ -31,7 +31,7 @@ describe("spelling (C1)", () => {
 
   it("only suspects unknown names, once per text", () => {
     const { issues } = checker.check("We met Khinssa. Later Khinssa left. I like Khinssa's hat.");
-    assert.deepEqual(issues.map(({ confidence, count }) => [confidence, count]), [["possible", 3]]);
+    assert.deepEqual(issues.map(({ confidence, repeats }) => [confidence, repeats?.length]), [["possible", 2]]);
   });
 
   it("knows Cas, but not Cass", () => {
@@ -143,6 +143,32 @@ describe("the comma before the last item of a list (C10)", () => {
     ]) {
       assert.deepEqual(find(text), [], text);
     }
+  });
+});
+
+describe("the user's own choices (U6)", () => {
+  const variant = "auto";
+
+  it("accepts the words of the personal dictionary", () => {
+    const text = "Khinssa met KHINSSA and Khinssa's zorb. The khinssa ran.";
+    const places = (words: string[]): string[] =>
+      checker.check(text, { variant, words: new Set(words) }).issues
+        .flatMap((issue) => [issue, ...(issue.repeats ?? [])])
+        .map(({ start, end }) => text.slice(start, end));
+    assert.deepEqual(places(["Khinssa", "zorb"]), ["khinssa"]);
+  });
+
+  it("turns off a rule without hiding other mistakes", () => {
+    const text = "I bought apples, oranges and pears. I like red, green and blue shirts.";
+    const disabledTopics = new Set(["SERIAL_COMMA_ON"]);
+    assert.equal(checker.check(text).issues.length, 2);
+    assert.deepEqual(checker.check(text, { variant, disabledTopics }).issues, []);
+
+    const hidden = "She recieve it.";
+    const { issues } = checker.check(hidden, {
+      variant, disabledTopics: new Set(["EN_SPELLING"]),
+    });
+    assert.ok(issues.every(({ ruleId }) => ruleId !== "EN_SPELLING"));
   });
 });
 

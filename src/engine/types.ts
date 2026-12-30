@@ -176,6 +176,7 @@ export interface EngineData {
 /** One problem found in the text. */
 export interface Issue {
   ruleId: string;
+  ruleName: string;
   category: string;
   confidence: Confidence;
   /** Position in the checked text. */

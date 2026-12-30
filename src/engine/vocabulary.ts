@@ -30,6 +30,7 @@ export class TypoCheck {
           const start = token.start + match.index;
           issues.push({
             ruleId: spec.id,
+            ruleName: `${spec.wrong} → ${spec.right}`,
             category: "TYPOS",
             confidence: "error",
             start,

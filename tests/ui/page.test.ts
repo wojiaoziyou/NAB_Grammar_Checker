@@ -1,0 +1,242 @@
+/** Tests for the finished page in an invisible browser. */
+
+import assert from "node:assert/strict";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { after, before, beforeEach, describe, it } from "node:test";
+import { pathToFileURL } from "node:url";
+
+import { buildPage } from "../../scripts/build.ts";
+import { Browser, hasBrowser } from "./browser.ts";
+
+const READY = `document.querySelector("#status")?.textContent === "Ready"`;
+
+describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () => {
+  const folder = mkdtempSync(join(tmpdir(), "nab-page-"));
+  const file = join(folder, "page.html");
+  let browser: Browser;
+
+  before(async () => {
+    writeFileSync(file, buildPage());
+    browser = await Browser.start();
+  });
+  after(async () => {
+    await browser.close();
+    rmSync(folder, { recursive: true });
+  });
+  beforeEach(async () => {
+    await browser.send("Page.navigate", { url: pathToFileURL(file).href });
+    await browser.until(READY);
+    // The tests must not touch the real clipboard.
+    await browser.run(`navigator.clipboard.writeText = async (text) => { window.copied = text; }`);
+  });
+
+  /** Wait until the newest text is checked. */
+  const settle = async (): Promise<void> => {
+    await browser.until(`document.querySelector("#issues").ariaBusy === "false"`);
+  };
+  const paste = async (text: string): Promise<void> => {
+    await browser.run(`(() => {
+      const clipboardData = new DataTransfer();
+      clipboardData.setData("text/plain", ${JSON.stringify(text)});
+      const field = document.querySelector("#text");
+      field.select();
+      field.dispatchEvent(new ClipboardEvent("paste", { clipboardData, bubbles: true, cancelable: true }));
+    })()`);
+    await settle();
+  };
+  const rows = (): Promise<string[]> =>
+    browser.run(`[...document.querySelectorAll("#issues .change")].map((e) => e.textContent)`);
+  const click = async (text: string): Promise<void> => {
+    await browser.run(`(() => {
+      const found = [...document.querySelectorAll("button")]
+        .find((button) => button.querySelector(".change")?.textContent === ${JSON.stringify(text)} ||
+          button.textContent === ${JSON.stringify(text)});
+      if (found === undefined) throw new Error("no button: " + ${JSON.stringify(text)});
+      found.click();
+    })()`);
+    await settle();
+  };
+  const copied = async (): Promise<string> => {
+    await click("Copy corrected text");
+    return browser.run("window.copied");
+  };
+  const status = (): Promise<string> =>
+    browser.run(`document.querySelector("#status").textContent`);
+
+  it("corrects a text from start to finish", async () => {
+    const text = "# We **recieve** it\r\n\r\nI have a apple and `teh`.\r\n\r\nShe don't know.\r\n";
+    await paste(text);
+    assert.deepEqual(await rows(), ["recieve → receive", "a → an", "don't → doesn't"]);
+    assert.equal(await copied(), text);
+
+    await click("recieve → receive");
+    await click("receive");
+    // The next problem opens by itself.
+    await click("an");
+    await click("didn't");
+    assert.equal(await status(), "No problems found");
+    const fixed = text.replace("recieve", "receive").replace("a apple", "an apple").replace("don't", "didn't");
+    assert.equal(await copied(), fixed);
+
+    await click("Undo");
+    assert.deepEqual(await rows(), ["don't → doesn't"]);
+    await click("Redo");
+    assert.equal(await copied(), fixed);
+  });
+
+  it("puts every highlight exactly behind its word", async () => {
+    const line = "Some words that fill the line, and then I recieve a\tletter — wow 😀. ";
+    await paste(`${line.repeat(12)}\n\n- ${line.repeat(9)}\n\nThe end.\n`);
+    const sizes = await browser.run<number[]>(
+      `["#marks", "#text"].map((id) => document.querySelector(id).scrollHeight)`,
+    );
+    assert.equal(sizes[0], sizes[1]);
+    // Click in the text where the third highlight is. The cursor must land in the word.
+    const place = await browser.run<{ x: number; y: number }>(`(() => {
+      const { x, y, width, height } = document.querySelectorAll("mark")[2].getBoundingClientRect();
+      return { x: x + width / 2, y: y + height / 2 };
+    })()`);
+    for (const type of ["mousePressed", "mouseReleased"]) {
+      await browser.send("Input.dispatchMouseEvent", { type, ...place, button: "left", clickCount: 1 });
+    }
+    const near = await browser.run<string>(`(() => {
+      const { value, selectionStart } = document.querySelector("#text");
+      return value.slice(selectionStart - 7, selectionStart + 7);
+    })()`);
+    assert.match(near, /reci|ieve/);
+    assert.equal(
+      await browser.run(`[...document.querySelectorAll("#issues li")]
+        .findIndex((item) => item.classList.contains("selected"))`),
+      2,
+    );
+  });
+
+  it("fixes the same mistake everywhere", async () => {
+    await paste("“Yes,” he said. “No,” she said. It’s late… The Khinssa cat met the Khinssa dog.");
+    await click("“ → \"");
+    await click("Fix all 6");
+    assert.equal(
+      await copied(),
+      "\"Yes,\" he said. \"No,\" she said. It's late... The Khinssa cat met the Khinssa dog.",
+    );
+  });
+
+  it("checks again after a change by hand", async () => {
+    await paste('He said, "go home.');
+    assert.deepEqual(await rows(), ['"']);
+    await browser.run(`(() => {
+      const field = document.querySelector("#text");
+      field.focus();
+      field.setSelectionRange(field.value.length, field.value.length);
+    })()`);
+    await browser.send("Input.insertText", { text: '" I seen teh cat.' });
+    await browser.until(`document.querySelectorAll("#issues li").length === 2`);
+    assert.equal((await rows()).at(-1), "teh → the");
+  });
+
+  it("remembers choices, but never the text (T7, U6)", async () => {
+    await paste("We met Khinssa. I like red, green and blue. I have a apple.");
+    await click("a → an");
+    await click("Ignore once");
+    await click("Khinssa");
+    await click("Add to dictionary");
+    // The next problem opens by itself.
+    await click("Turn off this rule");
+    assert.deepEqual(await rows(), []);
+    await click("Undo");
+    assert.deepEqual(await rows(), ["a → an"]);
+
+    const stored = await browser.run<string>("JSON.stringify({ ...localStorage })");
+    assert.match(stored, /Khinssa/);
+    assert.match(stored, /SERIAL_COMMA_ON/);
+    assert.doesNotMatch(stored, /apple|We met/);
+
+    await browser.send("Page.reload");
+    await browser.until(READY);
+    assert.equal(await browser.run(`document.querySelector("#text").value`), "");
+    await paste("Khinssa likes red, green and blue.");
+    assert.deepEqual(await rows(), []);
+    await click("Turn on");
+    assert.deepEqual(await rows(), ["green and → green, and"]);
+    await browser.run("localStorage.clear()");
+  });
+
+  it("hides possible issues and filters by category (U7)", async () => {
+    await paste("We met Khinssa. I have a apple. I recieve it.");
+    await browser.run(`document.querySelector("#possible").click()`);
+    assert.deepEqual(await rows(), ["a → an", "recieve → receive"]);
+    assert.equal(await status(), "2 errors (1 hidden)");
+    await browser.run(`(() => {
+      const list = document.querySelector("#category");
+      list.value = "Spelling";
+      list.dispatchEvent(new Event("change"));
+    })()`);
+    assert.deepEqual(await rows(), ["recieve → receive"]);
+  });
+
+  it("warns before closing only with uncopied changes (U10)", async () => {
+    const warns = (): Promise<boolean> =>
+      browser.run(`!window.dispatchEvent(new Event("beforeunload", { cancelable: true }))`);
+    await paste("I have a apple.");
+    assert.equal(await warns(), false);
+    await click("a → an");
+    await click("an");
+    assert.equal(await warns(), true);
+    await copied();
+    assert.equal(await warns(), false);
+  });
+
+  it("shows HTML as text and cannot reach the network (T3)", async () => {
+    browser.events.length = 0;
+    await paste(`<img src="https://example.com/a.png" onerror="window.broken = 1"> I recieve <b>it</b>.`);
+    assert.equal(await browser.run(`document.querySelectorAll("main img, main b").length`), 0);
+    assert.equal(await browser.run("window.broken === undefined"), true);
+    for (const attempt of [
+      `fetch("https://example.com/")`,
+      `new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = resolve;
+        image.onerror = reject;
+        image.src = "https://example.com/a.png";
+      })`,
+    ]) {
+      assert.equal(await browser.run(`${attempt}.then(() => "reached", () => "blocked")`), "blocked");
+    }
+    const answered = browser.events.filter(({ method }) => method === "Network.responseReceived");
+    assert.deepEqual(answered, []);
+  });
+
+  it("stays quick with a long text (Q4, Q5)", async () => {
+    const sentence = "The old man said that “everything” was fine, and he walked home. ";
+    await paste(`${sentence.repeat(20)}\n\n`.repeat(80));
+    // Take the best of three, because other programs may use the processor.
+    const typing = await browser.run<number>(`(() => {
+      const field = document.querySelector("#text");
+      const times = [1, 2, 3].map(() => {
+        document.body.offsetHeight;
+        const start = performance.now();
+        field.setRangeText("x", 5, 5, "end");
+        field.dispatchEvent(new InputEvent("input", { inputType: "insertText" }));
+        document.body.offsetHeight;
+        return performance.now() - start;
+      });
+      return Math.min(...times);
+    })()`);
+    assert.ok(typing < 300, `one key takes ${typing.toFixed(0)} ms`);
+  });
+});
+
+describe("the finished file", () => {
+  it("contains no addresses to load and no libraries (T1, T3)", () => {
+    const html = buildPage();
+    assert.match(html, /Content-Security-Policy" content="default-src 'none'/);
+    assert.doesNotMatch(html, /<(?:script|img|link|iframe)[^>]*\s(?:src|href)=/i);
+    const files = [...html.matchAll(/data-file="([^"]+)"/g)].map((match) => match[1]!);
+    assert.ok(files.length > 15);
+    assert.ok(files.every((path) => /^(data\/generated|rules)\//.test(path)));
+    const modules = [...html.matchAll(/^\/\/ (\S+\.ts)$/gm)].map((match) => match[1]!);
+    assert.ok(modules.every((path) => path.startsWith("src/")));
+  });
+});

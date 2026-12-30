@@ -11,6 +11,8 @@ import {
   toFix,
 } from "./markdown.ts";
 import { EAST_ASIAN, ENGLISH_MARKS_ID, SignChecks, toEnglishMarks } from "./signs.ts";
+import { SPELLING_ID } from "./spelling.ts";
+import { topicOf } from "./topics.ts";
 import type { EngineData, Issue, Variant } from "./types.ts";
 
 /** A suggestion that can be applied to the original text. */
@@ -24,8 +26,8 @@ export interface Suggestion {
 /** An issue with its place in the original text. */
 export interface TextIssue extends Omit<Issue, "suggestions"> {
   suggestions: Suggestion[];
-  /** How often the same unknown word appears. Only the first is reported. */
-  count?: number;
+  /** The other places of the same unknown word. Only the first is reported. */
+  repeats?: TextIssue[];
 }
 
 export interface TextReport {
@@ -37,6 +39,20 @@ export interface TextReport {
 export interface CheckOptions {
   /** "auto" finds out whether the text is American or British. */
   variant: Variant | "auto";
+  /** Topics of the rules that the user turned off, see `topicOf`. */
+  disabledTopics?: ReadonlySet<string>;
+  /** The user's personal dictionary. */
+  words?: ReadonlySet<string>;
+}
+
+/** Return whether the dictionary has the word, also as "Word" or "WORD". */
+function hasWord(words: ReadonlySet<string>, word: string): boolean {
+  if (words.has(word)) return true;
+  const isUpper = word === word.toUpperCase();
+  return [...words].some((own) => {
+    if (own.toLowerCase() !== word.toLowerCase()) return false;
+    return isUpper || word === own.charAt(0).toUpperCase() + own.slice(1);
+  });
 }
 
 /**
@@ -48,7 +64,9 @@ export interface CheckOptions {
  */
 export function mergeIssues(issues: readonly TextIssue[]): TextIssue[] {
   const rank = (issue: TextIssue): number =>
-    issue.ruleId === ENGLISH_MARKS_ID ? -1 : (issue.confidence === "error" ? 2 : 0) + (issue.suggestions.length > 0 ? 1 : 0);
+    issue.ruleId === ENGLISH_MARKS_ID
+      ? -1
+      : (issue.confidence === "error" ? 2 : 0) + (issue.suggestions.length > 0 ? 1 : 0);
   const sorted = [...issues].sort(
     (a, b) => rank(b) - rank(a) || b.end - b.start - (a.end - a.start) || a.start - b.start,
   );
@@ -81,8 +99,13 @@ export class TextChecker {
     const { blocks, skipped } = readMarkdown(source);
     const count = this.#consistency.countVariants(blocks);
     const used = options.variant === "auto" ? count.main : options.variant;
+    const { disabledTopics, words } = options;
     const issues: TextIssue[] = [];
     const add = (block: Block, issue: Issue): void => {
+      // This comes before merging, so that they never hide another mistake.
+      if (disabledTopics?.has(topicOf(issue.ruleId))) return;
+      const word = block.text.slice(issue.start, issue.end);
+      if (issue.ruleId === SPELLING_ID && words !== undefined && hasWord(words, word)) return;
       const placed = place(block, issue);
       if (placed !== null) issues.push(placed);
     };
@@ -101,18 +124,18 @@ export class TextChecker {
   }
 }
 
-/** Report an unknown word only once, with the number of times it appears. */
+/** Report an unknown word only once, together with its other places. */
 function joinUnknown(issues: readonly TextIssue[]): TextIssue[] {
   const firsts = new Map<string, TextIssue>();
   return issues.filter((issue) => {
     if (issue.unknownWord === undefined) return true;
     const first = firsts.get(issue.unknownWord.toLowerCase());
     if (first === undefined) {
-      issue.count = 1;
+      issue.repeats = [];
       firsts.set(issue.unknownWord.toLowerCase(), issue);
       return true;
     }
-    first.count!++;
+    first.repeats!.push(issue);
     return false;
   });
 }

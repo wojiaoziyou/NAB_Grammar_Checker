@@ -34,6 +34,7 @@ export class BuiltInTexts {
     };
     const issue: Issue = {
       ruleId: id,
+      ruleName: spec.name,
       category: spec.category,
       confidence: options.confidence ?? spec.confidence,
       start: place.start,

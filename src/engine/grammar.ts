@@ -253,6 +253,7 @@ function issueOf(
 ): Issue {
   const issue: Issue = {
     ruleId: spec.id,
+    ruleName: spec.name,
     category: spec.category,
     confidence: uncertain ? "possible" : (spec.confidence ?? "error"),
     start,

@@ -9,8 +9,9 @@
     "node": ">=24"
   },
   "scripts": {
+    "build": "node scripts/build.ts",
     "typecheck": "tsc",
-    "test": "node --test --test-concurrency=1 \"tests/engine/*.test.ts\"",
+    "test": "node --test --test-concurrency=1 \"tests/*/*.test.ts\"",
     "check-rules": "node scripts/check-rules.ts",
     "measure": "node scripts/measure.ts",
     "false-alarms": "node scripts/false-alarms.ts"

@@ -1,0 +1,330 @@
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f4f3ef, #1d1f21);
+  --paper: light-dark(#ffffff, #26292c);
+  --ink: light-dark(#23262a, #e4e4e1);
+  --faint: light-dark(#666a70, #a2a7ad);
+  --line: light-dark(#d9d7d0, #41464b);
+  --error: light-dark(#b3261e, #ff8a80);
+  --error-back: light-dark(#fbe5e2, #4c2b29);
+  --possible: light-dark(#1f5fa8, #8ab8f0);
+  --possible-back: light-dark(#e6eff9, #28394d);
+  --skipped: light-dark(#eeece6, #303437);
+  --button: light-dark(#ffffff, #34383c);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+
+header,
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 20px;
+}
+
+h1 {
+  margin: 0 12px 0 0;
+  font-size: 17px;
+}
+
+p {
+  margin: 0;
+}
+
+button,
+select {
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--button);
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--faint);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--possible);
+  outline-offset: 1px;
+}
+
+.main {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+#detected,
+#notice {
+  color: var(--faint);
+}
+
+#notice {
+  flex: 1;
+  text-align: right;
+}
+
+main {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 400px);
+  gap: 16px;
+  min-height: 0;
+  padding: 0 20px;
+}
+
+#editor,
+aside {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+/* The marks lie exactly behind the text, so both need the same shape. */
+#paper {
+  display: grid;
+  max-width: 820px;
+  min-height: 100%;
+  margin: 0 auto;
+}
+
+#marks,
+#text {
+  grid-area: 1 / 1;
+  width: 100%;
+  margin: 0;
+  padding: 28px 32px;
+  border: 0;
+  background: none;
+  font: 17px/1.75 "Segoe UI", system-ui, sans-serif;
+  letter-spacing: normal;
+  overflow-wrap: break-word;
+  tab-size: 4;
+  text-align: start;
+  white-space: pre-wrap;
+}
+
+#marks {
+  color: transparent;
+  user-select: none;
+}
+
+#text {
+  position: relative;
+  overflow: hidden;
+  outline: none;
+  color: inherit;
+  resize: none;
+  field-sizing: content;
+}
+
+/* Marks must not change the width of the text, so no padding or bold here. */
+mark {
+  border-radius: 2px;
+  color: transparent;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+mark.error {
+  background: var(--error-back);
+  text-decoration-color: var(--error);
+  text-decoration-style: solid;
+}
+
+mark.possible {
+  background: none;
+  text-decoration-color: var(--possible);
+  text-decoration-style: dotted;
+}
+
+mark.selected {
+  outline: 2px solid currentColor;
+}
+
+mark.error.selected {
+  outline-color: var(--error);
+}
+
+mark.possible.selected {
+  background: var(--possible-back);
+  outline-color: var(--possible);
+}
+
+mark.skipped {
+  background: var(--skipped);
+  text-decoration: none;
+}
+
+aside {
+  display: flex;
+  flex-direction: column;
+}
+
+#filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+#status {
+  width: 100%;
+  font-weight: 600;
+}
+
+#issues {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+#issues li {
+  border-bottom: 1px solid var(--line);
+  border-left: 4px solid transparent;
+  /* Rows outside the visible area cost no time. */
+  contain-intrinsic-size: auto 40px;
+  content-visibility: auto;
+}
+
+#issues .more {
+  padding: 10px 12px;
+}
+
+#issues li.selected {
+  border-left-color: var(--error);
+}
+
+#issues li.possible.selected {
+  border-left-color: var(--possible);
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: left;
+}
+
+.row:focus-visible {
+  outline-offset: -2px;
+}
+
+.badge {
+  flex: 0 0 62px;
+  color: var(--error);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.possible .badge {
+  color: var(--possible);
+}
+
+.change {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.details {
+  display: grid;
+  gap: 10px;
+  padding: 0 12px 14px 84px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fix {
+  border-color: var(--faint);
+  font-weight: 600;
+}
+
+.facts,
+.hint {
+  color: var(--faint);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.buttons .quiet {
+  padding: 3px 8px;
+  font-size: 13px;
+}
+
+#choices {
+  flex: none;
+  max-height: 40%;
+  padding: 10px 16px;
+  overflow: auto;
+  border-top: 1px solid var(--line);
+}
+
+#choices summary {
+  cursor: pointer;
+}
+
+#choices h2 {
+  margin: 12px 0 4px;
+  font-size: 14px;
+}
+
+#choices ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#choices li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 2px 0;
+}
+
+@media (max-width: 900px) {
+  main {
+    grid-template-rows: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

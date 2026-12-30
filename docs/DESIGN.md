@@ -141,7 +141,7 @@ scripts/            Python: convert the dictionary, rules and counts
 src/engine/         TypeScript: steps 1 to 8, no page code
 src/ui/             the page
 tests/              rule tests, sample texts, speed test
-dist/               the finished HTML file
+dist/               the finished HTML file, not in Git
 ```
 
 ## 6. Extra rules
@@ -203,32 +203,40 @@ Some of these may start working once the phrase grouper improves. Extra rules ar
 
 ```text
 +------------------------------------------------------------------+
-| [Paste] [Open .md]   Type: [Fiction v]   English: US (auto) [v]  |
+| NAB   [Paste] [Open file]   English [Automatic v]   British (..) |
 +--------------------------------------+---------------------------+
 | I just remembered all those          | 5 errors, 3 possible      |
 | misfortune ...                       | [x] Show possible issues  |
-| ~~~~~~~~~~                           | ------------------------- |
-|                                      | Number agreement   ERROR  |
-|                                      | "misfortune"              |
-|                                      | Why: ...                  |
-|                                      | [misfortunes]             |
-|                                      | Source: LT 5.9 THIS_NNS   |
-|                                      | [Ignore once] [Rule off]  |
+| ~~~~~~~~~~                           | Category [All v]          |
+|                                      | ------------------------- |
+|                                      | Error  teh -> the         |
+|                                      | Error  misfortune -> ...  |
+|                                      |   Why: ...                |
+|                                      |   [misfortunes] [Fix all] |
+|                                      |   Grammar, LT 5.9 THIS_NNS|
+|                                      |   [Ignore once] [Rule off]|
 +--------------------------------------+---------------------------+
-| [Undo]                                     [Copy corrected text] |
+| [Undo] [Redo]                              [Copy corrected text] |
 +------------------------------------------------------------------+
 ```
 
 - Errors have a solid underline, possible issues a dotted one, so colour is not the only difference (U1).
-- Clicking a highlight selects its card, and the other way round.
-- The text shown is the original Markdown, so nothing is hidden or changed.
-- Undo history stays in memory and disappears when the page closes.
+- Clicking a highlight opens its problem in the list, and the other way round. After a fix, the next problem opens by itself.
+- **Fix all** corrects the same mistake everywhere, for example all curly quotation marks.
+- The text shown is the original Markdown, so nothing is hidden or changed. It can be edited, because some mistakes must be fixed by hand, such as a missing quotation mark. The page checks again after a short pause.
+- The browser changes Windows line breaks in a text field. The page therefore keeps the original text separately and copies that (X5).
+- "Turn off this rule" also turns off LT's related rules about the same mistake. Two of LT's groups collect unrelated mistakes, and there only the one rule is turned off.
+- "Ignore once" and the undo history stay in memory and disappear when the page closes.
+- The choice of writing type comes in milestone 7.
+
+**The finished file.** `npm.cmd run build` writes `dist/nab-grammar-checker.html` (24 MB). It holds the page, the engine and all data as readable text. Our own script only removes the types and joins the files, so nobody else's program code is in it. The file is not in Git, because it can be built again at any time.
 
 ## 8. Saved settings and privacy
 
 - The browser stores settings, the personal dictionary and disabled rules. Text is never stored (T7).
-- Clearing browser data would delete these, so there is an **export and import** button for a backup file.
+- Clearing browser data would delete these, so there will be an **export and import** button for a backup file (milestone 7).
 - A Content Security Policy in the page tells the browser to block all network requests (T3).
+- The browser's own spelling check and writing suggestions are off for the text field, because Edge can send text to Microsoft for them. The page also asks Grammarly and LanguageTool's extension to stay away, but it cannot force other browser extensions to do so.
 - Pasted text is always shown as plain text, so HTML inside it cannot run.
 
 ## 9. Testing
@@ -241,6 +249,7 @@ Some of these may start working once the phrase grouper improves. Extra rules ar
 | Markdown | Pasting and copying without fixes gives exactly the same text. Highlights are in the right place |
 | Speed | 5,000 words under 3 s, recheck under 1 s |
 | Trust | No runtime libraries, no excluded files in the build, network requests blocked |
+| Page | An invisible Edge uses the finished page: paste, fix, undo, copy, settings, and a text of 20,000 words |
 
 ## 10. Build order
 
@@ -252,7 +261,7 @@ Each milestone must pass its check before the next one starts.
 | 2 | Engine: steps 2 to 7 with LT rules (**done**) | Rules that fail their examples are limited or off, and the speed target is met |
 | 3 | Phrase grouper and false-alarm tuning (**done**) | No more than 1 false alarm per 1,000 words for "error" rules |
 | 4 | Markdown, spelling, whole-text checks and merger (**done**) | Markdown and position tests pass |
-| 5 | The page | The developer can check a real text from start to finish |
+| 5 | The page (**done**) | The developer can check a real text from start to finish |
 | 6 | Extra rules | The developer has approved or rejected every draft, and the sample testing passage gives the required results |
 | 7 | Writing types, settings and backup | All "must" requirements pass |
 
@@ -261,7 +270,7 @@ Each milestone must pass its check before the next one starts.
 | Risk | Plan |
 |---|---|
 | Speed: a first check of 5,000 words takes about 1.3 to 2.3 s, and the limit is 3 s. While other programs use most of the processor, it can take twice as long | The speed test runs with every change |
-| Starting the engine takes another 1.5 to 3.5 s | Load it in the background when the page opens (milestone 5) |
+| Opening the page takes 3 to 6 s until the rules are ready, or longer on a busy computer | It happens in the background, so a text can be pasted right away |
 | A wrong word role causes a wrong warning | Unclear roles lower the confidence to "possible" |
 | Extra rules raise false alarms | Run the false-alarm test after every new rule |
 | "With confident" and similar mistakes have endless variations | Cover common patterns and accept that some are missed |
@@ -269,5 +278,5 @@ Each milestone must pass its check before the next one starts.
 
 ## 12. Needed on this computer
 
-- **To use the tool:** a current version of Edge or Chrome.
-- **To build it:** a newer Node.js. The Python scripts use only the standard library.
+- **To use the tool:** a current version of Edge or Chrome. Double-click `dist/nab-grammar-checker.html`.
+- **To build it:** a newer Node.js, then `npm.cmd run build`. The Python scripts use only the standard library.

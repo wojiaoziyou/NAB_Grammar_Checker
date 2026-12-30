@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{policy}}">
+<meta name="viewport" content="width=device-width">
+<meta name="google" content="notranslate">
+<title>NAB Grammar Checker</title>
+<style>{{style}}</style>
+</head>
+<body>
+<header>
+  <h1>NAB Grammar Checker</h1>
+  <button id="paste" type="button">Paste</button>
+  <button id="open" type="button">Open file…</button>
+  <input id="file" type="file" accept=".md,.markdown,.txt" hidden>
+  <label>English
+    <select id="variant">
+      <option value="auto">Automatic</option>
+      <option value="en-US">American</option>
+      <option value="en-GB">British</option>
+    </select>
+  </label>
+  <p id="detected"></p>
+</header>
+<main>
+  <section id="editor" aria-label="Your text">
+    <div id="paper">
+      <div id="marks" aria-hidden="true"></div>
+      <textarea id="text" aria-label="Your text" placeholder="Paste your Markdown text here (Ctrl+V)."
+        spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" writingsuggestions="false"
+        data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false"></textarea>
+    </div>
+  </section>
+  <aside aria-label="Problems">
+    <div id="filters">
+      <p id="status" role="status">Loading the rules…</p>
+      <label><input id="possible" type="checkbox"> Show possible issues</label>
+      <label>Category <select id="category"></select></label>
+    </div>
+    <ol id="issues"></ol>
+    <details id="choices">
+      <summary>Personal dictionary and turned-off rules</summary>
+      <h2>Personal dictionary</h2>
+      <ul id="words"></ul>
+      <h2>Turned-off rules</h2>
+      <ul id="rules"></ul>
+    </details>
+  </aside>
+</main>
+<footer>
+  <button id="undo" type="button">Undo</button>
+  <button id="redo" type="button">Redo</button>
+  <p id="notice" role="status"></p>
+  <button id="copy" type="button" class="main">Copy corrected text</button>
+</footer>
+{{data}}
+<script type="text/plain" id="engine">{{engine}}</script>
+<script>{{page}}</script>
+</body>
+</html>

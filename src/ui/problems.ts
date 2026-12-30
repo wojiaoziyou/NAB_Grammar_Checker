@@ -1,0 +1,80 @@
+/** What the page shows for each problem. No access to the page itself. */
+
+import type { TextIssue } from "../engine/document.ts";
+import { ENGLISH_MARKS_ID } from "../engine/signs.ts";
+import { topicOf } from "../engine/topics.ts";
+import { type Edit, moveRange } from "./text-store.ts";
+
+const CATEGORIES: Record<string, string> = {
+  TYPOS: "Spelling",
+  COMPOUNDING: "Hyphens and joined words",
+  GRAMMAR: "Grammar",
+  COLLOCATIONS: "Word combinations",
+  NONSTANDARD_PHRASES: "Word combinations",
+  CONFUSED_WORDS: "Confused words",
+  CASING: "Capital letters",
+  PUNCTUATION: "Punctuation",
+  TYPOGRAPHY: "Punctuation",
+  AMERICAN_ENGLISH: "American and British",
+  BRITISH_ENGLISH: "American and British",
+  AMERICAN_ENGLISH_STYLE: "American and British",
+};
+
+export function categoryOf({ ruleId, category }: TextIssue): string {
+  // LanguageTool files the Oxford comma under style.
+  if (topicOf(ruleId) === "SERIAL_COMMA_ON") return "Punctuation";
+  return CATEGORIES[category] ?? "Word choice";
+}
+
+/** Make spaces visible where nothing but signs and spaces changes. */
+export function showSpaces(text: string): string {
+  if (text === "") return "(nothing)";
+  const lines = text.replace(/\s*\r?\n\s*/g, " ↵ ");
+  if (/[\p{L}\p{N}]/u.test(lines)) return lines.trim();
+  return lines.replace(/^\s+|\s+$/g, (spaces) => "␣".repeat(spaces.length));
+}
+
+/** Issues with the same key are the same mistake with the same correction. */
+function mistakeKey(issue: TextIssue, text: string): string {
+  if (issue.ruleId === ENGLISH_MARKS_ID) return issue.ruleId;
+  return [issue.ruleId, text.slice(issue.start, issue.end), issue.suggestions[0]?.label].join("\n");
+}
+
+/** Return the edits that correct the same mistake everywhere in the text. */
+export function fixesForAll(
+  issue: TextIssue,
+  issues: readonly TextIssue[],
+  text: string,
+): Edit[] {
+  const key = mistakeKey(issue, text);
+  const same = issues.filter((other) => mistakeKey(other, text) === key);
+  const places = same.flatMap((one) => [one, ...(one.repeats ?? [])]);
+  return places.map((one) => one.suggestions[0]?.fix ?? null).filter((fix) => fix !== null);
+}
+
+/** Move an issue and its fixes along with the text, or return null. */
+export function moveIssue(issue: TextIssue, edits: readonly Edit[]): TextIssue | null {
+  const moved = moveRange(issue, edits);
+  if (moved === null || moved === issue) return moved;
+  const suggestions = issue.suggestions.map(({ label, fix }) => ({
+    label,
+    fix: fix === null ? null : moveRange(fix, edits),
+  }));
+  if (issue.repeats === undefined) return { ...moved, suggestions };
+  const repeats = issue.repeats
+    .map((one) => moveIssue(one, edits))
+    .filter((one) => one !== null);
+  return { ...moved, suggestions, repeats };
+}
+
+/** "3 errors, 1 possible issue" */
+export function countText(issues: readonly TextIssue[]): string {
+  const errors = issues.filter(({ confidence }) => confidence === "error").length;
+  const possible = issues.length - errors;
+  if (issues.length === 0) return "No problems found";
+  const parts = [
+    `${errors === 0 ? "No" : errors} ${errors === 1 ? "error" : "errors"}`,
+    `${possible} possible ${possible === 1 ? "issue" : "issues"}`,
+  ];
+  return possible === 0 ? parts[0]! : parts.join(", ");
+}
