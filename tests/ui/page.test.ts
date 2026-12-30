@@ -155,6 +155,25 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
     assert.ok(blank > line * 1.4 && blank < line * 2.2, `${line} and ${blank}`);
   });
 
+  it("shows the cursor of a new paragraph where its text will be", async () => {
+    await paste("First paragraph.\n\nLast paragraph.");
+    const topOf = (line: number): Promise<number> =>
+      browser.run(`(() => {
+        const range = document.createRange();
+        range.selectNodeContents(document.querySelectorAll("#text > *")[${line}]);
+        return range.getClientRects()[0].top;
+      })()`);
+    for (const line of [0, 2]) {
+      await putCursor(line, line === 0 ? 16 : 15);
+      await press("Enter", 13, { text: "\r" });
+      const empty = await topOf(line + 1);
+      await type("x");
+      assert.equal(await topOf(line + 1), empty);
+      await press("Backspace", 8);
+      await press("Backspace", 8);
+    }
+  });
+
   it("can be edited like a normal text field", async () => {
     await paste("One two.\r\n\r\nThree.\r\n");
     await putCursor(0, 3);

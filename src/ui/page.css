@@ -153,10 +153,13 @@ aside {
   padding-bottom: 0.5em;
 }
 
-/* An empty line already separates paragraphs, so it can be low. */
+/*
+ * An empty line already separates paragraphs, so the next one moves up a little.
+ * The line itself keeps its height, or the cursor would jump with the first letter.
+ */
 .line.blank {
+  margin-bottom: -0.85em;
   padding-bottom: 0;
-  line-height: 0.9;
 }
 
 /* Marks must not change the width of the text, so no padding or bold here. */
