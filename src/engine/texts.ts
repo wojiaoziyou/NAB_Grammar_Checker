@@ -44,6 +44,7 @@ export class BuiltInTexts {
       source: spec.source,
     };
     if (spec.url !== undefined) issue.url = spec.url;
+    if (spec.group !== undefined) issue.group = spec.group;
     return issue;
   }
 }

@@ -1,5 +1,7 @@
 /** The data the engine needs, and the results it returns. */
 
+import type { CheckGroup } from "./writing-types.ts";
+
 export type Variant = "en-US" | "en-GB";
 export type Confidence = "error" | "possible";
 /** "possible" limits a rule to possible issues, "off" disables it. */
@@ -76,7 +78,7 @@ export interface GrammarRuleSpec {
   category: string;
   check?: string;
   confidence?: Confidence;
-  group?: string;
+  group?: CheckGroup;
   pattern?: PatternSpec;
   regexp?: { text: string; case_sensitive?: boolean; group?: number };
   not_when?: PatternSpec[];
@@ -115,6 +117,7 @@ export interface BuiltInCheckSpec {
   confidence: Confidence;
   source: string;
   url?: string;
+  group?: CheckGroup;
   messages: Record<string, string>;
   examples: { wrong: WrongExample[]; right: string[] };
 }
@@ -188,6 +191,6 @@ export interface Issue {
   url?: string;
   /** An unknown word that may be right, such as a name. */
   unknownWord?: string;
-  /** Rules with a group are switched by the writing type, such as "informal". */
-  group?: string;
+  /** Rules with a group are switched by the writing type. */
+  group?: CheckGroup;
 }

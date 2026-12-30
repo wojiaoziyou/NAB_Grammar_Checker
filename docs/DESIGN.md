@@ -68,6 +68,16 @@ Highlighted text and error list
 
 **Oxford comma.** Always shown as "possible". LT's own rules only cover lists of single nouns, so our own code adds longer nouns, adjectives, adverbs and verbs. The parts of the list must be alike, because a comma does not always mean a list ("When it rains, cats and dogs hide").
 
+**Writing types.** Each type decides how strict five kinds of checks are: off, possible or normal. The starting values are in section 7 of the requirements, and the user can change them for each type.
+
+| Check | How it works |
+|---|---|
+| Incomplete sentences | LT's 8 `SENTENCE_FRAGMENT` rules, which LT itself ships switched off. Never in headings, lists or speech |
+| Grammar in dialogue | Everything between quotation marks, also over several paragraphs. Only grammar and word choice are affected, so a typo stays an error. Speech in single quotation marks is not recognised, because they look like apostrophes |
+| Informal words | LT's rules for words such as "gonna", and our own code for "ain't" |
+| Contractions | LT only knows "wasn't" and "it's", so our own code covers the others. The message is adapted from LT |
+| Tense and time words | LT's `PERFECT_TENSE_SINCE`. `MISSING_PAST_TENSE` fails its own examples, so it is off. More rules come in milestone 6 |
+
 A fix only changes the letters that differ, so bold text and links stay as they are. If a fix would remove formatting or code, the suggestion is shown but must be made by hand.
 
 Checking runs in a background worker so the page stays responsive. Results are kept per sentence. After a fix, only the changed sentence and the whole-text checks run again.
@@ -88,10 +98,10 @@ Checking runs in a background worker so the page stays responsive. Results are k
 
 - Anything trained or online: the OpenNLP models, `spelling_correction_model.bin`, n-gram data, and rules that call remote services.
 - LT rules for things that will never be included (section 10 of the requirements): its style, redundancy, plain English, repetition, creative writing and academic tone categories, and 58 of its 71 "Semantics" rules. There are three exceptions: 42 rules for informal words such as "gonna", because the writing types need them (section 7 of the requirements), the 8 rules for a missing Oxford comma, which the developer asked for, and 30 rules that LT files as style or redundancy but that check grammar or spelling. The developer reviewed those 30 one by one.
-- Rules that LT ships switched off, and 4 rules that have no example of correct text.
+- Rules that LT ships switched off, except the 8 for incomplete sentences, and 4 rules that have no example of correct text.
 - Rules that LT only uses in its strict mode, such as curly quotes and long dashes. The exceptions are 8 rules for full-width commas, "either ... nor", "make it working" and missing nouns, and 3 that were already approved.
 
-In total, **4,936 grammar rules are kept and 704 are dropped**. The decisions are in `rules/selection.json`, and every dropped rule is listed with its reason in `data/generated/dropped-rules.tsv`.
+In total, **4,944 grammar rules are kept and 696 are dropped**. The decisions are in `rules/selection.json`, and every dropped rule is listed with its reason in `data/generated/dropped-rules.tsv`.
 
 **LT's "Semantics" category**, reviewed rule by rule.
 
@@ -228,14 +238,14 @@ Some of these may start working once the phrase grouper improves. Extra rules ar
 - "Turn off this rule" also turns off LT's related rules about the same mistake. Two of LT's groups collect unrelated mistakes, and there only the one rule is turned off.
 - "Ignore once" and the undo history stay in memory and disappear when the page closes.
 - The word count at the bottom changes with the text. Markdown signs on their own are not counted, but words inside code and links are.
-- The choice of writing type comes in milestone 7.
+- The writing type is chosen at the top and starts with Fiction. Its checks can be changed under "Settings".
 
 **The finished file.** `npm.cmd run build` writes `dist/nab-grammar-checker.html` (24 MB). It holds the page, its icon, the engine and all data as readable text. Our own script only removes the types and joins the files, so nobody else's program code is in it. The file is not in Git, because it can be built again at any time.
 
 ## 8. Saved settings and privacy
 
 - The browser stores settings, the personal dictionary and disabled rules. Text is never stored (T7).
-- Clearing browser data would delete these, so there will be an **export and import** button for a backup file (milestone 7).
+- Clearing browser data would delete these, so "Settings" can save and restore a **backup file**. The page asks before a backup removes words from the dictionary.
 - A Content Security Policy in the page tells the browser to block all network requests (T3).
 - The browser's own spelling check and writing suggestions are off for the text field, because Edge can send text to Microsoft for them. The page also asks Grammarly and LanguageTool's extension to stay away, but it cannot force other browser extensions to do so.
 - Pasted text is always shown as plain text, so HTML inside it cannot run.
@@ -264,7 +274,7 @@ Each milestone must pass its check before the next one starts.
 | 4 | Markdown, spelling, whole-text checks and merger (**done**) | Markdown and position tests pass |
 | 5 | The page (**done**) | The developer can check a real text from start to finish |
 | 6 | Extra rules | The developer has approved or rejected every draft, and the sample testing passage gives the required results |
-| 7 | Writing types, settings and backup | All "must" requirements pass |
+| 7 | Writing types, settings and backup (**done**) | All "must" requirements pass, except the gaps that milestone 6 fills: C3 and parts of C4, C5, C6, C8 and C9 |
 
 ## 11. Risks
 

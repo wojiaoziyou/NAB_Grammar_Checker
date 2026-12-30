@@ -116,14 +116,6 @@ CANT_HELP_BUT[2]	all	GRAMMAR	switched off by default in LanguageTool	This is som
 DOES_XX_CAN[2]	all	GRAMMAR	only used in LanguageTool's strict mode	Even though this usage of 'dare' is common and correct, 'dare' is sometimes still considered a modal verb. Would you like to rephrase this sentence?
 DOUBLE_NEGATIVE[12]	all	GRAMMAR	switched off by default in LanguageTool	This word is part of a double negative.
 DOUBLE_NEGATIVE[13]	all	GRAMMAR	switched off by default in LanguageTool	This phrase contains a double negative, or a comma may be missing.
-SENTENCE_FRAGMENT[1]	all	GRAMMAR	switched off by default in LanguageTool	This sentence seems to be incomplete or is missing punctuation.
-SENTENCE_FRAGMENT[2]	all	GRAMMAR	switched off by default in LanguageTool	This sentence seems to be incomplete or is missing punctuation.
-SENTENCE_FRAGMENT[3]	all	GRAMMAR	switched off by default in LanguageTool	This sentence seems to be incomplete or is missing punctuation.
-SENTENCE_FRAGMENT[4]	all	GRAMMAR	switched off by default in LanguageTool	This sentence seems to be incomplete or is missing punctuation.
-SENTENCE_FRAGMENT[5]	all	GRAMMAR	switched off by default in LanguageTool	This sentence seems to be incomplete or is missing punctuation.
-SENTENCE_FRAGMENT[6]	all	GRAMMAR	switched off by default in LanguageTool	This sentence seems to be incomplete or is missing punctuation.
-SENTENCE_FRAGMENT[7]	all	GRAMMAR	switched off by default in LanguageTool	This sentence seems to be incomplete or is missing punctuation.
-SENTENCE_FRAGMENT[8]	all	GRAMMAR	switched off by default in LanguageTool	This sentence seems to be incomplete or is missing punctuation.
 ARTICLE_UNNECESSARY[1]	all	GRAMMAR	switched off by default in LanguageTool	The indefinite article might be unnecessary before the uncountable noun.
 MISSING_NOUN[1]	all	GRAMMAR	no example of correct text to test it with	Please check whether a word is missing between '\1' and '\2' or whether '\1' is the correct determiner.
 BE_I_BE_GERUND[1]	all	GRAMMAR	no example of correct text to test it with	Possible grammar error. Make sure that '\1 \2\3 \4' is correct.

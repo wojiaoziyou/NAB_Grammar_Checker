@@ -1,6 +1,7 @@
 /** The checking engine: turns plain text into a list of errors. */
 
 import { checkArticles } from "./articles.ts";
+import { checkContractions } from "./contractions.ts";
 import { GrammarRules } from "./grammar.ts";
 import { RoleGuesser } from "./guess.ts";
 import { Lexicon } from "./lexicon.ts";
@@ -104,6 +105,7 @@ export class Checker {
       ...this.#grammar.check(sentence, range, tokens, variant),
       ...checkArticles(tokens, this.lexicon, this.texts),
       ...checkLists(tokens, this.texts),
+      ...checkContractions(tokens, this.texts),
       ...this.#typos.check(tokens),
       ...this.speller.check(tokens, sentence, variant),
       ...this.#words.check(tokens, sentence, variant),

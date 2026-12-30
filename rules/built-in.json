@@ -124,6 +124,34 @@
       }
     },
     {
+      "id": "EN_CONTRACTIONS", "name": "Replace 'wasn't' with 'was not'", "check": "C14",
+      "category": "STYLE", "confidence": "possible", "source": "LanguageTool 5.9 (adapted)",
+      "group": "contraction",
+      "messages": {"found": "Formal texts usually avoid contractions. Replace \"{word}\" with the full form."},
+      "examples": {
+        "wrong": [
+          {"text": "It wasn't late.", "marker": [3, 9], "corrections": ["was not"]},
+          {"text": "I can't go.", "marker": [2, 7], "corrections": ["cannot"]},
+          {"text": "Don't you know him?", "marker": [0, 9], "corrections": ["Do you not"]},
+          {"text": "It's been a long day.", "marker": [0, 4], "corrections": ["It has"]}
+        ],
+        "right": ["It was not late.", "Tom's house is his brothers' house."]
+      }
+    },
+    {
+      "id": "EN_AINT", "name": "ain't", "check": "C14",
+      "category": "STYLE", "confidence": "possible", "source": "LanguageTool 5.9",
+      "group": "informal",
+      "messages": {"found": "The word '{word}' is informal."},
+      "examples": {
+        "wrong": [
+          {"text": "She ain't here.", "marker": [4, 9], "corrections": ["isn't"]},
+          {"text": "I ain't ready.", "marker": [0, 7], "corrections": ["I'm not"]}
+        ],
+        "right": ["She isn't here."]
+      }
+    },
+    {
       "id": "EN_SERIAL_COMMA", "name": "Warn when the serial comma is not used", "check": "C10",
       "category": "PUNCTUATION", "confidence": "possible", "source": "LanguageTool 5.9",
       "url": "https://languagetool.org/insights/post/oxford-comma/",

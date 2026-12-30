@@ -15,6 +15,15 @@
   <button id="paste" type="button">Paste</button>
   <button id="open" type="button">Open file…</button>
   <input id="file" type="file" accept=".md,.markdown,.txt" hidden>
+  <label>Writing type
+    <select id="type">
+      <option value="fiction">Fiction</option>
+      <option value="blog">Blog</option>
+      <option value="technical">Technical</option>
+      <option value="academic">Academic</option>
+      <option value="email">Email</option>
+    </select>
+  </label>
   <label>English
     <select id="variant">
       <option value="auto">Automatic</option>
@@ -41,11 +50,20 @@
     </div>
     <ol id="issues"></ol>
     <details id="choices">
-      <summary>Personal dictionary and turned-off rules</summary>
+      <summary>Settings</summary>
+      <h2 id="levels-title"></h2>
+      <ul id="levels"></ul>
       <h2>Personal dictionary</h2>
       <ul id="words"></ul>
       <h2>Turned-off rules</h2>
       <ul id="rules"></ul>
+      <h2>Backup</h2>
+      <p class="hint">Clearing the browser data deletes these settings. A backup file can bring them back. It never contains your texts.</p>
+      <div class="buttons">
+        <button id="export" type="button" class="quiet">Save backup…</button>
+        <button id="import" type="button" class="quiet">Restore backup…</button>
+        <input id="backup" type="file" accept=".json" hidden>
+      </div>
     </details>
   </aside>
 </main>

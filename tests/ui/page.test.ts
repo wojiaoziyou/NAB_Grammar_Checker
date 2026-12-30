@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { after, before, beforeEach, describe, it } from "node:test";
+import { after, afterEach, before, beforeEach, describe, it } from "node:test";
 import { pathToFileURL } from "node:url";
 
 import { buildPage } from "../../scripts/build.ts";
@@ -20,6 +20,10 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
   before(async () => {
     writeFileSync(file, buildPage());
     browser = await Browser.start();
+  });
+  afterEach(async () => {
+    // The next test must start with the default settings.
+    await browser.run("localStorage.clear()");
   });
   after(async () => {
     await browser.close();
@@ -162,7 +166,6 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
     assert.deepEqual(await rows(), []);
     await click("Turn on");
     assert.deepEqual(await rows(), ["green and → green, and"]);
-    await browser.run("localStorage.clear()");
   });
 
   it("hides possible issues and filters by category (U7)", async () => {
@@ -176,6 +179,68 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
       list.dispatchEvent(new Event("change"));
     })()`);
     assert.deepEqual(await rows(), ["recieve → receive"]);
+  });
+
+  it("follows the writing type and its settings", async () => {
+    const choose = async (id: string, value: string): Promise<void> => {
+      await browser.run(`(() => {
+        const menu = document.querySelector("#${id}");
+        menu.value = "${value}";
+        menu.dispatchEvent(new Event("change"));
+      })()`);
+      await settle();
+    };
+    await paste("I'm gonna go. Because he was a great musician.");
+    assert.deepEqual(await rows(), []);
+    await choose("type", "email");
+    assert.deepEqual(await rows(), ["gonna → going to", "Because"]);
+    await choose("level-informal", "off");
+    await choose("level-contraction", "possible");
+    assert.deepEqual(await rows(), ["I'm → I am", "Because"]);
+    await choose("type", "fiction");
+    assert.deepEqual(await rows(), []);
+    await choose("type", "email");
+    assert.deepEqual(await rows(), ["I'm → I am", "Because"]);
+    await click("Back to the default values");
+    assert.deepEqual(await rows(), ["gonna → going to", "Because"]);
+  });
+
+  it("saves and restores a backup without the text", async () => {
+    await paste("We met Khinssa and Khorrsa. I'm gonna go.");
+    await click("Khinssa");
+    await click("Add to dictionary");
+    const backup = await browser.run<string>(`(async () => {
+      let saved = null;
+      const create = URL.createObjectURL;
+      URL.createObjectURL = (blob) => { saved = blob; return create.call(URL, blob); };
+      HTMLAnchorElement.prototype.click = function () { window.fileName = this.download; };
+      document.querySelector("#export").click();
+      return saved.text();
+    })()`);
+    assert.match(await browser.run<string>("window.fileName"), /^nab-settings-\d{4}-\d\d-\d\d\.json$/);
+    assert.match(backup, /Khinssa/);
+    assert.doesNotMatch(backup, /We met|Khorrsa/);
+
+    const restore = async (content: string): Promise<string> => {
+      await browser.run(`(() => {
+        const files = new DataTransfer();
+        files.items.add(new File([${JSON.stringify(content)}], "backup.json"));
+        const input = document.querySelector("#backup");
+        input.files = files.files;
+        input.dispatchEvent(new Event("change"));
+        return new Promise((resolve) => setTimeout(resolve, 100));
+      })()`);
+      await settle();
+      return browser.run(`document.querySelector("#notice").textContent`);
+    };
+    const words = async (): Promise<string[]> => {
+      return (await rows()).map((row) => row.split(" → ")[0]!);
+    };
+    await click("Remove");
+    assert.deepEqual(await words(), ["Khinssa", "Khorrsa"]);
+    assert.equal(await restore("{}"), "This is not a settings file of the grammar checker.");
+    assert.equal(await restore(backup), "Settings restored. Words: 1, turned-off rules: 0.");
+    assert.deepEqual(await words(), ["Khorrsa"]);
   });
 
   it("warns before closing only with uncopied changes (U10)", async () => {

@@ -13,6 +13,7 @@ import {
 import { EAST_ASIAN, ENGLISH_MARKS_ID, SignChecks, toEnglishMarks } from "./signs.ts";
 import { SPELLING_ID } from "./spelling.ts";
 import { topicOf } from "./topics.ts";
+import { isExcusedInSpeech, type Levels, NEUTRAL_LEVELS } from "./writing-types.ts";
 import type { EngineData, Issue, Variant } from "./types.ts";
 
 /** A suggestion that can be applied to the original text. */
@@ -41,6 +42,8 @@ export interface CheckOptions {
   variant: Variant | "auto";
   /** Topics of the rules that the user turned off, see `topicOf`. */
   disabledTopics?: ReadonlySet<string>;
+  /** How strict the checks of the writing type are. */
+  levels?: Levels;
   /** The user's personal dictionary. */
   words?: ReadonlySet<string>;
 }
@@ -99,9 +102,16 @@ export class TextChecker {
     const { blocks, skipped } = readMarkdown(source);
     const count = this.#consistency.countVariants(blocks);
     const used = options.variant === "auto" ? count.main : options.variant;
-    const { disabledTopics, words } = options;
+    const { disabledTopics, words, levels = NEUTRAL_LEVELS } = options;
+    const { unpaired, quotes } = this.#signs.pairs(blocks);
     const issues: TextIssue[] = [];
-    const add = (block: Block, issue: Issue): void => {
+    const add = (index: number, found: Issue): void => {
+      const block = blocks[index]!;
+      const isQuoted = quotes[index]!.some(
+        ({ start, end }) => start <= found.start && found.end <= end,
+      );
+      const issue = applyLevels(found, levels, isQuoted, block);
+      if (issue === null) return;
       // This comes before merging, so that they never hide another mistake.
       if (disabledTopics?.has(topicOf(issue.ruleId))) return;
       const word = block.text.slice(issue.start, issue.end);
@@ -109,19 +119,31 @@ export class TextChecker {
       const placed = place(block, issue);
       if (placed !== null) issues.push(placed);
     };
-    for (const block of blocks) {
-      for (const issue of this.checker.check(block.text, used)) add(block, issue);
+    blocks.forEach((block, index) => {
+      for (const issue of this.checker.check(block.text, used)) add(index, issue);
       const sentences = this.checker.sentences(block.text);
-      for (const issue of this.#signs.check(block, sentences)) add(block, issue);
-    }
-    const found = [...this.#signs.unpaired(blocks), ...this.#consistency.check(blocks)];
-    for (const { block, issue } of found) add(blocks[block]!, issue);
+      for (const issue of this.#signs.check(block, sentences)) add(index, issue);
+    });
+    const found = [...unpaired, ...this.#consistency.check(blocks)];
+    for (const { block, issue } of found) add(block, issue);
     return {
       issues: mergeIssues(joinUnknown(issues)),
       variant: { used, ...count },
       skipped,
     };
   }
+}
+
+/** Let the writing type decide about an issue. Returns null if it is off. */
+function applyLevels(issue: Issue, levels: Levels, isQuoted: boolean, block: Block): Issue | null {
+  if (issue.group === "fragment") {
+    // Headings and lists are rarely sentences, and people speak in fragments.
+    if (isQuoted || block.kind !== "paragraph") return null;
+  }
+  const chosen = issue.group === undefined ? [] : [levels[issue.group]];
+  if (isQuoted && isExcusedInSpeech(issue)) chosen.push(levels.dialogue);
+  if (chosen.includes("off")) return null;
+  return chosen.includes("possible") ? { ...issue, confidence: "possible" } : issue;
 }
 
 /** Report an unknown word only once, together with its other places. */

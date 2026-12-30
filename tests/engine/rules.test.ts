@@ -6,6 +6,7 @@ import { describe, it } from "node:test";
 
 import { Checker } from "../../src/engine/checker.ts";
 import { TextChecker } from "../../src/engine/document.ts";
+import { NEUTRAL_LEVELS } from "../../src/engine/writing-types.ts";
 import { loadData, RULE_STATUS_PATH } from "../../scripts/load-data.ts";
 import { judge, statusTable, testRule } from "../../scripts/rule-tests.ts";
 
@@ -26,8 +27,10 @@ describe("rule examples", () => {
 
   it("passes the examples of the checks that are program code", () => {
     const textChecker = new TextChecker(data);
-    for (const { id, examples } of data.builtInChecks) {
-      const check = (text: string) => textChecker.check(text).issues;
+    // Switch on only the group that is tested, because others may overlap.
+    for (const { id, examples, group } of data.builtInChecks) {
+      const levels = { ...NEUTRAL_LEVELS, ...(group && { [group]: "normal" }) };
+      const check = (text: string) => textChecker.check(text, { variant: "auto", levels }).issues;
       const find = (text: string) => check(text).filter(({ ruleId }) => ruleId === id);
       for (const { text, marker, corrections } of examples.wrong) {
         // A LanguageTool rule may report the same mistake instead.

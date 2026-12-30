@@ -2,6 +2,7 @@
 
 import type { TextReport } from "../engine/document.ts";
 import type { Variant } from "../engine/types.ts";
+import type { Levels } from "../engine/writing-types.ts";
 
 export type Request =
   /** The contents of the data files, by their path in the project. */
@@ -11,6 +12,7 @@ export type Request =
       id: number;
       text: string;
       variant: Variant | "auto";
+      levels: Levels;
       disabledTopics: ReadonlySet<string>;
       words: ReadonlySet<string>;
     };

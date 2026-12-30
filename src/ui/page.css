@@ -294,10 +294,19 @@ aside {
 
 #choices {
   flex: none;
-  max-height: 40%;
+  max-height: 60%;
   padding: 10px 16px;
   overflow: auto;
   border-top: 1px solid var(--line);
+}
+
+#choices li select {
+  padding: 2px 6px;
+  font-size: 13px;
+}
+
+#choices .buttons {
+  margin-top: 6px;
 }
 
 #choices summary {

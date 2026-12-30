@@ -3,6 +3,12 @@
 import type { TextIssue, TextReport } from "../engine/document.ts";
 import { topicOf } from "../engine/topics.ts";
 import type { Variant } from "../engine/types.ts";
+import {
+  type Level,
+  STARTING_LEVELS,
+  type TypeCheck,
+  type WritingType,
+} from "../engine/writing-types.ts";
 import { type Mark, MarkLayer } from "./marks.ts";
 import type { Answer, Request } from "./messages.ts";
 import {
@@ -13,7 +19,17 @@ import {
   showSpaces,
   wordCountText,
 } from "./problems.ts";
-import { loadSettings, saveSettings } from "./settings.ts";
+import {
+  BackupError,
+  LEVEL_CHOICES,
+  levelsOf,
+  loadSettings,
+  readBackup,
+  saveSettings,
+  TYPE_CHECKS,
+  withLevel,
+  writeBackup,
+} from "./settings.ts";
 import { type Edit, moveRange, type TextRange, TextStore } from "./text-store.ts";
 
 /** Wait for a pause in typing before checking again. */
@@ -21,6 +37,19 @@ const TYPING_PAUSE = 700;
 const ALL_CATEGORIES = "All";
 /** How many problems the list shows at first, and how many more each time. */
 const ROWS = 200;
+
+const CHECK_NAMES: Record<TypeCheck, string> = {
+  fragment: "Incomplete sentences",
+  dialogue: "Grammar in dialogue",
+  informal: "Informal words (gonna)",
+  contraction: "Contractions (don't)",
+  tense: "Tense and time words",
+};
+const LEVEL_NAMES: Record<Level, string> = {
+  off: "Off",
+  possible: "Possible issue",
+  normal: "Normal",
+};
 
 function byId<T extends HTMLElement>(id: string): T {
   const element = document.getElementById(id);
@@ -62,7 +91,7 @@ function startWorker(): Worker {
 
 class Page {
   readonly #store = new TextStore();
-  readonly #settings = loadSettings();
+  #settings = loadSettings();
   readonly #worker = startWorker();
 
   readonly #text = byId<HTMLTextAreaElement>("text");
@@ -73,6 +102,7 @@ class Page {
   readonly #category = byId<HTMLSelectElement>("category");
   readonly #possible = byId<HTMLInputElement>("possible");
   readonly #variant = byId<HTMLSelectElement>("variant");
+  readonly #type = byId<HTMLSelectElement>("type");
 
   /** The problems of the last check, moved along with later changes. */
   #issues: TextIssue[] = [];
@@ -91,8 +121,6 @@ class Page {
   #timer: number | undefined;
 
   constructor() {
-    this.#variant.value = this.#settings.variant;
-    this.#possible.checked = this.#settings.showPossible;
     this.#worker.addEventListener("message", ({ data }: MessageEvent<Answer>) => {
       this.#receive(data);
     });
@@ -166,6 +194,18 @@ class Page {
     this.#variant.addEventListener("change", () => {
       this.#settings.variant = this.#variant.value as Variant | "auto";
       this.#changeSettings();
+    });
+    this.#type.addEventListener("change", () => {
+      this.#settings.writingType = this.#type.value as WritingType;
+      this.#changeSettings();
+    });
+    const backup = byId<HTMLInputElement>("backup");
+    byId("export").addEventListener("click", () => this.#saveBackup());
+    byId("import").addEventListener("click", () => backup.click());
+    backup.addEventListener("change", () => {
+      const chosen = backup.files?.[0];
+      if (chosen !== undefined) void this.#restoreBackup(chosen);
+      backup.value = "";
     });
     this.#possible.addEventListener("change", () => {
       this.#settings.showPossible = this.#possible.checked;
@@ -285,6 +325,7 @@ class Page {
       id: this.#checkId,
       text: this.#store.text,
       variant: this.#settings.variant,
+      levels: levelsOf(this.#settings),
       disabledTopics: new Set(this.#settings.disabledRules.map(({ topic }) => topic)),
       words: new Set(this.#settings.words),
     } satisfies Request);
@@ -549,8 +590,83 @@ class Page {
     this.#check();
   }
 
+  #saveBackup(): void {
+    const content = new Blob([writeBackup(this.#settings)], { type: "application/json" });
+    const link = create("a");
+    link.href = URL.createObjectURL(content);
+    link.download = `nab-settings-${new Date().toLocaleDateString("sv")}.json`;
+    link.click();
+    // The download has its own copy after this moment.
+    window.setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  }
+
+  async #restoreBackup(file: File): Promise<void> {
+    try {
+      const restored = readBackup(await file.text());
+      const lost = this.#settings.words.filter((word) => !restored.words.includes(word));
+      const question =
+        `The backup does not have ${lost.length} of the words in your dictionary ` +
+        `(${lost.slice(0, 5).join(", ")}${lost.length > 5 ? "…" : ""}). Restore it anyway?`;
+      if (lost.length > 0 && !window.confirm(question)) return;
+      this.#settings = restored;
+      this.#changeSettings();
+      this.#show();
+      const rules = restored.disabledRules.length;
+      this.#notice.textContent =
+        `Settings restored. Words: ${restored.words.length}, turned-off rules: ${rules}.`;
+    } catch (error) {
+      if (!(error instanceof BackupError)) throw error;
+      this.#notice.textContent = error.message;
+    }
+  }
+
+  /** Show how strict each check is, with a menu to change it. */
+  #showLevels(): void {
+    const { writingType, levels } = this.#settings;
+    const typeName = this.#type.selectedOptions[0]?.textContent ?? "";
+    byId("levels-title").textContent = `Checks for ${typeName.toLowerCase()} texts`;
+    const current = levelsOf(this.#settings);
+    const items = TYPE_CHECKS.map((check) => {
+      const menu = create("select");
+      for (const level of LEVEL_CHOICES[check]) {
+        const isStart = level === STARTING_LEVELS[writingType][check];
+        const name = LEVEL_NAMES[level] + (isStart ? " (default)" : "");
+        menu.append(new Option(name, level, isStart, level === current[check]));
+      }
+      menu.addEventListener("change", () => {
+        this.#settings.levels = withLevel(this.#settings, check, menu.value as Level);
+        this.#changeSettings();
+      });
+      const item = create("li");
+      const label = create("label", "", CHECK_NAMES[check]);
+      menu.id = `level-${check}`;
+      label.htmlFor = menu.id;
+      item.append(label, menu);
+      return item;
+    });
+    if (levels[writingType] !== undefined) {
+      const item = create("li");
+      item.append(
+        createButton("Back to the default values", "quiet", () => {
+          const { [writingType]: _, ...others } = this.#settings.levels;
+          this.#settings.levels = others;
+          this.#changeSettings();
+        }),
+      );
+      items.push(item);
+    }
+    // The menus are drawn again, so the focus would be lost.
+    const focused = document.activeElement?.id ?? "";
+    byId("levels").replaceChildren(...items);
+    if (focused.startsWith("level-")) byId(focused).focus();
+  }
+
   #showChoices(): void {
     const { words, disabledRules } = this.#settings;
+    this.#variant.value = this.#settings.variant;
+    this.#type.value = this.#settings.writingType;
+    this.#possible.checked = this.#settings.showPossible;
+    this.#showLevels();
     const showList = (id: string, names: string[], button: string, remove: (at: number) => void) => {
       const items = names.map((name, at) => {
         const item = create("li", "", name);

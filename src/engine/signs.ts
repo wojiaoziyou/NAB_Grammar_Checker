@@ -56,7 +56,14 @@ interface LonelySign {
   missing: string;
 }
 
-function findLonely(text: string): LonelySign[] {
+interface Signs {
+  lonely: LonelySign[];
+  /** Quotations, with their quotation marks. */
+  quotes: TextRange[];
+}
+
+function pairSigns(text: string): Signs {
+  const quotes: TextRange[] = [];
   const open: { sign: string; at: number }[] = [];
   const lonely: LonelySign[] = [];
   // An even number of straight quotes is fine, even with misplaced spaces.
@@ -73,7 +80,7 @@ function findLonely(text: string): LonelySign[] {
       const canOpen = follows && !/\s/.test(after) && !isEven;
       const isClosing = sign === "”" || (!canOpen && (index >= 0 || !(follows || isEven)));
       if (!isClosing) open.push({ sign: '"', at });
-      else if (index >= 0) open.splice(index, 1);
+      else if (index >= 0) quotes.push({ start: open.splice(index, 1)[0]!.at, end: at + 1 });
       else lonely.push({ at, isOpening: false, missing: '"' });
     } else if (sign in CLOSERS) {
       if (!/[:;=8]-?[([]$/.test(rest)) open.push({ sign, at });
@@ -93,7 +100,7 @@ function findLonely(text: string): LonelySign[] {
   for (const { sign, at } of open) {
     lonely.push({ at, isOpening: true, missing: CLOSERS[sign] ?? sign });
   }
-  return lonely.sort((a, b) => a.at - b.at);
+  return { lonely: lonely.sort((a, b) => a.at - b.at), quotes };
 }
 
 export class SignChecks {
@@ -188,16 +195,27 @@ export class SignChecks {
     return issues;
   }
 
-  /** Find brackets and quotation marks without a partner. */
-  unpaired(blocks: readonly Block[]): { block: number; issue: Issue }[] {
-    const lonely = blocks.flatMap(({ text }, block) =>
-      findLonely(text).map((sign) => ({ ...sign, block })),
-    );
+  /**
+   * Find brackets and quotation marks without a partner, and all quotations.
+   *
+   * `quotes` has the quoted parts of each block.
+   */
+  pairs(blocks: readonly Block[]): {
+    unpaired: { block: number; issue: Issue }[];
+    quotes: TextRange[][];
+  } {
+    const signs = blocks.map(({ text }) => pairSigns(text));
+    const quotes = signs.map((one) => one.quotes);
+    const lonely = signs.flatMap((one, block) => one.lonely.map((sign) => ({ ...sign, block })));
     const paired = new Set<LonelySign>();
     lonely.forEach((sign, i) => {
       if (sign.missing !== '"') return;
       // Speech that goes on in the next paragraph has no closing quote.
-      if (/^\s*["“]/.test(blocks[sign.block + 1]?.text ?? "")) paired.add(sign);
+      const toEnd = { start: sign.at, end: blocks[sign.block]!.text.length };
+      if (sign.isOpening && /^\s*["“]/.test(blocks[sign.block + 1]?.text ?? "")) {
+        paired.add(sign);
+        quotes[sign.block]!.push(toEnd);
+      }
       // A long quotation may also be closed some paragraphs later.
       const next = lonely[i + 1];
       if (next === undefined || next.isOpening || !/["”]/.test(blocks[next.block]!.text[next.at]!)) {
@@ -207,9 +225,14 @@ export class SignChecks {
       const isSame = sign.isOpening && next.block > sign.block;
       if (isSame && !between.some(({ text }) => /["“”]/.test(text))) {
         paired.add(sign).add(next);
+        quotes[sign.block]!.push(toEnd);
+        quotes[next.block]!.push({ start: 0, end: next.at + 1 });
+        between.forEach(({ text }, i) => {
+          quotes[sign.block + 1 + i]!.push({ start: 0, end: text.length });
+        });
       }
     });
-    return lonely
+    const unpaired = lonely
       .filter((sign) => !paired.has(sign))
       .map(({ at, missing, block }) => ({
         block,
@@ -217,6 +240,7 @@ export class SignChecks {
           values: { sign: missing },
         }),
       }));
+    return { unpaired, quotes };
   }
 
   #sentenceStarts(block: Block, sentences: readonly TextRange[]): Issue[] {

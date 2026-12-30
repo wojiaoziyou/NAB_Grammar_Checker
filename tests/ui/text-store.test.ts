@@ -5,7 +5,14 @@ import { describe, it } from "node:test";
 
 import { cutIntoParts } from "../../src/ui/marks.ts";
 import { showSpaces, wordCountText } from "../../src/ui/problems.ts";
-import { parseSettings } from "../../src/ui/settings.ts";
+import {
+  BackupError,
+  levelsOf,
+  parseSettings,
+  readBackup,
+  withLevel,
+  writeBackup,
+} from "../../src/ui/settings.ts";
 import { moveRange, TextStore } from "../../src/ui/text-store.ts";
 
 describe("the text store", () => {
@@ -109,9 +116,33 @@ describe("the word count", () => {
 
 describe("the settings", () => {
   it("survive missing and damaged data", () => {
-    const defaults = { variant: "auto", showPossible: true, words: [], disabledRules: [] };
-    for (const stored of [null, "", "{", "[]", "3", '{"variant":"fr","words":[1],"disabledRules":[{}]}']) {
+    const defaults = {
+      variant: "auto", writingType: "fiction", levels: {}, showPossible: true, words: [],
+      disabledRules: [],
+    };
+    for (const stored of [null, "", "{", "[]", "3", '{"variant":"fr","words":[1],"disabledRules":[{}],"levels":{"blog":{"tense":3}}}']) {
       assert.deepEqual(parseSettings(stored), defaults);
+    }
+  });
+
+  it("remember only levels that differ from the default", () => {
+    const settings = { ...parseSettings(null), writingType: "blog" as const };
+    settings.levels = withLevel(settings, "informal", "possible");
+    assert.deepEqual(settings.levels, { blog: { informal: "possible" } });
+    assert.equal(levelsOf(settings).informal, "possible");
+    assert.equal(levelsOf({ ...settings, writingType: "fiction" }).informal, "off");
+    assert.deepEqual(withLevel(settings, "informal", "off"), {});
+  });
+
+  it("come back from a backup file", () => {
+    const settings = parseSettings(
+      '{"variant":"en-GB","writingType":"email","levels":{"email":{"tense":"off"}},"showPossible":false,' +
+        '"words":["Khinssa"],"disabledRules":[{"topic":"GONNA","name":"gonna"}]}',
+    );
+    assert.equal(settings.levels.email?.tense, "off");
+    assert.deepEqual(readBackup(writeBackup(settings)), settings);
+    for (const text of ["", "{}", "hello", '{"app":"other","settings":{}}']) {
+      assert.throws(() => readBackup(text), BackupError);
     }
   });
 });

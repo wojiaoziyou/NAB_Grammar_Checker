@@ -71,6 +71,22 @@
       "reason": "manually approved, if it ignores a full stop that ends a sentence"
     },
     {
+      "ids": ["SENTENCE_FRAGMENT"],
+      "keep": true,
+      "check": "C19",
+      "group": "fragment",
+      "confidence": "possible",
+      "reason": "incomplete sentences, needed for the writing types"
+    },
+    {
+      "ids": ["MISSING_PAST_TENSE", "PERFECT_TENSE_SINCE"],
+      "keep": true,
+      "check": "C8",
+      "group": "tense",
+      "confidence": "possible",
+      "reason": "tense that conflicts with a time word, needed for the writing types"
+    },
+    {
       "ids": ["SERIAL_COMMA_ON"],
       "keep": true,
       "check": "C10",
