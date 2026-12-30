@@ -64,7 +64,7 @@ Confidence: **Error** = almost certainly wrong, **Possible** = needs human judge
 | C17 | Double connectors | Although..., but... | S | Possible |
 | C18 | Comma splices | It was late, I went home. | S | Possible |
 | C19 | Missing subject or verb | Is very difficult. | S | Possible |
-| C20 | Dates, years and ordinal numbers | my 2th try, May 20014, June 31st | S | Error for ordinals and years, Possible for dates |
+| C20 | Ordinal numbers | my 2th try | S | Error |
 
 **C15, spelling variant:** the tool detects whether the text is mostly American or British, shows the result, and flags the minority spellings. The user can change the detected variant. If there is no clear majority, it only reports the mix.
 
@@ -153,7 +153,7 @@ Sample passage from README.md before beta correction. The tool must give these r
 
 - Style advice such as passive voice, wordiness and long sentences
 - Rephrasing or rewriting
-- Meaning, facts or logic, except for simple calendar checks (C20)
+- Meaning, facts or logic
 
 ## 11. Possible sources to check during design
 

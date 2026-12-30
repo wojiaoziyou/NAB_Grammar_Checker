@@ -52,7 +52,7 @@ Highlighted text and error list
 
 | Kind | Covers |
 |---|---|
-| Imported LT rules | C2 to C10, C12, C14, C20 |
+| Imported LT rules | C2 to C10, C12, C14, C20, and a few spelling rules in C1 |
 | Extra rules, AI-drafted and approved by the developer | Gaps found in testing, see section 6 |
 | Spelling | C1. Suggestions are ranked by edit distance, then word frequency |
 | Whole-text checks | C10, C11, C13, C15: brackets, quotes, full-width marks, repeats, US/UK spelling |
@@ -74,27 +74,27 @@ Checking runs in a background worker so the page stays responsive. Results are k
 **Left out on purpose:**
 
 - Anything trained or online: the OpenNLP models, `spelling_correction_model.bin`, n-gram data, and rules that call remote services.
-- LT rules for things that will never be included (section 10 of the requirements): its style, redundancy, plain English, repetition, creative writing and academic tone categories, and 33 of its 71 "Semantics" rules.
+- LT rules for things that will never be included (section 10 of the requirements): its style, redundancy, plain English, repetition, creative writing and academic tone categories, and 58 of its 71 "Semantics" rules.
 
 **LT's "Semantics" category**, reviewed rule by rule. The final rule count will differ slightly from the 4,710 in the experiment.
 
 | Rules | LT rule ID | Decision |
 |---|---|---|
 | 5 | `ORDINAL_NUMBER_SUFFIX` (2th) | Keep |
-| 4 | `YEAR_20001`, `WINTER_DDDDD` (May 20014) | Keep |
 | 3 | `PH_D` (PHD) | Keep |
 | 1 | `APOSTROPHE_UPPERCASE_LETTER` (He'S) | Keep |
+| 3 | `BACHELOR_ABBR`, rules 1, 2 and 4 (B. Sc., MSc., B.Sc) | Keep as spelling (C1) |
 | 1 | `BOTH_ENUM` ("both" with three things) | Keep as "possible" |
-| 19 | `TWELFTH_OF_NEVER`, `INVALID_DATE` (June 31st) | Keep as "possible" |
-| 5 | `DATE_WEEKDAY` (weekday doesn't match a full date) | Keep as "possible" |
-| 1 | `TWELFTH_OF_NEVER`, the rule for "34th of March" | Leave out: its explanation wrongly says March has 30 days |
+| 20 | `TWELFTH_OF_NEVER`, `INVALID_DATE` (June 31st, January 10 – 1) | Leave out: calendar facts |
+| 5 | `DATE_WEEKDAY` (weekday doesn't match a full date) | Leave out: calendar facts |
+| 4 | `YEAR_20001`, `WINTER_DDDDD` (May 20014) | Leave out: developer's decision |
 | 4 | `DATE_WEEKDAY_WITHOUT_YEAR` | Leave out: assumes the current year |
 | 5 | `DATE_NEW_YEAR` | Leave out: old dates are often intended |
 | 16 | `DATE_FUTURE_VERB_PAST` | Leave out: wrong for stories set in the future, and off by default in LT |
-| 4 | `BACHELOR_ABBR` | Leave out: "MSc" is correct |
+| 1 | `BACHELOR_ABBR`, rule 3 | Leave out: it flags "MSc", which is correct |
 | 3 | `LIGHTYEAR`, `SQUARE_ROOT`, `TWICE_AS_COLD` | Leave out: facts |
 
-12 of the 38 kept rules (ordinals, weekdays and date ranges) call small LT helper functions, which we need to rewrite in TypeScript.
+The 5 ordinal rules call a small LT helper function, which we need to rewrite in TypeScript. The "MSc." rule must not flag "I have an MSc.", where the full stop only ends the sentence. If it fails that test, it stays off.
 
 **Webster's 1913:** not used for checking, because its usage is over a century old. It could later provide definitions for confused words.
 
