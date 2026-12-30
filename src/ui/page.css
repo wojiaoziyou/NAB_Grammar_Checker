@@ -155,11 +155,6 @@ aside {
   margin-top: calc(var(--line-height) / 2);
 }
 
-/* Raw text shows every line, with the same space after each, also after empty ones. */
-.raw .line {
-  padding-bottom: 0.5em;
-}
-
 /* Rendered Markdown */
 .hidden {
   display: none;

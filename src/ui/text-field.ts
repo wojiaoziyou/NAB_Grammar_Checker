@@ -95,7 +95,6 @@ export class TextField {
   /** Show the Markdown symbols, or hide them and show what they mean. */
   set isRaw(isRaw: boolean) {
     this.#isRaw = isRaw;
-    this.#element.classList.toggle("raw", isRaw);
     this.value = this.value;
   }
 

@@ -267,21 +267,20 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
     assert.equal(await browser.run(`document.querySelectorAll("#text .gap").length`), 1);
   });
 
-  it("has the same space before and after an empty line in the raw view", async () => {
+  it("has the same height for every line in the raw view", async () => {
     await click("Show raw Markdown");
-    await paste("One.\n\nTwo.\nThree.");
-    const [first, empty, second, third] = await browser.run<{ top: number; bottom: number }[]>(`
-      [...document.querySelectorAll("#text .line")].map((line) => {
-        const range = document.createRange();
+    await paste(`# One.\n\n${"Many words in one long paragraph. ".repeat(6).trim()}\nThree.\n\n\nFour.`);
+    const heights = await browser.run<number[]>(`(() => {
+      const range = document.createRange();
+      const tops = [...document.querySelectorAll("#text .line")].flatMap((line) => {
         range.selectNodeContents(line);
-        const { top, bottom } = range.getClientRects()[0];
-        return { top, bottom };
-      })`) as [DOMRect, DOMRect, DOMRect, DOMRect];
-    const before = empty.top - first.bottom;
-    assert.ok(before > 0);
-    for (const gap of [second.top - empty.bottom, third.top - second.bottom]) {
-      assert.ok(Math.abs(gap - before) < 0.5, `${before} and ${gap}`);
-    }
+        return [...range.getClientRects()].map(({ top }) => top);
+      });
+      const lines = [...new Set(tops)].sort((a, b) => a - b);
+      return lines.slice(1).map((top, index) => top - lines[index]);
+    })()`);
+    assert.ok(heights.length >= 7);
+    for (const height of heights) assert.ok(Math.abs(height - 17 * 1.75) < 0.5, String(heights));
   });
 
   it("starts a new paragraph with Enter in the rendered view", async () => {
