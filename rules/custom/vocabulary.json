@@ -51,7 +51,7 @@
       "wrong": "Cass",
       "right": "Cas",
       "explanation": "\"Cass\" is a typo of \"Cas\".",
-      "origin": "developer",
+      "origin": "the developer of NAB Grammar Checker, destiel fandom",
       "examples": {
         "wrong": ["Cass is here.", "This is Cass's book.", "This is Cass' book."],
         "right": ["Cas is here.", "This is Cas's book.", "This is Cas' book."]

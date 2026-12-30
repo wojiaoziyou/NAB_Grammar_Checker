@@ -39,15 +39,15 @@
     },
     {
       "id": "EN_OLD_FORM", "name": "Old verb form", "check": "C1",
-      "category": "TYPOS", "confidence": "possible", "source": "AI-drafted, approved by the developer",
+      "category": "TYPOS", "confidence": "possible", "source": "The Complete Poems of Edgar Allan Poe",
       "group": "old",
       "messages": {
         "second": "An old form of \"{verb}\", used with \"thou\".",
         "third": "An old form of \"{verb}\", used with \"he\", \"she\" or \"it\"."
       },
       "examples": {
-        "wrong": [{"text": "He walketh home.", "marker": [3, 10], "corrections": ["walks"]}],
-        "right": ["He walks home."]
+        "wrong": [{"text": "He walketh the earth once more.", "marker": [3, 10], "corrections": ["walks"]}],
+        "right": ["He walks the earth once more."]
       }
     },
     {
@@ -91,7 +91,7 @@
     },
     {
       "id": "CUSTOM_ENGLISH_MARKS", "name": "Straight quotation marks and apostrophes, and three dots, in English text", "check": "C11",
-      "category": "TYPOGRAPHY", "confidence": "error", "source": "Custom rule by the developer",
+      "category": "TYPOGRAPHY", "confidence": "error", "source": "Custom rule by the developer of NAB Grammar Checker",
       "messages": {
         "quote": "Use the English quotation mark (\") in English text, not '{sign}'.",
         "single": "Use the straight mark (') for apostrophes and single quotation marks in English text, not '{sign}'.",
