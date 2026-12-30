@@ -55,11 +55,11 @@ Confidence: **Error** = almost certainly wrong, **Possible** = needs human judge
 | C8 | Tense that conflicts with a time word | Yesterday I go | M | Possible |
 | C9 | Prepositions and collocations | discuss about, depend of, with confident | M | Error for fixed patterns, otherwise Possible |
 | C10 | Punctuation and spacing | double spaces, space before a comma, unclosed quotes or brackets | M | Error |
-| C11 | Full-width punctuation | ，。“ used in English text | M | Error |
+| C11 | Full-width and curly punctuation | ，。“ ” ‘ ’ … used in English text. Correct: , . " ' ... | M | Error |
 | C12 | Capital letters | i think, on monday | M | Error |
 | C13 | Repeated words | the the | M | Error, except "had had" and "that that" |
 | C14 | Commonly confused words | its/it's, then/than, could of | M | Depends on the pattern |
-| C15 | Consistency within one text | colour and color, curly and straight quotes | M | Possible |
+| C15 | Consistency within one text | colour and color, curly and straight apostrophes | M | Possible |
 | C16 | Question word order | what else they might use? | S | Possible |
 | C17 | Double connectors | Although..., but... | S | Possible |
 | C18 | Comma splices | It was late, I went home. | S | Possible |

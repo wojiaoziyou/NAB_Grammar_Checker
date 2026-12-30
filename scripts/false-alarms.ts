@@ -2,7 +2,8 @@
  * Count the false alarms in correct, human-written texts (Q3).
  *
  * Even published texts have mistakes. The verdicts in `tests/false-alarms-*.tsv`
- * say which of the reported errors are real mistakes.
+ * say which of the reported errors are real mistakes. Curly quotation marks and
+ * "…" are left out, because these texts use them on purpose.
  *
  * Usage:
  *   npm.cmd run false-alarms                 the texts for tuning
@@ -14,6 +15,7 @@
  */
 
 import { TextChecker } from "../src/engine/document.ts";
+import { ENGLISH_MARKS_ID } from "../src/engine/signs.ts";
 import type { Confidence } from "../src/engine/types.ts";
 import { describePlace, readCorrectTexts, readVerdicts } from "./correct-texts.ts";
 import { loadData } from "./load-data.ts";
@@ -39,6 +41,7 @@ for (const { id, kind, text, words } of readCorrectTexts(set)) {
     total.words += words;
   }
   for (const issue of checker.check(text).issues) {
+    if (issue.ruleId === ENGLISH_MARKS_ID) continue;
     totals.get(kind)![issue.confidence]++;
     totals.get("all")![issue.confidence]++;
     const place = describePlace(text, issue);

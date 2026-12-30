@@ -1,4 +1,4 @@
-/** Check C15: one text should not mix spellings, apostrophes or quotation marks. */
+/** Check C15: one text should not mix spellings or apostrophes. */
 
 import type { Lexicon } from "./lexicon.ts";
 import type { Block } from "./markdown.ts";
@@ -69,8 +69,7 @@ export class ConsistencyChecks {
   check(blocks: readonly Block[]): PlacedIssue[] {
     return [
       ...this.#mixedSpellings(blocks),
-      ...this.#mixedSigns(blocks, "apostrophe"),
-      ...this.#mixedSigns(blocks, "quote"),
+      ...this.#mixedApostrophes(blocks),
     ];
   }
 
@@ -118,28 +117,22 @@ export class ConsistencyChecks {
     return this.#lexicon.formsOf(otherBase, (tag) => tags.includes(tag));
   }
 
-  #mixedSigns(blocks: readonly Block[], kind: "apostrophe" | "quote"): PlacedIssue[] {
-    const pattern = kind === "apostrophe" ? /(?<=\p{L})['’](?=\p{L})/gu : /["“”]/g;
+  #mixedApostrophes(blocks: readonly Block[]): PlacedIssue[] {
     const straight: Place[] = [];
     const curly: Place[] = [];
     for (const [block, { text }] of blocks.entries()) {
-      for (const { 0: sign, index } of text.matchAll(pattern)) {
-        const list = sign === "'" || sign === '"' ? straight : curly;
+      for (const { 0: sign, index } of text.matchAll(/(?<=\p{L})['’](?=\p{L})/gu)) {
+        const list = sign === "'" ? straight : curly;
         list.push({ block, start: index, end: index + 1 });
       }
     }
     if (straight.length === 0 || curly.length === 0) return [];
     const wantsCurly = curly.length >= straight.length;
-    const id = kind === "apostrophe" ? "EN_CONSISTENT_APOS" : "EN_CONSISTENT_QUOTES";
-    return (wantsCurly ? straight : curly).map(({ block, start, end }) => {
-      const before = blocks[block]!.text[start - 1];
-      let sign = kind === "apostrophe" ? "'" : '"';
-      if (wantsCurly) {
-        const opens = before === undefined || /[\s([{—–-]/.test(before);
-        sign = kind === "apostrophe" ? "’" : opens ? "“" : "”";
-      }
-      const message = wantsCurly ? "straight" : "curly";
-      return { block, issue: this.#texts.issue(id, message, { start, end }, [sign]) };
-    });
+    const message = wantsCurly ? "straight" : "curly";
+    const sign = wantsCurly ? "’" : "'";
+    return (wantsCurly ? straight : curly).map(({ block, start, end }) => ({
+      block,
+      issue: this.#texts.issue("EN_CONSISTENT_APOS", message, { start, end }, [sign]),
+    }));
   }
 }

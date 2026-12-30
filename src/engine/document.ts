@@ -10,7 +10,7 @@ import {
   readMarkdown,
   toFix,
 } from "./markdown.ts";
-import { EAST_ASIAN, SignChecks } from "./signs.ts";
+import { EAST_ASIAN, ENGLISH_MARKS_ID, SignChecks, toEnglishMarks } from "./signs.ts";
 import type { EngineData, Issue, Variant } from "./types.ts";
 
 /** A suggestion that can be applied to the original text. */
@@ -43,11 +43,12 @@ export interface CheckOptions {
  * Keep one issue where several overlap (U8).
  *
  * Errors win over possible issues. After that, issues with a suggestion win, and
- * then the longer one, because it takes more of the text into account.
+ * then the longer one, because it takes more of the text into account. The style
+ * of a quotation mark comes last, so that it never hides a mistake.
  */
 export function mergeIssues(issues: readonly TextIssue[]): TextIssue[] {
   const rank = (issue: TextIssue): number =>
-    (issue.confidence === "error" ? 2 : 0) + (issue.suggestions.length > 0 ? 1 : 0);
+    issue.ruleId === ENGLISH_MARKS_ID ? -1 : (issue.confidence === "error" ? 2 : 0) + (issue.suggestions.length > 0 ? 1 : 0);
   const sorted = [...issues].sort(
     (a, b) => rank(b) - rank(a) || b.end - b.start - (a.end - a.start) || a.start - b.start,
   );
@@ -125,7 +126,8 @@ function place(block: Block, issue: Issue): TextIssue | null {
   if (EAST_ASIAN.test(block.text.slice(start, end))) return null;
   const suggestions = issue.suggestions.map((suggestion) => {
     // Taking out a word can leave a space before a comma.
-    const label = suggestion.replace(/(?<=\S) (?=[,.;:!?]$)/, "");
+    const tidy = suggestion.replace(/(?<=\S) (?=[,.;:!?]$)/, "");
+    const label = EAST_ASIAN.test(tidy) ? tidy : toEnglishMarks(tidy);
     return { label, fix: toFix(block, start, end, label) };
   });
   return {

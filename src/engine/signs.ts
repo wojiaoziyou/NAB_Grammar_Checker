@@ -19,15 +19,21 @@ const FULL_WIDTH: Record<string, [sign: string, name: string]> = {
   "）": [")", "bracket"],
   "【": ["[", "bracket"],
   "】": ["]", "bracket"],
-  "《": ["“", "quotation mark"],
-  "》": ["”", "quotation mark"],
-  "「": ["“", "quotation mark"],
-  "」": ["”", "quotation mark"],
-  "……": ["…", "ellipsis"],
+  "《": ['"', "quotation mark"],
+  "》": ['"', "quotation mark"],
+  "「": ['"', "quotation mark"],
+  "」": ['"', "quotation mark"],
   "——": ["—", "dash"],
 };
 const FULL_WIDTH_PATTERN = new RegExp(Object.keys(FULL_WIDTH).join("|"), "g");
 export const EAST_ASIAN = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
+
+export const ENGLISH_MARKS_ID = "CUSTOM_ENGLISH_MARKS";
+
+/** Replace curly quotation marks and one-character ellipses. */
+export function toEnglishMarks(text: string): string {
+  return text.replace(/[“”„]/g, '"').replace(/…+/g, "...");
+}
 
 const CLOSERS: Record<string, string> = { "(": ")", "[": "]", "{": "}" };
 const OPENERS: Record<string, string> = { ")": "(", "]": "[", "}": "{" };
@@ -68,7 +74,7 @@ function findLonely(text: string): LonelySign[] {
       const isClosing = sign === "”" || (!canOpen && (index >= 0 || !(follows || isEven)));
       if (!isClosing) open.push({ sign: '"', at });
       else if (index >= 0) open.splice(index, 1);
-      else lonely.push({ at, isOpening: false, missing: sign === "”" ? "“" : '"' });
+      else lonely.push({ at, isOpening: false, missing: '"' });
     } else if (sign in CLOSERS) {
       if (!/[:;=8]-?[([]$/.test(rest)) open.push({ sign, at });
     } else if (sign in OPENERS) {
@@ -85,8 +91,7 @@ function findLonely(text: string): LonelySign[] {
     }
   }
   for (const { sign, at } of open) {
-    const missing = CLOSERS[sign] ?? (text[at] === '"' ? '"' : "”");
-    lonely.push({ at, isOpening: true, missing });
+    lonely.push({ at, isOpening: true, missing: CLOSERS[sign] ?? sign });
   }
   return lonely.sort((a, b) => a.at - b.at);
 }
@@ -103,6 +108,7 @@ export class SignChecks {
     return [
       ...this.#spaces(text),
       ...this.#fullWidth(text),
+      ...this.#englishMarks(text, sentences),
       ...this.#sentenceStarts(block, sentences),
     ];
   }
@@ -134,7 +140,7 @@ export class SignChecks {
       return isLetter(text[index - 1]) && !isInAddress(text, index);
     });
     find(/(?<=\S)[ \u00a0]{2,}(?=\S)/g, "repeated", () => [" "]);
-    find(/(?<!\.)\.\.(?![./\\])/g, "dots", () => [".", "…"]);
+    find(/(?<!\.)\.\.(?![./\\])/g, "dots", () => [".", "..."]);
     find(/,,+/g, "commas", () => [","]);
     find(/(?<=\p{Ll}{2})[.!?](?=\p{Lu}\p{Ll}|I\s)/gu, "sentences", (m) => [`${m[0]} `], (m) => {
       return !isInAddress(text, m.index);
@@ -151,7 +157,7 @@ export class SignChecks {
       // Quoted Chinese or Japanese keeps its own signs.
       if (EAST_ASIAN.test(before ?? "") || EAST_ASIAN.test(after ?? "")) continue;
       const [sign, name] = FULL_WIDTH[match[0]]!;
-      const opens = /[([“]/.test(sign);
+      const opens = /[（【《「]/.test(match[0]);
       const spaceBefore = opens && isLetter(before) ? " " : "";
       const spaceAfter = !opens && sign !== "—" && isLetter(after) ? " " : "";
       const suggestion = spaceBefore + sign + spaceAfter;
@@ -164,6 +170,23 @@ export class SignChecks {
     return issues;
   }
 
+  /** Find curly quotation marks and "…" in sentences that are all English. */
+  #englishMarks(text: string, sentences: readonly TextRange[]): Issue[] {
+    const issues: Issue[] = [];
+    for (const { 0: sign, index: start } of text.matchAll(/[“”„]|…+/g)) {
+      const end = start + sign.length;
+      const sentence = sentences.find((one) => one.start <= start && start < one.end);
+      if (EAST_ASIAN.test(text.slice(sentence?.start, sentence?.end))) continue;
+      const message = sign.startsWith("…") ? "dots" : "quote";
+      issues.push(
+        this.#texts.issue(ENGLISH_MARKS_ID, message, { start, end }, [toEnglishMarks(sign)], {
+          values: { sign },
+        }),
+      );
+    }
+    return issues;
+  }
+
   /** Find brackets and quotation marks without a partner. */
   unpaired(blocks: readonly Block[]): { block: number; issue: Issue }[] {
     const lonely = blocks.flatMap(({ text }, block) =>
@@ -171,7 +194,7 @@ export class SignChecks {
     );
     const paired = new Set<LonelySign>();
     lonely.forEach((sign, i) => {
-      if (sign.missing !== "”" && sign.missing !== '"') return;
+      if (sign.missing !== '"') return;
       // Speech that goes on in the next paragraph has no closing quote.
       if (/^\s*["“]/.test(blocks[sign.block + 1]?.text ?? "")) paired.add(sign);
       // A long quotation may also be closed some paragraphs later.

@@ -64,6 +64,8 @@ Highlighted text and error list
 
 **8. Merger.** When errors overlap, "error" wins over "possible", then the one with a suggestion wins, then the longer one. The others are hidden, not shown as separate warnings (U8).
 
+**Quotation marks and dots.** In a sentence that is all English, `“ ”` and `…` are always errors, with `"` and `...` as the suggestion, even if the whole text uses them (developer's rule). They stay in sentences with Chinese or Japanese. If another problem overlaps one of these marks, that problem is shown first. The false-alarm test does not count them, because its texts use them on purpose.
+
 A fix only changes the letters that differ, so bold text and links stay as they are. If a fix would remove formatting or code, the suggestion is shown but must be made by hand.
 
 Checking runs in a background worker so the page stays responsive. Results are kept per sentence. After a fix, only the changed sentence and the whole-text checks run again.

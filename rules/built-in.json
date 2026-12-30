@@ -76,15 +76,19 @@
       }
     },
     {
-      "id": "EN_CONSISTENT_QUOTES", "name": "Checks if the two types of quotation marks (\" and “”) are used consistently in a text", "check": "C15",
-      "category": "TYPOGRAPHY", "confidence": "possible", "source": "LanguageTool 5.9 (adapted)",
+      "id": "CUSTOM_ENGLISH_MARKS", "name": "Straight quotation marks and three dots in English text", "check": "C11",
+      "category": "TYPOGRAPHY", "confidence": "error", "source": "Custom rule by the developer",
       "messages": {
-        "straight": "You used a typewriter-style quotation mark here, but a typographic quotation mark elsewhere in this text. Both are correct, but consider using the same type everywhere in your text.",
-        "curly": "You used a typographic quotation mark here, but a typewriter-style quotation mark elsewhere in this text. Both are correct, but consider using the same type everywhere in your text."
+        "quote": "Use the English quotation mark (\") in English text, not '{sign}'.",
+        "dots": "Use three dots (...) in English text, not '{sign}'."
       },
       "examples": {
-        "wrong": [{"text": "“Yes,” she said. “No,” he said. \"Why?\" she asked.", "marker": [32, 33], "corrections": ["“"]}],
-        "right": ["“Yes,” she said. “No,” he said. “Why?” she asked."]
+        "wrong": [
+          {"text": "He said “yes” to me.", "marker": [8, 9], "corrections": ["\""]},
+          {"text": "I waited… and then I left.", "marker": [8, 9], "corrections": ["..."]},
+          {"text": "I waited…… and then I left.", "marker": [8, 10], "corrections": ["..."]}
+        ],
+        "right": ["\"Yes,\" she said. \"No,\" he said... \"Why?\" she asked.", "The sign says “你好……”."]
       }
     },
     {
@@ -107,7 +111,7 @@
         "wrong": [
           {"text": "We had coffee , cheese and crackers.", "marker": [13, 15], "corrections": [","]},
           {"text": "We had coffee,cheese and crackers.", "marker": [13, 14], "corrections": [", "]},
-          {"text": "This is a test sentence.. It ends here.", "marker": [23, 25], "corrections": [".", "…"]},
+          {"text": "This is a test sentence.. It ends here.", "marker": [23, 25], "corrections": [".", "..."]},
           {"text": "This is a text.And there's the next sentence.", "marker": [14, 15], "corrections": [". "]},
           {"text": "It is  here.", "marker": [5, 7], "corrections": [" "]}
         ],

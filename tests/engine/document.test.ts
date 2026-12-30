@@ -71,13 +71,26 @@ describe("signs (C10)", () => {
   });
 
   it("accepts speech over several paragraphs", () => {
-    assert.deepEqual(find("“We left early.\n\n“Then it rained,” he said."), []);
-    assert.deepEqual(find("“We left early.\n\nThen it rained,” he said."), []);
+    assert.deepEqual(find('"We left early.\n\n"Then it rained," he said.'), []);
+    assert.deepEqual(find('"We left early.\n\nThen it rained," he said.'), []);
   });
 
   it("replaces signs of a Chinese keyboard, but not in Chinese", () => {
     assert.deepEqual(find("It was late，and we left。"), ["， -> , ", "。 -> ."]);
     assert.deepEqual(find("The sign says 你好，世界。"), []);
+  });
+
+  it("wants English quotation marks and three dots, however common the others are", () => {
+    const quotes = ["“ -> \"", "” -> \""];
+    assert.deepEqual(find('“Yes,” he said. “No,” she said. "Why?"'), [...quotes, ...quotes]);
+    assert.deepEqual(find("I waited… and waited……"), ["… -> ...", "…… -> ..."]);
+    assert.deepEqual(find("He left.. She stayed."), [".. -> ."]);
+    assert.deepEqual(find("The sign says “你好……” in red."), []);
+  });
+
+  it("shows a missing quotation mark before the style of the other one", () => {
+    const { issues } = checker.check("He said, “go home.");
+    assert.deepEqual(issues.map(({ ruleId }) => ruleId), ["EN_UNPAIRED_BRACKETS"]);
   });
 
   it("accepts a question inside a sentence as possible", () => {
