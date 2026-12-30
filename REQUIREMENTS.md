@@ -141,10 +141,18 @@ Sample passage from README.md before beta correction. The tool must give these r
 
 ## 10. Not in the current tool
 
+### Future TODOs
+
 - Checking while typing
 - *a* or *the* when it depends on the wider context
 - Tense consistency across paragraphs
 - Other languages, other operating systems, or more than one user
+
+### Will never be included
+
+- Style advice such as passive voice, wordiness and long sentences
+- Rephrasing or rewriting
+- Meaning, facts or logic
 
 ## 11. Possible sources to check during design
 
