@@ -9,15 +9,16 @@ The fortunate thing out of all those misfortunes: I just remembered I also happe
 That's what I'm gonna create.
 
 <br>
-![](docs/402-1.jpg)
+![](/docs/402-1.jpg)
 <br>
-![](docs/402-2.jpg)
+![](/docs/402-2.jpg)
 <br>
-![](docs/402-3.jpg)
+![](/docs/402-3.jpg)
 <br>
-![](docs/402-4.jpg)
+![](/docs/402-4.jpg)
 <br>
-![](docs/402-5.jpg)
+![](/docs/402-5.jpg)
+<br>
 
 And yep, I did just the same. I built a ~~ghost-proof, demon-proof~~ AI-proof panic room. Well, "I had a weekend off."
 
