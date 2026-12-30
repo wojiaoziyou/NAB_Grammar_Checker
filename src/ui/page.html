@@ -32,7 +32,6 @@
     </select>
   </label>
   <p id="detected"></p>
-  <button id="view" type="button"></button>
 </header>
 <main>
   <section id="editor" aria-label="Your text">
@@ -67,11 +66,16 @@
   </aside>
 </main>
 <footer>
-  <button id="undo" type="button">Undo</button>
-  <button id="redo" type="button">Redo</button>
-  <p id="count"></p>
-  <p id="notice" role="status"></p>
-  <button id="copy" type="button" class="main">Copy corrected text</button>
+  <div>
+    <button id="undo" type="button">Undo</button>
+    <button id="redo" type="button">Redo</button>
+    <p id="count"></p>
+    <button id="view" type="button"></button>
+  </div>
+  <div>
+    <p id="notice" role="status"></p>
+    <button id="copy" type="button" class="main">Copy corrected text</button>
+  </div>
 </footer>
 {{data}}
 <script type="text/plain" id="engine">{{engine}}</script>

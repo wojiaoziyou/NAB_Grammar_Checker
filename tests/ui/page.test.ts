@@ -147,6 +147,17 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
     assert.equal(await browser.run(selected), 2);
   });
 
+  it("has the button for the view under the right edge of the text", async () => {
+    const [text, view, undo, copy] = await browser.run<{ right: number; top: number }[]>(`
+      ["#editor", "#view", "#undo", "#copy"].map((id) => {
+        const { right, top } = document.querySelector(id).getBoundingClientRect();
+        return { right, top };
+      })`) as [DOMRect, DOMRect, DOMRect, DOMRect];
+    assert.equal(view.right, text.right);
+    assert.equal(view.top, undo.top);
+    assert.equal(copy.top, undo.top);
+  });
+
   it("shows Markdown rendered or raw, but always copies it raw (X5)", async () => {
     const text = "# A **big** title\r\n\r\nSome *words* and a [link](http://a.b).\r\n\r\n- one\r\n- two\r\n";
     await paste(text);

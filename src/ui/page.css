@@ -33,11 +33,23 @@ body {
 
 header,
 footer {
+  padding: 10px 20px;
+}
+
+header,
+footer div {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 12px;
-  padding: 10px 20px;
+}
+
+/* The same columns, so that the buttons line up with what is above them. */
+main,
+footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 400px);
+  gap: 8px 16px;
 }
 
 h1 {
@@ -99,10 +111,7 @@ button:disabled {
 }
 
 main {
-  display: grid;
   flex: 1;
-  grid-template-columns: minmax(0, 1fr) minmax(300px, 400px);
-  gap: 16px;
   min-height: 0;
   padding: 0 20px;
 }
@@ -404,8 +413,13 @@ aside {
 }
 
 @media (max-width: 900px) {
+  main,
+  footer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   main {
     grid-template-rows: minmax(0, 3fr) minmax(0, 2fr);
-    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
 }

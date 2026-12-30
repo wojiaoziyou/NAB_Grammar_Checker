@@ -226,7 +226,7 @@ Some of these may start working once the phrase grouper improves. Extra rules ar
 |                                      |   Grammar, LT 5.9 THIS_NNS|
 |                                      |   [Ignore once] [Rule off]|
 +--------------------------------------+---------------------------+
-| [Undo] [Redo]  1,234 words                 [Copy corrected text] |
+| [Undo] [Redo]  1,234 words  [Raw]          [Copy corrected text] |
 +------------------------------------------------------------------+
 ```
 
@@ -234,7 +234,7 @@ Some of these may start working once the phrase grouper improves. Extra rules ar
 - Possible issues are hidden by default. The status line says how many there are.
 - Clicking a highlight opens its problem in the list, and the other way round. After a fix, the next problem opens by itself.
 - **Fix all** corrects the same mistake everywhere, for example all curly quotation marks.
-- Markdown is shown rendered: bold, italic, headings, lists, links, quotations and code look like what they mean. A button at the top shows the raw text instead, and the choice is remembered.
+- Markdown is shown rendered: bold, italic, headings, lists, links, quotations and code look like what they mean. A button under the text shows the raw text instead, and the choice is remembered.
 - The Markdown symbols are always in the text and only hidden, so every copy is raw Markdown, also of a part of the text. Tables, pictures and HTML stay as they are written.
 - Changes in the rendered view never leave half a pair of symbols behind. The code applies them to the visible letters and then writes the symbols around what is left. A test tries every possible selection in several texts.
 - The browser draws the highlights over the text, so they fit both views.
