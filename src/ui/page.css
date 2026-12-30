@@ -146,18 +146,9 @@ aside {
   margin-top: calc(var(--line-height) / 2);
 }
 
-/* Raw text shows every line, with a bit more space after each paragraph. */
+/* Raw text shows every line, with the same space after each, also after empty ones. */
 .raw .line {
   padding-bottom: 0.5em;
-}
-
-/*
- * An empty line already separates paragraphs, so the next one moves up a little.
- * The line itself keeps its height, or the cursor would jump with the first letter.
- */
-.raw .line.blank {
-  margin-bottom: -0.85em;
-  padding-bottom: 0;
 }
 
 /* Rendered Markdown */

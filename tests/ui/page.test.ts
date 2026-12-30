@@ -256,6 +256,23 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
     assert.equal(await browser.run(`document.querySelectorAll("#text .gap").length`), 1);
   });
 
+  it("has the same space before and after an empty line in the raw view", async () => {
+    await click("Show raw Markdown");
+    await paste("One.\n\nTwo.\nThree.");
+    const [first, empty, second, third] = await browser.run<{ top: number; bottom: number }[]>(`
+      [...document.querySelectorAll("#text .line")].map((line) => {
+        const range = document.createRange();
+        range.selectNodeContents(line);
+        const { top, bottom } = range.getClientRects()[0];
+        return { top, bottom };
+      })`) as [DOMRect, DOMRect, DOMRect, DOMRect];
+    const before = empty.top - first.bottom;
+    assert.ok(before > 0);
+    for (const gap of [second.top - empty.bottom, third.top - second.bottom]) {
+      assert.ok(Math.abs(gap - before) < 0.5, `${before} and ${gap}`);
+    }
+  });
+
   it("starts a new paragraph with Enter in the rendered view", async () => {
     await paste("One two.\n\nThree.");
     await putCursor(0, 8);
