@@ -7,7 +7,7 @@ Based on [REQUIREMENTS.md](REQUIREMENTS.md).
 The tool is **one HTML file**. Double-click it, paste text, fix errors, copy the text back. All checking happens inside the page, so there is no server and no installation.
 
 - **Checker and page:** TypeScript
-- **Data preparation:** Python scripts, run once by the developer, not needed to use the tool
+- **Data preparation:** Python scripts, run once by the developer of NAB Grammar Checker, not needed to use the tool
 - **Libraries inside the finished file:** none, so T1 is easy to verify
 
 ## 2. Why this design
@@ -53,7 +53,7 @@ Highlighted text and error list
 | Kind | Covers |
 |---|---|
 | Imported LT rules | C2 to C10, C12, C14, C20, and a few spelling rules in C1 |
-| Extra rules, AI-drafted and approved by the developer | Gaps found in testing, see section 6 |
+| Extra rules (created, reviewed and approved by the developer of NAB Grammar Checker) | Gaps found in testing, see section 6 |
 | Spelling | C1. Suggestions are ranked by how similar they are and how common the word is |
 | Word checks | C12 to C14: repeated words, capitals in names, confused words. LT's word lists with our own code |
 | Whole-text checks | C10, C11, C15: spaces, brackets, quotes, full-width marks, US/UK spelling |
@@ -64,7 +64,7 @@ Highlighted text and error list
 
 **8. Merger.** When errors overlap, "error" wins over "possible", then the one with a suggestion wins, then the longer one. The others are hidden, not shown as separate warnings (U8).
 
-**Quotation marks and dots.** In a sentence that is all English, `“ ”`, `‘ ’` and `…` are always errors, with `"`, `'` and `...` as the suggestion. This includes the apostrophe in "don’t". It does not matter how often the text uses them (developer's rule). They stay in sentences with Chinese or Japanese. If another problem overlaps one of these marks, that problem is shown first. The false-alarm test does not count them, because its texts use them on purpose.
+**Quotation marks and dots.** In a sentence that is all English, `“ ”`, `‘ ’` and `…` are always errors, with `"`, `'` and `...` as the suggestion. This includes the apostrophe in "don’t". It does not matter how often the text uses them (developer of NAB Grammar Checker's rule). They stay in sentences with Chinese or Japanese. If another problem overlaps one of these marks, that problem is shown first. The false-alarm test does not count them, because its texts use them on purpose.
 
 **Oxford comma.** Always shown as "possible". LT's own rules only cover lists of single nouns, so our own code adds longer nouns, adjectives, adverbs and verbs. The parts of the list must be alike, because a comma does not always mean a list ("When it rains, cats and dogs hide").
 
@@ -101,7 +101,7 @@ Checking runs in a background worker so the page stays responsive. Results are k
 **Left out on purpose:**
 
 - Anything trained or online: the OpenNLP models, `spelling_correction_model.bin`, n-gram data, and rules that call remote services.
-- LT rules for things that will never be included (section 10 of the requirements): its style, redundancy, plain English, repetition, creative writing and academic tone categories, and 58 of its 71 "Semantics" rules. There are three exceptions: 42 rules for informal words such as "gonna", because the writing types need them (section 7 of the requirements), the 8 rules for a missing Oxford comma, which the developer asked for, and 30 rules that LT files as style or redundancy but that check grammar or spelling. The developer reviewed those 30 one by one.
+- LT rules for things that will never be included (section 10 of the requirements): its style, redundancy, plain English, repetition, creative writing and academic tone categories, and 58 of its 71 "Semantics" rules. There are three exceptions: 42 rules for informal words such as "gonna", because the writing types need them (section 7 of the requirements), the 8 rules for a missing Oxford comma, which the developer of NAB Grammar Checker asked for, and 30 rules that LT files as style or redundancy but that check grammar or spelling. The developer of NAB Grammar Checker reviewed those 30 one by one manually.
 - Rules that LT ships switched off, except the 8 for incomplete sentences, and 4 rules that have no example of correct text.
 - Rules that LT only uses in its strict mode, such as curly quotes and long dashes. The exceptions are 8 rules for full-width commas, "either ... nor", "make it working" and missing nouns, and 3 that were already approved.
 
@@ -118,7 +118,7 @@ In total, **4,944 grammar rules are kept and 696 are dropped**. The decisions ar
 | 1 | `BOTH_ENUM` ("both" with three things) | Keep as "possible" |
 | 20 | `TWELFTH_OF_NEVER`, `INVALID_DATE` (June 31st, January 10 – 1) | Leave out: calendar facts |
 | 5 | `DATE_WEEKDAY` (weekday doesn't match a full date) | Leave out: calendar facts |
-| 4 | `YEAR_20001`, `WINTER_DDDDD` (May 20014) | Leave out: developer's decision |
+| 4 | `YEAR_20001`, `WINTER_DDDDD` (May 20014) | Leave out: the developer of NAB Grammar Checker's decision |
 | 4 | `DATE_WEEKDAY_WITHOUT_YEAR` | Leave out: assumes the current year |
 | 5 | `DATE_NEW_YEAR` | Leave out: old dates are often intended |
 | 16 | `DATE_FUTURE_VERB_PAST` | Leave out: wrong for stories set in the future, and off by default in LT |
@@ -147,26 +147,26 @@ Everything is stored as readable text. The version, download address, licence an
 data/sources/       downloaded originals, with licences and checksums
 data/generated/     readable files made by the scripts
 rules/selection.json  which LT rules are kept or dropped, and why
-rules/custom/       extra rules, AI-drafted and approved by the developer
+rules/custom/       extra rules, created, reviewed and approved by the developer of NAB Grammar Checker
 rules/custom/vocabulary.json  the developer's own words and typos
 rules/built-in.json   texts for checks that are program code, such as a/an
 scripts/            Python: convert the dictionary, rules and counts
                     TypeScript: test the rules and measure the speed
 src/engine/         TypeScript: steps 1 to 8, no page code
-src/ui/             the page, and its icon made by the developer
+src/ui/             the page, and its icon made by the developer of NAB Grammar Checker
 tests/              rule tests, sample texts, speed test
 dist/               the finished HTML file, not in Git
 ```
 
 ## 6. Extra rules
 
-These cover mistakes that LT misses. AI drafts the whole rule: pattern, explanation, suggestion and examples. The developer approves, changes or rejects each one.
+These cover mistakes that LT misses. AI or the developer drafts the whole rule: pattern, explanation, suggestion and examples. The developer reviews, changes, approves the needed ones or deletes the unwanted ones.
 
 ```yaml
 id: CUSTOM_EXAMPLE_ID      # extra rules always start with CUSTOM_
 category: C4
 confidence: error          # error or possible
-origin: ai-drafted         # or developer, if the developer writes it
+origin: ai-drafted         # or developer, if the developer of NAB Grammar Checker manually writes it
 explanation: >
   ...
 reference: ...             # link to a human-written grammar page, if there is one
@@ -176,19 +176,19 @@ wrong:                     # must be flagged
   - ...
 right:                     # must not be flagged
   - ...
-approved: false            # only the developer changes this to true
+approved: false            # only the developer of NAB Grammar Checker changes this to true
 ```
 
 - The build **refuses to enable** a rule without an origin, an explanation, both kinds of examples and approval (T4, T6).
 - If an approved rule is changed later, its approval is reset to `false`.
-- The page labels these rules, for example "Source: custom" (for the rules that areAI-drafted and approved by the developer). They are never mixed in with LT rules.
+- The page labels these rules, for example "Source: the developer of NAB Grammar Checker" (for the rules that are created, reviewed, and approved by the developer manually, with or without AI drafting). They are never mixed in with LT rules.
 - Drafts come in small batches. Each one shows the rule, its examples and any false alarms it caused in the test texts, so there is evidence to judge it by.
 
 LT rules already have explanations and wrong examples. More than half have no example of correct text, so each corrected example becomes the "right" case. If a rule has neither, it stays off.
 
 ### Custom vocabulary
 
-`rules/custom/vocabulary.json` holds words and typos that the developer decides directly, so they need no approval step:
+`rules/custom/vocabulary.json` includes words and typos that the developer of NAB Grammar Checker decides and adds directly, because they are used frequently in the writing:
 
 - **Words** are always accepted, for example the name "Cas". Both possessives, "Cas's" and "Cas'", are accepted automatically.
 - **Typos** are always flagged as an error, for example "Cass", with "Cas" as the suggestion. Each one has examples that are tested.
@@ -265,7 +265,7 @@ Some of these may start working once the phrase grouper improves. Extra rules ar
 | Test | Checks |
 |---|---|
 | Rule examples | Every enabled rule flags its wrong examples and ignores its right ones |
-| The developer's sample testing passage | Section 9 of the requirements |
+| The developer's sample testing passage, manually written | Section 9 of the requirements |
 | False alarms | Correct texts of different kinds, not only novels. Some are kept aside and never used for tuning |
 | Markdown | Pasting and copying without fixes gives exactly the same text. Highlights are in the right place |
 | Speed | 5,000 words under 3 s, recheck under 1 s |
