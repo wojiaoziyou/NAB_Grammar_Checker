@@ -1,6 +1,6 @@
 {
-  "name": "nah-grammar-checker",
-  "version": "0.1.0",
+  "name": "nab-grammar-checker",
+  "version": "1.0.0",
   "description": "An offline English grammar checker without AI",
   "private": true,
   "license": "MIT",
