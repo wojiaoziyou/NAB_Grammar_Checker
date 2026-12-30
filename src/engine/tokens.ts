@@ -12,7 +12,10 @@ export const SENTENCE_END = "SENT_END";
  * Equal words share one signature, so each condition is tested only once.
  */
 export interface Signature {
-  /** Test results per condition: 0 = not tested, 1 = no, 2 = yes. */
+  /**
+   * Test results per condition: 0 = not tested, 1 = no, 2 = yes. Four results
+   * share one byte, because there are thousands of conditions.
+   */
   results: Uint8Array;
 }
 

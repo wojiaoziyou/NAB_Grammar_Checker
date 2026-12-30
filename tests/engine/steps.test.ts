@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { Checker } from "../../src/engine/checker.ts";
+import { RoleGuesser } from "../../src/engine/guess.ts";
 import { type PatternMatch, PatternMatcher } from "../../src/engine/patterns.ts";
 import { possibleWords, wholeWord } from "../../src/engine/regex.ts";
 import type { Token } from "../../src/engine/tokens.ts";
@@ -30,6 +31,9 @@ describe("regular expressions", () => {
     assert.ok(wholeWord("[\\p{L}&&[^aeiou]]+", true).test("xyz"));
     assert.ok(!wholeWord("[\\p{L}&&[^aeiou]]+", true).test("xay"));
     assert.ok(wholeWord("[[ab]c]\\'", true).test("c'"));
+    // Java keeps \p{Lu} strict, even when it ignores the case of letters.
+    assert.ok(!wholeWord("\\p{Lu}[\\p{Ll}x]+", false).test("abc"));
+    assert.ok(wholeWord("\\p{Lu}[\\p{Ll}x]+", false).test("Abc"));
   });
 
   it("lists the words of a simple pattern", () => {
@@ -104,6 +108,68 @@ describe("roles and phrases", () => {
     assert.deepEqual(phrases[2], ["I-NP-plural"]);
     assert.deepEqual(phrases[3], ["E-NP-plural"]);
     assert.deepEqual(phrases[4], ["B-VP"]);
+  });
+});
+
+describe("guessed roles", () => {
+  const guesser = new RoleGuesser(checker.lexicon);
+
+  /** Compare with "word/ROLE" for every word whose role is given. */
+  function expectRoles(labelled: string): void {
+    const pairs = labelled.split(" ").map((pair) => pair.split("/"));
+    const tokens = analyse(pairs.map(([word]) => word).join(" "));
+    const roles = guesser.guess(tokens);
+    pairs.forEach(([word, role], index) => {
+      if (role !== undefined) assert.equal(roles[index + 1]!.tag, role, `${word}: ${labelled}`);
+    });
+  }
+
+  it("looks at the words before and after", () => {
+    expectRoles("They show/VBP the show/NN");
+    expectRoles("It can/MD work/VB");
+    expectRoles("Her/PRP$ name is known");
+    expectRoles("I saw her/PRP there");
+    expectRoles("Do people often visit/VB us");
+    expectRoles("Visitors show/VBP the way");
+    expectRoles("a complex/JJ question");
+  });
+
+  it("tells the past tense from the participle", () => {
+    expectRoles("She called/VBD me");
+    expectRoles("She was called/VBN back");
+    expectRoles("He has never used/VBN it");
+    expectRoles("the parts used/VBN by them");
+  });
+
+  it("handles sentences with a missing or wrong word", () => {
+    expectRoles("I would like hang/VB out");
+    expectRoles("She can goes/VBZ home");
+  });
+});
+
+describe("phrase boundaries", () => {
+  function phrases(sentence: string): string[] {
+    return analyse(sentence).slice(1).map((token) => token.phrases.join("+"));
+  }
+
+  it("treats both possessive forms alike", () => {
+    const expected = ["B-NP-singular+E-NP-singular", "B-NP-singular", "E-NP-singular", "B-VP"];
+    assert.deepEqual(phrases("Cas's book fell"), expected);
+    assert.deepEqual(phrases("Cas' book fell"), expected);
+  });
+
+  it("joins two names and separates the day", () => {
+    assert.deepEqual(phrases("Jack and Mary left"), [
+      "B-NP-singular", "I-NP-singular", "E-NP-singular", "B-VP",
+    ]);
+    const [, , name, day] = phrases("I saw Cas yesterday");
+    assert.equal(name, "B-NP-singular+E-NP-singular");
+    assert.equal(day, "B-NP-singular+E-NP-singular");
+  });
+
+  it('separates "to school" from "to go"', () => {
+    assert.equal(phrases("He walks to school")[2], "B-PP");
+    assert.equal(phrases("He wants to go")[2], "I-VP");
   });
 });
 

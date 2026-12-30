@@ -2,6 +2,7 @@
 
 import { ARTICLE_CHECK_ID, checkArticles } from "./articles.ts";
 import { GrammarRules } from "./grammar.ts";
+import { RoleGuesser } from "./guess.ts";
 import { Lexicon } from "./lexicon.ts";
 import { PatternMatcher } from "./patterns.ts";
 import { groupPhrases } from "./phrases.ts";
@@ -24,6 +25,7 @@ export class Checker {
   readonly lexicon: Lexicon;
   readonly #splitter: SentenceSplitter;
   readonly #matcher: PatternMatcher;
+  readonly #guesser: RoleGuesser;
   readonly #roles: RoleChooser;
   readonly #grammar: GrammarRules;
   readonly #articleCheck: BuiltInCheckSpec;
@@ -35,6 +37,7 @@ export class Checker {
     this.lexicon = new Lexicon(data);
     this.#splitter = new SentenceSplitter(data.sentenceRules);
     this.#matcher = new PatternMatcher(this.lexicon);
+    this.#guesser = new RoleGuesser(this.lexicon);
     this.#roles = new RoleChooser(
       data.roleRules,
       data.multiwords,
@@ -61,7 +64,7 @@ export class Checker {
   /** Split a sentence into words and find the role of each (steps 3 to 6). */
   analyse(text: string, range: TextRange, untilRoleRule: string | null = null): Token[] {
     const tokens = tokenize(text, range, this.lexicon);
-    groupPhrases(tokens, this.lexicon);
+    groupPhrases(tokens, this.#guesser);
     this.#roles.choose(tokens, text, untilRoleRule);
     return tokens;
   }

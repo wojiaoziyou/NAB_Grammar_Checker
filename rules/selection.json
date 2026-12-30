@@ -141,6 +141,89 @@
       "ids": ["BESTEST"],
       "keep": false,
       "reason": "manually rejected"
+    },
+    {
+      "ids": [
+        "COMMA_COMPOUND_SENTENCE", "COMMA_COMPOUND_SENTENCE_2",
+        "COMMA_COMPOUND_SENTENCE_3", "COMMA_COMPOUND_SENTENCE_4",
+        "MISSING_COMMA_AFTER_INTRODUCTORY_PHRASE", "PRP_COMMA", "FINAL_ADVERB_COMMA",
+        "RB_RB_COMMA", "SENT_START_CONJUNCTIVE_LINKING_ADVERB_COMMA", "HUH_COMMA",
+        "INTERJECTIONS_PUNCTUATION", "COMMA_THANKS", "UNNECESSARY_COMMA",
+        "COMMA_AFTER_A_MONTH", "NO_COMMA_BEFORE_INDIRECT_QUESTION"
+      ],
+      "keep": true,
+      "confidence": "possible",
+      "reason": "a comma that many careful writers place differently"
+    },
+    {
+      "ids": [
+        "CAFE_DIACRITIC", "LIGATURES", "BALL_COMPOUNDS", "HEAD_COMPOUNDS",
+        "CROSS_COMPOUNDS", "PROBLEM_SOLVE_HYPHEN", "SECOND_LARGEST_HYPHEN",
+        "FILE_EXTENSIONS_CASE", "SHORT_COMPARATIVES", "KIND_OF_A", "COMPRISED_OF",
+        "MONTH_OF_XXXX", "PHRASE_REPETITION", "FROM_X_Y", "THERE_IS_A_LOT_OF"
+      ],
+      "keep": true,
+      "confidence": "possible",
+      "reason": "another spelling or wording is also correct"
+    },
+    {
+      "ids": ["ANY_MORE", "STREET_LIGHTS_COMPOUND"],
+      "variant": "en-US",
+      "keep": true,
+      "confidence": "possible",
+      "reason": "another spelling or wording is also correct"
+    },
+    {
+      "ids": [
+        "CONFUSION_OF_OUR_OUT", "OTHER_THEN", "RATHER_THEN", "MISSING_GENITIVE",
+        "SIGH_SIGN", "WHERE_AS", "CD_OF_MY_FRIEND", "I_HERD", "PROGRESSIVE_VERBS",
+        "COLLECTIVE_NOUN_VERB_AGREEMENT_VBD", "NON_STANDARD_WORD", "IN_WEBSITE"
+      ],
+      "keep": true,
+      "confidence": "possible",
+      "reason": "flagged correct text in the tuning texts"
+    },
+    {
+      "ids": ["COLLOCATION_ERRORS_BOKOMARU"],
+      "numbers": [141],
+      "keep": true,
+      "confidence": "possible",
+      "reason": "flagged correct text in the tuning texts"
+    },
+    {
+      "ids": ["ITS_TO_IT_S"],
+      "numbers": [5],
+      "keep": true,
+      "confidence": "possible",
+      "reason": "flagged correct text in the tuning texts"
+    },
+    {
+      "ids": ["I_AFRAID"],
+      "numbers": [9],
+      "keep": true,
+      "confidence": "possible",
+      "reason": "flagged correct text in the tuning texts"
+    },
+    {
+      "ids": ["WELL_WILL", "THERE_MISSING_VERB"],
+      "numbers": [3],
+      "keep": true,
+      "confidence": "possible",
+      "reason": "flagged correct text in the tuning texts"
+    },
+    {
+      "ids": ["YOUR_NN", "OTHER_OTHERS", "MUCH_COUNTABLE", "PRP_VB"],
+      "numbers": [1],
+      "keep": true,
+      "confidence": "possible",
+      "reason": "flagged correct text in the tuning texts"
+    },
+    {
+      "ids": ["POSSESSIVE_APOSTROPHE"],
+      "numbers": [2],
+      "keep": true,
+      "confidence": "possible",
+      "reason": "flagged correct text in the tuning texts"
     }
   ]
 }

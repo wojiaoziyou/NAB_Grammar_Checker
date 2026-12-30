@@ -12,7 +12,8 @@
     "typecheck": "tsc",
     "test": "node --test --test-concurrency=1 \"tests/engine/*.test.ts\"",
     "check-rules": "node scripts/check-rules.ts",
-    "measure": "node scripts/measure.ts"
+    "measure": "node scripts/measure.ts",
+    "false-alarms": "node scripts/false-alarms.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

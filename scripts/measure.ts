@@ -3,43 +3,20 @@
  *
  * Usage: npm.cmd run measure
  *
- * The text is the part of the treebank that the role counts were not made from.
+ * The texts are the ones kept aside, see `correct-texts.ts`.
  */
 
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { performance } from "node:perf_hooks";
 
 import { Checker } from "../src/engine/checker.ts";
+import { RoleGuesser } from "../src/engine/guess.ts";
 import type { Reading } from "../src/engine/lexicon.ts";
-import { guessRole } from "../src/engine/phrases.ts";
-import { Token } from "../src/engine/tokens.ts";
-import { loadData, PROJECT_DIR } from "./load-data.ts";
+import { SENTENCE_START, Token } from "../src/engine/tokens.ts";
+import { type LabelledWord, readCorrectTexts } from "./correct-texts.ts";
+import { loadData } from "./load-data.ts";
 
 const TARGET_WORDS = 5000;
-const TREEBANK = "data/sources/ud-english-ewt-2.11/en_ewt-ud-dev.conllu";
 const UNKNOWN: Reading[] = [{ lemma: null, tag: null }];
-
-interface LabelledWord {
-  word: string;
-  tag: string;
-}
-
-const treebank = readFileSync(join(PROJECT_DIR, TREEBANK), "utf8");
-
-function readSentences(): string[] {
-  return [...treebank.matchAll(/^# text = (.+)$/gm)].map((match) => match[1]!);
-}
-
-function readLabels(): LabelledWord[][] {
-  return treebank.split("\n\n").map((block) =>
-    block
-      .split("\n")
-      .map((line) => line.split("\t"))
-      .filter((fields) => fields.length === 10 && /^\d+$/.test(fields[0]!))
-      .map((fields) => ({ word: fields[1]!, tag: fields[4]! })),
-  );
-}
 
 /** Join sentences until there are `words` words. Returns the next index too. */
 function takeText(sentences: string[], from: number, words: number): [string, number] {
@@ -62,11 +39,12 @@ function timed<T>(action: () => T): [T, number] {
 
 const seconds = (milliseconds: number): string => `${(milliseconds / 1000).toFixed(2)} s`;
 
-const [data] = [loadData()];
+const data = loadData();
+const texts = readCorrectTexts("final");
 const [checker, startTime] = timed(() => new Checker(data));
 console.log(`start the engine: ${seconds(startTime)}`);
 
-const sentences = readSentences();
+const sentences = texts.flatMap(({ text }) => text.split("\n\n"));
 let next = 0;
 for (let round = 1; round <= 4; round++) {
   const [text, after] = takeText(sentences, next, TARGET_WORDS);
@@ -82,25 +60,34 @@ for (let round = 1; round <= 4; round++) {
   }
 }
 
+/** Names count as nouns, and "to" as one role, because phrases treat them alike. */
+function simplify({ word, tag }: LabelledWord): string {
+  if (word.toLowerCase() === "to") return "TO";
+  return tag.replace(/^NNP/, "NN");
+}
+
+const guesser = new RoleGuesser(checker.lexicon);
 let words = 0;
 let correct = 0;
 let certain = 0;
 let certainCorrect = 0;
-for (const sentence of readLabels()) {
-  let previous = "START";
-  let beforePrevious = "";
-  for (const { word, tag } of sentence) {
-    const known = checker.lexicon.lookUp(word);
-    const token = new Token(word, 0, word.length, true, known.length > 0 ? known : UNKNOWN);
-    const role = guessRole(token, previous, beforePrevious, checker.lexicon);
-    beforePrevious = previous;
-    previous = role.tag;
-    if (!/[\p{L}\p{N}]/u.test(word)) continue;
+for (const sentence of texts.flatMap((text) => text.sentences)) {
+  const tokens = sentence.map(({ word }) => {
+    const text = word.replaceAll("’", "'");
+    const known = checker.lexicon.lookUp(text);
+    return new Token(text, 0, text.length, true, known.length > 0 ? known : UNKNOWN);
+  });
+  const start = new Token("", 0, 0, false, [{ lemma: null, tag: SENTENCE_START }]);
+  const roles = guesser.guess([start, ...tokens]).slice(1);
+  sentence.forEach((labelled, index) => {
+    if (!/[\p{L}\p{N}]/u.test(labelled.word)) return;
+    const role = roles[index]!;
+    const isCorrect = simplify({ ...labelled, tag: role.tag }) === simplify(labelled);
     words++;
-    if (role.tag === tag) correct++;
+    if (isCorrect) correct++;
     if (role.certain) certain++;
-    if (role.certain && role.tag === tag) certainCorrect++;
-  }
+    if (role.certain && isCorrect) certainCorrect++;
+  });
 }
 const percent = (part: number, whole: number): string =>
   `${((100 * part) / whole).toFixed(1)}%`;

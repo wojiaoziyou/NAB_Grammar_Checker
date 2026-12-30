@@ -122,7 +122,7 @@ The user picks one for each check. The same rules are used, with different setti
 | Q4 | A 5,000-word text is checked in under 3 seconds, and a recheck after a fix takes under 1 second. |
 | Q5 | Texts of up to 20,000 words still work, but may be slower. |
 
-The numbers in Q3 to Q5 are proposed targets and have not been measured yet.
+Q3 was measured in milestone 3: 0.41 false alarms per 1,000 words of unseen text. Details are in the design plan. Q5 has not been measured yet.
 
 ## 9. First acceptance test
 

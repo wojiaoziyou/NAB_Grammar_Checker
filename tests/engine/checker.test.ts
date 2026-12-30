@@ -63,6 +63,7 @@ describe("a and an", () => {
   it("accepts correct articles and the letter A", () => {
     assert.deepEqual(flagged("An hour ago, a user got an MBA and a one-way ticket."), []);
     assert.deepEqual(flagged("Vitamin A is healthy."), []);
+    assert.deepEqual(flagged("An F1 ticket is expensive."), []);
   });
 });
 

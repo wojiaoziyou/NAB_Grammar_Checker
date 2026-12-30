@@ -95,6 +95,7 @@ export class Lexicon {
   readonly #forms: WordForms;
   readonly #lookedUp = new Map<string, Reading[]>();
   readonly #counts = new Map<string, Map<string, number>>();
+  readonly #tagTotals = new Map<string, number>();
   readonly #frequency = new Map<string, number>();
   readonly #articles = new Map<string, Article>();
   readonly #neverSuggested: ReadonlySet<string>;
@@ -109,6 +110,7 @@ export class Lexicon {
       let counts = this.#counts.get(word!);
       if (counts === undefined) this.#counts.set(word!, (counts = new Map()));
       counts.set(tag!, Number(count));
+      this.#tagTotals.set(tag!, (this.#tagTotals.get(tag!) ?? 0) + Number(count));
     }
     for (const [word, level] of rows(data.wordFrequency)) {
       this.#frequency.set(word!, Number(level));
@@ -176,6 +178,13 @@ export class Lexicon {
     return this.#counts.get(word.toLowerCase());
   }
 
+  /** Return how many labelled words have a role that passes `accepts`. */
+  countTags(accepts: (tag: string) => boolean): number {
+    let total = 0;
+    for (const [tag, count] of this.#tagTotals) if (accepts(tag)) total += count;
+    return total;
+  }
+
   /** Return how common `word` is, from 0 (rare or no data) to 22. */
   frequency(word: string): number {
     return this.#frequency.get(word) ?? this.#frequency.get(word.toLowerCase()) ?? 0;
@@ -225,8 +234,9 @@ export class Lexicon {
     if (spoken === "") return null;
     const listed = this.#articles.get(spoken) ?? this.#articles.get(spoken.toLowerCase());
     if (listed !== undefined) return listed;
-    // Abbreviations are read in different ways, such as "an MBA" and "a NATO".
-    if (/^.+\p{Lu}/u.test(spoken)) return null;
+    // Abbreviations are read in different ways: "an MBA", "a NATO", "an F1".
+    const isUpper = spoken.length > 1 && spoken === spoken.toUpperCase();
+    if (/^.+\p{Lu}/u.test(spoken) || (isUpper && /\p{L}/u.test(spoken))) return null;
     if (/^[aeiou]/i.test(spoken)) return "an";
     return /^[a-z]/i.test(spoken) ? "a" : null;
   }

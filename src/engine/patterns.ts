@@ -10,7 +10,9 @@ const NOT_TESTED = 0;
 const NO = 1;
 const YES = 2;
 /** Signatures kept in memory before starting again, about 60 MB. */
-const MAX_SIGNATURES = 4000;
+const MAX_SIGNATURES = 15000;
+/** Up to this size, comparing word by word is faster than comparing sets. */
+const SMALL_SET = 12;
 
 type TextTest = (word: string) => boolean;
 
@@ -51,6 +53,8 @@ export interface Pattern {
   readonly usesRawRoles: boolean;
   /** Each set needs at least one word in the sentence. The rarest is first. */
   readonly required: { words: ReadonlySet<string>; inflected: boolean }[];
+  /** The rarest role that some word must have, or null if there is none. */
+  readonly rarestTag: TextTest | null;
 }
 
 /** Which tokens matched each position: [first, last], or null if left out. */
@@ -67,21 +71,36 @@ export interface PatternMatch {
 
 /** The words of a sentence, used to skip rules that cannot match. */
 export interface SentenceWords {
-  readonly words: ReadonlySet<string>;
-  readonly lemmas: ReadonlySet<string>;
+  readonly words: Set<string>;
+  readonly lemmas: Set<string>;
+  /** The roles of the words, with "UNKNOWN" for words without one. */
+  readonly tags: Set<string>;
 }
 
 export function wordsOf(tokens: readonly Token[]): SentenceWords {
-  const words = new Set<string>();
-  const lemmas = new Set<string>();
+  const sentence: SentenceWords = { words: new Set(), lemmas: new Set(), tags: new Set() };
+  addWords(sentence, tokens);
+  return sentence;
+}
+
+/** Add the words of `tokens`, for example after their roles have changed. */
+export function addWords(sentence: SentenceWords, tokens: readonly Token[]): void {
   for (const token of tokens) {
-    words.add(token.lower);
-    lemmas.add(token.lower);
+    sentence.words.add(token.lower);
+    sentence.lemmas.add(token.lower);
     for (const reading of token.readings) {
-      if (reading.lemma !== null) lemmas.add(reading.lemma.toLowerCase());
+      if (reading.lemma !== null) sentence.lemmas.add(reading.lemma.toLowerCase());
+      sentence.tags.add(reading.tag ?? UNKNOWN_TAG);
     }
+    // The last word also has the tag for the end of the sentence.
+    if (isUntagged(token)) sentence.tags.add(UNKNOWN_TAG);
   }
-  return { words, lemmas };
+}
+
+const UNKNOWN_TAG = "UNKNOWN";
+
+function isUntagged(token: Token): boolean {
+  return !token.readings.some((r) => r.tag !== null && r.tag !== SENTENCE_END);
 }
 
 function addTo(index: Map<string, number[]>, word: string, number: number): void {
@@ -90,23 +109,34 @@ function addTo(index: Map<string, number[]>, word: string, number: number): void
   else known.push(number);
 }
 
-/** Finds the rules that could match, based on the rarest word each one needs. */
+/**
+ * Finds the rules that could match, based on the rarest word each one needs.
+ *
+ * Rules that name no word are found by the rarest role they need. Base forms and
+ * roles can only be used once the role rules can no longer change them.
+ */
 export class PatternIndex {
   readonly #byWord = new Map<string, number[]>();
   readonly #byLemma = new Map<string, number[]>();
+  readonly #byTag = new Map<string, number[]>();
+  readonly #needsTag: { number: number; accepts: TextTest }[] = [];
   readonly #always: number[] = [];
-  readonly #useLemmas: boolean;
+  readonly #rolesAreFinal: boolean;
 
-  /** Without `useLemmas`, rules that need a base form are always tried. */
-  constructor(useLemmas: boolean) {
-    this.#useLemmas = useLemmas;
+  constructor(rolesAreFinal: boolean) {
+    this.#rolesAreFinal = rolesAreFinal;
   }
 
   /** List the rule with this number. Rules without a pattern are always tried. */
   add(pattern: Pattern | null, number: number): void {
-    const rarest = pattern?.required.find((r) => this.#useLemmas || !r.inflected);
+    const rarest = pattern?.required.find((r) => this.#rolesAreFinal || !r.inflected);
     if (rarest === undefined) {
-      this.#always.push(number);
+      const accepts = pattern?.usesRawRoles ? null : (pattern?.rarestTag ?? null);
+      if (this.#rolesAreFinal && accepts !== null) {
+        this.#needsTag.push({ number, accepts });
+      } else {
+        this.#always.push(number);
+      }
       return;
     }
     const index = rarest.inflected ? this.#byLemma : this.#byWord;
@@ -122,7 +152,21 @@ export class PatternIndex {
     for (const lemma of sentence.lemmas) {
       for (const number of this.#byLemma.get(lemma) ?? []) numbers.add(number);
     }
+    if (this.#needsTag.length > 0) {
+      for (const tag of sentence.tags) {
+        for (const number of this.#rulesForTag(tag)) numbers.add(number);
+      }
+    }
     return [...numbers].sort((a, b) => a - b);
+  }
+
+  #rulesForTag(tag: string): readonly number[] {
+    let numbers = this.#byTag.get(tag);
+    if (numbers === undefined) {
+      numbers = this.#needsTag.filter((r) => r.accepts(tag)).map((r) => r.number);
+      this.#byTag.set(tag, numbers);
+    }
+    return numbers;
   }
 }
 
@@ -157,7 +201,23 @@ export class PatternMatcher {
       hasMarker: spec.marker !== undefined,
       usesRawRoles: spec.raw_pos ?? false,
       required,
+      rarestTag: this.#rarestTag(positions),
     };
+  }
+
+  #rarestTag(positions: readonly Position[]): TextTest | null {
+    let rarest: TextTest | null = null;
+    let lowest = Infinity;
+    for (const { optional, condition } of positions) {
+      if (optional) continue;
+      const options = condition.needsAll ? condition.options! : [condition];
+      for (const { tag, negateTag } of options) {
+        if (tag === null || negateTag) continue;
+        const count = this.#lexicon.countTags(tag);
+        if (count < lowest) [rarest, lowest] = [tag, count];
+      }
+    }
+    return rarest;
   }
 
   #position(spec: PositionSpec, inherited: boolean): Position {
@@ -265,18 +325,20 @@ export class PatternMatcher {
     for (const reading of token.readings) key += `\t${reading.lemma}/${reading.tag}`;
     let signature = this.#signatures.get(key);
     if (signature === undefined) {
-      signature = { results: new Uint8Array(this.#conditions.size) };
+      signature = { results: new Uint8Array((this.#conditions.size >> 2) + 1) };
       this.#signatures.set(key, signature);
     }
     return signature;
   }
 
   #holds(condition: Condition, token: Token): boolean {
-    const results = token.signature!.results;
-    const known = results[condition.id];
+    const { results } = token.signature!;
+    const byte = condition.id >> 2;
+    const shift = (condition.id & 3) << 1;
+    const known = (results[byte]! >> shift) & 3;
     if (known !== NOT_TESTED) return known === YES;
     const result = this.#test(condition, token);
-    results[condition.id] = result ? YES : NO;
+    results[byte]! |= (result ? YES : NO) << shift;
     return result;
   }
 
@@ -303,7 +365,7 @@ export class PatternMatcher {
     if (condition.text === null && condition.negate && condition.phrase === null) {
       return false;
     }
-    const unknown = !token.readings.some((r) => r.tag !== null && r.tag !== SENTENCE_END);
+    const unknown = isUntagged(token);
     const fits = (reading: Reading): boolean => {
       if (condition.text !== null) {
         const word = condition.inflected ? (reading.lemma ?? token.text) : token.text;
@@ -311,7 +373,7 @@ export class PatternMatcher {
       }
       if (condition.tag === null) return true;
       const tagFits =
-        (unknown && condition.tag("UNKNOWN")) ||
+        (unknown && condition.tag(UNKNOWN_TAG)) ||
         (reading.tag !== null && condition.tag(reading.tag));
       return tagFits !== condition.negateTag;
     };
@@ -325,7 +387,7 @@ export class PatternMatcher {
   canMatch(pattern: Pattern, sentence: SentenceWords): boolean {
     for (const { words, inflected } of pattern.required) {
       const present = inflected ? sentence.lemmas : sentence.words;
-      if (words.isDisjointFrom(present)) return false;
+      if (!haveCommonWord(words, present)) return false;
     }
     return true;
   }
@@ -486,6 +548,12 @@ export class PatternMatcher {
       return tokens.slice(span[0], span[1] + 1).some((token) => token.uncertain);
     });
   }
+}
+
+function haveCommonWord(words: ReadonlySet<string>, present: ReadonlySet<string>): boolean {
+  if (words.size > SMALL_SET) return !words.isDisjointFrom(present);
+  for (const word of words) if (present.has(word)) return true;
+  return false;
 }
 
 function literalWords(spec: WordSpec): string[] | null {

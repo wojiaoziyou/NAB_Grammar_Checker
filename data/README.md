@@ -26,6 +26,10 @@ Do not edit anything in `sources` or `generated` by hand. To keep or drop a Lang
 |---|---|---|---|
 | LanguageTool | 5.9 | 2022-09-28 | LGPL 2.1 |
 | Universal Dependencies English Web Treebank | 2.11 | 2022-11-14 | CC BY-SA 4.0 |
+| Universal Dependencies English GUM, only for testing | 2.11 | 2022-11-14 | CC BY-NC-SA 4.0 |
+| Universal Dependencies English PUD, only for testing | 2.11 | 2022-05-14 | CC BY-SA 3.0 |
+
+GUM may not be used commercially. It is not part of the tool, but keep this in mind if you publish the repository.
 
 LanguageTool's word lists are built from older lists with their own terms. Keep these files with the data:
 

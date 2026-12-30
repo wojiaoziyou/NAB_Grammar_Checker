@@ -46,7 +46,7 @@ Highlighted text and error list
 
 **5. Role rules.** LT's handwritten disambiguation rules remove the roles that do not fit the sentence. Like in LT, they run after the phrase grouper, because some of them look at phrases.
 
-**6. Phrase grouper.** Handwritten program code that replaces the trained chunker. To find phrases, it guesses the most likely role of each word from the words before it and the human-checked counts. If that guess is not clear, any error that depends on the word is shown as "possible". It never reports errors itself.
+**6. Phrase grouper.** Handwritten program code that replaces the trained chunker. To find phrases, it guesses the most likely role of each word. It starts from the human-checked counts, and written rules then remove the roles that do not fit the words before and after. On unseen texts, 94% of the guesses match the human labels. If that guess is not clear, any error that depends on the word is shown as "possible". It never reports errors itself.
 
 **7. Checks.** Four kinds:
 
@@ -71,6 +71,7 @@ Checking runs in a background worker so the page stays responsive. Results are k
 | Spelling lists, US and UK | LT 5.9 | SCOWL terms (US), LGPL (UK) | Word lists |
 | Word frequencies | LT 5.9, taken from Android's and Mozilla's keyboard word lists (2013) | Apache 2.0 | Plain numbers. How the words were counted is not documented |
 | Word-role counts | UD English Web Treebank 2.11, main part, about 205,000 words. The development part is kept for testing | CC BY-SA 4.0 | Annotations corrected by hand |
+| Correct texts for testing, not part of the tool | UD English GUM 2.11 and PUD 2.11 | CC BY-NC-SA 4.0 and CC BY-SA 3.0 | Written and labelled by people |
 
 **Left out on purpose:**
 
@@ -106,10 +107,21 @@ The "MSc." rule must not flag "I have an MSc.", where the full stop only ends th
 | Result | What happens |
 |---|---|
 | Flags none of its correct examples | Used as it is |
-| Flags up to 10% of its correct examples | Limited to "possible" (66 rules) |
-| Flags more than 10%, or misses all of its wrong examples | Switched off (105 rules) |
+| Flags up to 10% of its correct examples | Limited to "possible" (57 rules) |
+| Flags more than 10%, or misses all of its wrong examples | Switched off (80 rules) |
 
-Many of these depend on the phrase grouper, so the numbers should improve in milestone 3.
+In addition, `rules/selection.json` limits rules to "possible" if they give advice that many careful writers ignore, such as optional commas, or if they flagged correct text in the tuning texts.
+
+**False alarms.** `npm.cmd run false-alarms` checks correct, human-written texts:
+
+| Texts | Use | Words | "Errors" per 1,000 words |
+|---|---|---|---|
+| GUM, main part | Tuning rules | 94,519 | 0.78 |
+| GUM, other parts, and PUD | Final measurement only | 45,816 | 1.00 |
+
+These numbers count every "error", although many are real mistakes in the texts. In the final texts, 27 of the 46 were real mistakes, so the true rate was **0.41 false alarms per 1,000 words**. The verdicts are in `tests/false-alarms-final.tsv`. "Possible" issues appear about 1.5 times per 1,000 words.
+
+The texts cover fiction, academic, how-to, travel, news, interviews, speeches and textbooks. There are no blogs or e-mails, and fiction is only 3,233 words of the final texts.
 
 **Webster's 1913:** not used for checking, because its usage is over a century old. It could later provide definitions for confused words.
 
@@ -238,7 +250,7 @@ Each milestone must pass its check before the next one starts.
 |---|---|---|
 | 1 | Data preparation (**done**) | All data is readable text with recorded sources and licences |
 | 2 | Engine: steps 2 to 7 with LT rules (**done**) | Rules that fail their examples are limited or off, and the speed target is met |
-| 3 | Phrase grouper and false-alarm tuning | No more than 1 false alarm per 1,000 words for "error" rules |
+| 3 | Phrase grouper and false-alarm tuning (**done**) | No more than 1 false alarm per 1,000 words for "error" rules |
 | 4 | Markdown, spelling and whole-text checks | Markdown and position tests pass |
 | 5 | The page | The developer can check a real text from start to finish |
 | 6 | Extra rules | The developer has approved or rejected every draft, and the sample testing passage gives the required results |
@@ -248,7 +260,7 @@ Each milestone must pass its check before the next one starts.
 
 | Risk | Plan |
 |---|---|
-| Speed: a first check of 5,000 words takes about 2 to 2.5 s, and the limit is 3 s | The speed test runs with every change. Spelling and the other checks must fit in the rest |
+| Speed: a first check of 5,000 words takes about 1.6 to 2 s, and the limit is 3 s. While other programs use most of the processor, it can take twice as long | The speed test runs with every change. Spelling and the other checks must fit in the rest |
 | Starting the engine takes another 1.5 to 3.5 s | Load it in the background when the page opens (milestone 5) |
 | A wrong word role causes a wrong warning | Unclear roles lower the confidence to "possible" |
 | Extra rules raise false alarms | Run the false-alarm test after every new rule |

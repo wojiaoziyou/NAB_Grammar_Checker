@@ -2,6 +2,7 @@
 
 import type { Lexicon, Reading } from "./lexicon.ts";
 import {
+  addWords,
   type Pattern,
   PatternIndex,
   type PatternMatch,
@@ -109,7 +110,7 @@ export class RoleChooser {
   choose(tokens: readonly Token[], text: string, until: string | null = null): void {
     this.#markPhrases(tokens, text);
     this.#matcher.sign(tokens);
-    let sentence = wordsOf(tokens);
+    const sentence = wordsOf(tokens);
     // The rules can change base forms but not words, so the list stays complete.
     for (const number of this.#index.candidates(sentence)) {
       const rule = this.#rules[number]!;
@@ -118,11 +119,11 @@ export class RoleChooser {
         const matches = this.#matcher
           .find(rule.pattern, tokens)
           .filter((match) => this.#isAllowed(rule, match, tokens));
-        for (const match of matches) this.#apply(rule, match, tokens);
-        if (matches.length > 0) {
-          this.#matcher.sign(tokens);
-          sentence = wordsOf(tokens);
+        for (const match of matches) {
+          this.#apply(rule, match, tokens);
+          addWords(sentence, tokens.slice(match.first, match.last + 1));
         }
+        if (matches.length > 0) this.#matcher.sign(tokens);
       }
     }
   }

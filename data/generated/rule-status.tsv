@@ -2,164 +2,132 @@ rule	status	reason	example
 CONFUSION_OF_ME_I[13]	off	misses all of its examples	Me and John work together.
 BEING_BEGIN[4]	off	flags 2 of 4 correct texts	Vietnam War: Easter Offensive – American forces begin sustained air strikes and naval bombardments.
 FROM_FORM[5]	off	flags 5 of 21 correct texts	Rhenium and technetium form a range of oxyhalides from the halogenation of the oxide.
-WERE_VBB[1]	possible	flags 1 of 18 correct texts	I am not sending the list for 4/5/00 because all of the counterparties on that list were Credit declines.
+LETS_LET[5]	off	misses all of its examples	But lets stay in touch.
 IT_IS[42]	possible	flags 1 of 11 correct texts	And while I'm reading it's kind of hard to listen to you.
 IT_IS[43]	possible	flags 1 of 29 correct texts	Comparison to the engine in Office 365 shows it's similar.
-IT_IS_2[19]	off	misses all of its examples	Let me know when its under pressure.
 IT_IS_2[28]	possible	flags 1 of 25 correct texts	The magazine conducts its ranking by surveying the salaries of MBAs who graduated in 1996.
 IT_IS_2[31]	off	flags 1 of 8 correct texts	The ad drew criticism from several leading U.S. conservatives, who suggested that its messaging implied that President Barack Obama deserved a second term.
 IT_IS_2[35]	off	misses all of its examples	Let me know when the market attempts it's first rally, which it will always do after a number of days.
 IT_IS_2[55]	off	misses all of its examples	I'm sure that its working fine.
 WHOS[3]	possible	flags 2 of 27 correct texts	Tom has a daughter who's pretty tall.
 POSSESSIVE_APOSTROPHE[1]	possible	flags 1 of 75 correct texts	This will make the malicious programs spam the persons who have an entry in the address book.
-POSSESSIVE_APOSTROPHE[2]	possible	flags 1 of 24 correct texts	All Souls College, Oxford
 APOSTROPHE_PLURAL_[1]	possible	flags 3 of 30 correct texts	Eight-ball: The goal is to () all of one's designated of balls...
-YOUR_YOU[5]	possible	flags 1 of 16 correct texts	You almost sound disappointed.
-YOUR_YOU_2[19]	off	misses all of its examples	Let me know when your under pressure.
-YOUR_YOU_2[31]	off	misses all of its examples	Your to friends are very nice.
-YOUR_YOU_2[45]	off	misses all of its examples	I heard that you division got purchased by a Swiss bank.
-IN_TO_INTO[3]	off	misses all of its examples	Can you look in to that?
+APOSTROPHE_PLURAL_[2]	possible	flags 1 of 12 correct texts	Smithsonian National Air and Space Museum's How Things Fly website.
 IM_I_M[1]	possible	flags 1 of 24 correct texts	Pidgin (IM client)
 WOLD[1]	possible	flags 2 of 28 correct texts	I wold like a cup of tea.
-SOME_TIMES[1]	possible	flags 1 of 14 correct texts	Some times don't really work for us.
-VERB_NOUN_CONFUSION[5]	off	flags 1 of 7 correct texts	Mr. B. Lowery, First of all, you sent me a picture with the head cut off.
+VERB_NOUN_CONFUSION[5]	off	flags 2 of 7 correct texts	Mr. B. Lowery, First of all, you sent me a picture with the head cut off.
+CC_IS_VBZ[1]	off	misses all of its examples	Your complimentary copy will be in the mail when is comes off the press.
 A_DISCOVER[1]	off	misses all of its examples	That's a great discover!
-NICE_TOO_ME[2]	off	flags 1 of 8 correct texts	... that's more fun too you would place...
-COMPOUND_NNP_AGREEMENT[1]	off	misses all of its examples	I think Jack and Elon has been on this for about a year now.
-LIKE_THIS_AGREEMENT[2]	off	misses all of its examples	What does a study like this tells us about the neurochemistry behind depression?
 UKRAINE_NO_THE[1]	possible	flags 1 of 11 correct texts	I actually heard Ron Paul say on his podcast (keeping aware of the others) that the best place to get real coverage of the Ukraine and Iran situation is on RT.
-PHRASAL_VERB_SOMETIME[1]	off	misses all of its examples	Let's hang out some time.
+DO_YOU_FASCINATED[1]	off	flags 1 of 3 correct texts	Do those convinced pacifists hear the moans coming from there?
 ANY_WAY_TO_VB[1]	off	flags 2 of 10 correct texts	The API feature set is likely to be very limited anyway to start with.
 UNDOS[2]	off	misses all of its examples	He undos all the changes.
 SIGN_IN[1]	off	misses all of its examples	You need to sign-in somewhere.
 ARE_WE_HAVE[4]	possible	flags 1 of 40 correct texts	Is the query explain plan running at DB or JPA layer?
 CC_NNP_VBP[1]	possible	flags 1 of 14 correct texts	Since Magnolia bark extract is a liquid ...
 TYPO_FORM_FROM[1]	off	misses all of its examples	Hope to hear form them later today.
-TYPO_FORM_FROM[2]	off	flags 1 of 6 correct texts	As Television Broadcasts Limited (TVB) is Hong Kong's largest television station, the television programmes it broadcasts form a major part of popular culture in Hong Kong.
 NNS_THAT_AGREEMENT[1]	possible	flags 2 of 49 correct texts	His radio show often promotes climate change denial, including claims that increases in carbon dioxide are natural and that there is significant scientific disagreement on the IPCC's findings.
 ITS_TO_IT_S[1]	off	misses all of its examples	You opened my eyes to what its like when everything is right.
-ITS_TO_IT_S[5]	off	misses all of its examples	I'm glad you enjoy skiing, but I guess its just not my cup of tea.
 ITS_TO_IT_S[10]	possible	flags 1 of 34 correct texts	Cause any attempt to invade will have NK open up with its very well protected and numerous batteries of conventional artillery and damn near level that city.
-REPEATED_VERBS[1]	possible	flags 1 of 24 correct texts	This map maps one or more keys to the specified value.
 A_FEEDBACK[1]	off	flags 1 of 3 correct texts	As per our discussion, the PRC process is primarily a feedback, performance management and staff planning tool.
 CAN_I_VBD[4]	off	misses all of its examples	How much money can you earned?
-NOUN_VERB_CONFUSION[3]	off	flags 1 of 3 correct texts	Didn't checkout work the way you expected it to work?
 NOUN_VERB_CONFUSION[13]	off	misses all of its examples	All those users checkout my new website.
-IS_VBZ[6]	possible	flags 1 of 14 correct texts	It's only leaves and branches.
 I_M_MD[1]	off	flags 1 of 3 correct texts	It was might alone that was important in the war.
 NN_NOT_JJ[1]	off	misses all of its examples	The grammar not good in this sentence.
-MISSING_TO_BETWEEN_BE_AND_VB[5]	off	misses all of its examples	It's not recommendable go there at night.
 PRP_NO_VB[3]	off	misses all of its examples	Why he no speak English?
+PLEASE_VB[2]	off	misses all of its examples	Could you please provided me with more information?
 UNDER_COMPOUNDS[1]	possible	flags 1 of 14 correct texts	Must be called under write lock.
-PRP_THE[4]	possible	flags 2 of 31 correct texts	We no longer call it the cockpit.
-PRP_MD_NN[5]	possible	flags 1 of 55 correct texts	You can imbalance trade 100% of it.
+PRP_THE[4]	possible	flags 1 of 31 correct texts	We no longer call it the cockpit.
 PRP_MD_NN[7]	possible	flags 1 of 11 correct texts	Is must necessary for this recipe, or can I use grape juice?
+LOWERCASE_MONTHS[1]	off	flags 2 of 6 correct texts	An electric blanket which is bunched up or even folded over itself and then turned on may easily catch fire since the heat cannot disperse.
 ALLOW_TO_DO[1]	off	flags 1 of 9 correct texts	If your schedule does not allow it please recommend someone in comp.
 GRADUATE_FROM[3]	off	flags 1 of 3 correct texts	I'm now working in Houston where there is a nice conglomeration of recently graduated SMU Betas.
 PLURAL_VERB_AFTER_THIS[2]	possible	flags 1 of 115 correct texts	It happens when you hit that last submit button.
-PLURAL_VERB_AFTER_THIS[4]	off	misses all of its examples	That guy have lots of problems.
 PLURAL_VERB_AFTER_THIS[5]	off	flags 1 of 8 correct texts	I see that problem have not been resolved.
-THIS_NNS_VB[1]	off	flags 6 of 26 correct texts	This combines armored defenses with maintaining flexibility.
-THIS_NNS_VB[2]	off	flags 1 of 7 correct texts	This gives back the above δ-ε definition.
-PEOPLE_VBZ[1]	possible	flags 4 of 93 correct texts	Every liberal movement for the equality of marginalized people internalizes the rhetoric that the people in power have used against them.
+THIS_NNS_VB[1]	off	flags 3 of 26 correct texts	This raises transfer pricing issues.
+PEOPLE_VBZ[1]	possible	flags 3 of 93 correct texts	Every liberal movement for the equality of marginalized people internalizes the rhetoric that the people in power have used against them.
 SHOULD_BE_DO[1]	off	flags 1 of 8 correct texts	If you are not on this list and should be please let me know.
 SHOULD_BE_DO[2]	off	flags 1 of 3 correct texts	... if he can be please tell me immediately, and I will contact him.
-IT_IS_JJ_TO_VBG[1]	off	flags 2 of 12 correct texts	Imagination? It is not essential to dreaming.
+IT_IS_JJ_TO_VBG[1]	possible	flags 1 of 12 correct texts	But, you know it's important to plumbing and allied trades.
 AFFORD_VB[1]	possible	flags 1 of 13 correct texts	On that point the learned disagree.
 A_INFINITIVE[1]	possible	flags 1 of 72 correct texts	CD-R is a Write Once Read Many (WORM) optical medium.
-A_INFINITIVE[2]	off	misses all of its examples	... and Enron about the tell Joann we had incurred several days of penalties.
 MD_BE_NON_VBP[2]	off	flags 3 of 7 correct texts	If you are not on this list and should be please let me know.
 EACH_EVERY_NNS[2]	possible	flags 1 of 23 correct texts	Please engineer a solution which either stops collecting resources when the buffer becomes full (de facto industry standard) or increase the buffer size
-AGREEMENT_QUESTION[1]	off	flags 1 of 5 correct texts	Do those look right?
+AGREEMENT_SENT_START[3]	possible	flags 1 of 11 correct texts	The tinkles of sleigh bells among the snowy hills came like elfin chimes through the frosty air.
+AGREEMENT_QUESTION[1]	off	flags 2 of 5 correct texts	Do those look right?
 A_NUMBER_NNS[1]	off	flags 1 of 3 correct texts	Loop until a number variable reaches 4.
+PRP_HAVE_VB[1]	possible	flags 1 of 87 correct texts	But if your coworker has already told you they did a good job for them, then you have evidence the shop knows what they are doing.
 HAVE_PART_AGREEMENT[1]	possible	flags 1 of 103 correct texts	It had feature limitations such as...
 HAVE_PART_AGREEMENT[2]	possible	flags 1 of 40 correct texts	The Cichorioidea has only ray florets, with a 5+0 scheme – all five petals form...
 HAVE_PART_AGREEMENT[10]	off	flags 2 of 11 correct texts	The block of wood had saw marks on it.
 HAVE_PART_AGREEMENT[11]	off	flags 1 of 9 correct texts	The block of wood has saw marks on it.
 BE_PART_AGREEMENT_2[1]	possible	flags 1 of 25 correct texts	Have you pray'd to-night, Desdemona?
-BE_PART_AGREEMENT_2[2]	possible	flags 1 of 35 correct texts	Was vinnies kiss better?
-BEEN_PART_AGREEMENT[10]	possible	flags 1 of 71 correct texts	It wasn't love, it was just lust.
 RELATIVE_CLAUSE_AGREEMENT[1]	possible	flags 1 of 20 correct texts	Are you a language specialist with team leading skills who isn't afraid of software development?
-TO_NON_BASE[1]	off	flags 9 of 39 correct texts	We have all types of products from books to zips.
-TO_NON_BASE[2]	off	flags 12 of 20 correct texts	... so users don’t need to agree to terms and conditions.
-TO_NON_BASE[3]	off	flags 3 of 15 correct texts	...incorrect Bohr model is still often taught to beginning students.
-TO_NON_BASE[4]	off	flags 4 of 6 correct texts	Tom doesn't get invited to parties anymore.
+TO_NON_BASE[2]	possible	flags 1 of 20 correct texts	It was offered to grades 9-10.
 TO_NON_BASE[5]	possible	flags 1 of 10 correct texts	Also, the project they were introduced to was the best.
-ALLOW_TO[1]	possible	flags 1 of 67 correct texts	If forced to undergo new trials, Erbitux may not be available for months, if ever.
 ADMIT_ENJOY_VB[1]	possible	flags 1 of 22 correct texts	Which scientific literature would you recommend to gain a better understanding of the subject matter?
-ADMIT_ENJOY_VB[7]	off	flags 1 of 5 correct texts	The students were all looking forward to summer vacation.
-PROGRESSIVE_VERBS[1]	possible	flags 1 of 51 correct texts	These are smelling salts, don't you know?
+ADVISE_VBG[2]	off	flags 2 of 8 correct texts	He reminded them staying calm was a good tactic in negotiations.
 PROGRESSIVE_VERBS[2]	off	flags 2 of 15 correct texts	Next week, I am fitting sensors in the rear rooms of the house and in the hallway.
 THIS_NNS[2]	possible	flags 1 of 14 correct texts	This addresses most major concerns.
-THIS_NNS[4]	possible	flags 3 of 34 correct texts	Then investigate these Christmas, Hanukkah, and Kwanzaa recipes.
+THIS_NNS[4]	possible	flags 2 of 34 correct texts	Then investigate these Christmas, Hanukkah, and Kwanzaa recipes.
 A_MUCH_NN1[2]	off	misses all of its examples	It is much fast.
-MD_BASEFORM[2]	possible	flags 1 of 49 correct texts	Kim Can Marketing furnish the agreement for this project.
-MD_BASEFORM[3]	possible	flags 2 of 81 correct texts	Latest News: Government May Sometimes Spends More Money Than It Has.
-DID_BASEFORM[1]	possible	flags 1 of 98 correct texts	He did walks to his house.
+MD_BASEFORM[2]	possible	flags 2 of 49 correct texts	Kim Can Marketing furnish the agreement for this project.
 MISSING_PAST_TENSE[1]	off	flags 3 of 15 correct texts	What a great performance by the rookie WR last week.
-NON3PRS_VERB[2]	off	flags 2 of 13 correct texts	We parents sometimes become blind in loving our children too...
-NON3PRS_VERB[4]	possible	flags 2 of 69 correct texts	Meeting you here is an unexpected pleasure.
+NON3PRS_VERB[4]	possible	flags 1 of 69 correct texts	Meeting you here is an unexpected pleasure.
+NON3PRS_VERB[12]	off	misses all of its examples	My laptop is where I marks the grades.
+HE_NEED[1]	off	flags 1 of 5 correct texts	People who are able to code it need to have the motivation.
 HE_VERB_AGR[1]	possible	flags 1 of 118 correct texts	... we note that almost everybody writing on this topic divided Germany into two groups.
-HE_VERB_AGR[5]	possible	flags 2 of 118 correct texts	Please move your May bill to June.
+HE_VERB_AGR[5]	possible	flags 1 of 118 correct texts	Cardinals governing a particular Church retain that church.
 HE_VERB_AGR[7]	possible	flags 1 of 10 correct texts	Are Amelia Weer and Peter a couple?
-HE_VERB_AGR[9]	off	flags 6 of 21 correct texts	How have Polonius’ important tests been compromised?
+HE_VERB_AGR[9]	off	flags 5 of 21 correct texts	What are Polonius' and King Claudius' plans for spying?
 THERE_S_MANY[4]	possible	flags 1 of 18 correct texts	There is a men's and women's competition.
 THERE_S_MANY[11]	off	misses all of its examples	There's some things (Kenneth Lay) wasn't told," Linda Lay said.
-THERE_RE_MANY[3]	possible	flags 1 of 69 correct texts	There are temperate broadleaf, mixed and coniferous forests.
-THERE_WAS_MANY[2]	off	flags 1 of 7 correct texts	There was a children's party.
+THERE_RE_MANY[3]	possible	flags 2 of 69 correct texts	There are 27 web and 0 usenet hits for her name as a string.
 A_LOT_OF_NN[1]	possible	flags 2 of 57 correct texts	The effective temperatures of a great number of peculiar (Ap) and metallic line (Am) stars are reduced to one system.
 A_COLLECTIVE_OF_NN[1]	possible	flags 1 of 15 correct texts	The library has a range of book and gift tokens.
 A_COLLECTIVE_OF_NN[2]	off	misses all of its examples	Glossary of term and acronyms
-MUCH_COUNTABLE[1]	possible	flags 1 of 45 correct texts	However, critics said it is unclear how much things have improved without PG&E's participation in a statewide accord.
-MANY_NN[1]	possible	flags 5 of 127 correct texts	There are very few tariff or non-tariff barriers to trade with...
+CD_NN[1]	possible	flags 1 of 194 correct texts	We always wanted to bring 24 hour and weekend long events, and this year we were finally able to!
+MANY_NN[1]	possible	flags 3 of 127 correct texts	There are very few tariff or non-tariff barriers to trade with...
 DOUBLE_NEGATIVE[15]	off	flags 1 of 8 correct texts	Shortcuts to vulgar language does not constitute no swearing.
 SEVERAL_OTHER[1]	possible	flags 1 of 14 correct texts	As with most other liquefied noble gases, argon has a high scintillation lightyield
 ANYMORE_ADVERB[1]	possible	flags 2 of 49 correct texts	The zoom-out function doesn’t work anymore (for the time being hopefully).
-NNS_IN_NNP_VBZ[1]	off	misses all of its examples	The test results after Christmas shows great improvement.
+NNS_IN_NNP_VBZ[1]	possible	flags 7 of 99 correct texts	Terraxis wipes blues after Luther is gone.
 MISSING_TO_BEFORE_A_VERB[11]	off	misses all of its examples	I like go to the pool.
-MISSING_TO_BEFORE_A_VERB[13]	off	misses all of its examples	I like hang out with the crew.
-MISSING_TO_BEFORE_A_VERB[14]	off	misses all of its examples	I would like hang out with the crew.
 MISSING_TO_BEFORE_A_VERB[16]	off	misses all of its examples	We would like go there.
 MISSING_TO_BEFORE_A_VERB[27]	possible	flags 2 of 28 correct texts	Nor should CBM be standardized because needs vary region to region.
 COLLOCATION_ERRORS_BOKOMARU[40]	off	flags 1 of 2 correct texts	Schopenhauer was aware of the dreadful suffering of factory workers.
+COLLOCATION_ERRORS_BOKOMARU[89]	off	flags 1 of 6 correct texts	Don't tell me you're going to back out after all the plans we've made.
 COLLOCATION_ERRORS_BOKOMARU[109]	off	flags 1 of 3 correct texts	Other fever cures from South America were known as Jesuit's Bark and Jesuit's Powder
-COMMA_COMPOUND_SENTENCE[1]	possible	flags 7 of 157 correct texts	I don't think that you and I'll be able to do that by ourselves.
-COMMA_COMPOUND_SENTENCE_2[3]	possible	flags 1 of 17 correct texts	You shouldn't have given up so quickly Sami dressed like a ninja assassin.
+COLLOCATION_ERRORS_BOKOMARU[114]	off	misses all of its examples	She dresses with a coverall.
+COLLOCATION_ERRORS_BOKOMARU[182]	off	misses all of its examples	I am waiting my patient finish the sample collection.
+COMMA_COMPOUND_SENTENCE[1]	possible	flags 1 of 157 correct texts	I think past negotiations have not gone as well as you or I would have liked.
 COMMA_COMPOUND_SENTENCE_2[7]	off	misses all of its examples	I'm sorry but many of these are not ready yet.
 UNIT_SPACE[1]	possible	flags 1 of 15 correct texts	...their sample variance, and σ2N their population variance.
-SENT_START_CONJUNCTIVE_LINKING_ADVERB_COMMA[1]	off	flags 7 of 54 correct texts	Further study will prove that the theory is right.
+SENT_START_CONJUNCTIVE_LINKING_ADVERB_COMMA[1]	off	flags 6 of 54 correct texts	Further study will prove that the theory is right.
 FARTHER_FURTHER[3]	off	misses all of its examples	Alice accepted the promotion to farther her career.
-ROAD_TO_MARKET[2]	off	misses all of its examples	We are planning our road to market strategy.
 CONFUSION_ELICIT_ILLICIT[1]	off	misses all of its examples	Their elicit behavior got the students kicked out of school.
 CONFUSION_ELICIT_ILLICIT[2]	off	misses all of its examples	There was a time when women wearing pants was seen as elicit.
-PEAK_ATTENTION[2]	off	misses all of its examples	That’s not the the part of the announcement that peeks wrestling fans’ interest, though.
 DE_THE[2]	off	misses all of its examples	He is one of de best.
-EM_ME[3]	off	misses all of its examples	Please send it to em.
-EM_ME[4]	off	misses all of its examples	Don't call em lazy.
 PEASE_PLEASE[5]	off	misses all of its examples	If you could pease check this. That would be great.
 PLEAS_PLEASE[5]	off	misses all of its examples	If you could pleas check this. That would be great.
 PLEAS_PLEASE[6]	off	misses all of its examples	Could you pleas check this. That would be great.
+JUT_JUST[2]	off	misses all of its examples	I jut can't believe what happened!
+JUT_JUST[3]	off	misses all of its examples	I couldn't jut stand there and watch!
 ME_BE[1]	off	flags 1 of 5 correct texts	Ok, so would me taking a benzodiazepine like klonopin every day ease it?
-GOO_GOOD[4]	off	misses all of its examples	That's a very goo alternative!
-CONFUSION_OF_YET_ALONE_LET_ALONE[1]	possible	flags 1 of 14 correct texts	Yet alone in her hotel room the next day, 800 miles from her Colorado Springs home
 THE_TO[3]	off	misses all of its examples	Sami was shocked the learn the truth.
-MAY_MANY_MY[2]	off	misses all of its examples	Enron has relationships with PG&E on may different fronts.
 SHOUT_SHOULD[2]	off	misses all of its examples	Apple shout require apps to make money.
 NIGH_NIGHT[2]	off	misses all of its examples	I woke up at nigh from a nightmare.
 GLADY_GLADLY[1]	off	misses all of its examples	I will glady support him in getting it done.
-SOMETIME_SOME_TIME[1]	possible	flags 1 of 28 correct texts	I will schedule it for sometime.
-DISCUS_DISCUSS[4]	off	misses all of its examples	I'd like to discus this topic with you.
 HART_HARD[3]	off	misses all of its examples	He makes it hart to understand.
 GIT_GET[1]	off	misses all of its examples	Do you git more than you deserve?
 DO_TO[1]	off	flags 1 of 9 correct texts	The younger voters Bernie needs do not watch cable TV news.
+HAD_HARD[1]	possible	flags 1 of 10 correct texts	She's really had to please.
+WEN_WE[3]	off	misses all of its examples	Can wen check it now?
 THEYRE_THEIR[6]	off	flags 1 of 3 correct texts	These feelings are apparently reciprocated, as Jet and Spike always allow her to return despite claiming they're pleased to see her leave.
+TO_TOO[7]	off	flags 2 of 15 correct texts	The purpose is to narrow the economic gap.
 YOUR[1]	possible	flags 5 of 55 correct texts	The fact that you are at all concerned that the chicken crossed the road reveals your underlying sexual insecurity.
-WERE_WHERE[1]	off	flags 1 of 5 correct texts	Incorrect grammar: Their only concern were that men are unhappy.
-WERE_WHERE[8]	off	misses all of its examples	Where you happy with that?
 WERE_WHERE[11]	off	misses all of its examples	The "runners" where running at the same time.
-COMPLAINS_COMPLAINTS[3]	off	misses all of its examples	A user complaint that he can not use the Premium version.
 COMPLAINS_COMPLAINTS[4]	off	misses all of its examples	A user recently complaint that he can not use the Premium version.
-COMPLAINS_COMPLAINTS[7]	off	misses all of its examples	A user complaints that he can not use the Premium version.
 COMPLAINS_COMPLAINTS[8]	off	misses all of its examples	A user recently complaints that he can not use the Premium version.
 THE_LATER_LATTER[1]	possible	flags 1 of 29 correct texts	Separation of the rare-earth elements is a step in the later processing.
 TAT[1]	possible	flags 1 of 30 correct texts	I crochet and tat left-handed, but I knit right-handed because...
@@ -168,5 +136,3 @@ NEEDS_FIXED[1]	possible	flags 1 of 20 correct texts	...ensuring that even when n
 ADVERB_WORD_ORDER[2]	off	misses all of its examples	I am happy always.
 ADVERB_WORD_ORDER[8]	possible	flags 2 of 51 correct texts	This unit did research on BW, conducted often fatal human experiments on prisoners, and produced biological weapons for combat use.
 BACHELOR_ABBR[2]	off	flags 1 of 3 correct texts	I have an MSc.
-SPURIOUS_APOSTROPHE[9]	off	misses all of its examples	This is the place where most user's would go.
-SPURIOUS_APOSTROPHE[11]	off	misses all of its examples	I think most user's would expect it there.

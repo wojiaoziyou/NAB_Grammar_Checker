@@ -9,6 +9,9 @@ const JAVA_CLASSES: Record<string, string> = {
   IsAlphabetic: "\\p{Alphabetic}",
 };
 
+/** These keep their meaning when Java ignores case, but not in JavaScript. */
+const CASE_CLASSES = new Set(["Lu", "Ll", "Upper", "Lower"]);
+
 const SYNTAX_CHARACTERS = "^$\\.*+?()[]{}|/";
 const MAX_WORDS = 400;
 
@@ -26,6 +29,8 @@ export function toJavaScript(javaPattern: string): string {
   );
   let output = "";
   let classDepth = 0;
+  let classStart = 0;
+  let hasCaseClass = false;
   // For each open group: how many extra groups inline flags have opened in it.
   const extraGroups = [0];
   let i = 0;
@@ -34,11 +39,15 @@ export function toJavaScript(javaPattern: string): string {
     if (char === "\\") {
       const property = /^\\p\{(\w+)\}/.exec(pattern.slice(i));
       if (property !== null) {
-        const known = JAVA_CLASSES[property[1]!];
-        if (known === undefined) {
-          output += property[0];
+        const name = property[1]!;
+        const known = JAVA_CLASSES[name];
+        const isCaseClass = CASE_CLASSES.has(name);
+        if (classDepth > 0) {
+          output += known ?? property[0];
+          hasCaseClass ||= isCaseClass;
         } else {
-          output += classDepth > 0 ? known : `[${known}]`;
+          const single = known === undefined ? property[0] : `[${known}]`;
+          output += isCaseClass ? `(?-i:${single})` : single;
         }
         i += property[0].length;
         continue;
@@ -58,7 +67,12 @@ export function toJavaScript(javaPattern: string): string {
         classDepth++;
       } else if (char === "]") {
         classDepth--;
-        if (classDepth === 0) output += "]";
+        if (classDepth === 0) {
+          output += "]";
+          if (hasCaseClass) {
+            output = `${output.slice(0, classStart)}(?-i:${output.slice(classStart)})`;
+          }
+        }
       } else {
         output += char;
       }
@@ -67,6 +81,8 @@ export function toJavaScript(javaPattern: string): string {
     }
     if (char === "[") {
       classDepth = 1;
+      classStart = output.length;
+      hasCaseClass = false;
       output += "[";
       i++;
       if (pattern[i] === "^") {

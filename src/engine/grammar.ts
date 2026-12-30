@@ -7,6 +7,7 @@ import {
   PatternIndex,
   type PatternMatch,
   type PatternMatcher,
+  type SentenceWords,
   wordsOf,
 } from "./patterns.ts";
 import { toJavaScript } from "./regex.ts";
@@ -81,18 +82,21 @@ export class GrammarRules {
       if (only !== null && spec.id !== only) continue;
       if (spec.variant !== undefined && spec.variant !== variant) continue;
       if (rule.regexp !== null) {
-        issues.push(...this.#checkText(rule, rule.regexp, text, range, tokens, variant));
+        issues.push(...this.#checkText(rule, rule.regexp, text, range, tokens, sentence, variant));
       } else if (this.#matcher.canMatch(rule.pattern!, sentence)) {
-        issues.push(...this.#checkTokens(rule, rule.pattern!, text, tokens, variant));
+        issues.push(...this.#checkTokens(rule, rule.pattern!, text, tokens, sentence, variant));
       }
     }
     return issues;
   }
 
   /** Return the numbers of the tokens that an exception protects. */
-  #protected(rule: GrammarRule, tokens: readonly Token[]): Set<number> {
+  #protected(
+    rule: GrammarRule,
+    tokens: readonly Token[],
+    sentence: SentenceWords,
+  ): Set<number> {
     const protectedTokens = new Set<number>();
-    const sentence = wordsOf(tokens);
     for (const pattern of rule.notWhen) {
       if (!this.#matcher.canMatch(pattern, sentence)) continue;
       for (const match of this.#matcher.find(pattern, tokens)) {
@@ -109,6 +113,7 @@ export class GrammarRules {
     pattern: Pattern,
     text: string,
     sentenceTokens: readonly Token[],
+    sentence: SentenceWords,
     variant: Variant,
   ): Issue[] {
     let tokens = sentenceTokens;
@@ -119,7 +124,7 @@ export class GrammarRules {
     let matches = this.#matcher.find(pattern, tokens);
     if (matches.length === 0) return [];
     if (rule.notWhen.length > 0) {
-      const blocked = this.#protected(rule, tokens);
+      const blocked = this.#protected(rule, tokens, sentence);
       if (blocked.size > 0) matches = this.#matcher.find(pattern, tokens, blocked);
     }
     return matches
@@ -165,12 +170,14 @@ export class GrammarRules {
     text: string,
     range: TextRange,
     tokens: readonly Token[],
+    sentence: SentenceWords,
     variant: Variant,
   ): Issue[] {
-    const sentence = text.slice(range.start, range.end);
     const issues: Issue[] = [];
-    const blocked = this.#protected(rule, tokens);
-    for (const found of sentence.matchAll(regexp)) {
+    const matches = [...text.slice(range.start, range.end).matchAll(regexp)];
+    if (matches.length === 0) return issues;
+    const blocked = this.#protected(rule, tokens, sentence);
+    for (const found of matches) {
       const marked = found[rule.spec.regexp!.group ?? 0] ?? found[0];
       if (marked === "") continue;
       const start = range.start + found.index + found[0].indexOf(marked);
