@@ -9,7 +9,6 @@ import {
   type TypeCheck,
   type WritingType,
 } from "../engine/writing-types.ts";
-import { type Mark, MarkLayer } from "./marks.ts";
 import type { Answer, Request } from "./messages.ts";
 import {
   categoryOf,
@@ -30,7 +29,7 @@ import {
   withLevel,
   writeBackup,
 } from "./settings.ts";
-import { TextField } from "./text-field.ts";
+import { type Mark, TextField } from "./text-field.ts";
 import { type Edit, moveRange, type TextRange, TextStore } from "./text-store.ts";
 
 /** Wait for a pause in typing before checking again. */
@@ -96,7 +95,6 @@ class Page {
   readonly #worker = startWorker();
 
   readonly #text = new TextField(byId("text"), () => this.#takeOverTyping());
-  readonly #marks = new MarkLayer(byId("marks"));
   readonly #list = byId<HTMLOListElement>("issues");
   readonly #status = byId("status");
   readonly #notice = byId("notice");
@@ -136,7 +134,7 @@ class Page {
 
   #takeOverTyping(): void {
     const edit = this.#store.type(this.#text.value, performance.now());
-    if (edit === null) return;
+    if (edit === null) return this.#show();
     this.#moveIssues([edit]);
     this.#show();
     this.#checkLater();
@@ -148,10 +146,8 @@ class Page {
       event.preventDefault();
       const pasted = event.clipboardData?.getData("text/plain") ?? "";
       if (pasted === "") return;
-      const { start, end } = this.#text.selection;
-      const isEverything = start === 0 && end === this.#text.value.length;
-      if (isEverything) this.#load(pasted);
-      else this.#text.replace(start, end, pasted);
+      if (this.#text.isEverythingSelected) this.#load(pasted);
+      else this.#text.replaceSelection(pasted);
     });
     element.addEventListener("click", () => {
       const { start, end } = this.#text.selection;
@@ -175,6 +171,12 @@ class Page {
     byId("paste").addEventListener("click", () => void this.#paste());
     byId("open").addEventListener("click", () => file.click());
     byId("copy").addEventListener("click", () => void this.#copy());
+    byId("view").addEventListener("click", () => {
+      this.#settings.isRaw = !this.#settings.isRaw;
+      saveSettings(this.#settings);
+      this.#showView();
+      this.#show();
+    });
     byId("undo").addEventListener("click", () => this.#travel("undo"));
     byId("redo").addEventListener("click", () => this.#travel("redo"));
     file.addEventListener("change", () => {
@@ -441,18 +443,18 @@ class Page {
     this.#category.replaceChildren(new Option("All", ALL_CATEGORIES), ...options);
   }
 
-  /** Draw the marks behind the text. */
+  /** Highlight the problems, and the parts that were not checked. */
   #showMarks(visible: readonly TextIssue[]): void {
-    const toMark = ({ start, end }: TextRange, className: string): Mark => ({
+    const toMark = ({ start, end }: TextRange, name: string): Mark => ({
       start: this.#store.toView(start),
       end: this.#store.toView(end),
-      className,
+      name,
     });
     const marks = visible.map((issue) => {
-      const selected = issue === this.#selected ? " selected" : "";
-      return toMark(issue, issue.confidence + selected);
+      return toMark(issue, issue.confidence + (issue === this.#selected ? "-selected" : ""));
     });
-    marks.push(...this.#skipped.map((range) => toMark(range, "skipped")));
+    // Rendered code already looks different from normal text.
+    if (this.#text.isRaw) marks.push(...this.#skipped.map((range) => toMark(range, "skipped")));
     marks.sort((one, other) => one.start - other.start);
     let end = 0;
     const separate = marks.filter((mark) => {
@@ -460,7 +462,7 @@ class Page {
       end = mark.end;
       return true;
     });
-    this.#marks.show(this.#store.view, separate);
+    this.#text.highlight(separate);
   }
 
   /** Show the first problems. Thousands at once would make the page slow. */
@@ -574,7 +576,10 @@ class Page {
     // The list was drawn again, so the focus would be lost.
     if (scrollTo !== "list") row?.focus({ preventScroll: true });
     row?.closest("li")?.scrollIntoView({ block: "nearest" });
-    if (scrollTo !== "list") this.#marks.scrollToSelected();
+    if (scrollTo !== "list" && this.#selected !== null) {
+      const { start, end } = this.#selected;
+      this.#text.scrollTo({ start: this.#store.toView(start), end: this.#store.toView(end) });
+    }
   }
 
   // Settings
@@ -656,7 +661,15 @@ class Page {
     if (focused.startsWith("level-")) byId(focused).focus();
   }
 
+  /** Show the text raw or rendered, and offer the other one. */
+  #showView(): void {
+    const { isRaw } = this.#settings;
+    if (this.#text.isRaw !== isRaw) this.#text.isRaw = isRaw;
+    byId("view").textContent = isRaw ? "Show rendered text" : "Show raw Markdown";
+  }
+
   #showChoices(): void {
+    this.#showView();
     const { words, disabledRules } = this.#settings;
     this.#variant.value = this.#settings.variant;
     this.#type.value = this.#settings.writingType;

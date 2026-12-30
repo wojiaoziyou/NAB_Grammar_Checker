@@ -3,7 +3,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { cutIntoLines } from "../../src/ui/marks.ts";
 import { showSpaces, wordCountText } from "../../src/ui/problems.ts";
 import {
   BackupError,
@@ -77,22 +76,6 @@ describe("the text store", () => {
   });
 });
 
-describe("the highlights", () => {
-  it("stay inside their lines", () => {
-    const marks = [
-      { start: 0, end: 3, className: "a" },
-      { start: 6, end: 12, className: "b" },
-      { start: 14, end: 15, className: "c" },
-    ];
-    const lines = cutIntoLines("one two\n\nthree four\n", marks);
-    assert.deepEqual(lines.map(({ text }) => text), ["one two", "", "three four", ""]);
-    const shown = lines.map(({ text, marks: own }) =>
-      own.map(({ start, end, className }) => className + text.slice(start, end)),
-    );
-    assert.deepEqual(shown, [["aone", "bo"], [], ["bthr", "c "], []]);
-  });
-});
-
 describe("the list of problems", () => {
   it("only shows spaces where they matter", () => {
     const shown = [" ,", "  ", " but", ", if", "a\r\nb", ""].map(showSpaces);
@@ -113,7 +96,7 @@ describe("the word count", () => {
 describe("the settings", () => {
   it("survive missing and damaged data", () => {
     const defaults = {
-      variant: "auto", writingType: "fiction", levels: {}, showPossible: false, words: [],
+      variant: "auto", writingType: "fiction", levels: {}, showPossible: false, isRaw: false, words: [],
       disabledRules: [],
     };
     for (const stored of [null, "", "{", "[]", "3", '{"variant":"fr","words":[1],"disabledRules":[{}],"levels":{"blog":{"tense":3}}}']) {

@@ -23,6 +23,8 @@ export interface Settings {
   /** Only the levels that differ from the starting values. */
   levels: Partial<Record<WritingType, Partial<Levels>>>;
   showPossible: boolean;
+  /** Show Markdown symbols instead of what they mean. */
+  isRaw: boolean;
   words: string[];
   disabledRules: DisabledRule[];
 }
@@ -70,6 +72,7 @@ function readSettings(found: unknown): Settings {
     writingType: WRITING_TYPES.find((type) => type === writingType) ?? "fiction",
     levels: readLevels(stored["levels"]),
     showPossible: stored["showPossible"] === true,
+    isRaw: stored["isRaw"] === true,
     words: Array.isArray(words) ? words.filter((word) => typeof word === "string") : [],
     disabledRules: Array.isArray(disabledRules) ? disabledRules.filter(isRule) : [],
   };

@@ -97,6 +97,7 @@ Articles, tense, prepositions, singular/plural and punctuation get the most rule
 | U8 | Overlapping problems are combined, so one mistake gives one warning. |
 | U9 | One button copies the corrected Markdown. |
 | U10 | The page warns before closing if there is uncopied work, because text is not saved. |
+| U11 | Markdown is shown rendered by default, and a button switches to the raw text. Copying always gives the raw Markdown. |
 
 ## 7. Writing types
 

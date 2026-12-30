@@ -1,11 +1,26 @@
-/** Paragraphs as elements of their own, so that the space between them can differ. */
+/** Turns lines of formatted text into elements of the page. */
+
+import type { LineView, Piece } from "./formatting.ts";
+
+function createPiece({ text, className }: Piece): Node {
+  if (className === "") return document.createTextNode(text);
+  const piece = document.createElement("span");
+  piece.className = className;
+  piece.textContent = text;
+  if (!className.includes("bullet")) return piece;
+  // The symbol is hidden, and the style of the outer element shows a dot.
+  const dot = document.createElement("span");
+  dot.className = "dot";
+  dot.append(piece);
+  return dot;
+}
 
 /** Create the element of one line. An empty line needs a break to have a height. */
-export function createLine(content: readonly (string | HTMLElement)[]): HTMLElement {
+export function createLine({ text, className, pieces }: LineView): HTMLElement {
   const line = document.createElement("div");
-  const parts = content.filter((part) => part !== "");
-  line.className = parts.length > 0 ? "line" : "line blank";
-  line.append(...(parts.length > 0 ? parts : [document.createElement("br")]));
+  line.className = `line ${text === "" ? "blank" : ""} ${className}`.trim();
+  if (text === "") line.append(document.createElement("br"));
+  else line.append(...pieces.map(createPiece));
   return line;
 }
 

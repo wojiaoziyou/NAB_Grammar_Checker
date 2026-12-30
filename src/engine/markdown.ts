@@ -19,8 +19,24 @@ export interface Block {
   followsSkipped: boolean;
 }
 
+type HeadingKind = "heading1" | "heading2" | "heading3" | "heading4" | "heading5" | "heading6";
+export type SpanKind =
+  | "bold" | "italic" | "strike" | "marked" | "code" | "link" | "escape"
+  | HeadingKind | "quote" | "bullet" | "rule" | "table" | "codeblock" | "faint";
+
+/** Formatted text. Its symbols are before and after the content. */
+export interface Span {
+  kind: SpanKind;
+  start: number;
+  contentStart: number;
+  contentEnd: number;
+  end: number;
+}
+
 export interface MarkdownText {
   blocks: Block[];
+  /** All formatting, only used to show the text. */
+  spans: Span[];
   /** Larger parts that are not checked, as positions in the original. */
   skipped: { start: number; end: number; kind: SkippedKind }[];
 }
@@ -113,12 +129,15 @@ class InlineReader {
   readonly #raw: Char[];
   readonly #text: string;
   readonly #definitions: ReadonlySet<string>;
+  readonly #spans: Span[];
   readonly #output: Char[] = [];
   readonly #runs: Run[] = [];
   /** Where a link label ends: jump from its bracket to the end of the link. */
   readonly #jumps = new Map<number, number>();
 
-  constructor(raw: Char[], definitions: ReadonlySet<string>) {
+  /** The formatting is added to `spans`. */
+  constructor(raw: Char[], definitions: ReadonlySet<string>, spans: Span[]) {
+    this.#spans = spans;
     this.#raw = raw;
     this.#text = raw.map(({ char }) => char).join("");
     this.#definitions = definitions;
@@ -135,6 +154,17 @@ class InlineReader {
     return { start: this.#raw[from]!.start, end: this.#raw[to - 1]!.end };
   }
 
+  /** Remember formatting. The arguments are positions in the block. */
+  #addSpan(kind: SpanKind, from: number, contentFrom: number, contentTo: number, to: number): void {
+    this.#spans.push({
+      kind,
+      start: this.#raw[from]!.start,
+      contentStart: this.#raw[contentFrom]!.start,
+      contentEnd: this.#raw[contentTo - 1]!.end,
+      end: this.#raw[to - 1]!.end,
+    });
+  }
+
   #addPlaceholder(from: number, to: number): number {
     const place = this.#place(from, to);
     for (const char of PLACEHOLDER) this.#output.push({ char, ...place, placeholder: true });
@@ -149,6 +179,7 @@ class InlineReader {
       case "\\":
         if (/^\\[!-/:-@[-`{-~]/.test(rest)) {
           this.#output.push({ char: rest[1]!, ...this.#place(at, at + 2) });
+          this.#addSpan("escape", at, at + 1, at + 2, at + 2);
           return at + 2;
         }
         if (rest[1] === "\n") return at + 1;
@@ -158,7 +189,11 @@ class InlineReader {
         const close = new RegExp(`(?<!\`)${ticks}(?!\`)`, "g");
         close.lastIndex = at + ticks.length;
         const found = close.exec(this.#text);
-        if (found !== null) return this.#addPlaceholder(at, found.index + ticks.length);
+        if (found !== null) {
+          const end = found.index + ticks.length;
+          this.#addSpan("code", at, at + ticks.length, found.index, end);
+          return this.#addPlaceholder(at, end);
+        }
         for (let i = 0; i < ticks.length; i++) this.#output.push(this.#raw[at + i]!);
         return at + ticks.length;
       }
@@ -171,7 +206,11 @@ class InlineReader {
         const comment = /^<!--[\s\S]*?-->/.exec(rest);
         if (comment !== null) return at + comment[0].length;
         const link = AUTO_LINK.exec(rest);
-        if (link !== null) return this.#addPlaceholder(at, at + link[0].length);
+        if (link !== null) {
+          const end = at + link[0].length;
+          this.#addSpan("link", at, at + 1, end - 1, end);
+          return this.#addPlaceholder(at, end);
+        }
         const tag = TAG.exec(rest);
         if (tag === null) break;
         const end = at + tag[0].length;
@@ -201,11 +240,15 @@ class InlineReader {
         if (wikiEnd > 0) {
           const bar = this.#text.lastIndexOf("|", wikiEnd);
           this.#jumps.set(wikiEnd - 2, wikiEnd);
-          return bar > at ? bar + 1 : at + 2;
+          const labelStart = bar > at ? bar + 1 : at + 2;
+          if (labelStart < wikiEnd - 2) this.#addSpan("link", at, labelStart, wikiEnd - 2, wikiEnd);
+          return labelStart;
         }
         const end = this.#linkEnd(at);
         if (end < 0) break;
-        this.#jumps.set(closingBracket(this.#text, at, "[]") - 1, end);
+        const labelEnd = closingBracket(this.#text, at, "[]") - 1;
+        this.#jumps.set(labelEnd, end);
+        if (labelEnd > at + 1) this.#addSpan("link", at, at + 1, labelEnd, end);
         return at + 1;
       }
       case "*":
@@ -280,6 +323,7 @@ class InlineReader {
         if (index < 0) break;
         const opener = open[index]!;
         const count = opener.left >= 2 && run.left >= 2 ? 2 : 1;
+        this.#addPair(opener, run, count);
         opener.left -= count;
         opener.usedAfter += count;
         run.left -= count;
@@ -288,6 +332,20 @@ class InlineReader {
       }
       if (run.opens && run.left > 0) open.push(run);
     }
+  }
+
+  /** Remember the text between two runs, which use `count` signs each. */
+  #addPair(opener: Run, closer: Run, count: number): void {
+    const kinds: Record<string, SpanKind> = { "~": "strike", "=": "marked" };
+    const start = this.#output[opener.first + opener.usedBefore + opener.left - count]!.start;
+    const contentEnd = this.#output[closer.first + closer.usedBefore]!.start;
+    this.#spans.push({
+      kind: kinds[opener.sign] ?? (count === 2 ? "bold" : "italic"),
+      start,
+      contentStart: start + count,
+      contentEnd,
+      end: contentEnd + count,
+    });
   }
 
   #isFormatting(char: Char): boolean {
@@ -303,7 +361,7 @@ class BlockReader {
   readonly #source: string;
   readonly #lines: Line[];
   readonly #definitions: ReadonlySet<string>;
-  readonly #result: MarkdownText = { blocks: [], skipped: [] };
+  readonly #result: MarkdownText = { blocks: [], spans: [], skipped: [] };
   #open: { kind: BlockKind; ranges: [number, number][] } | null = null;
   #afterSkipped = false;
   #inList = false;
@@ -327,6 +385,10 @@ class BlockReader {
     while (index < this.#lines.length) index = this.#readLine(index);
     this.#close();
     return this.#result;
+  }
+
+  #addSpan(kind: SpanKind, start: number, contentStart: number, contentEnd: number, end = contentEnd): void {
+    this.#result.spans.push({ kind, start, contentStart, contentEnd, end });
   }
 
   #skip(start: number, end: number, kind: SkippedKind): void {
@@ -363,6 +425,7 @@ class BlockReader {
     const wasBlank = this.#afterBlank;
     this.#afterBlank = false;
 
+    if (start > line.start) this.#addSpan("quote", line.start, start, line.end);
     if (content.trim() === "") {
       this.#close();
       this.#afterBlank = true;
@@ -394,11 +457,15 @@ class BlockReader {
       return last + 1;
     }
     if (UNDERLINE.test(content) && this.#open?.kind === "paragraph") {
+      const kind = content.includes("=") ? "heading1" : "heading2";
+      for (const [from, to] of this.#open.ranges) this.#addSpan(kind, from, from, to);
+      this.#addSpan("faint", start, start, line.end);
       this.#open.kind = "heading";
       this.#close();
       return index + 1;
     }
     if (RULE.test(content)) {
+      this.#addSpan("rule", start, start, line.end);
       this.#close();
       return index + 1;
     }
@@ -407,6 +474,11 @@ class BlockReader {
       this.#close();
       this.#inList = false;
       const text = content.replace(/\s+#+\s*$/, "");
+      const level = heading[0].trim().length;
+      const contentStart = start + heading[0].length;
+      this.#addSpan(
+        `heading${level}` as HeadingKind, start, contentStart, Math.max(contentStart, start + text.length), line.end,
+      );
       this.#open = { kind: "heading", ranges: [[start + heading[0].length, start + text.length]] };
       this.#close();
       return index + 1;
@@ -444,6 +516,9 @@ class BlockReader {
       this.#close();
       this.#inList = true;
       from = start + marker[0].length;
+      if (/[-*+]/.test(marker[0])) {
+        this.#addSpan("bullet", start + marker[0].search(/\S/), from, end);
+      }
       from += /^\[[ xX]\]\s+/.exec(this.#source.slice(from, end))?.[0].length ?? 0;
       this.#open = { kind: "list item", ranges: [] };
     } else if (footnote !== null) {
@@ -464,6 +539,8 @@ class BlockReader {
     this.#close();
     let at = index;
     while (at < this.#lines.length && this.#content(at).includes("|")) {
+      const row = this.#lines[at]!;
+      this.#addSpan("table", row.start, row.start, row.end);
       if (at !== index + 1) {
         const line = this.#lines[at]!;
         let from = this.#contentStart(line);
@@ -500,7 +577,7 @@ class BlockReader {
         raw.push({ char: this.#source[i]!, start: i, end: i + 1 });
       }
     });
-    const chars = new InlineReader(raw, this.#definitions).read();
+    const chars = new InlineReader(raw, this.#definitions, this.#result.spans).read();
     const text = chars.map(({ char }) => char).join("");
     if (text.trim() === "") return;
     const block: Block = {

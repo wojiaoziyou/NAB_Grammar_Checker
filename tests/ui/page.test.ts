@@ -109,32 +109,119 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
     assert.equal(await copied(), fixed);
   });
 
-  it("puts every highlight exactly behind its word", async () => {
-    const line = "Some words that fill the line, and then I recieve a\tletter — wow 😀. ";
-    await paste(`${line.repeat(12)}\n\n- ${line.repeat(9)}\n\nThe end.\n`);
-    const sizes = await browser.run<string[]>(
-      `["#marks", "#text"].map((id) =>
-        [...document.querySelectorAll(id + " > *")].map((line) => line.getBoundingClientRect().top).join())`,
-    );
-    assert.equal(sizes[0], sizes[1]);
-    // Click in the text where the third highlight is. The cursor must land in the word.
+  /** List the highlighted parts of the text, in reading order. */
+  const highlighted = (): Promise<string[]> =>
+    browser.run(`[...CSS.highlights].flatMap(([name, ranges]) => [...ranges].map((part) => {
+      const range = document.createRange();
+      range.setStart(part.startContainer, part.startOffset);
+      range.setEnd(part.endContainer, part.endOffset);
+      const { x, y } = range.getBoundingClientRect();
+      return { x, y, text: name + ": " + range.toString() };
+    })).sort((a, b) => a.y - b.y || a.x - b.x).map(({ text }) => text)`);
+
+  it("highlights every problem in both views", async () => {
+    await paste("# We **recieve** it\n\nA line with a apple 😀 and teh `teh` end.\n\n- I *don't* know Khinssa.");
+    const expected = ["error: recieve", "error: a", "error: teh", "possible: Khinssa"];
+    assert.deepEqual(await highlighted(), expected);
+    await click("Show raw Markdown");
+    assert.deepEqual(await highlighted(), expected);
+    await click("teh → the");
+    assert.equal((await highlighted())[2], "error-selected: teh");
+  });
+
+  it("opens the problem that is clicked in the text", async () => {
+    await paste(`${"Some words that fill the line, and then I recieve a\tletter — wow 😀. ".repeat(12)}`);
     const place = await browser.run<{ x: number; y: number }>(`(() => {
-      const { x, y, width, height } = document.querySelectorAll("mark")[2].getBoundingClientRect();
+      const part = [...CSS.highlights.get("error")][2];
+      const range = document.createRange();
+      range.setStart(part.startContainer, part.startOffset);
+      range.setEnd(part.endContainer, part.endOffset);
+      const { x, y, width, height } = range.getBoundingClientRect();
       return { x: x + width / 2, y: y + height / 2 };
     })()`);
     for (const type of ["mousePressed", "mouseReleased"]) {
       await browser.send("Input.dispatchMouseEvent", { type, ...place, button: "left", clickCount: 1 });
     }
-    const near = await browser.run<string>(`(() => {
-      const { anchorNode, anchorOffset } = getSelection();
-      return anchorNode.textContent.slice(anchorOffset - 7, anchorOffset + 7);
-    })()`);
-    assert.match(near, /reci|ieve/);
+    const selected = `[...document.querySelectorAll("#issues li")]
+      .findIndex((item) => item.classList.contains("selected"))`;
+    assert.equal(await browser.run(selected), 2);
+  });
+
+  it("shows Markdown rendered or raw, but always copies it raw (X5)", async () => {
+    const text = "# A **big** title\r\n\r\nSome *words* and a [link](http://a.b).\r\n\r\n- one\r\n- two\r\n";
+    await paste(text);
+    const visible = (): Promise<string> => browser.run(`document.querySelector("#text").innerText`);
+    assert.doesNotMatch(await visible(), /[#*[\]]|http/);
+    const styles = await browser.run<string[]>(`["heading1", "bold", "italic", "link"].map((name) => {
+      const { fontWeight, fontStyle, fontSize } = getComputedStyle(document.querySelector("#text ." + name));
+      return [fontWeight, fontStyle, parseInt(fontSize)].join(" ");
+    })`);
+    assert.deepEqual(styles, ["700 normal 28", "700 normal 28", "400 italic 17", "400 normal 17"]);
+    assert.equal(await copied(), text);
+
+    await click("Show raw Markdown");
+    assert.match(await visible(), /# A \*\*big\*\* title/);
+    assert.equal(await copied(), text);
+    // The choice is remembered.
+    await browser.send("Page.reload");
+    await browser.until(READY);
+    assert.equal(await browser.run(`document.querySelector("#view").textContent`), "Show rendered text");
+  });
+
+  it("copies parts of rendered text as raw Markdown", async () => {
+    await paste("Some **bold words** and *more*.\n\n- An **item**");
+    const copy = (code: string): Promise<string> =>
+      browser.run(`(() => {
+        ${code}
+        const clipboardData = new DataTransfer();
+        document.querySelector("#text").dispatchEvent(
+          new ClipboardEvent("copy", { clipboardData, bubbles: true, cancelable: true }));
+        return clipboardData.getData("text/plain");
+      })()`);
+    const select = `const one = document.querySelector(".bold").firstChild;`;
+    assert.equal(await copy(`${select} getSelection().setBaseAndExtent(one, 0, one, 10);`), "**bold words**");
     assert.equal(
-      await browser.run(`[...document.querySelectorAll("#issues li")]
-        .findIndex((item) => item.classList.contains("selected"))`),
-      2,
+      await copy(`${select} getSelection().setBaseAndExtent(one, 5, document.querySelector(".italic").firstChild, 2);`),
+      "**words** and *mo*",
     );
+    assert.equal(
+      await copy(`getSelection().selectAllChildren(document.querySelector("#text"));`),
+      "Some **bold words** and *more*.\n\n- An **item**",
+    );
+  });
+
+  it("can be edited in the rendered view", async () => {
+    await paste("# Title\n\nSome **bold** text.\n\n- one");
+    const putAfter = (selector: string, at: number): Promise<void> =>
+      browser.run(`(() => {
+        document.querySelector("#text").focus();
+        getSelection().setPosition(document.querySelector("${selector}").firstChild, ${at});
+      })()`);
+    await putAfter("#text .bold", 4);
+    await type("er");
+    assert.equal(await shown(), "# Title\n\nSome **bolder** text.\n\n- one");
+    await type(" and");
+    assert.equal(await shown(), "# Title\n\nSome **bolder** and text.\n\n- one");
+    await putAfter("#text .bold", 1);
+    for (const key of ["Backspace"]) await press(key, 8);
+    for (let i = 0; i < 5; i++) await press("Delete", 46);
+    assert.equal(await shown(), "# Title\n\nSome  and text.\n\n- one");
+    // At the start of a line, Backspace removes its symbol first.
+    await browser.run(`(() => {
+      const last = document.querySelector("#text").lastElementChild;
+      getSelection().setPosition(last.lastChild, 0);
+    })()`);
+    await press("Backspace", 8);
+    assert.equal(await shown(), "# Title\n\nSome  and text.\n\none");
+    await press("Backspace", 8);
+    assert.equal(await shown(), "# Title\n\nSome  and text.\none");
+    await browser.run(`getSelection().setPosition(document.querySelector("#text .line").lastChild, 5)`);
+    await press("Enter", 13, { text: "\r" });
+    await type("**new** x");
+    assert.equal(await shown(), "# Title\n**new** x\n\nSome  and text.\none");
+    assert.equal(await browser.run(`document.querySelector("#text .bold").textContent`), "new");
+    for (let i = 0; i < 20; i++) await press("z", 90, { modifiers: 2 });
+    assert.equal(await shown(), "");
   });
 
   it("has more space between paragraphs than between lines", async () => {
@@ -416,14 +503,18 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
   });
 
   it("stays quick with a long text (Q4, Q5)", async () => {
-    const sentence = "The old man said that “everything” was fine, and he walked home. ";
-    await paste(`${sentence.repeat(20)}\n\n`.repeat(80));
+    const sentence = "The **old** man said that “everything” was *fine*, and he walked home. ";
+    const text = (paragraphs: number): string => `${sentence.repeat(20)}\n\n`.repeat(paragraphs);
+    // 20,000 words only have to work, 5,000 must also be quick to edit.
+    await paste(text(80));
+    assert.equal(await status(), "3200 errors");
+    await paste(text(20));
     // Take the best of three, because other programs may use the processor.
     const typing = await browser.run<number>(`(() => {
       const field = document.querySelector("#text");
       field.focus();
       const times = [1, 2, 3].map(() => {
-        getSelection().setPosition(field.children[0].firstChild, 5);
+        getSelection().setPosition(field.children[0].firstChild, 3);
         document.body.offsetHeight;
         const start = performance.now();
         document.execCommand("insertText", false, "x");

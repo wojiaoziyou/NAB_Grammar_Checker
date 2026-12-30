@@ -1,13 +1,20 @@
 /**
- * An editable text with one element per line.
+ * An editable text with one element per line, raw or rendered.
  *
- * A normal text field has the same space between all lines. This one behaves
- * like it, but its paragraphs can have more space between them. The browser
- * moves the cursor, and every change to the text is made here.
+ * The browser moves the cursor, and every change to the text is made here. The
+ * elements always hold the complete text, with hidden Markdown symbols. That is
+ * why places in the text can be found by counting characters.
  */
 
+import { type Change, FormattedText } from "./formatting.ts";
 import { createLine, replaceChanged } from "./lines.ts";
 import type { TextRange } from "./text-store.ts";
+
+/** A highlighted part of the text. */
+export interface Mark extends TextRange {
+  /** The name of the highlight in the style sheet. */
+  name: string;
+}
 
 /** Return the text that an input adds, "" if it deletes, or null for neither. */
 function insertedText({ inputType, data, dataTransfer }: InputEvent): string | null {
@@ -17,12 +24,22 @@ function insertedText({ inputType, data, dataTransfer }: InputEvent): string | n
   return data ?? dataTransfer?.getData("text/plain") ?? null;
 }
 
+function textNodesIn(line: Node): Text[] {
+  const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+  const nodes: Text[] = [];
+  while (walker.nextNode() !== null) nodes.push(walker.currentNode as Text);
+  return nodes;
+}
+
+const isHidden = (node: Text): boolean => node.parentElement!.classList.contains("hidden");
+
 export class TextField {
   readonly #element: HTMLElement;
   readonly #onInput: () => void;
-  #value = "";
-  /** The lines as they were drawn. */
-  #lines: string[] = [];
+  #formatted = new FormattedText("");
+  #isRaw = false;
+  /** What each line shows, to find the ones that changed. */
+  #shown: string[] = [];
 
   /** `onInput` is called after every change by the user. */
   constructor(element: HTMLElement, onInput: () => void) {
@@ -32,25 +49,25 @@ export class TextField {
     element.addEventListener("beforeinput", (event) => this.#edit(event));
     // The browser itself writes unfinished words, for example of a Chinese keyboard.
     element.addEventListener("input", () => {
-      this.#value = this.#read();
+      this.#formatted = this.#format(this.#read());
       this.#showPlaceholder();
       this.#onInput();
     });
     element.addEventListener("compositionend", () => this.#repair());
     for (const type of ["copy", "cut"] as const) {
       element.addEventListener(type, (event) => {
-        const { start, end } = this.selection;
+        const { selection } = this;
         event.preventDefault();
-        if (start === end) return;
-        event.clipboardData?.setData("text/plain", this.#value.slice(start, end));
-        if (type === "cut") this.replace(start, end, "");
+        if (selection.start === selection.end) return;
+        event.clipboardData?.setData("text/plain", this.#formatted.copy(selection));
+        if (type === "cut") this.replaceSelection("");
       });
     }
     element.addEventListener("dragstart", (event) => event.preventDefault());
   }
 
   get value(): string {
-    return this.#value;
+    return this.#formatted.text;
   }
 
   /** Show another text, with the cursor at the same place if possible. */
@@ -61,10 +78,24 @@ export class TextField {
     if (hasFocus) this.select(Math.min(start, text.length));
   }
 
+  get isRaw(): boolean {
+    return this.#isRaw;
+  }
+
+  /** Show the Markdown symbols, or hide them and show what they mean. */
+  set isRaw(isRaw: boolean) {
+    this.#isRaw = isRaw;
+    this.value = this.value;
+  }
+
   get selection(): TextRange {
     const selection = getSelection();
     if (selection === null || selection.rangeCount === 0) return { start: 0, end: 0 };
     return this.#toTextRange(selection.getRangeAt(0));
+  }
+
+  get isEverythingSelected(): boolean {
+    return this.#formatted.isEverything(this.selection);
   }
 
   select(start: number, end = start): void {
@@ -76,13 +107,65 @@ export class TextField {
     this.#element.focus();
   }
 
-  /** Change the text as if the user did it. */
-  replace(start: number, end: number, text: string): void {
-    const added = text.replace(/\r\n?/g, "\n");
-    this.#draw(this.#value.slice(0, start) + added + this.#value.slice(end));
-    this.select(start + added.length);
-    this.#scrollToCursor();
-    this.#onInput();
+  /** Replace the selection as if the user typed the text. */
+  replaceSelection(text: string): void {
+    this.#apply(this.#formatted.replace(this.selection, text.replace(/\r\n?/g, "\n")));
+  }
+
+  /** Draw the highlights. The marks must be sorted. */
+  highlight(marks: readonly Mark[]): void {
+    const ranges = new Map<string, StaticRange[]>();
+    const lines = [...this.#element.children];
+    let line = 0;
+    let lineStart = 0;
+    let length = lines[0]!.textContent.length;
+    let nodes = textNodesIn(lines[0]!);
+    let index = 0;
+    let nodeStart = 0;
+    /** Find a place. The places only move forward, so nothing is read twice. */
+    const find = (place: number, isEnd: boolean): { node: Node; offset: number } => {
+      while (place > lineStart + length) {
+        lineStart += length + 1;
+        length = lines[++line]!.textContent.length;
+        nodes = textNodesIn(lines[line]!);
+        index = 0;
+        nodeStart = lineStart;
+      }
+      for (; index < nodes.length; nodeStart += nodes[index++]!.length) {
+        const node = nodes[index]!;
+        const offset = place - nodeStart;
+        if (isEnd ? offset <= node.length : offset < node.length) return { node, offset };
+      }
+      return { node: lines[line]!, offset: lines[line]!.childNodes.length };
+    };
+    for (const { start, end, name } of marks) {
+      const [from, to] = [find(start, false), find(end, true)];
+      const range = new StaticRange({
+        startContainer: from.node, startOffset: from.offset, endContainer: to.node, endOffset: to.offset,
+      });
+      const known = ranges.get(name);
+      if (known === undefined) ranges.set(name, [range]);
+      else known.push(range);
+    }
+    CSS.highlights.clear();
+    for (const [name, found] of ranges) {
+      const highlight = new Highlight();
+      for (const range of found) highlight.add(range);
+      CSS.highlights.set(name, highlight);
+    }
+  }
+
+  /** Scroll until the place is in the middle of the visible area. */
+  scrollTo({ start, end }: TextRange): void {
+    const view = this.#element.closest("#editor");
+    const [from, to] = [this.#nodeAt(start), this.#nodeAt(end)];
+    const range = document.createRange();
+    range.setStart(from.node, from.offset);
+    range.setEnd(to.node, to.offset);
+    if (view === null) return;
+    const { top, height } = view.getBoundingClientRect();
+    const place = range.getBoundingClientRect();
+    view.scrollTop += place.top + place.height / 2 - top - height / 2;
   }
 
   #edit(event: InputEvent): void {
@@ -91,22 +174,41 @@ export class TextField {
     event.preventDefault();
     const text = insertedText(event);
     if (text === null) return;
-    const [target] = event.getTargetRanges();
-    let { start, end } = target === undefined ? this.selection : this.#toTextRange(target);
-    if (start === end && text === "") {
-      // The browser does not see the line break between two elements.
-      if (event.inputType.endsWith("Forward")) end = Math.min(end + 1, this.#value.length);
-      else start = Math.max(start - 1, 0);
-      if (start === end) return;
+    const { selection } = this;
+    const isCursor = selection.start === selection.end;
+    const direction = event.inputType.endsWith("Forward") ? "forward" : "back";
+    if (text === "" && isCursor) {
+      const isAtSymbol = direction === "back" && this.#formatted.isAfterPrefix(selection.start);
+      const [target] = event.getTargetRanges();
+      const range = target === undefined ? selection : this.#toTextRange(target);
+      // The browser does not always see the line break between two elements.
+      const change =
+        isAtSymbol || range.start === range.end
+          ? this.#formatted.deleteBeside(selection.start, direction)
+          : this.#formatted.replace(range, "");
+      if (change !== null) this.#apply(change);
+      return;
     }
-    this.replace(start, end, text);
+    this.#apply(this.#formatted.replace(selection, text));
+  }
+
+  #apply({ start, end, text, cursor }: Change): void {
+    this.#draw(this.value.slice(0, start) + text + this.value.slice(end));
+    this.select(cursor);
+    this.#scrollToCursor();
+    this.#onInput();
+  }
+
+  #format(text: string): FormattedText {
+    return this.#isRaw ? new FormattedText(text) : FormattedText.render(text);
   }
 
   #draw(text: string): void {
-    const lines = text.split("\n");
-    replaceChanged(this.#element, this.#lines, lines, (index) => createLine([lines[index]!]));
-    this.#lines = lines;
-    this.#value = text;
+    this.#formatted = this.#format(text);
+    const lines = this.#formatted.lines();
+    const wanted = lines.map((line) => JSON.stringify(line));
+    replaceChanged(this.#element, this.#shown, wanted, (index) => createLine(lines[index]!));
+    this.#shown = wanted;
     this.#showPlaceholder();
   }
 
@@ -115,9 +217,10 @@ export class TextField {
     const text = this.#read();
     const { start } = this.selection;
     this.#element.replaceChildren();
-    this.#lines = [];
+    this.#shown = [];
     this.#draw(text);
     this.select(start);
+    this.#onInput();
   }
 
   #read(): string {
@@ -125,7 +228,7 @@ export class TextField {
   }
 
   #showPlaceholder(): void {
-    this.#element.classList.toggle("empty", this.#value === "");
+    this.#element.classList.toggle("empty", this.value === "");
   }
 
   #toTextRange(range: AbstractRange): TextRange {
@@ -151,16 +254,25 @@ export class TextField {
     return place + range.toString().length;
   }
 
-  /** Turn a place in the text into one in the page. */
+  /** Turn a place in the text into one in the page, next to a visible letter. */
   #nodeAt(place: number): { node: Node; offset: number } {
     let rest = place;
     for (const line of this.#element.children) {
       const { length } = line.textContent;
-      if (rest <= length) {
-        const text = line.firstChild;
-        return text instanceof Text ? { node: text, offset: rest } : { node: line, offset: 0 };
+      if (rest > length) {
+        rest -= length + 1;
+        continue;
       }
-      rest -= length + 1;
+      let best: { node: Node; offset: number } | null = null;
+      for (const node of textNodesIn(line)) {
+        if (rest < 0) break;
+        if (rest <= node.length) {
+          if (!isHidden(node)) return { node, offset: rest };
+          best = { node, offset: rest };
+        }
+        rest -= node.length;
+      }
+      return best ?? { node: line, offset: 0 };
     }
     throw new RangeError(`the text has no place ${place}`);
   }
