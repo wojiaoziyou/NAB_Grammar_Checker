@@ -1,7 +1,7 @@
 /** The page: shows the text with its problems and applies the user's fixes. */
 
 import type { TextIssue, TextReport } from "../engine/document.ts";
-import { topicOf } from "../engine/topics.ts";
+import { isAboutWord, topicOf } from "../engine/topics.ts";
 import type { Variant } from "../engine/types.ts";
 import {
   type Level,
@@ -44,11 +44,14 @@ const CHECK_NAMES: Record<TypeCheck, string> = {
   informal: "Informal words (gonna)",
   contraction: "Contractions (don't)",
   tense: "Tense and time words",
+  old: "Old-fashioned English",
 };
 const LEVEL_NAMES: Record<Level, string> = {
   off: "Off",
   possible: "Possible issue",
   normal: "Normal",
+  speech: "In dialogue",
+  everywhere: "Everywhere",
 };
 
 function byId<T extends HTMLElement>(id: string): T {
@@ -545,7 +548,7 @@ class Page {
       this.#show();
       this.#check();
     });
-    if (issue.ruleId === "EN_SPELLING") {
+    if (isAboutWord(issue.ruleId)) {
       const word = this.#store.text.slice(issue.start, issue.end);
       add("Add to dictionary", () => {
         this.#continueAt = issue.end;

@@ -26,6 +26,7 @@ Do not edit anything in `sources` or `generated` by hand. To keep or drop a Lang
 |---|---|---|---|
 | LanguageTool | 5.9 | 2022-09-28 | LGPL 2.1 |
 | Universal Dependencies English Web Treebank | 2.11 | 2022-11-14 | CC BY-SA 4.0 |
+| Webster's Unabridged Dictionary (1913), Project Gutenberg edition | Copy from 2019-03-22 | 1913 | Public domain |
 | Universal Dependencies English GUM, only for testing | 2.11 | 2022-11-14 | CC BY-NC-SA 4.0 |
 | Universal Dependencies English PUD, only for testing | 2.11 | 2022-05-14 | CC BY-SA 3.0 |
 
@@ -42,7 +43,7 @@ LanguageTool's word lists are built from older lists with their own terms. Keep 
 
 LanguageTool's build scripts ([US](https://github.com/languagetool-org/languagetool/blob/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/make_en_us_dict.sh), [UK](https://github.com/languagetool-org/languagetool/blob/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/make_en_gb_dict.sh)) name the source of the frequencies. How the words were counted is not documented.
 
-`role-counts.tsv` is made from the treebank, so it is under CC BY-SA 4.0. The other generated files follow LanguageTool's terms. The MIT licence of this repository does not cover this folder.
+`role-counts.tsv` is made from the treebank, so it is under CC BY-SA 4.0. `old-words.tsv` is made from Webster's dictionary, which is in the public domain. The other generated files follow LanguageTool's terms. The MIT licence of this repository does not cover this folder.
 
 ## Generated files
 
@@ -68,3 +69,4 @@ LanguageTool's build scripts ([US](https://github.com/languagetool-org/languaget
 | `context-words.jsonl` | Confused words, recognised by the words around them |
 | `multiwords.tsv` | Fixed phrases with their role |
 | `proper-names.txt` | Names with fixed capital letters |
+| `old-words.tsv` | Words of 1913 that the modern lists do not have, with their kind, a label and a short meaning |

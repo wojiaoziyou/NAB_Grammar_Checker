@@ -32,6 +32,7 @@ describe("the writing types", () => {
       "Informal words (gonna, ain't)": "informal",
       "Contractions (don't)": "contraction",
       "Tense conflicts": "tense",
+      "Old-fashioned English (goeth, moisty)": "old",
     };
     const text = readProjectFile("docs/REQUIREMENTS.md");
     for (const [name, check] of Object.entries(rows)) {
@@ -71,6 +72,50 @@ describe("the writing types", () => {
     assert.deepEqual(find(text, STARTING_LEVELS.fiction), []);
     assert.deepEqual(find(text, STARTING_LEVELS.email), ["gonna?", "ain't?"]);
     assert.deepEqual(find(text, STARTING_LEVELS.academic), ["I'm?", "gonna?", "ain't?"]);
+  });
+});
+
+describe("old-fashioned English", () => {
+  const { fiction, blog } = STARTING_LEVELS;
+
+  it("is accepted where the writer wants it", () => {
+    const text = 'Thou knowest it. She walketh thither, forswonk. "He maketh merry."';
+    assert.deepEqual(find(text, fiction), []);
+    assert.deepEqual(find(text, blog), ["knowest?", "walketh?", "forswonk?", "maketh?"]);
+    assert.deepEqual(find(text, { ...blog, old: "speech" }), ["knowest?", "walketh?", "forswonk?"]);
+  });
+
+  it("comes with a meaning and a modern form", () => {
+    const { issues } = checker.check("He runneth, forswonk.", { variant: "auto", levels: blog });
+    assert.deepEqual(
+      issues.map(({ message, suggestions }) => [message, suggestions[0]?.label]),
+      [
+        ['An old form of "run", used with "he", "she" or "it".', "runs"],
+        ["An old word (obsolete): Overlabored; exhausted; worn out.", "forsook"],
+      ],
+    );
+  });
+
+  it("never hides a typo", () => {
+    const typos = ["wich", "belive", "stoped", "teh", "recieve", "bigest", "strengeth", "hte"];
+    for (const typo of typos) assert.deepEqual(find(`I think ${typo} is.`, fiction), [typo]);
+    // These could be meant, so they are at least shown.
+    for (const typo of ["mispell", "wether", "moisty", "wonderly"]) {
+      assert.deepEqual(find(`I think ${typo} is.`, fiction), [`${typo}?`]);
+    }
+  });
+
+  it("needs a thou for forms such as knowest", () => {
+    assert.deepEqual(find("Thou lovest it, and he knowest it.", fiction), []);
+    assert.deepEqual(find("He knowest it.", fiction), ["knowest"]);
+  });
+
+  it("does not explain names or words of the personal dictionary", () => {
+    const words = new Set(["forswonk"]);
+    const { issues } = checker.check("We met Moisty. He was forswonk.", {
+      variant: "auto", levels: blog, words,
+    });
+    assert.deepEqual(issues.map(({ ruleId }) => ruleId), ["EN_SPELLING"]);
   });
 });
 

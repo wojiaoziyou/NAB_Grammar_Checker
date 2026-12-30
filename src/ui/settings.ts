@@ -38,6 +38,7 @@ export const LEVEL_CHOICES: Readonly<Record<TypeCheck, readonly Level[]>> = {
   informal: ["off", "possible"],
   contraction: ["off", "possible"],
   tense: ["off", "possible"],
+  old: ["off", "speech", "everywhere"],
 };
 export const TYPE_CHECKS = Object.keys(LEVEL_CHOICES) as TypeCheck[];
 

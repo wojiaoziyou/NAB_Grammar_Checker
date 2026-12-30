@@ -299,6 +299,26 @@
           "sha256": "9740cff4792d36310201f0037f2856ff6a92736cb341f92e9a6a5193edaf5aaf"
         }
       ]
+    },
+    {
+      "name": "Webster's Unabridged Dictionary, Project Gutenberg edition",
+      "version": "1913, copy from dictserver commit d30c177",
+      "published": "2019-03-22",
+      "folder": "webster-1913",
+      "homepage": "https://github.com/pgaskin/dictserver/tree/d30c17736a6d222fa3b905fcfb7ac89070a6e6fa",
+      "licence": "The dictionary is in the public domain. The project it was copied from is under the MIT licence (LICENSE.md).",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "url": "https://raw.githubusercontent.com/pgaskin/dictserver/d30c17736a6d222fa3b905fcfb7ac89070a6e6fa/LICENSE.md",
+          "sha256": "c3f90d57ebc94c7e2bb4c45a757d8f8cedbf06a0dd18161d31f0bd08d5a073b8"
+        },
+        {
+          "path": "dictionary.txt",
+          "url": "https://raw.githubusercontent.com/pgaskin/dictserver/d30c17736a6d222fa3b905fcfb7ac89070a6e6fa/data/dictionary.txt",
+          "sha256": "c1666c304f1329ebdb4e1a96e1b789deaf82d1b9184b45807826ca99788bc8a7"
+        }
+      ]
     }
   ]
 }

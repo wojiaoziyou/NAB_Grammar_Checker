@@ -110,6 +110,7 @@ The user picks one for each check. The same rules are used, with different setti
 | Informal words (gonna, ain't) | Off | Off | Possible | Possible | Possible |
 | Contractions (don't) | Off | Off | Off | Possible | Off |
 | Tense conflicts | Possible | Possible | Possible | Possible | Possible |
+| Old-fashioned English (goeth, moisty) | Everywhere | Off | Off | Off | Off |
 
 "Normal" means the rule keeps its own confidence level. These are starting values and can be changed.
 
@@ -164,7 +165,7 @@ Sample passage from README.md before beta correction. The tool must give these r
 | ESDB / SCOWL | Spelling, US/UK variants, basic inflections | Licence and a suitable version |
 | CMU Pronouncing Dictionary | a / an | Licence and version |
 | Wiktionary | Countable and uncountable nouns | Share-alike licence, and a snapshot from before December 2022 |
-| Webster's Unabridged Dictionary 1913 | Definitions and usage | Public-domain dictionary ([source](https://raw.githubusercontent.com/pgaskin/dictserver/master/data/dictionary.txt)) |
+| Webster's Unabridged Dictionary 1913 | Old words and their meanings, for stories in an old style | Public-domain dictionary ([source](https://raw.githubusercontent.com/pgaskin/dictserver/master/data/dictionary.txt)) |
 | Public-domain grammar books | Explanations | Whether the advice is out of date |
 
 This repository uses the MIT licence. Reused material keeps its own licence, so it must be stored separately with its notices.

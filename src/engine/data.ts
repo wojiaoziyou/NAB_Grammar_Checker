@@ -30,6 +30,7 @@ export function readData(read: (path: string) => string, allRules = false): Engi
     roleCounts: table("role-counts.tsv"),
     wordFrequency: table("word-frequency.tsv"),
     articles: table("articles.tsv"),
+    oldWords: table("old-words.tsv"),
     multiwords: table("multiwords.tsv"),
     spelling: {
       "en-US": table("spelling-en-US.txt"),

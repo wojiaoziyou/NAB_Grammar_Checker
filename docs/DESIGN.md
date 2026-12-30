@@ -68,7 +68,7 @@ Highlighted text and error list
 
 **Oxford comma.** Always shown as "possible". LT's own rules only cover lists of single nouns, so our own code adds longer nouns, adjectives, adverbs and verbs. The parts of the list must be alike, because a comma does not always mean a list ("When it rains, cats and dogs hide").
 
-**Writing types.** Each type decides how strict five kinds of checks are: off, possible or normal. The starting values are in section 7 of the requirements, and the user can change them for each type.
+**Writing types.** Each type decides how strict six kinds of checks are. The starting values are in section 7 of the requirements, and the user can change them for each type.
 
 | Check | How it works |
 |---|---|
@@ -76,7 +76,10 @@ Highlighted text and error list
 | Grammar in dialogue | Everything between quotation marks, also over several paragraphs. Only grammar and word choice are affected, so a typo stays an error. Speech in single quotation marks is not recognised, because they look like apostrophes |
 | Informal words | LT's rules for words such as "gonna", and our own code for "ain't" |
 | Contractions | LT only knows "wasn't" and "it's", so our own code covers the others. The message is adapted from LT |
+| Old-fashioned English | Words from Webster's 1913, and old verb forms such as "knowest" and "goeth", which our own code recognises. They are accepted everywhere, only in dialogue, or nowhere. Where they are not accepted, they are possible issues with their meaning or modern form |
 | Tense and time words | LT's `PERFECT_TENSE_SINCE`. `MISSING_PAST_TENSE` fails its own examples, so it is off. More rules come in milestone 6 |
+
+**Old words must not hide typos.** Many old words look like typos: "wich" is also an old word for a village. So an old word that looks like a modern one is never accepted silently. It stays an error if the modern word is common, and is a possible issue otherwise. The dictionary's label and an added ending ("moisty") make an old word more likely. "Knowest" needs a "thou" in its sentence. A capital letter in the middle of a sentence means a name.
 
 A fix only changes the letters that differ, so bold text and links stay as they are. If a fix would remove formatting or code, the suggestion is shown but must be made by hand.
 
@@ -89,6 +92,7 @@ Checking runs in a background worker so the page stays responsive. Results are k
 | Grammar and role rules | LT 5.9 | LGPL 2.1 | Handwritten |
 | Word roles and base forms | LT 5.9, built from AGID, Moby and WordNet | See their readme files | Compiled word lists |
 | Countable and uncountable nouns, a/an exceptions, US/UK pairs | LT 5.9 text files | LGPL 2.1 | Word lists |
+| Old words and their meanings | Webster's Unabridged Dictionary, 1913, Project Gutenberg edition | Public domain | Dictionary written by people |
 | Spelling lists, US and UK | LT 5.9 | SCOWL terms (US), LGPL (UK) | Word lists |
 | Word frequencies | LT 5.9, taken from Android's and Mozilla's keyboard word lists (2013) | Apache 2.0 | Plain numbers. How the words were counted is not documented |
 | Word-role counts | UD English Web Treebank 2.11, main part, about 205,000 words. The development part is kept for testing | CC BY-SA 4.0 | Annotations corrected by hand |
@@ -133,7 +137,7 @@ The "MSc." rule must not flag "I have an MSc.", where the full stop only ends th
 
 In addition, `rules/selection.json` limits rules to "possible" if they give advice that many careful writers ignore, such as optional commas, or if they flagged correct text in the tuning texts.
 
-**Webster's 1913:** not used for checking, because its usage is over a century old. It could later provide definitions for confused words.
+**Webster's 1913:** its 53,000 words that modern lists do not have, with a label such as "obsolete" and a short meaning, are in `old-words.tsv`. They are only used for old-fashioned English (see section 3). The dictionary itself (28 MB) is not in Git, because `--fetch` downloads it again.
 
 Everything is stored as readable text. The version, download address, licence and checksum of each source are recorded in `data/sources/sources.json`.
 
@@ -246,7 +250,7 @@ Some of these may start working once the phrase grouper improves. Extra rules ar
 - The word count at the bottom changes with the text. Markdown signs on their own are not counted, but words inside code and links are.
 - The writing type is chosen at the top and starts with Fiction. Its checks can be changed under "Settings".
 
-**The finished file.** `npm.cmd run build` writes `dist/nab-grammar-checker.html` (24 MB). It holds the page, its icon, the engine and all data as readable text. Our own script only removes the types and joins the files, so nobody else's program code is in it. The file is not in Git, because it can be built again at any time.
+**The finished file.** `npm.cmd run build` writes `dist/nab-grammar-checker.html` (28 MB). It holds the page, its icon, the engine and all data as readable text. Our own script only removes the types and joins the files, so nobody else's program code is in it. The file is not in Git, because it can be built again at any time.
 
 ## 8. Saved settings and privacy
 

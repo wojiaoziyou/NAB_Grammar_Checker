@@ -11,8 +11,7 @@ import {
   toFix,
 } from "./markdown.ts";
 import { EAST_ASIAN, ENGLISH_MARKS_ID, SignChecks, toEnglishMarks } from "./signs.ts";
-import { SPELLING_ID } from "./spelling.ts";
-import { topicOf } from "./topics.ts";
+import { isAboutWord, topicOf } from "./topics.ts";
 import { isExcusedInSpeech, type Levels, NEUTRAL_LEVELS } from "./writing-types.ts";
 import type { EngineData, Issue, Variant } from "./types.ts";
 
@@ -115,7 +114,7 @@ export class TextChecker {
       // This comes before merging, so that they never hide another mistake.
       if (disabledTopics?.has(topicOf(issue.ruleId))) return;
       const word = block.text.slice(issue.start, issue.end);
-      if (issue.ruleId === SPELLING_ID && words !== undefined && hasWord(words, word)) return;
+      if (isAboutWord(issue.ruleId) && words !== undefined && hasWord(words, word)) return;
       const placed = place(block, issue);
       if (placed !== null) issues.push(placed);
     };
@@ -139,6 +138,10 @@ function applyLevels(issue: Issue, levels: Levels, isQuoted: boolean, block: Blo
   if (issue.group === "fragment") {
     // Headings and lists are rarely sentences, and people speak in fragments.
     if (isQuoted || block.kind !== "paragraph") return null;
+  }
+  if (issue.group === "old") {
+    const isWanted = levels.old === "everywhere" || (levels.old === "speech" && isQuoted);
+    return isWanted && !issue.isDoubtful ? null : issue;
   }
   const chosen = issue.group === undefined ? [] : [levels[issue.group]];
   if (isQuoted && isExcusedInSpeech(issue)) chosen.push(levels.dialogue);

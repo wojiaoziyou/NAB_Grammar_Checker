@@ -24,6 +24,33 @@
       }
     },
     {
+      "id": "EN_OLD_WORD", "name": "Old word", "check": "C1",
+      "category": "TYPOS", "confidence": "possible", "source": "Webster's Unabridged Dictionary, 1913",
+      "group": "old",
+      "messages": {
+        "plain": "An old word: {definition}.",
+        "labelled": "An old word ({label}): {definition}.",
+        "typo": "Possible spelling mistake found. It is also an old word: {definition}."
+      },
+      "examples": {
+        "wrong": [{"text": "The cake was moisty.", "marker": [13, 19], "corrections": ["moist"]}],
+        "right": ["The cake was moist."]
+      }
+    },
+    {
+      "id": "EN_OLD_FORM", "name": "Old verb form", "check": "C1",
+      "category": "TYPOS", "confidence": "possible", "source": "AI-drafted, approved by the developer",
+      "group": "old",
+      "messages": {
+        "second": "An old form of \"{verb}\", used with \"thou\".",
+        "third": "An old form of \"{verb}\", used with \"he\", \"she\" or \"it\"."
+      },
+      "examples": {
+        "wrong": [{"text": "He walketh home.", "marker": [3, 10], "corrections": ["walks"]}],
+        "right": ["He walks home."]
+      }
+    },
+    {
       "id": "EN_CONTRACTION_SPELLING", "name": "Spelling of English contractions", "check": "C1",
       "category": "TYPOS", "confidence": "error", "source": "LanguageTool 5.9",
       "messages": {"found": "Possible spelling mistake found."},

@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from dataprep import rules, sentences, sources, words
+from dataprep import rules, sentences, sources, webster, words
 from dataprep.fsa import Cfsa2, FsaFormatError, decode_lemma
 from dataprep.selection import Decision, Selection, SelectionError
 
@@ -291,3 +291,54 @@ def test_changed_or_missing_sources_are_reported(tmp_path: Path) -> None:
     path.unlink()
     with pytest.raises(sources.SourceError, match="missing"):
         sources.verify((file,))
+
+
+WEBSTER = """MOISTY
+Moist"y, a.
+
+Defn: Moist. [Obs.]
+
+NORFOLK
+Nor"folk, n.
+
+Defn: A county.
+
+YCLEPED
+Y*cleped", p. p. Etym: [AS. geclipod.]
+
+Defn: Called; named; -- obsolete, except in archaic writings. [Spelt also
+yclept.]
+
+GUARA
+Gua"ra, n. (Zool.)
+(a) The scarlet ibis. See Ibis.
+(b) A wild dog.
+
+HUNT
+Hunt, v. t.
+
+1. To chase, esp. for food. Shak.
+To hunt a deer. Milton.
+
+HUNT; HUNTE
+Hunt, n.
+
+Defn: A hunter. [Obs.] Chaucer.
+"""
+
+
+def test_old_words_have_a_label_and_a_short_meaning() -> None:
+    """Quotations, authors and labels do not belong to the meaning."""
+    found = {row.word: row for row in webster.read_old_words(WEBSTER, frozenset())}
+    assert found["moisty"] == ("moisty", "a", "obsolete", "Moist")
+    assert found["guara"].definition == "The scarlet ibis"
+    assert found["hunt"].definition == "To chase, esp. for food"
+    assert found["hunt"].kinds == "v n"
+    assert found["yclept"].definition == found["ycleped"].definition
+
+
+def test_old_words_leave_out_modern_words_and_names() -> None:
+    """Names are printed in capitals like all words, so only the list knows them."""
+    modern = frozenset({"norfolk", "hunt"})
+    found = [row.word for row in webster.read_old_words(WEBSTER, modern)]
+    assert found == ["guara", "hunte", "moisty", "ycleped", "yclept"]

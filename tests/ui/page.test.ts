@@ -502,6 +502,29 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
     assert.deepEqual(await rows(), ["gonna → going to", "Because"]);
   });
 
+  it("explains old words and accepts them for one writing type", async () => {
+    const choose = (id: string, value: string): Promise<void> =>
+      browser.run(`(() => {
+        const menu = document.querySelector("#${id}");
+        menu.value = "${value}";
+        menu.dispatchEvent(new Event("change"));
+      })()`);
+    await paste("He runneth home, forswonk.");
+    assert.deepEqual(await rows(), []);
+    await choose("type", "blog");
+    await settle();
+    assert.deepEqual(await rows(), ["runneth → runs", "forswonk → forsook"]);
+    await click("forswonk → forsook");
+    const details = await browser.run<string>(`document.querySelector("#issues .details").innerText`);
+    assert.match(details, /Overlabored; exhausted/);
+    assert.match(details, /Webster's Unabridged Dictionary, 1913/);
+    await click("Add to dictionary");
+    assert.deepEqual(await rows(), ["runneth → runs"]);
+    await choose("level-old", "everywhere");
+    await settle();
+    assert.deepEqual(await rows(), []);
+  });
+
   it("saves and restores a backup without the text", async () => {
     await paste("We met Khinssa and Khorrsa. I'm gonna go.");
     await click("Khinssa");

@@ -11,7 +11,7 @@ import argparse
 import logging
 from pathlib import Path
 
-from dataprep import rules, sentences, sources, words
+from dataprep import rules, sentences, sources, webster, words
 from dataprep.selection import Selection
 
 logger = logging.getLogger("build_data")
@@ -85,6 +85,19 @@ def build_words(languagetool_dir: Path, treebank_dir: Path, output_dir: Path) ->
     logger.info("sentence-rules.jsonl: %d rules", len(sentence_rules))
 
 
+def build_old_words(languagetool_dir: Path, dictionary: Path, output_dir: Path) -> None:
+    """Write the words of 1913 that the modern lists do not have."""
+    modern: set[str] = set()
+    for variant in words.VARIANTS:
+        spelling = words.read_spelling(languagetool_dir / "hunspell", variant)
+        modern.update(word.lower() for word in spelling.words)
+    rows = webster.read_old_words(
+        dictionary.read_text(encoding="utf-8"), frozenset(modern)
+    )
+    count = words.write_tsv(output_dir / "old-words.tsv", webster.OldWord._fields, rows)
+    logger.info("old-words.tsv: %d rows", count)
+
+
 def build_rules(languagetool_dir: Path, selection: Selection, output_dir: Path) -> None:
     """Write the kept rules, the role rules and the list of dropped rules."""
     grammar = rules.ConvertedRules()
@@ -129,6 +142,8 @@ def main() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     languagetool_dir = SOURCES_DIR / "languagetool-5.9"
     build_words(languagetool_dir, SOURCES_DIR / "ud-english-ewt-2.11", OUTPUT_DIR)
+    dictionary = SOURCES_DIR / "webster-1913" / "dictionary.txt"
+    build_old_words(languagetool_dir, dictionary, OUTPUT_DIR)
     build_rules(languagetool_dir, Selection(SELECTION_PATH), OUTPUT_DIR)
 
 

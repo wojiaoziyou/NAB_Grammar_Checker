@@ -3,17 +3,26 @@
 import type { Lexicon } from "./lexicon.ts";
 import { startsWithCapital } from "./lexicon.ts";
 import { PLACEHOLDER } from "./markdown.ts";
+import { type OldWord, OldWords } from "./old-words.ts";
 import type { BuiltInTexts } from "./texts.ts";
 import type { Token } from "./tokens.ts";
 import type { EngineData, Issue, Variant } from "./types.ts";
 
 export const SPELLING_ID = "EN_SPELLING";
+const OLD_WORD_ID = "EN_OLD_WORD";
+const OLD_FORM_ID = "EN_OLD_FORM";
 const CONTRACTION_ID = "EN_CONTRACTION_SPELLING";
 const VARIANT_ID = "EN_OTHER_VARIANT";
 
 const VARIANTS: readonly Variant[] = ["en-US", "en-GB"];
 const MAX_SUGGESTIONS = 5;
 const MAX_CHANGES = 2;
+/**
+ * A modern word this frequent is more likely than an old word that looks like it.
+ * Words that the dictionary marks as obsolete or archaic get more trust, most of
+ * all if they add an ending to a modern word, such as "wonderly".
+ */
+const LIKELY_LEVELS = { unmarked: 11, marked: 13, extended: 15 };
 /** The parts of a word that was split in two must be at least this frequent. */
 const COMMON_LEVEL = 12;
 
@@ -30,7 +39,7 @@ const CONTRACTION_PARTS = new Set(["wo", "ca", "sha", "ai", "'t"]);
 
 /** Letters that are often confused because they sound alike. */
 const SOUNDS: readonly [string, string][] = [
-  ["ie", "ei"], ["f", "ph"], ["f", "gh"], ["k", "ch"], ["k", "ck"], ["s", "c"], ["k", "c"],
+  ["ie", "ei"], ["i", "ie"], ["f", "ph"], ["f", "gh"], ["k", "ch"], ["k", "ck"], ["s", "c"], ["k", "c"],
   ["shun", "tion"], ["shun", "sion"], ["cion", "tion"], ["sion", "tion"], ["a", "e"],
   ["able", "ible"], ["ance", "ence"], ["ant", "ent"], ["uff", "ough"], ["z", "s"],
   ["ys", "is"], ["or", "er"], ["ar", "er"], ["ay", "ey"], ["w", "wh"], ["r", "wr"],
@@ -135,12 +144,14 @@ export class Speller {
   /** Accepted phrases such as "vice versa", listed under their first word. */
   readonly #phrases = new Map<string, string[]>();
   readonly #typos: ReadonlySet<string>;
+  readonly #oldWords: OldWords;
   readonly #candidates = new Map<Variant, Map<number, Candidate[]>>();
   readonly #similar = new Map<string, string[]>();
 
   constructor(data: EngineData, lexicon: Lexicon, texts: BuiltInTexts) {
     this.#lexicon = lexicon;
     this.#texts = texts;
+    this.#oldWords = new OldWords(data.oldWords, lexicon);
     this.#typos = new Set(data.vocabulary.typos.map(({ wrong }) => wrong.toLowerCase()));
     for (const line of data.contractions.split("\n").slice(1)) {
       const [wrong, right] = line.split("\t");
@@ -236,10 +247,56 @@ export class Speller {
       readings.length === 0 &&
       (!isCapital || isStart) &&
       this.#isLikelyTypo(word, suggestions[0]?.toLowerCase());
+    // In the middle of a sentence, a capital letter means a name.
+    if (!isCapital || isStart) {
+      const old = this.#checkOldWord(token, tokens, suggestions, isSure);
+      if (old !== null) return old;
+    }
     const issue = this.#texts.issue(SPELLING_ID, "found", token, suggestions, {
       confidence: isSure ? "error" : "possible",
     });
     if (!isSure) issue.unknownWord = word;
+    return issue;
+  }
+
+  /** Return an issue if the word was in use in 1913. The writing type may accept it. */
+  #checkOldWord(
+    token: Token,
+    tokens: readonly Token[],
+    suggestions: readonly string[],
+    isSure: boolean,
+  ): Issue | null {
+    let issue: Issue;
+    const old = this.#oldWords.find(token.text);
+    if (old !== null) {
+      // "wich" is an old word for a village, but nearly always means "which".
+      const first = suggestions.find((one) => !one.includes(" "))?.toLowerCase();
+      // Any short word is close to some other short word.
+      const isSimilar =
+        token.text.length < 4 || this.#isLikelyTypo(token.text, first) || isSpellingOf(old, first);
+      const isMarked = /^(obsolete|archaic|poetic|dialect)$/.test(old.label);
+      const isExtended = first !== undefined && token.lower.startsWith(first);
+      const trust = !isMarked ? "unmarked" : isExtended ? "extended" : "marked";
+      const isTypo = isSure && this.#lexicon.frequency(first ?? "") >= LIKELY_LEVELS[trust];
+      const message = isTypo ? "typo" : old.label === "" ? "plain" : "labelled";
+      const values = { label: old.label, definition: old.definition };
+      issue = this.#texts.issue(OLD_WORD_ID, message, token, suggestions, {
+        confidence: isTypo ? "error" : "possible",
+        values,
+      });
+      if (isTypo) return { ...issue, isDoubtful: true };
+      issue.isDoubtful = isSimilar;
+    } else {
+      const form = this.#oldWords.readForm(token.text);
+      if (form === null) return null;
+      const hasThou = tokens.some(({ lower }) => /^(thou|thee|thy|thine|ye)$/.test(lower));
+      if (form.person === "second" && !hasThou) return null;
+      const modern = matchCase(token.text, form.modern);
+      issue = this.#texts.issue(OLD_FORM_ID, form.person, token, modern, {
+        values: { verb: form.verb },
+      });
+    }
+    issue.unknownWord = token.text;
     return issue;
   }
 
@@ -361,7 +418,7 @@ export class Speller {
         part.length === 1 ? /^[ai]$/.test(part) : this.#lexicon.isAccepted(part, variant),
       );
       if (areWords && Math.min(...levels) >= COMMON_LEVEL) {
-        const cost = this.#isCommonPair(parts) ? 4 : 14;
+        const cost = this.#isCommonPair(parts) ? 5 : 14;
         scores.set(parts.join(" "), cost - Math.min(...levels) * 0.7);
       }
     }
@@ -400,6 +457,11 @@ export class Speller {
     const listed = this.#otherVariant[isAmerican ? "en-GB" : "en-US"].has(word.toLowerCase());
     return listed ? (isAmerican ? "en-US" : "en-GB") : null;
   }
+}
+
+/** Return whether the dictionary only says "See Misspell". */
+function isSpellingOf({ definition }: OldWord, word: string | undefined): boolean {
+  return /^See ([\w-]+)/.exec(definition)?.[1]?.toLowerCase() === word;
 }
 
 /** Give the suggestions the capital letters of the word they replace. */

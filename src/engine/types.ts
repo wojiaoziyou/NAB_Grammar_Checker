@@ -158,6 +158,8 @@ export interface EngineData {
   roleCounts: string;
   wordFrequency: string;
   articles: string;
+  /** Words of 1913 that modern lists do not have. */
+  oldWords: string;
   multiwords: string;
   spelling: Record<Variant, string>;
   spellingPhrases: Record<Variant, string>;
@@ -191,6 +193,8 @@ export interface Issue {
   url?: string;
   /** An unknown word that may be right, such as a name. */
   unknownWord?: string;
+  /** An old word that looks like a typo is shown even where old words are fine. */
+  isDoubtful?: boolean;
   /** Rules with a group are switched by the writing type. */
   group?: CheckGroup;
 }

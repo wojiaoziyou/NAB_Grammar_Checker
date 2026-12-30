@@ -22,7 +22,7 @@ describe("spelling (C1)", () => {
     const typos: Record<string, string> = {
       recieve: "receive", teh: "the", alot: "a lot", infact: "in fact", definately: "definitely",
       tommorow: "tomorrow", finaly: "finally", goverment: "government", hte: "the",
-      buyed: "bought", catched: "caught", childs: "children",
+      noone: "no one", eachother: "each other", buyed: "bought", catched: "caught", childs: "children",
     };
     for (const [typo, right] of Object.entries(typos)) {
       assert.equal(speller.similar(typo, "en-US")[0], right);

@@ -1,5 +1,7 @@
 __pycache__/
 .pytest_cache/
 node_modules/
-data/sources/ud-english-*/**
+data/sources/
+!data/sources/languagetool-5.9/
+!data/sources/sources.json
 dist/
