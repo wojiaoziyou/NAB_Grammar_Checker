@@ -112,17 +112,6 @@ The "MSc." rule must not flag "I have an MSc.", where the full stop only ends th
 
 In addition, `rules/selection.json` limits rules to "possible" if they give advice that many careful writers ignore, such as optional commas, or if they flagged correct text in the tuning texts.
 
-**False alarms.** `npm.cmd run false-alarms` checks correct, human-written texts:
-
-| Texts | Use | Words | "Errors" per 1,000 words |
-|---|---|---|---|
-| GUM, main part | Tuning rules | 94,519 | 0.78 |
-| GUM, other parts, and PUD | Final measurement only | 45,816 | 1.00 |
-
-These numbers count every "error", although many are real mistakes in the texts. In the final texts, 27 of the 46 were real mistakes, so the true rate was **0.41 false alarms per 1,000 words**. The verdicts are in `tests/false-alarms-final.tsv`. "Possible" issues appear about 1.5 times per 1,000 words.
-
-The texts cover fiction, academic, how-to, travel, news, interviews, speeches and textbooks. There are no blogs or e-mails, and fiction is only 3,233 words of the final texts.
-
 **Webster's 1913:** not used for checking, because its usage is over a century old. It could later provide definitions for confused words.
 
 Everything is stored as readable text. The version, download address, licence and checksum of each source are recorded in `data/sources/sources.json`.
