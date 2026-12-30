@@ -388,7 +388,7 @@ RECOMMENDED_COMPOUNDS[5]	all	STYLE	style advice	It's more common nowadays to wri
 RECOMMENDED_COMPOUNDS[6]	all	STYLE	style advice	It's more common nowadays to write this noun as one word.
 REASON_IS_BECAUSE[1]	all	STYLE	style advice	The word "because" means "for the reason that" and thus introduces redundancy.
 REASON_IS_BECAUSE[2]	all	STYLE	style advice	The word "because" means "for the reason that" and thus introduces redundancy.
-BESTEST[1]	all	STYLE	rejected by the developer	The word "\1" is informal.
+BESTEST[1]	all	STYLE	manually rejected	The word "\1" is informal.
 THEMSELF[1]	all	STYLE	style advice	Generally speaking, "themself" is only acceptable when referring to a singular entity (such as the singular usage of "they", which is the preferred pronoun for many non-binary people). If "themself" refers to a plural entity (such as "everybody", or the standard usage of "they"), you should use "themselves".
 MERCHANDIZE[1]	all	STYLE	style advice	Consider using the more commonly used .
 SUPER_BOWL[1]	all	STYLE	style advice	Do you want to use the official name including Roman numerals Super Bowl LIII?

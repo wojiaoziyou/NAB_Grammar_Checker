@@ -1,4 +1,4 @@
-"""Build the word lists: roles, spelling, countability, articles and variants."""
+"""Build the word lists: roles, spelling, frequency, countability and variants."""
 
 from __future__ import annotations
 
@@ -59,20 +59,37 @@ def read_word_forms(resource_dir: Path) -> list[WordForm]:
     return sorted(forms)
 
 
-def read_spelling(hunspell_dir: Path, variant: str) -> SpellingList:
-    """Return the accepted spellings for ``variant`` ("en-US" or "en-GB").
+def _spelling_entries(hunspell_dir: Path, variant: str) -> Iterator[tuple[str, int]]:
+    """Yield (word, frequency level) from the binary spelling list of ``variant``.
 
-    The binary lists also hold a frequency letter for each word. It is dropped
-    because its origin is not documented.
+    The list stores the level as a letter: A is 0, B is 1, and so on.
     """
     separator = {"en-US": "+", "en-GB": "_"}[variant]
-    accepted = set()
     dictionary = hunspell_dir / f"{variant.replace('-', '_')}.dict"
     for entry in read_entries(dictionary, "utf-8"):
-        word, found, _ = entry.rpartition(separator)
-        if not found:
+        word, found, letter = entry.rpartition(separator)
+        if not found or not re.fullmatch("[A-Z]", letter):
             raise ValueError(f"no frequency letter in {dictionary.name}: {entry!r}")
-        accepted.add(word)
+        yield word, ord(letter) - ord("A")
+
+
+def read_word_frequencies(hunspell_dir: Path) -> list[tuple[str, int]]:
+    """Return (word, level) rows; a higher level means a more common word.
+
+    Level 0 is left out because LanguageTool uses it both for the rarest words
+    and for words without any frequency data.
+    """
+    levels: dict[str, int] = {}
+    for variant in VARIANTS:
+        for word, level in _spelling_entries(hunspell_dir, variant):
+            if level > 0:
+                levels[word] = max(level, levels.get(word, 0))
+    return sorted(levels.items())
+
+
+def read_spelling(hunspell_dir: Path, variant: str) -> SpellingList:
+    """Return the accepted spellings for ``variant`` ("en-US" or "en-GB")."""
+    accepted = {word for word, _ in _spelling_entries(hunspell_dir, variant)}
     for name in ("spelling.txt", f"spelling_{variant}.txt"):
         for line in data_lines(hunspell_dir / name):
             accepted.update(line.split("|"))

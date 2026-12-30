@@ -32,6 +32,10 @@ def build_words(languagetool_dir: Path, treebank_dir: Path, output_dir: Path) ->
             ("word", "tag", "count"),
             words.read_role_counts(treebank_dir / "en_ewt-ud-train.conllu"),
         ),
+        "word-frequency.tsv": (
+            ("word", "level"),
+            words.read_word_frequencies(languagetool_dir / "hunspell"),
+        ),
         "countability.tsv": (("noun", "kind"), words.read_countability(resource)),
         "articles.tsv": (("word", "article", "case"), words.read_articles(rules_dir)),
         "us-gb.tsv": (("american", "british"), words.read_us_gb(resource)),

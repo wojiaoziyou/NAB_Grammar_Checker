@@ -54,7 +54,7 @@ Highlighted text and error list
 |---|---|
 | Imported LT rules | C2 to C10, C12, C14, C20, and a few spelling rules in C1 |
 | Extra rules, AI-drafted and approved by the developer | Gaps found in testing, see section 6 |
-| Spelling | C1. Suggestions are ranked by edit distance, then by how often the word appears in the treebank |
+| Spelling | C1. Suggestions are ranked by edit distance, then by word frequency |
 | Whole-text checks | C10, C11, C13, C15: brackets, quotes, full-width marks, repeats, US/UK spelling |
 
 **8. Merger.** When errors overlap, "error" wins over "possible", then the more specific rule wins. The others are hidden, not shown as separate warnings (U8).
@@ -68,7 +68,8 @@ Checking runs in a background worker so the page stays responsive. Results are k
 | Grammar and role rules | LT 5.9 | LGPL 2.1 | Handwritten |
 | Word roles and base forms | LT 5.9, built from AGID, Moby and WordNet | See their readme files | Compiled word lists |
 | Countable and uncountable nouns, a/an exceptions, US/UK pairs | LT 5.9 text files | LGPL 2.1 | Word lists |
-| Spelling lists, US and UK | LT 5.9, without its word frequencies because their origin is not documented | SCOWL terms (US), LGPL (UK) | Word lists |
+| Spelling lists, US and UK | LT 5.9 | SCOWL terms (US), LGPL (UK) | Word lists |
+| Word frequencies | LT 5.9, taken from Android's and Mozilla's keyboard word lists (2013) | Apache 2.0 | Plain numbers. How the words were counted is not documented |
 | Word-role counts | UD English Web Treebank 2.11, main part, about 205,000 words. The development part is kept for testing | CC BY-SA 4.0 | Annotations corrected by hand |
 
 **Left out on purpose:**

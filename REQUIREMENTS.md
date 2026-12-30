@@ -170,6 +170,6 @@ This repository uses the MIT licence. Reused material keeps its own licence, so 
 
 ## 12. Miscellaneous
 
-1. **Frequency counts:** many published tables were made by running a trained tagger over a large text collection. The finished table is readable, but a model helped to produce it -> only accept counts that were checked or labeled by people.
+1. **Frequency counts:** many published tables were made by running a trained tagger over a large text collection. The finished table is readable, but a model helped to produce it -> only accept counts that were checked or labeled by people. Exception, approved by the developer: LanguageTool's word frequencies, which only rank spelling suggestions.
 2. **Missing rules:** if LanguageTool misses one of the common mistakes, AI drafts the rule and explanation, labelled as AI-drafted. The developer approves, changes or rejects each one (T4).
 3. **Swear words:** accept them as normal words and never flag them.

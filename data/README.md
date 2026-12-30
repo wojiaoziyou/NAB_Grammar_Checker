@@ -27,7 +27,10 @@ LanguageTool's word lists are built from older lists with their own terms. Keep 
 |---|---|---|
 | American spelling | `hunspell/README_en_US.txt` | SCOWL and others: free to use, notice must be kept |
 | British spelling | `hunspell/README_en_GB.txt` | LGPL |
+| Word frequencies | [Word lists from Mozilla's Firefox OS keyboard](https://github.com/mozilla-b2g/gaia/tree/master/apps/keyboard/js/imes/latin/dictionaries) (dated 2013-10-08), taken from Android's open-source keyboard | Apache 2.0 |
 | Word roles and base forms | `resource/agid-readme.txt`, `resource/pos-readme.txt`, `resource/12dicts-readme.html` | AGID and WordNet: free to use, notice must be kept. Moby and 12Dicts: public domain |
+
+LanguageTool's build scripts ([US](https://github.com/languagetool-org/languagetool/blob/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/make_en_us_dict.sh), [UK](https://github.com/languagetool-org/languagetool/blob/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/make_en_gb_dict.sh)) name the source of the frequencies. How the words were counted is not documented.
 
 `role-counts.tsv` is made from the treebank, so it is under CC BY-SA 4.0. The other generated files follow LanguageTool's terms. The MIT licence of this repository does not cover this folder.
 
@@ -42,6 +45,7 @@ LanguageTool's word lists are built from older lists with their own terms. Keep 
 | `role-counts.tsv` | How often people labelled a word with each role |
 | `spelling-en-US.txt`, `spelling-en-GB.txt` | Accepted words |
 | `spelling-phrases-en-US.txt`, `spelling-phrases-en-GB.txt` | Accepted phrases, such as "à la carte" |
+| `word-frequency.tsv` | How common a word is, from 1 (rare) up. Words that are not listed are the rarest or have no data |
 | `us-gb.tsv` | American and British spelling pairs |
 | `spelling-variants.txt` | Spellings that should not be mixed in one text |
 | `countability.tsv` | Uncountable and partly countable nouns |

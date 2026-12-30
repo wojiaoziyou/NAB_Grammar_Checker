@@ -85,6 +85,14 @@ def test_spelling_differs_by_variant_and_allows_swear_words() -> None:
         assert not {"recieve", "teh", "alot"} & spelling
 
 
+def test_common_words_have_higher_frequency_levels() -> None:
+    """Both variants share one scale, and level 0 means "no data"."""
+    levels = dict(words.read_word_frequencies(LANGUAGETOOL_DIR / "hunspell"))
+    assert levels["the"] > levels["form"] > levels["locust"]
+    assert levels["color"] > 0 and levels["colour"] > 0
+    assert 0 not in levels.values()
+
+
 def test_role_counts_ignore_split_and_empty_words(tmp_path: Path) -> None:
     """Only real words are counted, not their combined or implied forms."""
     path = tmp_path / "sample.conllu"
