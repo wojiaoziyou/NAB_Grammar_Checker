@@ -1,0 +1,205 @@
+# System Design
+
+Based on [REQUIREMENTS.md](REQUIREMENTS.md).
+
+## 1. Summary
+
+The tool is **one HTML file**. Double-click it, paste text, fix errors, copy the text back. All checking happens inside the page, so there is no server and no installation.
+
+- **Checker and page:** TypeScript
+- **Data preparation:** Python scripts, run once by the developer, not needed to use the tool
+- **Libraries inside the finished file:** none, so T1 is easy to verify
+
+## 2. Why this design
+
+These results come from a PoC experiment with LanguageTool (LT) 5.9.
+
+| Finding | Effect on the design |
+|---|---|
+| The core rules ("he go", "didn't went", missing articles) depend on LT's trained phrase chunker | Write our own phrase grouper by hand |
+| With a simple handwritten grouper, 4,710 rules ran and caught about 95% of their own error examples | Reusing LT rules is worthwhile |
+| 14 false alarms in 10,000 words of *The Great Gatsby* | Close to the target (Q3), but needs tuning |
+| 7 of 10 simple learner mistakes were caught, but only 1 of 9 in the developer's sample test passage | Extra rules are essential |
+| Rule matching for 10,000 words: Python 42 s, JavaScript 5 s, same results | Use TypeScript |
+| Rechecking one sentence took under 0.4 s, even in Python | Recheck only the changed sentence |
+
+Limits of these numbers: the 95% was measured on LT's own examples, so it does not predict how many real mistakes are found. The false-alarm test used one novel. Spelling, Markdown handling and the page were not tested.
+
+## 3. How a check works
+
+```text
+Pasted Markdown
+  1. Markdown reader     finds checkable text, remembers original positions
+  2. Sentence splitter   handles Dr., e.g., 3.5, dialogue
+  3. Word splitter       don't -> do + n't
+  4. Word lookup         all possible roles and base forms of each word
+  5. Role rules          "a check" -> noun, "I check" -> verb
+  6. Phrase grouper      [their free plan] = singular noun phrase
+  7. Checks              grammar rules, spelling, punctuation, consistency
+  8. Merger              removes duplicates, applies the writing type
+Highlighted text and error list
+```
+
+**1. Markdown reader.** Text is extracted with a map back to its original position (X4). Skipped inline code and URLs become a neutral placeholder word, so "run `x` now" does not look like a missing word.
+
+**4. Word lookup.** LT's dictionary (about 311,000 word forms) converted to plain text. Unknown words get a likely role from their ending.
+
+**5. Role rules.** LT's handwritten disambiguation rules run first. If a word is still unclear, the human-checked counts decide. If the counts are not clear either, any error that depends on that word is shown as "possible".
+
+**6. Phrase grouper.** Handwritten program code that replaces the trained chunker. It never reports errors itself.
+
+**7. Checks.** Four kinds:
+
+| Kind | Covers |
+|---|---|
+| Imported LT rules | C2 to C10, C12, C14 |
+| the developer's customized extra rules | Gaps found in testing, see section 6 |
+| Spelling | C1. Suggestions are ranked by edit distance, then word frequency |
+| Whole-text checks | C10, C11, C13, C15: brackets, quotes, full-width marks, repeats, US/UK spelling |
+
+**8. Merger.** When errors overlap, "error" wins over "possible", then the more specific rule wins. The others are hidden, not shown as separate warnings (U8).
+
+Checking runs in a background worker so the page stays responsive. Results are kept per sentence. After a fix, only the changed sentence and the whole-text checks run again.
+
+## 4. Data
+
+| Data | Source | Licence | Human-made? |
+|---|---|---|---|
+| Grammar and role rules | LT 5.9 | LGPL 2.1 | Handwritten |
+| Word roles and base forms | LT 5.9, built from AGID, Moby and WordNet | See their readme files | Compiled word lists |
+| Countable and uncountable nouns, a/an exceptions, US/UK pairs | LT 5.9 text files | LGPL 2.1 | Word lists |
+| Spelling lists, US and UK | LT 5.9 or ESDB/SCOWL, to be compared | To be confirmed | Word lists |
+| Word-role counts | UD English Web Treebank 2.11, about 255,000 words | CC BY-SA 4.0 | Annotations corrected by hand |
+
+**Left out on purpose:** the OpenNLP models, `spelling_correction_model.bin`, n-gram data, rules that call remote services, and LT's style categories.
+
+**Webster's 1913:** not used for checking, because its usage is over a century old. It could later provide definitions for confused words.
+
+Everything is stored as readable text. The build script records the version, download address, licence and checksum of each source.
+
+## 5. Project layout
+
+```text
+data/sources/       downloaded originals, with licences and checksums
+data/generated/     readable files made by the scripts
+rules/custom/       The developer's customized extra rules
+scripts/            Python: convert the dictionary, rules and counts
+src/engine/         TypeScript: steps 1 to 8, no page code
+src/ui/             the page
+tests/              rule tests, sample texts, speed test
+dist/               the finished HTML file
+```
+
+## 6. The developer's customized extra rules
+
+The developer decides the rule and writes the explanation, the program turns it into a pattern. The developer approves the tests.
+
+```yaml
+id: EXAMPLE_ID
+category: C4
+confidence: error          # error or possible
+explanation: >             # written by the developer
+  ...
+source: The developer     # or a link
+pattern: ...               # drafted by AI from the explanation
+suggestion: ...
+wrong:                     # must be flagged
+  - ...
+right:                     # must not be flagged
+  - ...
+approved: false            # The developer changes this to true
+```
+
+The build **refuses to enable** a rule without an explanation, a source, both kinds of examples and approval (T4, T6).
+
+LT rules already have explanations and wrong examples. More than half have no example of correct text, so each corrected example becomes the "right" case. If a rule has neither, it stays off.
+
+### First gaps to fill from the sample testing passage
+
+| Sentence | Required (section 9 of the requirements) |
+|---|---|
+| this whole AI bullshits start | Error |
+| Are their free plan | Error |
+| know with confident that | Error |
+| like locust passing | Possible |
+| they don't have LLM | Possible |
+| webpage ads lines | Possible |
+| free plan is correctly | Possible, no suggestion |
+| what else they might use AI for? | Possible |
+| Yesterday I go to school. | Possible |
+| Although it was late, but he stayed. | Possible |
+| I bought car. | Possible |
+
+Some of these may start working once the phrase grouper improves. The developer only needs to write rules for those still missing after milestone 3.
+
+## 7. The page
+
+```text
++------------------------------------------------------------------+
+| [Paste] [Open .md]   Type: [Fiction v]   English: US (auto) [v]  |
++--------------------------------------+---------------------------+
+| I just remembered all those          | 5 errors, 3 possible      |
+| misfortune ...                       | [x] Show possible issues  |
+| ~~~~~~~~~~                           | ------------------------- |
+|                                      | Number agreement   ERROR  |
+|                                      | "misfortune"              |
+|                                      | Why: ...                  |
+|                                      | [misfortunes]             |
+|                                      | Source: LT 5.9 THIS_NNS   |
+|                                      | [Ignore once] [Rule off]  |
++--------------------------------------+---------------------------+
+| [Undo]                                     [Copy corrected text] |
++------------------------------------------------------------------+
+```
+
+- Errors have a solid underline, possible issues a dotted one, so colour is not the only difference (U1).
+- Clicking a highlight selects its card, and the other way round.
+- The text shown is the original Markdown, so nothing is hidden or changed.
+- Undo history stays in memory and disappears when the page closes.
+
+## 8. Saved settings and privacy
+
+- The browser stores settings, the personal dictionary and disabled rules. Text is never stored (T7).
+- Clearing browser data would delete these, so there is an **export and import** button for a backup file.
+- A Content Security Policy in the page tells the browser to block all network requests (T3).
+- Pasted text is always shown as plain text, so HTML inside it cannot run.
+
+## 9. Testing
+
+| Test | Checks |
+|---|---|
+| Rule examples | Every enabled rule flags its wrong examples and ignores its right ones |
+| The developer's sample testing passage | Section 9 of the requirements |
+| False alarms | Correct texts of different kinds, not only novels. Some are kept aside and never used for tuning |
+| Markdown | Pasting and copying without fixes gives exactly the same text. Highlights are in the right place |
+| Speed | 5,000 words under 3 s, recheck under 1 s |
+| Trust | No runtime libraries, no excluded files in the build, network requests blocked |
+
+## 10. Build order
+
+Each milestone must pass its check before the next one starts.
+
+| # | Milestone | Done when |
+|---|---|---|
+| 1 | Data preparation | All data is readable text with recorded sources and licences |
+| 2 | Engine: steps 2 to 7 with LT rules | Rule examples pass and the speed target is met |
+| 3 | Phrase grouper and false-alarm tuning | No more than 1 false alarm per 1,000 words for "error" rules |
+| 4 | Markdown, spelling and whole-text checks | Markdown and position tests pass |
+| 5 | The page | The developer can check a real text from start to finish |
+| 6 | The developer's customized extra rules | The developer's sample testing passage gives the required results |
+| 7 | Writing types, settings and backup | All "must" requirements pass |
+
+## 11. Risks
+
+| Risk | Plan |
+|---|---|
+| Speed: matching alone would take about 2.5 s for 5,000 words before tuning, close to the limit | Test in milestone 2, before building anything on top |
+| A wrong word role causes a wrong warning | Unclear roles lower the confidence to "possible" |
+| Extra rules raise false alarms | Run the false-alarm test after every new rule |
+| "With confident" and similar mistakes have endless variations | Cover common patterns and accept that some are missed |
+| Publishing the tool | LGPL and CC BY-SA material must keep its notices and terms, separate from our MIT code. Check before publishing |
+
+## 12. Needed on this computer
+
+- **To use the tool:** a current version of Edge or Chrome.
+- **To build it:** a newer Node.js, because 16.4.2 is out of support. The Python scripts use only the standard library.
