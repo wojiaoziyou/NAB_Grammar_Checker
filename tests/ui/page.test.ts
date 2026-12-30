@@ -210,6 +210,16 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
     assert.deepEqual(answered, []);
   });
 
+  it("has an icon that the browser can show", async () => {
+    const size = await browser.run<number>(`new Promise((resolve, reject) => {
+      const image = new Image();
+      image.onload = () => resolve(image.naturalWidth);
+      image.onerror = () => reject(new Error("the icon is blocked or damaged"));
+      image.src = document.querySelector("link[rel=icon]").href;
+    })`);
+    assert.ok(size > 0);
+  });
+
   it("stays quick with a long text (Q4, Q5)", async () => {
     const sentence = "The old man said that “everything” was fine, and he walked home. ";
     await paste(`${sentence.repeat(20)}\n\n`.repeat(80));
@@ -234,7 +244,7 @@ describe("the finished file", () => {
   it("contains no addresses to load and no libraries (T1, T3)", () => {
     const html = buildPage();
     assert.match(html, /Content-Security-Policy" content="default-src 'none'/);
-    assert.doesNotMatch(html, /<(?:script|img|link|iframe)[^>]*\s(?:src|href)=/i);
+    assert.doesNotMatch(html, /<(?:script|img|link|iframe)[^>]*\s(?:src|href)="(?!data:)/i);
     const files = [...html.matchAll(/data-file="([^"]+)"/g)].map((match) => match[1]!);
     assert.ok(files.length > 15);
     assert.ok(files.every((path) => /^(data\/generated|rules)\//.test(path)));

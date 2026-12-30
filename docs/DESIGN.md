@@ -139,7 +139,7 @@ rules/built-in.json   texts for checks that are program code, such as a/an
 scripts/            Python: convert the dictionary, rules and counts
                     TypeScript: test the rules and measure the speed
 src/engine/         TypeScript: steps 1 to 8, no page code
-src/ui/             the page
+src/ui/             the page, and its icon made by the developer
 tests/              rule tests, sample texts, speed test
 dist/               the finished HTML file, not in Git
 ```
@@ -230,7 +230,7 @@ Some of these may start working once the phrase grouper improves. Extra rules ar
 - The word count at the bottom changes with the text. Markdown signs on their own are not counted, but words inside code and links are.
 - The choice of writing type comes in milestone 7.
 
-**The finished file.** `npm.cmd run build` writes `dist/nab-grammar-checker.html` (24 MB). It holds the page, the engine and all data as readable text. Our own script only removes the types and joins the files, so nobody else's program code is in it. The file is not in Git, because it can be built again at any time.
+**The finished file.** `npm.cmd run build` writes `dist/nab-grammar-checker.html` (24 MB). It holds the page, its icon, the engine and all data as readable text. Our own script only removes the types and joins the files, so nobody else's program code is in it. The file is not in Git, because it can be built again at any time.
 
 ## 8. Saved settings and privacy
 

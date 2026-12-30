@@ -18,6 +18,7 @@ import { PROJECT_DIR, readProjectFile } from "./load-data.ts";
 
 const OUTPUT = join(PROJECT_DIR, "dist", "nab-grammar-checker.html");
 const UI = join(PROJECT_DIR, "src", "ui");
+const ICON = join(UI, "icon.png");
 
 const IMPORT = /^import\s+\{([^}]*)\}\s+from\s+"([^"]+)";?/gm;
 const EXPORT = /^export (?=(?:async )?(?:function\*?|class|const|let) (\w+))/gm;
@@ -94,11 +95,14 @@ export function buildPage(): string {
     `script-src ${hashOf(page)}`,
     `style-src ${hashOf(style)}`,
     "worker-src blob:",
+    // Only images inside this file, for the icon.
+    "img-src data:",
     "base-uri 'none'",
     "form-action 'none'",
   ].join("; ");
   const parts: Record<string, string> = {
     policy,
+    icon: `data:image/png;base64,${readFileSync(ICON).toString("base64")}`,
     style,
     page,
     data: embedData(),
