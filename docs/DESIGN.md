@@ -156,6 +156,7 @@ src/engine/         TypeScript: steps 1 to 8, no page code
 src/ui/             the page, and its icon made by the developer of NAB Grammar Checker
 tests/              rule tests, sample texts, speed test
 dist/               the finished HTML file, not in Git
+.github/workflows/  builds and publishes the page when a version is tagged
 ```
 
 ## 6. Extra rules
@@ -251,6 +252,8 @@ Some of these may start working once the phrase grouper improves. Extra rules ar
 - The writing type is chosen at the top and starts with Fiction. Its checks can be changed under "Settings".
 
 **The finished file.** `npm.cmd run build` writes `dist/nab-grammar-checker.html` (28 MB). It holds the page, its icon, the engine and all data as readable text. Our own script only removes the types and joins the files, so nobody else's program code is in it. The file is not in Git, because it can be built again at any time.
+
+**Releases.** Pushing a tag such as `1.2.3` to GitHub starts `.github/workflows/release.yml`. It checks the types, runs the tests that need no downloaded texts, builds the page and adds it to the release of that tag. Tags such as `1.2.3-beta.12345678` become pre-releases. The page is the same, byte for byte, as one built on Windows from the same files.
 
 ## 8. Saved settings and privacy
 
