@@ -30,4 +30,4 @@ Welcome to the ~~ghost~~ AI apocalypse.
 
 (PS: I recognize that the coding of this tool involves AI (it's Opus 5.6 specifically), but I consider since it's only used as an efficiency tool instead of a creation tool, therefore it does not violate my own no-AI (for writing/editing/any creative work) rule. And the hardcoded built-in rulesets and the code are manually reviewed.
 
-The ready-to-use grammar checker tool at the end of the day does not include or utilize any LLM when checking the input texts. (So the panic room is built with assistance of a ghost, but it's still 100% ghost-proof once it's done.))
+The ready-to-use grammar checker tool at the end of the day does not include or utilize any LLM when checking the input texts. (So the panic room was built with assistance of a ghost, but it's still 100% ghost-proof once it's done.))
