@@ -157,13 +157,11 @@ mark {
 mark.error {
   background: var(--error-back);
   text-decoration-color: var(--error);
-  text-decoration-style: solid;
 }
 
 mark.possible {
-  background: none;
+  background: var(--possible-back);
   text-decoration-color: var(--possible);
-  text-decoration-style: dotted;
 }
 
 mark.selected {
@@ -175,7 +173,6 @@ mark.error.selected {
 }
 
 mark.possible.selected {
-  background: var(--possible-back);
   outline-color: var(--possible);
 }
 

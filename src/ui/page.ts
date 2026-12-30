@@ -13,10 +13,10 @@ import { type Mark, MarkLayer } from "./marks.ts";
 import type { Answer, Request } from "./messages.ts";
 import {
   categoryOf,
-  countText,
   fixesForAll,
   moveIssue,
   showSpaces,
+  statusText,
   wordCountText,
 } from "./problems.ts";
 import {
@@ -425,9 +425,7 @@ class Page {
     } else if (this.#isChecking && this.#issues.length === 0) {
       this.#status.textContent = "Checking…";
     } else {
-      const visible = this.#visibleIssues();
-      const hidden = this.#unignoredIssues().length - visible.length;
-      this.#status.textContent = countText(visible) + (hidden > 0 ? ` (${hidden} hidden)` : "");
+      this.#status.textContent = statusText(this.#visibleIssues(), this.#unignoredIssues());
     }
   }
 

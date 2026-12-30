@@ -32,6 +32,8 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
   beforeEach(async () => {
     await browser.send("Page.navigate", { url: pathToFileURL(file).href });
     await browser.until(READY);
+    // Most tests need all problems. They are off by default.
+    await browser.run(`document.querySelector("#possible").click()`);
     // The tests must not touch the real clipboard.
     await browser.run(`navigator.clipboard.writeText = async (text) => { window.copied = text; }`);
   });
@@ -169,10 +171,18 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
   });
 
   it("hides possible issues and filters by category (U7)", async () => {
-    await paste("We met Khinssa. I have a apple. I recieve it.");
+    await browser.run("localStorage.clear()");
+    await browser.send("Page.reload");
+    await browser.until(READY);
+    await paste("We met Khinssa.");
+    assert.deepEqual(await rows(), []);
+    assert.equal(await status(), "No errors found (1 possible issue hidden)");
     await browser.run(`document.querySelector("#possible").click()`);
+    assert.deepEqual(await rows(), ["Khinssa"]);
+    await browser.run(`document.querySelector("#possible").click()`);
+    await paste("We met Khinssa. I have a apple. I recieve it.");
     assert.deepEqual(await rows(), ["a → an", "recieve → receive"]);
-    assert.equal(await status(), "2 errors (1 hidden)");
+    assert.equal(await status(), "2 errors (1 possible issue hidden)");
     await browser.run(`(() => {
       const list = document.querySelector("#category");
       list.value = "Spelling";

@@ -73,6 +73,17 @@ export function moveIssue(issue: TextIssue, edits: readonly Edit[]): TextIssue |
   return { ...moved, suggestions, repeats };
 }
 
+/** "2 errors (3 possible issues hidden)" */
+export function statusText(visible: readonly TextIssue[], all: readonly TextIssue[]): string {
+  const hidden = all.filter((issue) => !visible.includes(issue));
+  if (hidden.length === 0) return countText(visible);
+  if (hidden.some(({ confidence }) => confidence === "error")) {
+    return `${countText(visible)} (${hidden.length} hidden)`;
+  }
+  const count = visible.length === 0 ? "No errors found" : countText(visible);
+  return `${count} (${hidden.length} possible ${hidden.length === 1 ? "issue" : "issues"} hidden)`;
+}
+
 /** "3 errors, 1 possible issue" */
 export function countText(issues: readonly TextIssue[]): string {
   const errors = issues.filter(({ confidence }) => confidence === "error").length;

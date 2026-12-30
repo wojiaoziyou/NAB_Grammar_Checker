@@ -117,7 +117,7 @@ describe("the word count", () => {
 describe("the settings", () => {
   it("survive missing and damaged data", () => {
     const defaults = {
-      variant: "auto", writingType: "fiction", levels: {}, showPossible: true, words: [],
+      variant: "auto", writingType: "fiction", levels: {}, showPossible: false, words: [],
       disabledRules: [],
     };
     for (const stored of [null, "", "{", "[]", "3", '{"variant":"fr","words":[1],"disabledRules":[{}],"levels":{"blog":{"tense":3}}}']) {

@@ -216,7 +216,7 @@ Some of these may start working once the phrase grouper improves. Extra rules ar
 | NAB   [Paste] [Open file]   English [Automatic v]   British (..) |
 +--------------------------------------+---------------------------+
 | I just remembered all those          | 5 errors, 3 possible      |
-| misfortune ...                       | [x] Show possible issues  |
+| misfortune ...                       | [ ] Show possible issues  |
 | ~~~~~~~~~~                           | Category [All v]          |
 |                                      | ------------------------- |
 |                                      | Error  teh -> the         |
@@ -230,7 +230,8 @@ Some of these may start working once the phrase grouper improves. Extra rules ar
 +------------------------------------------------------------------+
 ```
 
-- Errors have a solid underline, possible issues a dotted one, so colour is not the only difference (U1).
+- Errors have a red underline and shade, possible issues a blue one. The list also names each kind (U1).
+- Possible issues are hidden by default. The status line says how many there are.
 - Clicking a highlight opens its problem in the list, and the other way round. After a fix, the next problem opens by itself.
 - **Fix all** corrects the same mistake everywhere, for example all curly quotation marks.
 - The text shown is the original Markdown, so nothing is hidden or changed. It can be edited, because some mistakes must be fixed by hand, such as a missing quotation mark. The page checks again after a short pause.

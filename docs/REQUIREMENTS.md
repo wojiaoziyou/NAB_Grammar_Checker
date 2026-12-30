@@ -87,13 +87,13 @@ Articles, tense, prepositions, singular/plural and punctuation get the most rule
 
 | ID | Requirement |
 |---|---|
-| U1 | Errors are highlighted in the text, with different styles for "error" and "possible issue". Colour is not the only difference. |
+| U1 | Errors are highlighted in the text, in red for "error" and blue for "possible issue". The list also names the kind. |
 | U2 | Each error shows the problem, the reason, suggestions, the category and the source. |
 | U3 | Click a suggestion to apply it. Undo is available. |
 | U4 | The text is rechecked after each fix, because one fix can cause or reveal another error. |
 | U5 | If there is no reliable suggestion, the tool says so instead of guessing. |
 | U6 | Options for each error: ignore once, turn off this rule, or add to the personal dictionary (typos only). |
-| U7 | "Possible issues" can be hidden, and errors can be filtered by category. |
+| U7 | "Possible issues" are hidden by default and can be shown, and errors can be filtered by category. |
 | U8 | Overlapping problems are combined, so one mistake gives one warning. |
 | U9 | One button copies the corrected Markdown. |
 | U10 | The page warns before closing if there is uncopied work, because text is not saved. |

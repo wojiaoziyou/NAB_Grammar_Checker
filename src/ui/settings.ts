@@ -69,7 +69,7 @@ function readSettings(found: unknown): Settings {
     variant: variant === "en-US" || variant === "en-GB" ? variant : "auto",
     writingType: WRITING_TYPES.find((type) => type === writingType) ?? "fiction",
     levels: readLevels(stored["levels"]),
-    showPossible: stored["showPossible"] !== false,
+    showPossible: stored["showPossible"] === true,
     words: Array.isArray(words) ? words.filter((word) => typeof word === "string") : [],
     disabledRules: Array.isArray(disabledRules) ? disabledRules.filter(isRule) : [],
   };
