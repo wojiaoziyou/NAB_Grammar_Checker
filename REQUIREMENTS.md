@@ -13,14 +13,14 @@ These rules override every other requirement.
 | T1 | No LLM, neural network or trained model of any kind, either in the tool or in its dependencies. |
 | T2 | Allowed: written rules, word lists, and plain frequency counts stored in readable tables. |
 | T3 | No network access while running. The page is only reachable from this computer and loads nothing from the internet. |
-| T4 | Every rule and explanation comes from a human-written source. The source is recorded and shown with the error. |
+| T4 | Rules and explanations come from human-written sources. The only exception is extra rules for mistakes that LanguageTool misses: AI may draft these, but each one is clearly labelled as AI-drafted and stays off until the developer approves it. The source or label is recorded and shown with the error. |
 | T5 | Reused rules and data are pinned to an exact version with their licence recorded. Sources published before ChatGPT (30 November 2022) are preferred. |
 | T6 | A rule without a recorded source, or without test examples, cannot be enabled. |
 | T7 | Text is never saved to disk or written to logs. |
 
 Notes:
 
-- The program code is written with AI help. The rules and explanations are not.
+- The program code and the extra rules are written with AI help. The imported rules and explanations are not. No AI runs in the finished tool.
 - An early publication date is strong evidence that a source was written by people, but it is not absolute proof.
 - Published grammar books and dictionaries are usually under copyright. We can link to them, but not copy their explanations.
 
@@ -170,5 +170,5 @@ This repository uses the MIT licence. Reused material keeps its own licence, so 
 ## 12. Miscellaneous
 
 1. **Frequency counts:** many published tables were made by running a trained tagger over a large text collection. The finished table is readable, but a model helped to produce it -> only accept counts that were checked or labeled by people.
-2. **Missing rules:** if no human source covers one of the common mistakes, the developer writes the rule and explanation, or it stays out.
+2. **Missing rules:** if LanguageTool misses one of the common mistakes, AI drafts the rule and explanation, labelled as AI-drafted. The developer approves, changes or rejects each one (T4).
 3. **Swear words:** accept them as normal words and never flag them.

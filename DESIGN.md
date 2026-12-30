@@ -53,7 +53,7 @@ Highlighted text and error list
 | Kind | Covers |
 |---|---|
 | Imported LT rules | C2 to C10, C12, C14 |
-| the developer's customized extra rules | Gaps found in testing, see section 6 |
+| Extra rules, AI-drafted and approved by the developer | Gaps found in testing, see section 6 |
 | Spelling | C1. Suggestions are ranked by edit distance, then word frequency |
 | Whole-text checks | C10, C11, C13, C15: brackets, quotes, full-width marks, repeats, US/UK spelling |
 
@@ -71,7 +71,10 @@ Checking runs in a background worker so the page stays responsive. Results are k
 | Spelling lists, US and UK | LT 5.9 or ESDB/SCOWL, to be compared | To be confirmed | Word lists |
 | Word-role counts | UD English Web Treebank 2.11, about 255,000 words | CC BY-SA 4.0 | Annotations corrected by hand |
 
-**Left out on purpose:** the OpenNLP models, `spelling_correction_model.bin`, n-gram data, rules that call remote services, and LT's style categories.
+**Left out on purpose:**
+
+- Anything trained or online: the OpenNLP models, `spelling_correction_model.bin`, n-gram data, and rules that call remote services.
+- LT rules for things that will never be included (section 10 of the requirements): its style, redundancy, plain English, repetition, creative writing and academic tone categories, and its "Semantics" category, which checks meaning and facts. The experiment still included the "Semantics" rules (71 of LT's 5,570), so the final rule count will be slightly lower than 4,710.
 
 **Webster's 1913:** not used for checking, because its usage is over a century old. It could later provide definitions for confused words.
 
@@ -82,7 +85,7 @@ Everything is stored as readable text. The build script records the version, dow
 ```text
 data/sources/       downloaded originals, with licences and checksums
 data/generated/     readable files made by the scripts
-rules/custom/       The developer's customized extra rules
+rules/custom/       extra rules, AI-drafted and approved by the developer
 scripts/            Python: convert the dictionary, rules and counts
 src/engine/         TypeScript: steps 1 to 8, no page code
 src/ui/             the page
@@ -90,27 +93,31 @@ tests/              rule tests, sample texts, speed test
 dist/               the finished HTML file
 ```
 
-## 6. The developer's customized extra rules
+## 6. Extra rules
 
-The developer decides the rule and writes the explanation, the program turns it into a pattern. The developer approves the tests.
+These cover mistakes that LT misses. AI drafts the whole rule: pattern, explanation, suggestion and examples. The developer approves, changes or rejects each one.
 
 ```yaml
-id: EXAMPLE_ID
+id: CUSTOM_EXAMPLE_ID      # extra rules always start with CUSTOM_
 category: C4
 confidence: error          # error or possible
-explanation: >             # written by the developer
+origin: ai-drafted         # or developer, if the developer writes it
+explanation: >
   ...
-source: The developer     # or a link
-pattern: ...               # drafted by AI from the explanation
+reference: ...             # link to a human-written grammar page, if there is one
+pattern: ...
 suggestion: ...
 wrong:                     # must be flagged
   - ...
 right:                     # must not be flagged
   - ...
-approved: false            # The developer changes this to true
+approved: false            # only the developer changes this to true
 ```
 
-The build **refuses to enable** a rule without an explanation, a source, both kinds of examples and approval (T4, T6).
+- The build **refuses to enable** a rule without an origin, an explanation, both kinds of examples and approval (T4, T6).
+- If an approved rule is changed later, its approval is reset to `false`.
+- The page labels these rules, for example "Source: custom" (for the rules that areAI-drafted and approved by the developer). They are never mixed in with LT rules.
+- Drafts come in small batches. Each one shows the rule, its examples and any false alarms it caused in the test texts, so there is evidence to judge it by.
 
 LT rules already have explanations and wrong examples. More than half have no example of correct text, so each corrected example becomes the "right" case. If a rule has neither, it stays off.
 
@@ -130,7 +137,7 @@ LT rules already have explanations and wrong examples. More than half have no ex
 | Although it was late, but he stayed. | Possible |
 | I bought car. | Possible |
 
-Some of these may start working once the phrase grouper improves. The developer only needs to write rules for those still missing after milestone 3.
+Some of these may start working once the phrase grouper improves. Extra rules are only drafted for those still missing after milestone 3.
 
 ## 7. The page
 
@@ -186,7 +193,7 @@ Each milestone must pass its check before the next one starts.
 | 3 | Phrase grouper and false-alarm tuning | No more than 1 false alarm per 1,000 words for "error" rules |
 | 4 | Markdown, spelling and whole-text checks | Markdown and position tests pass |
 | 5 | The page | The developer can check a real text from start to finish |
-| 6 | The developer's customized extra rules | The developer's sample testing passage gives the required results |
+| 6 | Extra rules | The developer has approved or rejected every draft, and the sample testing passage gives the required results |
 | 7 | Writing types, settings and backup | All "must" requirements pass |
 
 ## 11. Risks
