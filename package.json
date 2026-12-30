@@ -1,7 +1,7 @@
 {
   "name": "nab-grammar-checker",
   "version": "1.0.0",
-  "description": "An offline English grammar checker without AI",
+  "description": "No-AI-Bullshit Grammar Checker: An AI-less serverless offline local English grammar checker",
   "private": true,
   "license": "MIT",
   "type": "module",
