@@ -5,7 +5,14 @@ import { topicOf } from "../engine/topics.ts";
 import type { Variant } from "../engine/types.ts";
 import { type Mark, MarkLayer } from "./marks.ts";
 import type { Answer, Request } from "./messages.ts";
-import { categoryOf, countText, fixesForAll, moveIssue, showSpaces } from "./problems.ts";
+import {
+  categoryOf,
+  countText,
+  fixesForAll,
+  moveIssue,
+  showSpaces,
+  wordCountText,
+} from "./problems.ts";
 import { loadSettings, saveSettings } from "./settings.ts";
 import { type Edit, moveRange, type TextRange, TextStore } from "./text-store.ts";
 
@@ -361,6 +368,7 @@ class Page {
     this.#showList(visible);
     this.#showStatus();
     this.#list.ariaBusy = String(this.#isChecking);
+    byId("count").textContent = wordCountText(this.#store.view);
     byId<HTMLButtonElement>("undo").disabled = !this.#store.canUndo;
     byId<HTMLButtonElement>("redo").disabled = !this.#store.canRedo;
     byId<HTMLButtonElement>("copy").disabled = this.#store.text === "";

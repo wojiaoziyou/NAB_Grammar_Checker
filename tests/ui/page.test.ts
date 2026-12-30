@@ -132,6 +132,8 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
       field.setSelectionRange(field.value.length, field.value.length);
     })()`);
     await browser.send("Input.insertText", { text: '" I seen teh cat.' });
+    const count = `document.querySelector("#count").textContent`;
+    assert.equal(await browser.run(count), "8 words");
     await browser.until(`document.querySelectorAll("#issues li").length === 2`);
     assert.equal((await rows()).at(-1), "teh → the");
   });

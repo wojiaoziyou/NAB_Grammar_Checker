@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { cutIntoParts } from "../../src/ui/marks.ts";
-import { showSpaces } from "../../src/ui/problems.ts";
+import { showSpaces, wordCountText } from "../../src/ui/problems.ts";
 import { parseSettings } from "../../src/ui/settings.ts";
 import { moveRange, TextStore } from "../../src/ui/text-store.ts";
 
@@ -94,6 +94,16 @@ describe("the list of problems", () => {
   it("only shows spaces where they matter", () => {
     const shown = [" ,", "  ", " but", ", if", "a\r\nb", ""].map(showSpaces);
     assert.deepEqual(shown, ["␣,", "␣␣", "but", ", if", "a ↵ b", "(nothing)"]);
+  });
+});
+
+describe("the word count", () => {
+  it("counts words, but not Markdown signs", () => {
+    const text = "## A *short* title\n\n- It's well-known — really!\n\n| 3 | cats |\n|---|---|\n";
+    assert.equal(wordCountText(text), "8 words");
+    assert.equal(wordCountText("One"), "1 word");
+    assert.equal(wordCountText(" \n"), "0 words");
+    assert.equal(wordCountText("word ".repeat(1234)), "1,234 words");
   });
 });
 

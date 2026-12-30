@@ -26,6 +26,12 @@ export function categoryOf({ ruleId, category }: TextIssue): string {
   return CATEGORIES[category] ?? "Word choice";
 }
 
+/** "1,234 words". Signs on their own, such as "#" and "-", are not words. */
+export function wordCountText(text: string): string {
+  const words = text.match(/\S*[\p{L}\p{N}]\S*/gu)?.length ?? 0;
+  return `${words.toLocaleString("en-US")} ${words === 1 ? "word" : "words"}`;
+}
+
 /** Make spaces visible where nothing but signs and spaces changes. */
 export function showSpaces(text: string): string {
   if (text === "") return "(nothing)";

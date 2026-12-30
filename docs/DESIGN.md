@@ -216,7 +216,7 @@ Some of these may start working once the phrase grouper improves. Extra rules ar
 |                                      |   Grammar, LT 5.9 THIS_NNS|
 |                                      |   [Ignore once] [Rule off]|
 +--------------------------------------+---------------------------+
-| [Undo] [Redo]                              [Copy corrected text] |
+| [Undo] [Redo]  1,234 words                 [Copy corrected text] |
 +------------------------------------------------------------------+
 ```
 
@@ -227,6 +227,7 @@ Some of these may start working once the phrase grouper improves. Extra rules ar
 - The browser changes Windows line breaks in a text field. The page therefore keeps the original text separately and copies that (X5).
 - "Turn off this rule" also turns off LT's related rules about the same mistake. Two of LT's groups collect unrelated mistakes, and there only the one rule is turned off.
 - "Ignore once" and the undo history stay in memory and disappear when the page closes.
+- The word count at the bottom changes with the text. Markdown signs on their own are not counted, but words inside code and links are.
 - The choice of writing type comes in milestone 7.
 
 **The finished file.** `npm.cmd run build` writes `dist/nab-grammar-checker.html` (24 MB). It holds the page, the engine and all data as readable text. Our own script only removes the types and joins the files, so nobody else's program code is in it. The file is not in Git, because it can be built again at any time.
