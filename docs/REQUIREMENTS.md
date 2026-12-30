@@ -54,7 +54,7 @@ Confidence: **Error** = almost certainly wrong, **Possible** = needs human judge
 | C7 | Verb form after a helper verb | can goes, didn't went, have went | M | Error |
 | C8 | Tense that conflicts with a time word | Yesterday I go | M | Possible |
 | C9 | Prepositions and collocations | discuss about, depend of, with confident | M | Error for fixed patterns, otherwise Possible |
-| C10 | Punctuation and spacing | double spaces, space before a comma, unclosed quotes or brackets | M | Error |
+| C10 | Punctuation and spacing | double spaces, space before a comma, unclosed quotes or brackets, "red, green and blue" without the Oxford comma | M | Error. Oxford comma: Possible |
 | C11 | Full-width and curly punctuation | ，。“ ” ‘ ’ … used in English text. Correct: , . " ' ... | M | Error |
 | C12 | Capital letters | i think, on monday | M | Error |
 | C13 | Repeated words | the the | M | Error, except "had had" and "that that" |

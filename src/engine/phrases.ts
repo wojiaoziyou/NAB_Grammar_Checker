@@ -76,6 +76,7 @@ export function groupPhrases(tokens: readonly Token[], guesser: RoleGuesser): vo
   const tags = roles.map((role) => role.tag);
   tokens.forEach((token, index) => {
     token.uncertain = !roles[index]!.certain;
+    token.role = roles[index]!.tag;
   });
 
   let at = 1;

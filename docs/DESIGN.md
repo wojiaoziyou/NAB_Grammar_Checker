@@ -66,6 +66,8 @@ Highlighted text and error list
 
 **Quotation marks and dots.** In a sentence that is all English, `“ ”`, `‘ ’` and `…` are always errors, with `"`, `'` and `...` as the suggestion. This includes the apostrophe in "don’t". It does not matter how often the text uses them (developer's rule). They stay in sentences with Chinese or Japanese. If another problem overlaps one of these marks, that problem is shown first. The false-alarm test does not count them, because its texts use them on purpose.
 
+**Oxford comma.** Always shown as "possible". LT's own rules only cover lists of single nouns, so our own code adds longer nouns, adjectives, adverbs and verbs. The parts of the list must be alike, because a comma does not always mean a list ("When it rains, cats and dogs hide").
+
 A fix only changes the letters that differ, so bold text and links stay as they are. If a fix would remove formatting or code, the suggestion is shown but must be made by hand.
 
 Checking runs in a background worker so the page stays responsive. Results are kept per sentence. After a fix, only the changed sentence and the whole-text checks run again.
@@ -85,11 +87,11 @@ Checking runs in a background worker so the page stays responsive. Results are k
 **Left out on purpose:**
 
 - Anything trained or online: the OpenNLP models, `spelling_correction_model.bin`, n-gram data, and rules that call remote services.
-- LT rules for things that will never be included (section 10 of the requirements): its style, redundancy, plain English, repetition, creative writing and academic tone categories, and 58 of its 71 "Semantics" rules. There are two exceptions: 42 rules for informal words such as "gonna", because the writing types need them (section 7 of the requirements), and 30 rules that LT files as style or redundancy but that check grammar or spelling. The developer reviewed those 30 one by one.
+- LT rules for things that will never be included (section 10 of the requirements): its style, redundancy, plain English, repetition, creative writing and academic tone categories, and 58 of its 71 "Semantics" rules. There are three exceptions: 42 rules for informal words such as "gonna", because the writing types need them (section 7 of the requirements), the 8 rules for a missing Oxford comma, which the developer asked for, and 30 rules that LT files as style or redundancy but that check grammar or spelling. The developer reviewed those 30 one by one.
 - Rules that LT ships switched off, and 4 rules that have no example of correct text.
 - Rules that LT only uses in its strict mode, such as curly quotes and long dashes. The exceptions are 8 rules for full-width commas, "either ... nor", "make it working" and missing nouns, and 3 that were already approved.
 
-In total, **4,928 grammar rules are kept and 710 are dropped**. The decisions are in `rules/selection.json`, and every dropped rule is listed with its reason in `data/generated/dropped-rules.tsv`.
+In total, **4,936 grammar rules are kept and 704 are dropped**. The decisions are in `rules/selection.json`, and every dropped rule is listed with its reason in `data/generated/dropped-rules.tsv`.
 
 **LT's "Semantics" category**, reviewed rule by rule.
 
@@ -116,7 +118,7 @@ The "MSc." rule must not flag "I have an MSc.", where the full stop only ends th
 | Result | What happens |
 |---|---|
 | Flags none of its correct examples | Used as it is |
-| Flags up to 10% of its correct examples | Limited to "possible" (57 rules) |
+| Flags up to 10% of its correct examples | Limited to "possible" (58 rules) |
 | Flags more than 10%, or misses all of its wrong examples | Switched off (80 rules) |
 
 In addition, `rules/selection.json` limits rules to "possible" if they give advice that many careful writers ignore, such as optional commas, or if they flagged correct text in the tuning texts.

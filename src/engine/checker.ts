@@ -4,6 +4,7 @@ import { checkArticles } from "./articles.ts";
 import { GrammarRules } from "./grammar.ts";
 import { RoleGuesser } from "./guess.ts";
 import { Lexicon } from "./lexicon.ts";
+import { checkLists } from "./lists.ts";
 import { PatternMatcher } from "./patterns.ts";
 import { groupPhrases } from "./phrases.ts";
 import { RoleChooser } from "./roles.ts";
@@ -102,6 +103,7 @@ export class Checker {
     return [
       ...this.#grammar.check(sentence, range, tokens, variant),
       ...checkArticles(tokens, this.lexicon, this.texts),
+      ...checkLists(tokens, this.texts),
       ...this.#typos.check(tokens),
       ...this.speller.check(tokens, sentence, variant),
       ...this.#words.check(tokens, sentence, variant),

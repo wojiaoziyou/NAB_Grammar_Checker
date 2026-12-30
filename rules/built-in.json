@@ -124,6 +124,24 @@
       }
     },
     {
+      "id": "EN_SERIAL_COMMA", "name": "Warn when the serial comma is not used", "check": "C10",
+      "category": "PUNCTUATION", "confidence": "possible", "source": "LanguageTool 5.9",
+      "url": "https://languagetool.org/insights/post/oxford-comma/",
+      "messages": {"found": "The serial comma (Oxford comma, Harvard comma) is missing."},
+      "examples": {
+        "wrong": [
+          {"text": "I like red, green and blue shirts.", "marker": [12, 21], "corrections": ["green, and"]},
+          {"text": "She came in, sat down and started to cry.", "marker": [17, 25], "corrections": ["down, and"]},
+          {"text": "I saw the old man, the young woman and the little dog.", "marker": [29, 38], "corrections": ["woman, and"]}
+        ],
+        "right": [
+          "I like red, green, and blue shirts.",
+          "When it rains, the cat and the dog hide.",
+          "I met Tom, a teacher and a father."
+        ]
+      }
+    },
+    {
       "id": "EN_UNPAIRED_BRACKETS", "name": "Unpaired braces, brackets, quotation marks and similar symbols", "check": "C10",
       "category": "PUNCTUATION", "confidence": "error", "source": "LanguageTool 5.9",
       "messages": {"found": "Unpaired symbol: '{sign}' seems to be missing"},

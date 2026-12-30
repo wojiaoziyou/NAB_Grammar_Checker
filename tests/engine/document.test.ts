@@ -111,6 +111,41 @@ describe("signs (C10)", () => {
   });
 });
 
+describe("the comma before the last item of a list (C10)", () => {
+  it("is missed in lists of all kinds", () => {
+    const lists: Record<string, string> = {
+      "I bought apples, oranges and pears.": "oranges and",
+      "Would you like tea, coffee or milk?": "coffee or",
+      "I like red, green and blue shirts.": "green and",
+      "He took his coat, closed the door and walked away.": "door and",
+      "I like swimming, running and cycling.": "running and",
+      "He wanted to eat, to drink and to sleep.": "drink and",
+      "I saw the old man, the young woman and the little dog.": "woman and",
+      "I bought books, pens and so on.": "pens and",
+    };
+    for (const [text, place] of Object.entries(lists)) {
+      assert.deepEqual(find(text), [`${place} -> ${place.replace(" ", ", ")}?`]);
+    }
+  });
+
+  it("is not missed where the comma does not separate items", () => {
+    for (const text of [
+      "I bought apples, oranges, and pears.",
+      "I bought apples and pears.",
+      "When it rains, cats and dogs hide.",
+      "In the morning, the man and the woman from London left.",
+      "Yesterday, my brother and I left.",
+      "She sat there, surprised and annoyed.",
+      "She was standing there, laughing and crying.",
+      "I met Tom, a teacher and a father.",
+      "A big, black and white cat sat there.",
+      "If you want, come and see.",
+    ]) {
+      assert.deepEqual(find(text), [], text);
+    }
+  });
+});
+
 describe("merging (U8)", () => {
   const issue = (start: number, end: number, more: Partial<TextIssue>): TextIssue => ({
     ruleId: "X", start, end, message: "", confidence: "error", suggestions: [],

@@ -360,14 +360,6 @@ REPEATED_PLEASE[2]	all	STYLE	style advice	This sentence already contains the adv
 REPEATED_PLEASE[3]	all	STYLE	style advice	This sentence already contains the adverb "please". Consider removing one of them.
 SUBJECT_DROP[1]	all	STYLE	style advice	Reusing '\2' could be redundant. Try omitting the pronoun.
 USED_FOR_VBG[1]	all	STYLE	style advice	Try using 'for' + the -ing form of the verb.
-SERIAL_COMMA_ON[1]	all	STYLE	style advice	The serial comma (Oxford comma, Harvard comma) is missing.
-SERIAL_COMMA_ON[2]	all	STYLE	style advice	The serial comma (Oxford comma, Harvard comma) is missing.
-SERIAL_COMMA_ON[3]	all	STYLE	style advice	The serial comma (Oxford comma, Harvard comma) is missing.
-SERIAL_COMMA_ON[4]	all	STYLE	style advice	The serial comma (Oxford comma, Harvard comma) is missing.
-SERIAL_COMMA_ON[5]	all	STYLE	style advice	The serial comma (Oxford comma, Harvard comma) is missing.
-SERIAL_COMMA_ON[6]	all	STYLE	style advice	The serial comma (Oxford comma, Harvard comma) is missing.
-SERIAL_COMMA_ON[7]	all	STYLE	style advice	The serial comma (Oxford comma, Harvard comma) is missing.
-SERIAL_COMMA_ON[8]	all	STYLE	style advice	The serial comma (Oxford comma, Harvard comma) is missing.
 WILL_ALLOW[1]	all	STYLE	style advice	Future tense may not be necessary in this context.
 SERIAL_COMMA_OFF[1]	all	STYLE	style advice	Remove the serial comma.
 WHOLE_OTHER[1]	all	STYLE	style advice	The expression 'a whole other' can seem colloquial. Consider replacing it with a more formal alternative.

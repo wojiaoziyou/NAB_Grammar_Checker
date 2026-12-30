@@ -132,6 +132,7 @@ COMPLAINS_COMPLAINTS[8]	off	misses all of its examples	A user recently complaint
 THE_LATER_LATTER[1]	possible	flags 1 of 29 correct texts	Separation of the rare-earth elements is a step in the later processing.
 TAT[1]	possible	flags 1 of 30 correct texts	I crochet and tat left-handed, but I knit right-handed because...
 PREVENT_FROM[1]	off	misses all of its examples	It's supposed to prevent it spilling.
+SERIAL_COMMA_ON[1]	possible	flags 1 of 68 correct texts	Zone 5 starts in Madison, Georgia and ends in Fairgax, Virginia.
 NEEDS_FIXED[1]	possible	flags 1 of 20 correct texts	...ensuring that even when needs changed, the construction of...
 ADVERB_WORD_ORDER[2]	off	misses all of its examples	I am happy always.
 ADVERB_WORD_ORDER[8]	possible	flags 2 of 51 correct texts	This unit did research on BW, conducted often fatal human experiments on prisoners, and produced biological weapons for combat use.

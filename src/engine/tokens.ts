@@ -31,6 +31,8 @@ export class Token {
   rawReadings: readonly Reading[];
   /** Position in a phrase, such as "B-NP-singular". */
   phrases: readonly string[] = ["O"];
+  /** The most likely role, guessed by the phrase grouper. */
+  role = "";
   /** The role was a guess, so errors that depend on it are only "possible". */
   uncertain = false;
   ignoreSpelling = false;
