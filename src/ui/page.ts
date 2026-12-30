@@ -30,6 +30,7 @@ import {
   withLevel,
   writeBackup,
 } from "./settings.ts";
+import { TextField } from "./text-field.ts";
 import { type Edit, moveRange, type TextRange, TextStore } from "./text-store.ts";
 
 /** Wait for a pause in typing before checking again. */
@@ -94,7 +95,7 @@ class Page {
   #settings = loadSettings();
   readonly #worker = startWorker();
 
-  readonly #text = byId<HTMLTextAreaElement>("text");
+  readonly #text = new TextField(byId("text"), () => this.#takeOverTyping());
   readonly #marks = new MarkLayer(byId("marks"));
   readonly #list = byId<HTMLOListElement>("issues");
   readonly #status = byId("status");
@@ -133,33 +134,30 @@ class Page {
 
   // Input
 
+  #takeOverTyping(): void {
+    const edit = this.#store.type(this.#text.value, performance.now());
+    if (edit === null) return;
+    this.#moveIssues([edit]);
+    this.#show();
+    this.#checkLater();
+  }
+
   #listenToText(): void {
-    const text = this.#text;
-    text.addEventListener("input", () => {
-      const edit = this.#store.type(text.value, performance.now());
-      if (edit === null) return;
-      this.#moveIssues([edit]);
-      this.#show();
-      this.#checkLater();
-    });
-    text.addEventListener("paste", (event) => {
-      const isEverything =
-        text.selectionStart === 0 && text.selectionEnd === text.value.length;
-      const pasted = event.clipboardData?.getData("text/plain") ?? "";
-      if (!isEverything || pasted === "") return;
-      // Take the text before the text field changes its line breaks.
+    const element = byId("text");
+    element.addEventListener("paste", (event) => {
       event.preventDefault();
-      this.#load(pasted);
+      const pasted = event.clipboardData?.getData("text/plain") ?? "";
+      if (pasted === "") return;
+      const { start, end } = this.#text.selection;
+      const isEverything = start === 0 && end === this.#text.value.length;
+      if (isEverything) this.#load(pasted);
+      else this.#text.replace(start, end, pasted);
     });
-    text.addEventListener("beforeinput", (event) => {
-      if (event.inputType === "historyUndo" || event.inputType === "historyRedo") {
-        event.preventDefault();
-      }
-    });
-    text.addEventListener("click", () => {
-      if (text.selectionStart !== text.selectionEnd) return;
-      const place = this.#store.toPlace(text.selectionStart);
-      const found = this.#visibleIssues().find(({ start, end }) => start <= place && place <= end);
+    element.addEventListener("click", () => {
+      const { start, end } = this.#text.selection;
+      if (start !== end) return;
+      const place = this.#store.toPlace(start);
+      const found = this.#visibleIssues().find((one) => one.start <= place && place <= one.end);
       if (found !== undefined) this.#select(found, "list");
     });
     document.addEventListener("keydown", (event) => {
@@ -225,7 +223,7 @@ class Page {
       if (!(error instanceof DOMException)) throw error;
       // The browser asks for permission, and the user may refuse.
       this.#text.focus();
-      this.#text.select();
+      this.#text.select(0, this.#text.value.length);
       this.#notice.textContent = "The browser did not allow this. Press Ctrl+V instead.";
     }
   }
@@ -262,7 +260,6 @@ class Page {
     this.#skipped = [];
     this.#selected = null;
     this.#takeOverText();
-    this.#text.setSelectionRange(0, 0);
     byId("editor").scrollTop = 0;
   }
 

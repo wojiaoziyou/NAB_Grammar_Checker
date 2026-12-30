@@ -47,7 +47,8 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
       const clipboardData = new DataTransfer();
       clipboardData.setData("text/plain", ${JSON.stringify(text)});
       const field = document.querySelector("#text");
-      field.select();
+      field.focus();
+      getSelection().selectAllChildren(field);
       field.dispatchEvent(new ClipboardEvent("paste", { clipboardData, bubbles: true, cancelable: true }));
     })()`);
     await settle();
@@ -64,6 +65,22 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
     })()`);
     await settle();
   };
+  const LINES = `[...document.querySelectorAll("#text > *")].map((line) => line.textContent)`;
+  const shown = async (): Promise<string> => (await browser.run<string[]>(LINES)).join("\n");
+  /** Put the cursor into a line, or select up to another place in it. */
+  const putCursor = (line: number, from: number, to = from): Promise<void> =>
+    browser.run(`(() => {
+      const element = document.querySelectorAll("#text > *")[${line}];
+      const node = element.firstChild instanceof Text ? element.firstChild : element;
+      document.querySelector("#text").focus();
+      getSelection().setBaseAndExtent(node, ${from}, node, ${to});
+    })()`);
+  const press = async (key: string, code: number, more: object = {}): Promise<void> => {
+    const event = { key, code: key, windowsVirtualKeyCode: code, ...more };
+    await browser.send("Input.dispatchKeyEvent", { type: "keyDown", ...event });
+    await browser.send("Input.dispatchKeyEvent", { type: "keyUp", ...event });
+  };
+  const type = (text: string): Promise<unknown> => browser.send("Input.insertText", { text });
   const copied = async (): Promise<string> => {
     await click("Copy corrected text");
     return browser.run("window.copied");
@@ -95,8 +112,9 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
   it("puts every highlight exactly behind its word", async () => {
     const line = "Some words that fill the line, and then I recieve a\tletter — wow 😀. ";
     await paste(`${line.repeat(12)}\n\n- ${line.repeat(9)}\n\nThe end.\n`);
-    const sizes = await browser.run<number[]>(
-      `["#marks", "#text"].map((id) => document.querySelector(id).scrollHeight)`,
+    const sizes = await browser.run<string[]>(
+      `["#marks", "#text"].map((id) =>
+        [...document.querySelectorAll(id + " > *")].map((line) => line.getBoundingClientRect().top).join())`,
     );
     assert.equal(sizes[0], sizes[1]);
     // Click in the text where the third highlight is. The cursor must land in the word.
@@ -108,8 +126,8 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
       await browser.send("Input.dispatchMouseEvent", { type, ...place, button: "left", clickCount: 1 });
     }
     const near = await browser.run<string>(`(() => {
-      const { value, selectionStart } = document.querySelector("#text");
-      return value.slice(selectionStart - 7, selectionStart + 7);
+      const { anchorNode, anchorOffset } = getSelection();
+      return anchorNode.textContent.slice(anchorOffset - 7, anchorOffset + 7);
     })()`);
     assert.match(near, /reci|ieve/);
     assert.equal(
@@ -117,6 +135,93 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
         .findIndex((item) => item.classList.contains("selected"))`),
       2,
     );
+  });
+
+  it("has more space between paragraphs than between lines", async () => {
+    await paste(`${"Many words in one long paragraph. ".repeat(9)}\nNext paragraph.\n\nLast one.`);
+    const [line, next, blank] = await browser.run<number[]>(`(() => {
+      const [first, second, , last] = document.querySelectorAll("#text > *");
+      const range = document.createRange();
+      const topOf = (element, at) => {
+        range.setStart(element.firstChild, at);
+        range.setEnd(element.firstChild, at + 1);
+        return range.getBoundingClientRect().top;
+      };
+      const length = first.textContent.length;
+      const tops = [...new Set([...Array(length).keys()].map((at) => topOf(first, at)))];
+      return [tops[1] - tops[0], topOf(second, 0) - tops.at(-1), topOf(last, 0) - topOf(second, 0)];
+    })()`) as [number, number, number];
+    assert.ok(next > line * 1.15 && next < line * 1.6, `${line} and ${next}`);
+    assert.ok(blank > line * 1.4 && blank < line * 2.2, `${line} and ${blank}`);
+  });
+
+  it("can be edited like a normal text field", async () => {
+    await paste("One two.\r\n\r\nThree.\r\n");
+    await putCursor(0, 3);
+    await press("Enter", 13, { text: "\r" });
+    assert.equal(await shown(), "One\n two.\n\nThree.\n");
+    await type("x");
+    assert.equal(await shown(), "One\nx two.\n\nThree.\n");
+    await press("Backspace", 8);
+    await press("Backspace", 8);
+    assert.equal(await shown(), "One two.\n\nThree.\n");
+    // Across an empty line, in both directions.
+    await putCursor(2, 0);
+    await press("Backspace", 8);
+    assert.equal(await shown(), "One two.\nThree.\n");
+    await putCursor(0, 8);
+    await press("Delete", 46);
+    assert.equal(await shown(), "One two.Three.\n");
+    await putCursor(1, 0);
+    await type("End");
+    await press("Backspace", 8);
+    assert.equal(await shown(), "One two.Three.\nEn");
+    await putCursor(0, 0, 4);
+    await type("A ");
+    assert.equal(await copied(), "A two.Three.\r\nEn");
+    for (let i = 0; i < 20; i++) await press("z", 90, { modifiers: 2 });
+    assert.equal(await shown(), "");
+    for (let i = 0; i < 20; i++) await press("y", 89, { modifiers: 2 });
+    assert.equal(await shown(), "A two.Three.\nEn");
+  });
+
+  it("accepts words from a Chinese keyboard", async () => {
+    await paste("Say .\n\nEnd.");
+    await putCursor(0, 4);
+    for (const text of ["n", "ni", "ni h", "ni hao"]) {
+      await browser.send("Input.imeSetComposition", { text, selectionStart: text.length, selectionEnd: text.length });
+    }
+    await type("你好");
+    assert.equal(await shown(), "Say 你好.\n\nEnd.");
+    await type("!");
+    assert.equal(await shown(), "Say 你好!.\n\nEnd.");
+    await putCursor(1, 0);
+    await browser.send("Input.imeSetComposition", { text: "zai", selectionStart: 3, selectionEnd: 3 });
+    await type("在");
+    assert.equal(await shown(), "Say 你好!.\n在\nEnd.");
+    assert.equal(await copied(), "Say 你好!.\n在\nEnd.");
+  });
+
+  it("copies, cuts and pastes parts of the text", async () => {
+    await paste("One.\n\nTwo three.");
+    const send = (kind: string, text = ""): Promise<string> =>
+      browser.run(`(() => {
+        const clipboardData = new DataTransfer();
+        clipboardData.setData("text/plain", ${JSON.stringify(text)});
+        document.querySelector("#text").dispatchEvent(
+          new ClipboardEvent("${kind}", { clipboardData, bubbles: true, cancelable: true }));
+        return clipboardData.getData("text/plain");
+      })()`);
+    await browser.run(`(() => {
+      const lines = document.querySelectorAll("#text > *");
+      getSelection().setBaseAndExtent(lines[0].firstChild, 3, lines[2].firstChild, 4);
+    })()`);
+    assert.equal(await send("copy"), ".\n\nTwo ");
+    assert.equal(await send("cut"), ".\n\nTwo ");
+    assert.equal(await shown(), "Onethree.");
+    await send("paste", "-\r\n<b>x</b>\r\n-");
+    assert.equal(await shown(), "One-\n<b>x</b>\n-three.");
+    assert.equal(await browser.run(`document.querySelectorAll("#text b").length`), 0);
   });
 
   it("fixes the same mistake everywhere", async () => {
@@ -132,12 +237,8 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
   it("checks again after a change by hand", async () => {
     await paste('He said, "go home.');
     assert.deepEqual(await rows(), ['"']);
-    await browser.run(`(() => {
-      const field = document.querySelector("#text");
-      field.focus();
-      field.setSelectionRange(field.value.length, field.value.length);
-    })()`);
-    await browser.send("Input.insertText", { text: '" I seen teh cat.' });
+    await putCursor(0, 'He said, "go home.'.length);
+    await type('" I seen teh cat.');
     const count = `document.querySelector("#count").textContent`;
     assert.equal(await browser.run(count), "8 words");
     await browser.until(`document.querySelectorAll("#issues li").length === 2`);
@@ -163,7 +264,7 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
 
     await browser.send("Page.reload");
     await browser.until(READY);
-    assert.equal(await browser.run(`document.querySelector("#text").value`), "");
+    assert.equal(await shown(), "");
     await paste("Khinssa likes red, green and blue.");
     assert.deepEqual(await rows(), []);
     await click("Turn on");
@@ -301,11 +402,12 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
     // Take the best of three, because other programs may use the processor.
     const typing = await browser.run<number>(`(() => {
       const field = document.querySelector("#text");
+      field.focus();
       const times = [1, 2, 3].map(() => {
+        getSelection().setPosition(field.children[0].firstChild, 5);
         document.body.offsetHeight;
         const start = performance.now();
-        field.setRangeText("x", 5, 5, "end");
-        field.dispatchEvent(new InputEvent("input", { inputType: "insertText" }));
+        document.execCommand("insertText", false, "x");
         document.body.offsetHeight;
         return performance.now() - start;
       });

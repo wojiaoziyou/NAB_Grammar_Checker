@@ -138,11 +138,25 @@ aside {
 
 #text {
   position: relative;
-  overflow: hidden;
   outline: none;
-  color: inherit;
-  resize: none;
-  field-sizing: content;
+}
+
+#text.empty::before {
+  position: absolute;
+  color: var(--faint);
+  content: attr(data-placeholder);
+  pointer-events: none;
+}
+
+/* A bit more space after each paragraph than between its lines. */
+.line {
+  padding-bottom: 0.5em;
+}
+
+/* An empty line already separates paragraphs, so it can be low. */
+.line.blank {
+  padding-bottom: 0;
+  line-height: 0.9;
 }
 
 /* Marks must not change the width of the text, so no padding or bold here. */

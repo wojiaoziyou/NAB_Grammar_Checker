@@ -235,7 +235,8 @@ Some of these may start working once the phrase grouper improves. Extra rules ar
 - Clicking a highlight opens its problem in the list, and the other way round. After a fix, the next problem opens by itself.
 - **Fix all** corrects the same mistake everywhere, for example all curly quotation marks.
 - The text shown is the original Markdown, so nothing is hidden or changed. It can be edited, because some mistakes must be fixed by hand, such as a missing quotation mark. The page checks again after a short pause.
-- The browser changes Windows line breaks in a text field. The page therefore keeps the original text separately and copies that (X5).
+- There is a bit more space between paragraphs than between the lines of one paragraph. A normal text field cannot do that, so the page has its own, with one element per line. The browser only moves the cursor, and our code makes every change.
+- The page shows every line break in the same way, but keeps the original text with its Windows line breaks separately and copies that (X5).
 - "Turn off this rule" also turns off LT's related rules about the same mistake. Two of LT's groups collect unrelated mistakes, and there only the one rule is turned off.
 - "Ignore once" and the undo history stay in memory and disappear when the page closes.
 - The word count at the bottom changes with the text. Markdown signs on their own are not counted, but words inside code and links are.

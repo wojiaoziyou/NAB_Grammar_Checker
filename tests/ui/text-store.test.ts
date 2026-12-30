@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { cutIntoParts } from "../../src/ui/marks.ts";
+import { cutIntoLines } from "../../src/ui/marks.ts";
 import { showSpaces, wordCountText } from "../../src/ui/problems.ts";
 import {
   BackupError,
@@ -78,22 +78,18 @@ describe("the text store", () => {
 });
 
 describe("the highlights", () => {
-  it("are never cut in two", () => {
-    const line = `${"word ".repeat(100)}\n`;
-    const text = line.repeat(20);
+  it("stay inside their lines", () => {
     const marks = [
-      { start: 3, end: 5, className: "a" },
-      { start: 1990, end: 2010, className: "b" },
-      { start: 4000, end: 4900, className: "c" },
+      { start: 0, end: 3, className: "a" },
+      { start: 6, end: 12, className: "b" },
+      { start: 14, end: 15, className: "c" },
     ];
-    const parts = cutIntoParts(text, marks);
-    assert.ok(parts.length > 3);
-    assert.equal(parts.map((part) => part.text).join(""), text);
-    const shown = parts.flatMap((part) =>
-      part.marks.map(({ start, end }) => part.text.slice(start, end)),
+    const lines = cutIntoLines("one two\n\nthree four\n", marks);
+    assert.deepEqual(lines.map(({ text }) => text), ["one two", "", "three four", ""]);
+    const shown = lines.map(({ text, marks: own }) =>
+      own.map(({ start, end, className }) => className + text.slice(start, end)),
     );
-    assert.deepEqual(shown, marks.map(({ start, end }) => text.slice(start, end)));
-    assert.ok(parts.every((part) => part.text.endsWith("\n")));
+    assert.deepEqual(shown, [["aone", "bo"], [], ["bthr", "c "], []]);
   });
 });
 
