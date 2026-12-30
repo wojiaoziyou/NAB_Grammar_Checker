@@ -20,7 +20,7 @@ it("raises at most 1 false alarm per 1,000 words of correct text", () => {
   for (const text of readCorrectTexts("tuning")) {
     words += text.words;
     for (const issue of checker.check(text.text).issues) {
-      // These texts use curly quotation marks and "…" on purpose.
+      // These texts use curly marks and "…" on purpose.
       if (issue.confidence !== "error" || issue.ruleId === ENGLISH_MARKS_ID) continue;
       const place = describePlace(text.text, issue);
       const verdict = verdicts.get(`${issue.ruleId}\t${text.id}\t${place}`);

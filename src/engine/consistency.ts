@@ -1,4 +1,4 @@
-/** Check C15: one text should not mix spellings or apostrophes. */
+/** Check C15: one text should not mix spellings of the same word. */
 
 import type { Lexicon } from "./lexicon.ts";
 import type { Block } from "./markdown.ts";
@@ -67,13 +67,6 @@ export class ConsistencyChecks {
   }
 
   check(blocks: readonly Block[]): PlacedIssue[] {
-    return [
-      ...this.#mixedSpellings(blocks),
-      ...this.#mixedApostrophes(blocks),
-    ];
-  }
-
-  #mixedSpellings(blocks: readonly Block[]): PlacedIssue[] {
     const used = new Map<number, Map<string, (Place & { word: string })[]>>();
     for (const place of wordsOf(blocks)) {
       const lower = place.word.toLowerCase();
@@ -115,24 +108,5 @@ export class ConsistencyChecks {
       .filter(({ lemma }) => lemma === base)
       .map(({ tag }) => tag);
     return this.#lexicon.formsOf(otherBase, (tag) => tags.includes(tag));
-  }
-
-  #mixedApostrophes(blocks: readonly Block[]): PlacedIssue[] {
-    const straight: Place[] = [];
-    const curly: Place[] = [];
-    for (const [block, { text }] of blocks.entries()) {
-      for (const { 0: sign, index } of text.matchAll(/(?<=\p{L})['’](?=\p{L})/gu)) {
-        const list = sign === "'" ? straight : curly;
-        list.push({ block, start: index, end: index + 1 });
-      }
-    }
-    if (straight.length === 0 || curly.length === 0) return [];
-    const wantsCurly = curly.length >= straight.length;
-    const message = wantsCurly ? "straight" : "curly";
-    const sign = wantsCurly ? "’" : "'";
-    return (wantsCurly ? straight : curly).map(({ block, start, end }) => ({
-      block,
-      issue: this.#texts.issue("EN_CONSISTENT_APOS", message, { start, end }, [sign]),
-    }));
   }
 }

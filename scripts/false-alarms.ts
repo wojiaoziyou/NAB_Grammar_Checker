@@ -2,7 +2,7 @@
  * Count the false alarms in correct, human-written texts (Q3).
  *
  * Even published texts have mistakes. The verdicts in `tests/false-alarms-*.tsv`
- * say which of the reported errors are real mistakes. Curly quotation marks and
+ * say which of the reported errors are real mistakes. Curly marks and
  * "…" are left out, because these texts use them on purpose.
  *
  * Usage:

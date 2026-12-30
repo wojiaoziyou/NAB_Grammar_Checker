@@ -63,32 +63,21 @@
       }
     },
     {
-      "id": "EN_CONSISTENT_APOS", "name": "Checks if the two types of apostrophes (' and ’) are used consistently in a text", "check": "C15",
-      "category": "TYPOGRAPHY", "confidence": "possible", "source": "LanguageTool 5.9",
-      "url": "https://languagetool.org/insights/post/punctuation-guide/#what-is-an-apostrophe",
-      "messages": {
-        "straight": "You used a typewriter-style apostrophe here, but a typographic apostrophe elsewhere in this text. Both are correct, but consider using the same type everywhere in your text.",
-        "curly": "You used a typographic apostrophe here, but a typewriter-style apostrophe elsewhere in this text. Both are correct, but consider using the same type everywhere in your text."
-      },
-      "examples": {
-        "wrong": [{"text": "It's nice, it's good, but it doesn’t work.", "marker": [34, 35], "corrections": ["'"]}],
-        "right": ["It's nice, it's good, but it doesn't work."]
-      }
-    },
-    {
-      "id": "CUSTOM_ENGLISH_MARKS", "name": "Straight quotation marks and three dots in English text", "check": "C11",
+      "id": "CUSTOM_ENGLISH_MARKS", "name": "Straight quotation marks and apostrophes, and three dots, in English text", "check": "C11",
       "category": "TYPOGRAPHY", "confidence": "error", "source": "Custom rule by the developer",
       "messages": {
         "quote": "Use the English quotation mark (\") in English text, not '{sign}'.",
+        "single": "Use the straight mark (') for apostrophes and single quotation marks in English text, not '{sign}'.",
         "dots": "Use three dots (...) in English text, not '{sign}'."
       },
       "examples": {
         "wrong": [
           {"text": "He said “yes” to me.", "marker": [8, 9], "corrections": ["\""]},
+          {"text": "I don’t know.", "marker": [5, 6], "corrections": ["'"]},
           {"text": "I waited… and then I left.", "marker": [8, 9], "corrections": ["..."]},
           {"text": "I waited…… and then I left.", "marker": [8, 10], "corrections": ["..."]}
         ],
-        "right": ["\"Yes,\" she said. \"No,\" he said... \"Why?\" she asked.", "The sign says “你好……”."]
+        "right": ["\"Yes,\" she said. \"No,\" he said... \"Why don't you?\" she asked.", "The sign says “你好……”."]
       }
     },
     {

@@ -59,7 +59,7 @@ Confidence: **Error** = almost certainly wrong, **Possible** = needs human judge
 | C12 | Capital letters | i think, on monday | M | Error |
 | C13 | Repeated words | the the | M | Error, except "had had" and "that that" |
 | C14 | Commonly confused words | its/it's, then/than, could of | M | Depends on the pattern |
-| C15 | Consistency within one text | colour and color, curly and straight apostrophes | M | Possible |
+| C15 | Consistency within one text | colour and color | M | Possible |
 | C16 | Question word order | what else they might use? | S | Possible |
 | C17 | Double connectors | Although..., but... | S | Possible |
 | C18 | Comma splices | It was late, I went home. | S | Possible |

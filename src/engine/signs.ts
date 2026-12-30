@@ -30,9 +30,9 @@ export const EAST_ASIAN = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}
 
 export const ENGLISH_MARKS_ID = "CUSTOM_ENGLISH_MARKS";
 
-/** Replace curly quotation marks and one-character ellipses. */
+/** Replace curly quotation marks, curly apostrophes and one-character ellipses. */
 export function toEnglishMarks(text: string): string {
-  return text.replace(/[“”„]/g, '"').replace(/…+/g, "...");
+  return text.replace(/[“”„]/g, '"').replace(/[‘’‚]/g, "'").replace(/…+/g, "...");
 }
 
 const CLOSERS: Record<string, string> = { "(": ")", "[": "]", "{": "}" };
@@ -170,16 +170,17 @@ export class SignChecks {
     return issues;
   }
 
-  /** Find curly quotation marks and "…" in sentences that are all English. */
+  /** Find curly marks and "…" in sentences that are all English. */
   #englishMarks(text: string, sentences: readonly TextRange[]): Issue[] {
     const issues: Issue[] = [];
-    for (const { 0: sign, index: start } of text.matchAll(/[“”„]|…+/g)) {
+    for (const { 0: sign, index: start } of text.matchAll(/[“”„‘’‚]|…+/g)) {
       const end = start + sign.length;
       const sentence = sentences.find((one) => one.start <= start && start < one.end);
       if (EAST_ASIAN.test(text.slice(sentence?.start, sentence?.end))) continue;
-      const message = sign.startsWith("…") ? "dots" : "quote";
+      const right = toEnglishMarks(sign);
+      const message = right === '"' ? "quote" : right === "'" ? "single" : "dots";
       issues.push(
-        this.#texts.issue(ENGLISH_MARKS_ID, message, { start, end }, [toEnglishMarks(sign)], {
+        this.#texts.issue(ENGLISH_MARKS_ID, message, { start, end }, [right], {
           values: { sign },
         }),
       );

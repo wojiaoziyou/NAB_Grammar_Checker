@@ -98,9 +98,16 @@ describe("signs (C10)", () => {
     assert.deepEqual(find('"Really?" he said. "Go!" she cried.'), []);
   });
 
-  it("wants one style of apostrophes", () => {
-    const text = "I don't know. She can't come. He won’t go.";
-    assert.deepEqual(find(text), ["’ -> '?"]);
+  it("wants straight apostrophes and single quotation marks, however common the others are", () => {
+    assert.deepEqual(find("I don’t know. She can’t come. He won't go."), ["’ -> '", "’ -> '"]);
+    assert.deepEqual(find("It was Cas’s hat and Cas’ coat."), ["’ -> '", "’ -> '"]);
+    assert.deepEqual(find("They call it a ‘hat’ here."), ["‘ -> '", "’ -> '"]);
+    assert.deepEqual(find("He said ‘你好’ to me."), []);
+  });
+
+  it("uses straight marks in the corrections of other mistakes", () => {
+    const [issue] = checker.check("She don’t like it.").issues;
+    assert.equal(issue!.suggestions[0]?.label, "doesn't");
   });
 });
 
