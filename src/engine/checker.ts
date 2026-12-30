@@ -1,0 +1,100 @@
+/** The checking engine: turns plain text into a list of errors. */
+
+import { ARTICLE_CHECK_ID, checkArticles } from "./articles.ts";
+import { GrammarRules } from "./grammar.ts";
+import { Lexicon } from "./lexicon.ts";
+import { PatternMatcher } from "./patterns.ts";
+import { groupPhrases } from "./phrases.ts";
+import { RoleChooser } from "./roles.ts";
+import { SentenceSplitter, type TextRange } from "./sentences.ts";
+import { type Token, tokenize } from "./tokens.ts";
+import type {
+  BuiltInCheckSpec,
+  EngineData,
+  GrammarRuleSpec,
+  Issue,
+  Variant,
+} from "./types.ts";
+
+/** Sentences to remember, enough for a text of about 100,000 words. */
+const MAX_REMEMBERED = 8000;
+
+export class Checker {
+  readonly lexicon: Lexicon;
+  readonly #splitter: SentenceSplitter;
+  readonly #matcher: PatternMatcher;
+  readonly #roles: RoleChooser;
+  readonly #grammar: GrammarRules;
+  readonly #articleCheck: BuiltInCheckSpec;
+  /** Results per sentence, so a fix only rechecks the sentence it changed. */
+  readonly #remembered = new Map<string, Issue[]>();
+
+  constructor(data: EngineData) {
+    this.lexicon = new Lexicon(data);
+    this.#splitter = new SentenceSplitter(data.sentenceRules);
+    this.#matcher = new PatternMatcher(this.lexicon);
+    this.#roles = new RoleChooser(
+      data.roleRules,
+      data.multiwords,
+      this.#matcher,
+      this.lexicon,
+    );
+    const enabled = data.grammarRules
+      .filter((rule) => data.ruleStatus.get(rule.id) !== "off")
+      .map((rule) => ({
+        ...rule,
+        confidence: data.ruleStatus.get(rule.id) ?? rule.confidence,
+      })) as GrammarRuleSpec[];
+    this.#grammar = new GrammarRules(enabled, this.#matcher, this.lexicon);
+    const articleCheck = data.builtInChecks.find((c) => c.id === ARTICLE_CHECK_ID);
+    if (articleCheck === undefined) throw new Error(`missing ${ARTICLE_CHECK_ID}`);
+    this.#articleCheck = articleCheck;
+  }
+
+  sentences(text: string): TextRange[] {
+    return this.#splitter.split(text);
+  }
+
+  /** Split a sentence into words and find the role of each (steps 3 to 6). */
+  analyse(text: string, range: TextRange, untilRoleRule: string | null = null): Token[] {
+    const tokens = tokenize(text, range, this.lexicon);
+    groupPhrases(tokens, this.lexicon);
+    this.#roles.choose(tokens, text, untilRoleRule);
+    return tokens;
+  }
+
+  /** Return the errors in `text`, in reading order. */
+  check(text: string, variant: Variant): Issue[] {
+    return this.sentences(text).flatMap((range) => {
+      const key = `${variant}\n${text.slice(range.start, range.end)}`;
+      let issues = this.#remembered.get(key);
+      if (issues === undefined) {
+        issues = this.#checkSentence(text.slice(range.start, range.end), variant);
+        if (this.#remembered.size >= MAX_REMEMBERED) this.#remembered.clear();
+        this.#remembered.set(key, issues);
+      }
+      return issues.map((issue) => ({
+        ...issue,
+        start: issue.start + range.start,
+        end: issue.end + range.start,
+      }));
+    });
+  }
+
+  #checkSentence(sentence: string, variant: Variant): Issue[] {
+    const range = { start: 0, end: sentence.length };
+    const tokens = this.analyse(sentence, range);
+    return [
+      ...this.#grammar.check(sentence, range, tokens, variant),
+      ...checkArticles(tokens, this.lexicon, this.#articleCheck),
+    ].sort((a, b) => a.start - b.start || a.end - b.end);
+  }
+
+  /** Return the errors one rule finds. Used to test the rules one by one. */
+  checkRule(text: string, ruleId: string, variant: Variant): Issue[] {
+    return this.sentences(text).flatMap((range) => {
+      const tokens = this.analyse(text, range);
+      return this.#grammar.check(text, range, tokens, variant, ruleId);
+    });
+  }
+}

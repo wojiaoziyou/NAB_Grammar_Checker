@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from dataprep import rules, sources, words
+from dataprep import rules, sentences, sources, words
 from dataprep.fsa import Cfsa2, FsaFormatError, decode_lemma
 from dataprep.selection import Decision, Selection, SelectionError
 
@@ -124,6 +124,20 @@ def test_articles_listed_twice_allow_both(tmp_path: Path) -> None:
     ]
 
 
+def test_sentence_rules_keep_their_order() -> None:
+    """Exceptions such as "Dr." must come before the general full-stop rule."""
+    path = LANGUAGETOOL_DIR / "resource" / "segment.srx"
+    found = sentences.read_sentence_rules(path)
+    title = next(i for i, rule in enumerate(found) if "Prof" in str(rule["before"]))
+    general = next(
+        i
+        for i, rule in enumerate(found)
+        if rule["break"] and str(rule["before"]).startswith(r"[\.!?")
+    )
+    assert not found[title]["break"]
+    assert title < general
+
+
 def test_rule_keeps_every_condition() -> None:
     """Conditions, highlights, suggestions and examples all survive."""
     rule = convert(
@@ -237,12 +251,21 @@ def test_overrides_win_and_off_rules_stay_off(tmp_path: Path) -> None:
         tmp_path / "selection.json",
         [{"ids": ["A"], "numbers": [2], "keep": True, "reason": "approved"}],
     )
-    assert not selection.decide("A", 1, "STYLE", None, False).keep
-    assert selection.decide("A", 2, "STYLE", None, True).keep
-    assert not selection.decide("B", 1, "GRAMMAR", None, True).keep
-    assert selection.decide("B", 1, "GRAMMAR", None, False).keep
+    assert not selection.decide("A", 1, "STYLE", None, None).keep
+    assert selection.decide("A", 2, "STYLE", None, "off").keep
+    assert not selection.decide("B", 1, "GRAMMAR", None, "off").keep
+    assert selection.decide("B", 1, "GRAMMAR", None, None).keep
     with pytest.raises(SelectionError):
-        selection.decide("C", 1, "NEW_CATEGORY", None, False)
+        selection.decide("C", 1, "NEW_CATEGORY", None, None)
+
+
+def test_strict_mode_rules_count_as_off() -> None:
+    """Rules that LanguageTool only runs in strict mode are off by default."""
+    rule = ET.fromstring('<rule tags="picky"/>')
+    assert rules.why_off(rule, None) is not None
+    assert rules.why_off(ET.fromstring("<rule/>"), rule) is not None
+    switched_on = ET.fromstring('<rule default="on"/>')
+    assert rules.why_off(switched_on, ET.fromstring('<g default="off"/>')) is None
 
 
 def test_misspelled_override_is_reported(tmp_path: Path) -> None:
@@ -251,7 +274,7 @@ def test_misspelled_override_is_reported(tmp_path: Path) -> None:
         tmp_path / "selection.json",
         [{"ids": ["TYPO_IN_ID"], "keep": True, "reason": "approved"}],
     )
-    selection.decide("REAL_ID", 1, "GRAMMAR", None, False)
+    selection.decide("REAL_ID", 1, "GRAMMAR", None, None)
     with pytest.raises(SelectionError, match="TYPO_IN_ID"):
         selection.check_all_used()
 

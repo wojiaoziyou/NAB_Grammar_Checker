@@ -20,6 +20,7 @@ class Decision:
     check: str | None = None
     confidence: str | None = None
     group: str | None = None
+    extra_right: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -55,6 +56,7 @@ class Selection:
                     check=entry.get("check"),
                     confidence=entry.get("confidence"),
                     group=entry.get("group"),
+                    extra_right=tuple(entry.get("extra_right", ())),
                 ),
             )
             for entry in raw["overrides"]
@@ -68,13 +70,14 @@ class Selection:
         number: int,
         category: str,
         variant: str | None,
-        off_by_default: bool,
+        off_reason: str | None,
     ) -> Decision:
         """Return the decision for one rule.
 
         ``number`` is the position of the rule within its group, starting at 1.
-        Overrides win over everything else. Rules that LanguageTool ships
-        switched off are dropped unless an override keeps them.
+        Overrides win over everything else. ``off_reason`` says why LanguageTool
+        does not run the rule by default; such rules are dropped unless an
+        override keeps them.
         """
         for index, override in enumerate(self._overrides):
             if (
@@ -87,8 +90,8 @@ class Selection:
         if category not in self._categories:
             raise SelectionError(f"no decision for category {category}")
         decision = self._categories[category]
-        if decision.keep and off_by_default:
-            return Decision(False, "switched off by default in LanguageTool")
+        if decision.keep and off_reason is not None:
+            return Decision(False, off_reason)
         return decision
 
     def check_all_used(self) -> None:

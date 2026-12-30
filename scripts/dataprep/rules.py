@@ -288,8 +288,6 @@ def convert_rule(
         value = getattr(decision, name)
         if value is not None:
             result[name] = value
-    if any("picky" in owner.get("tags", "").split() for owner in owners):
-        result["picky"] = True
 
     result.update(_convert_conditions(located))
     regexp = rule.find("regexp")
@@ -312,7 +310,9 @@ def convert_rule(
         texts = [one_line(element) for element in found if element is not None]
         if texts:
             result[name] = texts[0]
-    result["examples"] = _convert_examples(rule)
+    examples = _convert_examples(rule)
+    examples["right"] = [*examples["right"], *decision.extra_right]
+    result["examples"] = examples
     return result
 
 
@@ -331,15 +331,20 @@ def locate_rules(parent: ET.Element) -> Iterator[LocatedRule]:
                 yield LocatedRule(rule, child, child.attrib["id"], number)
 
 
-def is_off(*elements: ET.Element | None) -> bool:
-    """Return whether LanguageTool ships a rule switched off.
+def why_off(*elements: ET.Element | None) -> str | None:
+    """Return why LanguageTool does not run a rule by default, or ``None``.
 
     The most specific setting wins, so pass the rule before its group.
     """
-    for element in elements:
-        if element is not None and "default" in element.attrib:
-            return element.attrib["default"] != "on"
-    return False
+    present = [element for element in elements if element is not None]
+    for element in present:
+        if "default" in element.attrib:
+            if element.attrib["default"] != "on":
+                return "switched off by default in LanguageTool"
+            break
+    if any("picky" in element.get("tags", "").split() for element in present):
+        return "only used in LanguageTool's strict mode"
+    return None
 
 
 def has_right_example(rule: dict[str, JsonValue]) -> bool:
@@ -365,7 +370,7 @@ def convert_grammar(
                 located.number,
                 category_id,
                 variant,
-                is_off(located.element, located.group, category),
+                why_off(located.element, located.group, category),
             )
             reason = decision.reason
             if decision.keep:

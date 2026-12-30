@@ -1,0 +1,26 @@
+{
+  "about": "Texts for checks that are program code instead of a pattern. The messages and examples are copied from LanguageTool 5.9 (LGPL 2.1), class AvsAnRule.",
+  "checks": [
+    {
+      "id": "EN_A_VS_AN",
+      "name": "Use of 'a' vs. 'an'",
+      "check": "C2",
+      "source": "LanguageTool 5.9",
+      "url": "https://languagetool.org/insights/post/indefinite-articles/",
+      "messages": {
+        "an": "Use {right} instead of '{wrong}' if the following word starts with a vowel sound, e.g. 'an article', 'an hour'.",
+        "a": "Use {right} instead of '{wrong}' if the following word doesn't start with a vowel sound, e.g. 'a sentence', 'a university'."
+      },
+      "examples": {
+        "wrong": [
+          {
+            "text": "The train arrived a hour ago.",
+            "marker": [18, 19],
+            "corrections": ["an"]
+          }
+        ],
+        "right": ["The train arrived an hour ago."]
+      }
+    }
+  ]
+}

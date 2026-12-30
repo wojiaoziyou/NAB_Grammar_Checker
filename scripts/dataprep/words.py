@@ -59,6 +59,15 @@ def read_word_forms(resource_dir: Path) -> list[WordForm]:
     return sorted(forms)
 
 
+def read_never_suggested(resource_dir: Path) -> list[WordForm]:
+    """Return archaic and broken forms that must not appear in suggestions."""
+    forms = set()
+    for name in ("filter-archaic.txt", "do-not-synthesize.txt"):
+        for line in data_lines(resource_dir / name):
+            forms.add(WordForm(*line.split("\t")))
+    return sorted(forms)
+
+
 def _spelling_entries(hunspell_dir: Path, variant: str) -> Iterator[tuple[str, int]]:
     """Yield (word, frequency level) from the binary spelling list of ``variant``.
 

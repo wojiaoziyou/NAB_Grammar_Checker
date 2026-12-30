@@ -11,7 +11,7 @@ import argparse
 import logging
 from pathlib import Path
 
-from dataprep import rules, sources, words
+from dataprep import rules, sentences, sources, words
 from dataprep.selection import Selection
 
 logger = logging.getLogger("build_data")
@@ -28,6 +28,10 @@ def build_words(languagetool_dir: Path, treebank_dir: Path, output_dir: Path) ->
     rules_dir = languagetool_dir / "rules"
     tables = {
         "word-forms.tsv": (("form", "lemma", "tag"), words.read_word_forms(resource)),
+        "never-suggested.tsv": (
+            ("form", "lemma", "tag"),
+            words.read_never_suggested(resource),
+        ),
         "role-counts.tsv": (
             ("word", "tag", "count"),
             words.read_role_counts(treebank_dir / "en_ewt-ud-train.conllu"),
@@ -73,6 +77,12 @@ def build_words(languagetool_dir: Path, treebank_dir: Path, output_dir: Path) ->
         rules.to_json_lines([dict(row) for row in context_words]),
     )
     logger.info("context-words.jsonl: %d rows", len(context_words))
+
+    sentence_rules = sentences.read_sentence_rules(resource / "segment.srx")
+    words.write_text(
+        output_dir / "sentence-rules.jsonl", rules.to_json_lines(sentence_rules)
+    )
+    logger.info("sentence-rules.jsonl: %d rules", len(sentence_rules))
 
 
 def build_rules(languagetool_dir: Path, selection: Selection, output_dir: Path) -> None:

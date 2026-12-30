@@ -55,11 +55,32 @@
     },
     {
       "ids": ["BACHELOR_ABBR"],
-      "numbers": [1, 2, 4],
+      "numbers": [1, 4],
       "keep": true,
       "check": "C1",
       "confidence": "error",
       "reason": "manually approved: spelling of degree abbreviations"
+    },
+    {
+      "ids": ["BACHELOR_ABBR"],
+      "numbers": [2],
+      "keep": true,
+      "check": "C1",
+      "confidence": "error",
+      "extra_right": ["I have an MSc."],
+      "reason": "manually approved, if it ignores a full stop that ends a sentence"
+    },
+    {
+      "ids": ["NON_STANDARD_COMMA"],
+      "keep": true,
+      "check": "C11",
+      "reason": "full-width commas, although LanguageTool only checks them in strict mode"
+    },
+    {
+      "ids": ["EITHER_NOR", "DO_MAKE_PRP_VBG", "DT_JJ_NO_NOUN"],
+      "keep": true,
+      "confidence": "possible",
+      "reason": "grammar, although LanguageTool only checks it in strict mode"
     },
     {
       "ids": ["APOSTROPHE_UPPERCASE_LETTER"],

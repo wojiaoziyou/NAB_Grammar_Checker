@@ -10,6 +10,12 @@ python scripts\build_data.py
 
 This checks every source file against its recorded checksum, then recreates `data/generated`. It stops if a source file has changed. Add `--fetch` to download missing source files.
 
+Then test the rules on their own examples, which updates `rule-status.tsv`:
+
+```powershell
+npm.cmd run check-rules
+```
+
 Do not edit anything in `sources` or `generated` by hand. To keep or drop a LanguageTool rule, edit [`rules/selection.json`](../rules/selection.json) and rebuild.
 
 ## Sources
@@ -40,8 +46,11 @@ LanguageTool's build scripts ([US](https://github.com/languagetool-org/languaget
 |---|---|
 | `grammar-rules.jsonl` | Grammar rules in use, one per line |
 | `role-rules.jsonl` | Rules that choose between the roles of a word, such as noun or verb |
+| `rule-status.tsv` | Rules that fail some of their own examples, and are limited or switched off |
+| `sentence-rules.jsonl` | Where a sentence ends, including exceptions such as "Dr." |
 | `dropped-rules.tsv` | Every rule that is not used, with the reason |
 | `word-forms.tsv` | Each word form with its base form and role |
+| `never-suggested.tsv` | Archaic forms that are never suggested, such as "hadst" |
 | `role-counts.tsv` | How often people labelled a word with each role |
 | `spelling-en-US.txt`, `spelling-en-GB.txt` | Accepted words |
 | `spelling-phrases-en-US.txt`, `spelling-phrases-en-GB.txt` | Accepted phrases, such as "à la carte" |

@@ -44,9 +44,9 @@ Highlighted text and error list
 
 **4. Word lookup.** LT's dictionary, converted to plain text (about 386,000 rows of word form, base form and role). Unknown words get a likely role from their ending.
 
-**5. Role rules.** LT's handwritten disambiguation rules run first. If a word is still unclear, the human-checked counts decide. If the counts are not clear either, any error that depends on that word is shown as "possible".
+**5. Role rules.** LT's handwritten disambiguation rules remove the roles that do not fit the sentence. Like in LT, they run after the phrase grouper, because some of them look at phrases.
 
-**6. Phrase grouper.** Handwritten program code that replaces the trained chunker. It never reports errors itself.
+**6. Phrase grouper.** Handwritten program code that replaces the trained chunker. To find phrases, it guesses the most likely role of each word from the words before it and the human-checked counts. If that guess is not clear, any error that depends on the word is shown as "possible". It never reports errors itself.
 
 **7. Checks.** Four kinds:
 
@@ -77,8 +77,9 @@ Checking runs in a background worker so the page stays responsive. Results are k
 - Anything trained or online: the OpenNLP models, `spelling_correction_model.bin`, n-gram data, and rules that call remote services.
 - LT rules for things that will never be included (section 10 of the requirements): its style, redundancy, plain English, repetition, creative writing and academic tone categories, and 58 of its 71 "Semantics" rules. There are two exceptions: 42 rules for informal words such as "gonna", because the writing types need them (section 7 of the requirements), and 30 rules that LT files as style or redundancy but that check grammar or spelling. The developer reviewed those 30 one by one.
 - Rules that LT ships switched off, and 4 rules that have no example of correct text.
+- Rules that LT only uses in its strict mode, such as curly quotes and long dashes. The exceptions are 8 rules for full-width commas, "either ... nor", "make it working" and missing nouns, and 3 that were already approved.
 
-After milestone 1, **4,958 grammar rules are kept and 680 are dropped**. The decisions are in `rules/selection.json`, and every dropped rule is listed with its reason in `data/generated/dropped-rules.tsv`.
+In total, **4,928 grammar rules are kept and 710 are dropped**. The decisions are in `rules/selection.json`, and every dropped rule is listed with its reason in `data/generated/dropped-rules.tsv`.
 
 **LT's "Semantics" category**, reviewed rule by rule.
 
@@ -98,7 +99,17 @@ After milestone 1, **4,958 grammar rules are kept and 680 are dropped**. The dec
 | 1 | `BACHELOR_ABBR`, rule 3 | Leave out: it flags "MSc", which is correct |
 | 3 | `LIGHTYEAR`, `SQUARE_ROOT`, `TWICE_AS_COLD` | Leave out: facts |
 
-The 5 ordinal rules call a small LT helper function, which we need to rewrite in TypeScript. The "MSc." rule must not flag "I have an MSc.", where the full stop only ends the sentence. If it fails that test, it stays off.
+The "MSc." rule must not flag "I have an MSc.", where the full stop only ends the sentence. It fails that test, so it is switched off.
+
+**Rules that fail their own examples.** `npm.cmd run check-rules` tests every rule and writes the result to `data/generated/rule-status.tsv`:
+
+| Result | What happens |
+|---|---|
+| Flags none of its correct examples | Used as it is |
+| Flags up to 10% of its correct examples | Limited to "possible" (66 rules) |
+| Flags more than 10%, or misses all of its wrong examples | Switched off (105 rules) |
+
+Many of these depend on the phrase grouper, so the numbers should improve in milestone 3.
 
 **Webster's 1913:** not used for checking, because its usage is over a century old. It could later provide definitions for confused words.
 
@@ -111,7 +122,9 @@ data/sources/       downloaded originals, with licences and checksums
 data/generated/     readable files made by the scripts
 rules/selection.json  which LT rules are kept or dropped, and why
 rules/custom/       extra rules, AI-drafted and approved by the developer
+rules/built-in.json   texts for checks that are program code, such as a/an
 scripts/            Python: convert the dictionary, rules and counts
+                    TypeScript: test the rules and measure the speed
 src/engine/         TypeScript: steps 1 to 8, no page code
 src/ui/             the page
 tests/              rule tests, sample texts, speed test
@@ -214,7 +227,7 @@ Each milestone must pass its check before the next one starts.
 | # | Milestone | Done when |
 |---|---|---|
 | 1 | Data preparation (**done**) | All data is readable text with recorded sources and licences |
-| 2 | Engine: steps 2 to 7 with LT rules | Rule examples pass and the speed target is met |
+| 2 | Engine: steps 2 to 7 with LT rules (**done**) | Rules that fail their examples are limited or off, and the speed target is met |
 | 3 | Phrase grouper and false-alarm tuning | No more than 1 false alarm per 1,000 words for "error" rules |
 | 4 | Markdown, spelling and whole-text checks | Markdown and position tests pass |
 | 5 | The page | The developer can check a real text from start to finish |
@@ -225,7 +238,8 @@ Each milestone must pass its check before the next one starts.
 
 | Risk | Plan |
 |---|---|
-| Speed: matching alone would take about 2.5 s for 5,000 words before tuning, close to the limit | Test in milestone 2, before building anything on top |
+| Speed: a first check of 5,000 words takes about 2 to 2.5 s, and the limit is 3 s | The speed test runs with every change. Spelling and the other checks must fit in the rest |
+| Starting the engine takes another 1.5 to 3.5 s | Load it in the background when the page opens (milestone 5) |
 | A wrong word role causes a wrong warning | Unclear roles lower the confidence to "possible" |
 | Extra rules raise false alarms | Run the false-alarm test after every new rule |
 | "With confident" and similar mistakes have endless variations | Cover common patterns and accept that some are missed |

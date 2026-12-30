@@ -14,6 +14,21 @@
           "sha256": "95a62130965bddc821631fcec03abe97246f9130f11a8be6f47579f8bc016fc8"
         },
         {
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/README.md",
+          "sha256": "6820cea90f99162bff90f5a81d62bcc25d0930f5b3e1e1d7a2400de9bddafca1"
+        },
+        {
+          "path": "hunspell/README_en_GB.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/README_en_GB.txt",
+          "sha256": "4fabca1e620f4df53aab6f106986a814702b425ffb2145f76ffa0d3468f3f461"
+        },
+        {
+          "path": "hunspell/README_en_US.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/README_en_US.txt",
+          "sha256": "168b4c01cb841f766a72f310b065c04d09cff46376c37a81d799593ce751c371"
+        },
+        {
           "path": "hunspell/en_GB.dict",
           "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/en_GB.dict",
           "sha256": "1953f888c7b576bb61f14a957e1ca495896cda6bada26403b94a77cb5fb8579b"
@@ -39,16 +54,6 @@
           "sha256": "432bfd3c819043f865d9a0b787914eb2258703b4575e54b0919dd8bc7efefda3"
         },
         {
-          "path": "hunspell/README_en_GB.txt",
-          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/README_en_GB.txt",
-          "sha256": "4fabca1e620f4df53aab6f106986a814702b425ffb2145f76ffa0d3468f3f461"
-        },
-        {
-          "path": "hunspell/README_en_US.txt",
-          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/README_en_US.txt",
-          "sha256": "168b4c01cb841f766a72f310b065c04d09cff46376c37a81d799593ce751c371"
-        },
-        {
           "path": "hunspell/spelling.txt",
           "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/spelling.txt",
           "sha256": "33abea275765e0136bc50a8517a6b61245ce4cce0a741f1aa9e67f0aa3587d14"
@@ -62,11 +67,6 @@
           "path": "hunspell/spelling_en-US.txt",
           "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/spelling_en-US.txt",
           "sha256": "712e6f675f8e2874925e6d79b672fad9fa94196ba4b345b7b29b4802ead83096"
-        },
-        {
-          "path": "README.md",
-          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/README.md",
-          "sha256": "6820cea90f99162bff90f5a81d62bcc25d0930f5b3e1e1d7a2400de9bddafca1"
         },
         {
           "path": "resource/12dicts-readme.html",
@@ -89,6 +89,11 @@
           "sha256": "e33bcc678703144f2eb655681c134effd2ebfac5713ac6d7aec3e00b4f42fc77"
         },
         {
+          "path": "resource/do-not-synthesize.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/do-not-synthesize.txt",
+          "sha256": "2b7dc4c872ba86f73d5de3733f0ecf7e1fd6eda0d086bffd89fbde73521bb427"
+        },
+        {
           "path": "resource/en-US-GB.txt",
           "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/en-US-GB.txt",
           "sha256": "55847ca384b30438b5f5346be7e91bcfa229c50d2a063228a6e9db6d7d8d76ff"
@@ -102,6 +107,11 @@
           "path": "resource/english.info",
           "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/english.info",
           "sha256": "3e2d02cf73e66f14c0a596bc6baae5384eebaa548127738ab1b958ee60d9f92b"
+        },
+        {
+          "path": "resource/filter-archaic.txt",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/filter-archaic.txt",
+          "sha256": "e24bfd4e4b8a730fa739eef675ab1eb961dd442c82e731bfd628100ad118726c"
         },
         {
           "path": "resource/multiwords.txt",
@@ -122,6 +132,11 @@
           "path": "resource/removed.txt",
           "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/removed.txt",
           "sha256": "2fc7993d7e975869d6e3e22dc7cb541c35751f73735a6a255162a44e31690f4e"
+        },
+        {
+          "path": "resource/segment.srx",
+          "url": "https://raw.githubusercontent.com/languagetool-org/languagetool/v5.9/languagetool-core/src/main/resources/org/languagetool/resource/segment.srx",
+          "sha256": "81635a9b2df001ce8fd6db50580f03bedc7d69cbdc80e5472302f9b5ecc83809"
         },
         {
           "path": "resource/specific_case.txt",

@@ -12,7 +12,13 @@ LOOK_SLIKE[1]	all	TYPOS	switched off by default in LanguageTool	Possibly misplac
 CONFUSION_OF_ME_I[3]	all	TYPOS	switched off by default in LanguageTool	Did you mean ?
 CAN_NOT[1]	all	TYPOS	switched off by default in LanguageTool	Did you mean cannot?
 NOW[3]	all	TYPOS	switched off by default in LanguageTool	Did you mean now (=at this moment) instead of 'no' (negation)?
+WHO_WHOM[1]	all	TYPOS	only used in LanguageTool's strict mode	In a formal text, use \3m, not 'who'.
+WHO_WHOM[2]	all	TYPOS	only used in LanguageTool's strict mode	In a formal text, use \2m, not 'who'.
+WHO_WHOM[3]	all	TYPOS	only used in LanguageTool's strict mode	In a formal text, use \3m, not 'who'.
+WHO_WHOM[4]	all	TYPOS	only used in LanguageTool's strict mode	In a formal text, use , not '\2'.
+WHO_WHOM[5]	all	TYPOS	only used in LanguageTool's strict mode	In a formal text, use \1m, not 'who'.
 FLASHPOINT[1]	all	TYPOS	switched off by default in LanguageTool	Did you mean flash point?
+WORD_CONTAINS_UNDERSCORE[1]	all	TYPOS	only used in LanguageTool's strict mode	An underscore (_) within a word is atypical (except in technical contexts, nicknames, etc.). Make sure that the word '\1\2\3' is correct.
 HOW_TO_IT[1]	all	GRAMMAR	switched off by default in LanguageTool	A verb seems to be missing between 'to' and '\3'.
 AVOIDING_TO_INFIN[1]	all	GRAMMAR	switched off by default in LanguageTool	The progressive form of the verb may be more appropriate here.
 DO_NOTHING[1]	all	GRAMMAR	switched off by default in LanguageTool	TBD
@@ -66,6 +72,7 @@ DONT_WHAT[1]	all	GRAMMAR	no example of correct text to test it with	A verb may b
 CAN_WHAT[1]	all	GRAMMAR	no example of correct text to test it with	A verb may be missing.
 HAD_VBP[1]	all	GRAMMAR	switched off by default in LanguageTool	Possible agreement error — use the past participle here.
 A_INFINITIVE[4]	all	GRAMMAR	switched off by default in LanguageTool	TBD - check that the article 'the' is correct
+COVID_19[5]	all	GRAMMAR	only used in LanguageTool's strict mode	Did you mean COVID-19 or the alternative spelling Covid-19 (= coronavirus)?
 AGREEMENT_THEIR_HIS[1]	all	GRAMMAR	switched off by default in LanguageTool	'\2' is singular and thus takes a singular pronoun.
 AGREEMENT_THEIR_HIS[2]	all	GRAMMAR	switched off by default in LanguageTool	'Each', 'every', 'either' and 'neither' are used with singular and thus take a singular pronoun.
 AGREEMENT_SENT_START[34]	all	GRAMMAR	switched off by default in LanguageTool	Possible agreement error.
@@ -106,6 +113,7 @@ ALLOW_TO[2]	all	GRAMMAR	switched off by default in LanguageTool	Did you mean ? O
 DID_BASEFORM[2]	all	GRAMMAR	switched off by default in LanguageTool	Make sure that the ambiguous verb form '\3' is correct. (It can either be the base form '\3', or the past tense of a different verb.)
 CANT_HELP_BUT[1]	all	GRAMMAR	switched off by default in LanguageTool	This is sometimes considered a nonstandard phrase. Use .
 CANT_HELP_BUT[2]	all	GRAMMAR	switched off by default in LanguageTool	This is sometimes considered a nonstandard phrase. Use .
+DOES_XX_CAN[2]	all	GRAMMAR	only used in LanguageTool's strict mode	Even though this usage of 'dare' is common and correct, 'dare' is sometimes still considered a modal verb. Would you like to rephrase this sentence?
 DOUBLE_NEGATIVE[12]	all	GRAMMAR	switched off by default in LanguageTool	This word is part of a double negative.
 DOUBLE_NEGATIVE[13]	all	GRAMMAR	switched off by default in LanguageTool	This phrase contains a double negative, or a comma may be missing.
 SENTENCE_FRAGMENT[1]	all	GRAMMAR	switched off by default in LanguageTool	This sentence seems to be incomplete or is missing punctuation.
@@ -146,10 +154,17 @@ TAG_QUESTIONS_2[17]	all	PUNCTUATION	switched off by default in LanguageTool	In a
 COMMA_AND_NUMBERS[2]	all	PUNCTUATION	switched off by default in LanguageTool	Please check whether a space is missing or whether the comma should be placed elsewhere.
 COMMA_BEFORE_AND[1]	all	PUNCTUATION	switched off by default in LanguageTool	If the conjunctions 'and', '(n)or, 'so', 'but', or 'yet' separate two independent clauses, a comma must precede them.
 COMMA_WHICH[1]	all	PUNCTUATION	switched off by default in LanguageTool	Probably a comma is missing here: \1, \2. Or if you want to use a restrictive clause, use \1 that.
+DASH_RULE[1]	all	PUNCTUATION	only used in LanguageTool's strict mode	Consider using an em dash and a white space in dialogues and enumerations.
+DASH_RULE[2]	all	PUNCTUATION	only used in LanguageTool's strict mode	Consider using an em dash in dialogues and enumerations.
+DASH_RULE[3]	all	PUNCTUATION	only used in LanguageTool's strict mode	Consider using either an em dash (—) or an en dash (–) if you do not want to join two words.
+DASH_RULE[4]	all	PUNCTUATION	only used in LanguageTool's strict mode	Consider using an en dash (half dash), if you want to indicate numerical ranges or time ranges.
+DASH_RULE[5]	all	PUNCTUATION	only used in LanguageTool's strict mode	If this is a parenthetical clause, finish it with an em dash.
+TWO_HYPHENS[1]	all	PUNCTUATION	only used in LanguageTool's strict mode	Consider using an em dash (—) or an en dash with spaces ( – ) instead of '--'.
 DECREE_DREGEE[1]	all	CONFUSED_WORDS	switched off by default in LanguageTool	Did you mean degree as in the idiom "to some degree"?
 DECREE_DREGEE[2]	all	CONFUSED_WORDS	switched off by default in LanguageTool	Did you mean (= decision, order)?
 DECREE_DREGEE[3]	all	CONFUSED_WORDS	switched off by default in LanguageTool	Did you mean (= decision, order)?
 TO_TOO[20]	all	CONFUSED_WORDS	switched off by default in LanguageTool	Did you mean too?
+THE_PROOF_IS_IN_THE_PUDDING[1]	all	NONSTANDARD_PHRASES	only used in LanguageTool's strict mode	If you don't want to look for proofs hidden in your pudding, you probably meant the proof of the pudding is in the eating.
 I_VE_A[1]	all	NONSTANDARD_PHRASES	switched off by default in LanguageTool	This is a non-standard contraction. Use \1 have \3 or \1've got \3 to express possession.
 I_VE_A[2]	all	NONSTANDARD_PHRASES	switched off by default in LanguageTool	This is a non-standard contraction. Use have \2 or 've got to express possession.
 MORE_THAN_CD_PLUS[1]	all	REDUNDANCY	style advice: wordiness	The "+" seems to be redundant in this sentence. Consider removing it.
@@ -652,11 +667,26 @@ WIKIPEDIA_CURRENTLY[1]	all	WIKIPEDIA	style advice: Wikipedia	Wikipedia style. Re
 WIKIPEDIA_CONTRACTIONS[1]	all	WIKIPEDIA	style advice: Wikipedia	Wikipedia style. Replace "wasn't" with was not.
 WIKIPEDIA_CONTRACTIONS[2]	all	WIKIPEDIA	style advice: Wikipedia	Wikipedia style. Replace "it's" with it is
 A_LA_DIACRITIC[1]	all	TYPOGRAPHY	switched off by default in LanguageTool	‘A la’ is a foreign expression which originally has a diacritic.
+EN_QUOTES[1]	all	TYPOGRAPHY	only used in LanguageTool's strict mode	Consider using smart opening quotes here.
+EN_QUOTES[2]	all	TYPOGRAPHY	only used in LanguageTool's strict mode	Consider using smart opening quotes here.
+EN_QUOTES[3]	all	TYPOGRAPHY	only used in LanguageTool's strict mode	Use a smart opening quote here.
+EN_QUOTES[4]	all	TYPOGRAPHY	only used in LanguageTool's strict mode	Use a smart closing quote here.
+EN_QUOTES[5]	all	TYPOGRAPHY	only used in LanguageTool's strict mode	Use a smart opening quote here.
+EN_QUOTES[6]	all	TYPOGRAPHY	only used in LanguageTool's strict mode	Possibly wrong smart opening quote.
+ELLIPSIS[1]	all	TYPOGRAPHY	only used in LanguageTool's strict mode	Consider using the typographical ellipsis character here instead.
 TYPOGRAPHICAL_APOSTROPHE[1]	all	TYPOGRAPHY	switched off by default in LanguageTool	Consider using the typographical apostrophe.
 TYPEWRITER_APOSTROPHE[1]	all	TYPOGRAPHY	switched off by default in LanguageTool	Consider using the typewriter apostrophe.
+MULTIPLICATION_SIGN[1]	all	TYPOGRAPHY	only used in LanguageTool's strict mode	Replace with the typographical symbol.
+MULTIPLICATION_SIGN[2]	all	TYPOGRAPHY	only used in LanguageTool's strict mode	Replace with the typographical symbol.
+MULTIPLICATION_SIGN[3]	all	TYPOGRAPHY	only used in LanguageTool's strict mode	Replace with the typographical symbol.
 E_PRIME_STRICT[1]	all	CREATIVE_WRITING	style advice: creative writing	According to E-Prime, avoiding the use of the stative verb 'to be' makes the communication clearer, more accurate, and less dogmatic. Use an alternative verb.
 E_PRIME_LOOSE[1]	all	CREATIVE_WRITING	style advice: creative writing	According to E-Prime, avoiding the use of the stative verb 'to be' makes the communication clearer, more accurate, and less dogmatic. Use an alternative verb.
 IT_IS_OBVIOUS[1]	all	TON_ACADEMIC	style advice: academic tone	If possible, be specific about why that is obvious.
+EG_NO_COMMA[1]	en-US	AMERICAN_ENGLISH_STYLE	only used in LanguageTool's strict mode	A comma is missing here.
+EG_NO_COMMA[2]	en-US	AMERICAN_ENGLISH_STYLE	only used in LanguageTool's strict mode	A comma and a dot are missing here.
+IE_NO_COMMA[1]	en-US	AMERICAN_ENGLISH_STYLE	only used in LanguageTool's strict mode	A comma is missing here.
+IE_NO_COMMA[2]	en-US	AMERICAN_ENGLISH_STYLE	only used in LanguageTool's strict mode	The comma and dots are missing here:i.e.,.
+IE_NO_COMMA[3]	en-US	AMERICAN_ENGLISH_STYLE	only used in LanguageTool's strict mode	The comma and dots are missing here.
 MISSING_COMMA_AFTER_YEAR[1]	en-US	AMERICAN_ENGLISH_STYLE	style advice	Some style guides suggest that commas should set off the year in a month-day-year date.
 TOILET[1]	en-US	AMERICAN_ENGLISH_STYLE	style advice	This expression can be considered mildly offensive (especially in Canadian and American English).
 TOILET[2]	en-US	AMERICAN_ENGLISH_STYLE	style advice	This expression can be considered mildly offensive (especially in Canadian and American English).
