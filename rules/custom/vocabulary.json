@@ -2,11 +2,11 @@
   "about": "Your own words and typos. 'words' are always accepted, with a role such as NNP (a name), NN (a noun), NN:U (a noun without a plural), NN:UN (with or without a plural), NNS (a plural noun), JJ (an adjective) or VB, VBP, VBZ, VBD, VBN, VBG (verb forms). A word with several roles has one row for each. Possessives such as Cas's and Cas' are accepted automatically. 'typos' are always flagged.",
   "words": [
     {"word": "Cas", "tag": "NNP"},
+    {"word": "Castiel", "tag": "NNP"},
     {"word": "Destiel", "tag": "NNP"},
     {"word": "destiel", "tag": "NN:U"},
     {"word": "fic", "tag": "NN"},
     {"word": "fics", "tag": "NNS"},
-    {"word": "Castiel", "tag": "NNP"},
     {"word": "DeanCas", "tag": "NNP"},
     {"word": "Ackles", "tag": "NNP"},
     {"word": "Kripke", "tag": "NNP"},
