@@ -9,5 +9,24 @@ The fortunate thing out of all those misfortunes: I just remembered I also happe
 That's what I'm gonna create.
 
 <br>
+![](docs/402-1.jpg)
+<br>
+![](docs/402-2.jpg)
+<br>
+![](docs/402-3.jpg)
+<br>
+![](docs/402-4.jpg)
+<br>
+![](docs/402-5.jpg)
 
-(PS: I recognize that the coding of this tool involves AI (it's Opus 5.6 specifically), but I consider it's only used as an efficiency tool instead of a creation tool, therefore it does not violate my own no-AI (for writing/editing/any creative work) rule. And the hardcoded built-in rulesets and the code are manually reviewed. The ready-to-use grammar checker tool does not include or utilize any LLM when checking the input texts.)
+And yep, I did just the same. I built a ~~ghost-proof, demon-proof~~ AI-proof panic room. Well, "I had a weekend off."
+
+(Can I hear someone telling me "You're awesome" now?)
+
+Welcome to the ~~ghost~~ AI apocalypse.
+
+<br>
+
+(PS: I recognize that the coding of this tool involves AI (it's Opus 5.6 specifically), but I consider since it's only used as an efficiency tool instead of a creation tool, therefore it does not violate my own no-AI (for writing/editing/any creative work) rule. And the hardcoded built-in rulesets and the code are manually reviewed.
+
+The ready-to-use grammar checker tool at the end of the day does not include or utilize any LLM when checking the input texts. (So the panic room is built with assistance of a ghost, but it's still 100% ghost-proof once it's done.))
