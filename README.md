@@ -9,16 +9,16 @@ The fortunate thing out of all those misfortunes: I just remembered I also happe
 That's what I'm gonna create.
 
 <br>
-![](/docs/402-1.jpg)
-<br>
-![](/docs/402-2.jpg)
-<br>
-![](/docs/402-3.jpg)
-<br>
-![](/docs/402-4.jpg)
-<br>
-![](/docs/402-5.jpg)
-<br>
+
+![The inside of Bobby's panic room with a huge pentagon on the floor, from Supernatural S04E02](/docs/402-1.jpg)
+
+![Bobby saying "Completely coated in salt. One hundred percent ghost-proof."](/docs/402-2.jpg)
+
+![Sam says, amused (out of frame), "You built a panic room?"](/docs/402-3.jpg)
+
+![Bobby says with a raised eyebrow, "I had a weekend off."](/docs/402-4.jpg)
+
+![Dean grins at Bobby and says, "You're awesome."](/docs/402-5.jpg)
 
 And yep, I did just the same. I built a ~~ghost-proof, demon-proof~~ AI-proof panic room. Well, "I had a weekend off."
 
