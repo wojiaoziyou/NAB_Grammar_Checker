@@ -1562,7 +1562,7 @@
       "category": "GRAMMAR",
       "confidence": "error",
       "origin": "NAB custom addition",
-      "explanation": "\"This\" needs a noun in the singular. For more than one, write \"these\".",
+      "explanation": "\"This\" needs a noun in the singular. For more than one, use \"these\".",
       "patterns": [
         {
           "pattern": {
@@ -1956,7 +1956,7 @@
       "category": "COLLOCATIONS",
       "confidence": "error",
       "origin": "NAB custom addition",
-      "explanation": "\"With\" needs a noun here, not an adjective.",
+      "explanation": "\"With\" needs a noun, not an adjective.",
       "patterns": [
         {
           "pattern": {
@@ -2639,7 +2639,7 @@
       "confidence": "possible",
       "reference": "https://dictionary.cambridge.org/grammar/british-grammar/a-an-and-the",
       "origin": "NAB custom addition",
-      "explanation": "A countable noun in the singular needs an article after \"like\". Otherwise, write the plural.",
+      "explanation": "A countable noun in the singular needs an article after \"like\", or use the plural.",
       "patterns": [
         {
           "pattern": {
@@ -4605,7 +4605,7 @@
       "category": "CONFUSED_WORDS",
       "confidence": "error",
       "origin": "NAB custom addition",
-      "explanation": "\"Form\" is a shape, or means \"to make\". \"From\" shows where something starts or comes from.",
+      "explanation": "\"Form\" is a shape (noun), or means \"to make\" (verb). \"From\" shows where something starts or comes from.",
       "patterns": [
         {
           "pattern": {
@@ -5047,7 +5047,7 @@
       "category": "CONFUSED_WORDS",
       "confidence": "error",
       "origin": "NAB custom addition",
-      "explanation": "\"Thought\" belongs to \"think\". Here, \"though\" or \"through\" fits.",
+      "explanation": "\"Thought\" is the past tense of \"think\", a common typo for \"though\" or \"through\".",
       "patterns": [
         {
           "pattern": {
@@ -5232,7 +5232,7 @@
       "category": "CONFUSED_WORDS",
       "confidence": "error",
       "origin": "NAB custom addition",
-      "explanation": "\"Breathe\" is the verb. The noun is \"breath\".",
+      "explanation": "\"Breathe\" is a verb; the noun is \"breath\".",
       "patterns": [
         {
           "pattern": {
@@ -5288,7 +5288,7 @@
       "category": "CONFUSED_WORDS",
       "confidence": "error",
       "origin": "NAB custom addition",
-      "explanation": "A \"dose\" is an amount of medicine. The form of \"do\" is \"does\".",
+      "explanation": "A \"dose\" is an amount of medicine, a common typo for \"does\" (a form of \"do\").",
       "patterns": [
         {
           "pattern": {
@@ -5445,7 +5445,7 @@
       "category": "CONFUSED_WORDS",
       "confidence": "error",
       "origin": "NAB custom addition",
-      "explanation": "\"Bother\" means \"to disturb\". The boy or man with the same parents is a \"brother\".",
+      "explanation": "\"Bother\" means \"to disturb\". The male sibling is a \"brother\".",
       "patterns": [
         {
           "pattern": {
@@ -5590,7 +5590,7 @@
       "category": "CONFUSED_WORDS",
       "confidence": "error",
       "origin": "NAB custom addition",
-      "explanation": "This word does not fit here. It is probably a typing mistake.",
+      "explanation": "This word does not fit here. It is probably a typo.",
       "patterns": [
         {
           "pattern": {
@@ -6426,7 +6426,7 @@
       "category": "CONFUSED_WORDS",
       "confidence": "error",
       "origin": "NAB custom addition",
-      "explanation": "\"Now\" means \"at this time\". The verb is \"know\".",
+      "explanation": "\"Now\" means \"at this time\", a common typo to \"know\".",
       "patterns": [
         {
           "pattern": {
@@ -6682,7 +6682,7 @@
       "category": "CONFUSED_WORDS",
       "confidence": "possible",
       "origin": "NAB custom addition",
-      "explanation": "An \"angle\" is a corner or a point of view. An \"angel\" has wings.",
+      "explanation": "An \"angle\" is a corner or a point of view. An \"angel\" is a celestial being.",
       "patterns": [
         {
           "pattern": {
@@ -7458,7 +7458,7 @@
       "category": "CONFUSED_WORDS",
       "confidence": "error",
       "origin": "NAB custom addition",
-      "explanation": "\"Tried\" is the past of \"try\". If you need sleep, you are \"tired\".",
+      "explanation": "\"Tried\" is the past tense of \"try\". If you need sleep, you are \"tired\".",
       "patterns": [
         {
           "pattern": {
@@ -7671,7 +7671,7 @@
       "category": "CONFUSED_WORDS",
       "confidence": "error",
       "origin": "NAB custom addition",
-      "explanation": "One letter is missing or extra: \"god\" and \"good\" are easy to mix up.",
+      "explanation": "Possible typo: \"god\" is a noun, \"good\" is an adjective.",
       "patterns": [
         {
           "pattern": {
@@ -8365,7 +8365,7 @@
       "category": "CONFUSED_WORDS",
       "confidence": "error",
       "origin": "NAB custom addition",
-      "explanation": "\"We\" does not fit after \"they\". The verb is \"were\".",
+      "explanation": "\"We\" does not fit after \"they\"; it may be a typo for \"were\".",
       "patterns": [
         {
           "pattern": {
