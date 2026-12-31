@@ -88,7 +88,7 @@ describe("the custom rules", () => {
     const find = (source: string, type: WritingType): string[] => {
       const { issues } = texts.check(source, { variant: "auto", levels: STARTING_LEVELS[type] });
       return issues
-        .filter(({ ruleId }) => /^CUSTOM_(MISSING_IT|QUESTION_ORDER)/.test(ruleId))
+        .filter(({ ruleId }) => /^CUSTOM_(MISSING_IT|QUESTION_ORDER|VERY_VERB|COMMA_SPLICE)/.test(ruleId))
         .map(({ confidence }) => confidence);
     };
     assert.deepEqual(find("Is very difficult to learn English.", "fiction"), []);
@@ -96,6 +96,9 @@ describe("the custom rules", () => {
     assert.deepEqual(find('"Is very difficult to learn English." He sighed.', "email"), []);
     assert.deepEqual(find("Why you are late?", "fiction"), []);
     assert.deepEqual(find("Why you are late?", "email"), ["possible"]);
+    assert.deepEqual(find("I very like this book.", "fiction"), []);
+    assert.deepEqual(find("I very like this book.", "email"), ["possible"]);
+    assert.deepEqual(find("It was late, he left.", "fiction"), ["possible"]);
   });
 
   it("only suspect rare words that are neither names nor listed", () => {
@@ -131,6 +134,9 @@ describe("the custom rules", () => {
       "What you want is up to you.",
       "You know what I would do?",
       "Is all well?",
+      "She leaned back in the chair, her eyes closed.",
+      "He looked angrily at her.",
+      "They closed the light wooden door.",
       "He is Angel of the Lord.",
       "I am angel of the Lord.",
     ];

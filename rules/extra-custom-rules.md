@@ -17,7 +17,7 @@ grammar:
       5. indicate a word or part of word that's missing
       6. and more
 6. comma after introductory phrases (e.g.: "First, ")
-7. "that"+noun needs the noun in the plural; for more than one, use "those"
+7. "that"+noun needs the noun in the singular; for more than one, use "those"
 
 commonly confused words:
 
