@@ -1,5 +1,5 @@
 {
-  "about": "Extra rules for mistakes that LanguageTool misses. A draft stays off until the developer of NAB Grammar Checker approves it with: npm.cmd run custom-rules -- approve ID. An approval ends when the rule is changed. The patterns use the same format as LanguageTool's rules in data/generated/grammar-rules.jsonl, with 'role' for the most likely role of a word.",
+  "about": "Extra rules for mistakes that LanguageTool misses, customized by the developer of NAB Grammar Checker. The developer confirms each included rule with: 'npm.cmd run custom-rules -- approve ID'. An approval ends when the rule is changed. The patterns use the same format as LanguageTool's rules in data/generated/grammar-rules.jsonl, with 'role' for the most likely role of a word.",
   "rules": [
     {
       "id": "CUSTOM_PAST_TIME",

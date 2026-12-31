@@ -1,5 +1,5 @@
 {
-  "about": "Which LanguageTool 5.9 rules the checker uses. Overrides win over categories. 'numbers' are positions inside a rule group, starting at 1. Without 'numbers', the whole group is meant.",
+  "about": "Which LanguageTool 5.9 rules the checker uses. Overrides win over categories. 'numbers' are positions inside a rule group, starting at 1. Without 'numbers', it means the whole group.",
   "categories": {
     "CASING": {"keep": true, "reason": "capital letters (C12)"},
     "TYPOS": {"keep": true, "reason": "typos and confused words (C1, C14)"},
