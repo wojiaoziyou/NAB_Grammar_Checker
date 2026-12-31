@@ -180,7 +180,12 @@ export class FormattedText {
     return new FormattedText(text, [...spans, ...blocks]);
   }
 
-  /** Return what every line looks like. The line with the cursor is always shown. */
+  /**
+   * Return what every line looks like.
+   *
+   * The line with the cursor is always shown. If it is empty, the space around it
+   * is that of a paragraph, so that nothing moves when the first letter is typed.
+   */
   lines(cursor: number | null = null): LineView[] {
     const styles = [
       ...this.#spans.map(({ kind, contentStart, contentEnd }) => {
@@ -192,8 +197,8 @@ export class FormattedText {
     let next = 0;
     let active: typeof styles = [];
     let start = 0;
-    /** The line before had the cursor, so this one must be the gap. */
-    let isDelayed = false;
+    /** The line before is empty and has the cursor, so a new paragraph starts there. */
+    let isAfterCursor = false;
     return this.text.split("\n").map((text) => {
       const end = start + text.length;
       while (next < styles.length && styles[next]!.start <= end) active.push(styles[next++]!);
@@ -214,9 +219,11 @@ export class FormattedText {
       });
       const names = ofLine.map((style) => style.className);
       const line = { start, end };
-      const isGap = this.#isGap(line) || (isDelayed && this.#isBlank(line) && end < this.text.length);
-      isDelayed = isGap && cursor !== null && start <= cursor && cursor <= end;
-      if (isGap && !isDelayed) names.push("gap");
+      const hasCursor = cursor !== null && start <= cursor && cursor <= end;
+      const isEmpty = this.#isRendered && this.#isBlank(line) && !this.#isUnformatted(line);
+      const isBelowNew = isAfterCursor && isEmpty && end < this.text.length;
+      if (!hasCursor && (this.#isGap(line) || isBelowNew)) names.push("gap");
+      isAfterCursor = hasCursor && isEmpty;
       const className = [...new Set(names)].join(" ");
       start = end + 1;
       return { text, className, pieces };

@@ -326,13 +326,17 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
           range.selectNodeContents(node);
           return range.getClientRects()[0].top;
         })()`);
+      const topOfLast = (): Promise<number> =>
+        browser.run(`document.querySelector("#text").lastChild.getBoundingClientRect().top`);
       for (const [line, end] of [[0, 16], [2, 15]] as const) {
         await putCursor(line, end);
         await press("Enter", 13, { text: "\r" });
-        const empty = await topOfCursor();
+        const [empty, last] = [await topOfCursor(), await topOfLast()];
         await type("x");
         assert.equal(await topOfCursor(), empty, `${view}, line ${line}`);
+        assert.equal(await topOfLast(), last, `the text below moves: ${view}, line ${line}`);
         await press("Backspace", 8);
+        assert.equal(await topOfLast(), last, `the text below moves back: ${view}, line ${line}`);
         await press("Backspace", 8);
         assert.equal(await shown(), "First paragraph.\n\nLast paragraph.");
       }

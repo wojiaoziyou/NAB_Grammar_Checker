@@ -75,8 +75,14 @@ describe("the space between paragraphs", () => {
     assert.deepEqual(gaps("\n\na\n"), []);
     assert.deepEqual(gaps("```\na\n\nb\n```\n\nc"), [5]);
     // The line of the cursor must be shown, so the next one becomes the gap.
-    const names = FormattedText.render("a\n\n\nb").lines(2).map(({ className }) => className);
-    assert.deepEqual(names, ["", "", "gap", ""]);
+    const names = (text: string, cursor: number): string[] =>
+      FormattedText.render(text).lines(cursor).map(({ className }) => className);
+    assert.deepEqual(names("a\n\n\nb", 2), ["", "", "gap", ""]);
+    // A new paragraph has a gap on both sides, also before it has any text.
+    assert.deepEqual(names("a\n\n\n\nb", 3), ["", "gap", "", "gap", ""]);
+    assert.deepEqual(names("a\n\nx\n\nb", 4), ["", "gap", "", "gap", ""]);
+    assert.deepEqual(names("\n\nb", 0), ["", "gap", ""]);
+    assert.deepEqual(names("```\na\n\n\nb\n```", 6), Array(6).fill("codeblock"));
     assert.ok(new FormattedText("a\n\nb").lines().every(({ className }) => className === ""));
   });
 
