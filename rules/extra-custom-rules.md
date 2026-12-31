@@ -1,14 +1,14 @@
 grammar:
 
 1. hyphens, en dashes, em dashes:
-   1. hyphens are joiners (e.g.: two nouns, adjectives and nouns, linked words to describe a noun, two-digit numbers, etc.): resulting thing must act as one unit
-   2. en dash: best use is between dates and numbers (like date ranges, page ranges, etc., basically replacing the word "to")
+   1. hyphens are joiners (e.g.: two nouns, adjectives and nouns, linked words to describe a noun, two-digit numbers, etc.): resulting thing must act as one unit, e.g.: well-known author, two-digit number
+   2. en dash: best use is between dates and numbers (like date ranges, page ranges, etc., basically replacing the word "to"), e.g.: 2020–2024, pages 15–20
    3. em dash: very versatile:
-      1. interjections, interruptions
-      2. offset an appositive that contains commas
-      3. offset parenthetical information
-      4. replace a colon for emphasis
-      5. indicate a word or part of word that's missing
+      1. interjections, interruptions (e.g.: I was going to say -- but then he interrupted)
+      2. offset an appositive that contains commas (e.g.: My friend -- a talented musician -- will perform tonight)
+      3. offset parenthetical information (e.g.: The meeting -- which was scheduled for 3 PM -- was postponed)
+      4. replace a colon for emphasis (e.g.: She had one goal -- to win the championship)
+      5. indicate a word or part of word that's missing (e.g.: "What the h--" but he was interrupted by the new guy)
       6. and more
 2. comma after introductory phrases (e.g.: "First, ")
 3. "that"+noun needs the noun in the singular; for more than one, use "those" (similar to "this" and "these")
