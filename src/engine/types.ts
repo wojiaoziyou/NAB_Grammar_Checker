@@ -175,7 +175,7 @@ export interface VocabularySpec {
   typos: TypoSpec[];
 }
 
-/** The contents of the files in `data/generated` and `rules`. */
+/** The contents of the files in `data/processed` and `rules`. */
 export interface EngineData {
   wordForms: string;
   /** Archaic forms such as "hadst". */

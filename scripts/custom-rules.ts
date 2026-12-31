@@ -27,11 +27,11 @@ import type {
   WrongExample,
 } from "../src/engine/types.ts";
 import { describePlace, readCorrectTexts } from "./correct-texts.ts";
-import { GENERATED_DIR, loadData, PROJECT_DIR } from "./load-data.ts";
+import { PROCESSED_DIR, loadData, PROJECT_DIR } from "./load-data.ts";
 import { corrected } from "./rule-tests.ts";
 
 const RULES_PATH = join(PROJECT_DIR, "rules", "custom", "rules.json");
-export const PUBLISHED_PATH = join(GENERATED_DIR, "custom-rules.jsonl");
+export const PUBLISHED_PATH = join(PROCESSED_DIR, "custom-rules.jsonl");
 const SOURCE = "Custom rule by the developer of NAB Grammar Checker";
 
 /** An AI draft, a rule by the developer, or a draft that the developer took over. */

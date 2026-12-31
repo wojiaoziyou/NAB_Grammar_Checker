@@ -18,7 +18,7 @@ logger = logging.getLogger("build_data")
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 SOURCES_DIR = PROJECT_DIR / "data" / "sources"
-OUTPUT_DIR = PROJECT_DIR / "data" / "generated"
+OUTPUT_DIR = PROJECT_DIR / "data" / "processed"
 SELECTION_PATH = PROJECT_DIR / "rules" / "selection.json"
 
 
@@ -125,7 +125,7 @@ def build_rules(languagetool_dir: Path, selection: Selection, output_dir: Path) 
 
 
 def main() -> None:
-    """Check the sources and rebuild everything in ``data/generated``."""
+    """Check the sources and rebuild everything in ``data/processed``."""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     parser = argparse.ArgumentParser(description="Prepare the grammar checker's data.")
     parser.add_argument(

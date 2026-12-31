@@ -642,7 +642,7 @@ describe("the finished file", () => {
     assert.doesNotMatch(html, /<(?:script|img|link|iframe)[^>]*\s(?:src|href)="(?!data:)/i);
     const files = [...html.matchAll(/data-file="([^"]+)"/g)].map((match) => match[1]!);
     assert.ok(files.length > 15);
-    assert.ok(files.every((path) => /^(data\/generated|rules)\//.test(path)));
+    assert.ok(files.every((path) => /^(data\/processed|rules)\//.test(path)));
     const modules = [...html.matchAll(/^\/\/ (\S+\.ts)$/gm)].map((match) => match[1]!);
     assert.ok(modules.every((path) => path.startsWith("src/")));
   });

@@ -107,7 +107,7 @@ Checking runs in a background worker so the page stays responsive. Results are k
 - Rules that LT ships switched off, except the 8 for incomplete sentences, and 4 rules that have no example of correct text.
 - Rules that LT only uses in its strict mode, such as curly quotes and long dashes. The exceptions are 8 rules for full-width commas, "either ... nor", "make it working" and missing nouns, and 3 that were already approved.
 
-In total, **4,944 grammar rules are kept and 696 are dropped**. The decisions are in `rules/selection.json`, and every dropped rule is listed with its reason in `data/generated/dropped-rules.tsv`.
+In total, **4,944 grammar rules are kept and 696 are dropped**. The decisions are in `rules/selection.json`, and every dropped rule is listed with its reason in `data/processed/dropped-rules.tsv`.
 
 **LT's "Semantics" category**, reviewed rule by rule.
 
@@ -129,7 +129,7 @@ In total, **4,944 grammar rules are kept and 696 are dropped**. The decisions ar
 
 The "MSc." rule must not flag "I have an MSc.", where the full stop only ends the sentence. It fails that test, so it is switched off.
 
-**Rules that fail their own examples.** `npm.cmd run check-rules` tests every rule and writes the result to `data/generated/rule-status.tsv`:
+**Rules that fail their own examples.** `npm.cmd run check-rules` tests every rule and writes the result to `data/processed/rule-status.tsv`:
 
 | Result | What happens |
 |---|---|
@@ -147,7 +147,7 @@ Everything is stored as readable text. The version, download address, licence an
 
 ```text
 data/sources/       downloaded originals, with licences and checksums
-data/generated/     readable files made by the scripts
+data/processed/     readable files made by the scripts
 rules/selection.json  which LT rules are kept or dropped, and why
 rules/custom/       extra rules, created, reviewed and approved by the developer of NAB Grammar Checker
 rules/custom/rules.json  the extra rules, with their approval
@@ -190,7 +190,7 @@ npm.cmd run custom-rules -- approve CUSTOM_X  # approve rules as they are now
 npm.cmd run custom-rules -- reject CUSTOM_X   # turn rules off again
 ```
 
-Only approved rules are written to `data/generated/custom-rules.jsonl`, which the checker reads. Drafts are never in the page.
+Only approved rules are written to `data/processed/custom-rules.jsonl`, which the checker reads. Drafts are never in the page.
 
 - A rule **cannot be approved** without an origin, an explanation and both kinds of examples, or if one of its examples gives another result (T4, T6).
 - The checksum covers the whole rule. If an approved rule is changed later, its approval is reset to `false`.

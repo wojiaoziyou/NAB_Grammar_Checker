@@ -8,7 +8,7 @@ Everything the checker knows comes from the files in this folder and in [`rules/
 python scripts\build_data.py
 ```
 
-This checks every source file against its recorded checksum, then recreates `data/generated`. It stops if a source file has changed. Add `--fetch` to download missing source files.
+This checks every source file against its recorded checksum, then recreates `data/processed`. It stops if a source file has changed. Add `--fetch` to download missing source files.
 
 Then test the rules on their own examples, which updates `rule-status.tsv`:
 
@@ -18,7 +18,7 @@ npm.cmd run check-rules
 
 `custom-rules.jsonl` is made from [`rules/custom/rules.json`](../rules/custom/rules.json) by `npm.cmd run custom-rules`.
 
-Do not edit anything in `sources` or `generated` by hand. To keep or drop a LanguageTool rule, edit [`rules/selection.json`](../rules/selection.json) and rebuild.
+Do not edit anything in `sources` or `processed` by hand. To keep or drop a LanguageTool rule, edit [`rules/selection.json`](../rules/selection.json) and rebuild.
 
 ## Sources
 
@@ -45,9 +45,9 @@ LanguageTool's word lists are built from older lists with their own terms. Keep 
 
 LanguageTool's build scripts ([US](https://github.com/languagetool-org/languagetool/blob/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/make_en_us_dict.sh), [UK](https://github.com/languagetool-org/languagetool/blob/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/make_en_gb_dict.sh)) name the source of the frequencies. How the words were counted is not documented.
 
-`role-counts.tsv` is made from the treebank, so it is under CC BY-SA 4.0. `old-words.tsv` is made from Webster's dictionary, which is in the public domain. `custom-rules.jsonl` belongs to this project. The other generated files follow LanguageTool's terms. The MIT licence of this repository does not cover the rest of this folder.
+`role-counts.tsv` is made from the treebank, so it is under CC BY-SA 4.0. `old-words.tsv` is made from Webster's dictionary, which is in the public domain. `custom-rules.jsonl` belongs to this project. The other processed files follow LanguageTool's terms. The MIT licence of this repository does not cover the rest of this folder.
 
-## Generated files
+## Processed files
 
 | File | Contents |
 |---|---|

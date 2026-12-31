@@ -2,8 +2,8 @@
 
 import type { EngineData, RuleStatus } from "./types.ts";
 
-const GENERATED = "data/generated/";
-export const RULE_STATUS = `${GENERATED}rule-status.tsv`;
+const PROCESSED = "data/processed/";
+export const RULE_STATUS = `${PROCESSED}rule-status.tsv`;
 
 function readRuleStatus(table: string): Map<string, RuleStatus> {
   const rows = table.split("\n").slice(1).filter((line) => line !== "");
@@ -19,7 +19,7 @@ function readRuleStatus(table: string): Map<string, RuleStatus> {
  * page the files are part of the page. `allRules` ignores earlier rule tests.
  */
 export function readData(read: (path: string) => string, allRules = false): EngineData {
-  const table = (name: string): string => read(GENERATED + name);
+  const table = (name: string): string => read(PROCESSED + name);
   const rows = <T>(name: string): T[] => {
     const lines = table(name).split("\n").filter((line) => line !== "");
     return lines.map((line) => JSON.parse(line) as T);

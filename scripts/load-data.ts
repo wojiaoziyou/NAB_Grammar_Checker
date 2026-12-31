@@ -8,7 +8,7 @@ import { readData, RULE_STATUS } from "../src/engine/data.ts";
 import type { EngineData } from "../src/engine/types.ts";
 
 export const PROJECT_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
-export const GENERATED_DIR = join(PROJECT_DIR, "data", "generated");
+export const PROCESSED_DIR = join(PROJECT_DIR, "data", "processed");
 export const RULE_STATUS_PATH = join(PROJECT_DIR, RULE_STATUS);
 
 /** Read a file of the project with "\n" as the line break. */
