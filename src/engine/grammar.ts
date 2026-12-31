@@ -34,6 +34,7 @@ function withRawRoles(tokens: readonly Token[]): Token[] {
     const copy = new Token(text, start, end, spaceBefore, rawReadings);
     copy.phrases = phrases;
     copy.uncertain = token.uncertain;
+    copy.role = token.role;
     return copy;
   });
 }
@@ -152,7 +153,11 @@ export class GrammarRules {
     let start = tokens[markedFirst]!.start;
     const end = tokens[match.markedLast]!.end;
     const words = matchedWords(match, tokens, text, this.#lexicon);
-    const capitalise = startsWithCapital(tokens[markedFirst]!.text);
+    // "LLM" and "I" have capitals in the middle of a sentence too. LanguageTool's
+    // rules expect them to count, custom rules do not.
+    const isOwnRule = rule.spec.source !== undefined;
+    const capitalise =
+      startsWithCapital(tokens[markedFirst]!.text) && (!isOwnRule || markedFirst === 1);
     const uncertain = this.#matcher.isUncertain(pattern, match, tokens);
     const lastTokens = match.spans.map((span) => (span === null ? null : tokens[span[1]]!));
     const filled = this.#fill(rule, words, capitalise, text.slice(start, end), variant, lastTokens);
@@ -226,7 +231,19 @@ export class GrammarRules {
       suggestions = rule.filter({ marked, suggestions, tokens, variant });
       if (suggestions === null) return null;
     }
+    suggestions = suggestions.map((suggestion) => this.#chooseArticle(suggestion));
     return { message, suggestions: suggestions.filter((s) => s !== marked) };
+  }
+
+  /** Turn "a/an hour" into "an hour". */
+  #chooseArticle(suggestion: string): string {
+    return suggestion.replace(/^(A|a)\/an (\S+)/, (_, letter: string, word: string) => {
+      // The names of these letters start with a vowel sound: "an LLM".
+      const isAn = /^\p{Lu}{2,}$/u.test(word)
+        ? /^[AEFHILMNORSX]/.test(word)
+        : this.#lexicon.articleFor(word) === "an";
+      return `${letter}${isAn ? "n" : ""} ${word}`;
+    });
   }
 
   /** Keep a space at either end only where the text has none yet. */
@@ -260,7 +277,7 @@ function issueOf(
     end,
     message: filled.message,
     suggestions: filled.suggestions,
-    source: RULE_SOURCE,
+    source: spec.source ?? RULE_SOURCE,
   };
   if (spec.url !== undefined) issue.url = spec.url;
   if (spec.group !== undefined) issue.group = spec.group;

@@ -1,0 +1,121 @@
+/** Tests for the extra rules in `rules/custom/rules.json` (section 6 of the design). */
+
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { describe, it } from "node:test";
+
+import { TextChecker } from "../../src/engine/document.ts";
+import { STARTING_LEVELS, type WritingType } from "../../src/engine/writing-types.ts";
+import {
+  checksumOf,
+  draftChecker,
+  isApproved,
+  problemsOf,
+  PUBLISHED_PATH,
+  publishedTable,
+  readRules,
+} from "../../scripts/custom-rules.ts";
+import { loadData } from "../../scripts/load-data.ts";
+
+const { rules } = readRules();
+const checker = draftChecker(rules);
+
+describe("the custom rules", () => {
+  for (const rule of rules) {
+    it(`${rule.id} gives the results of its examples`, () => {
+      assert.deepEqual(problemsOf(rule, checker), []);
+    });
+  }
+
+  it("are only published after approval", () => {
+    const [rule] = rules;
+    assert.ok(rule);
+    const draft = { ...rule, approved: false };
+    assert.equal(publishedTable([draft]), "");
+    assert.notEqual(publishedTable([{ ...draft, approved: true, checksum: checksumOf(draft) }]), "");
+  });
+
+  it("lose their approval when they change", () => {
+    const [rule] = rules;
+    assert.ok(rule);
+    const approved = { ...rule, approved: true, checksum: checksumOf(rule) };
+    assert.ok(isApproved(approved));
+    assert.ok(!isApproved({ ...approved, explanation: "Something else." }));
+  });
+
+  it("are published as they are now", () => {
+    const published = readFileSync(PUBLISHED_PATH, "utf8").replaceAll("\r\n", "\n");
+    assert.equal(published, publishedTable(rules));
+  });
+
+  it("give the required results for the sample passage (section 9 of the requirements)", () => {
+    const source = [
+      "I just want the old-age checkers before this whole AI bullshits start invading the world " +
+        "like locust passing through the field.",
+      "You'd just wonder, if they write those webpage ads lines with AI, who checks them.",
+      "They have several tiers, free plan is correctly, paid plan has something about rephrasing, " +
+        "and there's no way they don't have LLM to do the rephrasing, " +
+        "but then if they have AI for that, what else they might use AI for?",
+      "Are their free plan really as AI-free as they claim it to be?",
+      "The fortunate thing out of all those misfortune: I just remembered I'm also an engineer.",
+      "I can create a checker and know with confident that it would work.",
+    ].join("\n\n");
+    const { issues } = new TextChecker(loadData()).check(source, {
+      variant: "auto",
+      levels: STARTING_LEVELS.blog,
+    });
+    const required: [string, string, string | undefined][] = [
+      ["bullshits", "error", "bullshit"],
+      ["locust", "possible", "locusts"],
+      ["ads", "possible", "ad"],
+      ["correctly", "possible", undefined],
+      ["LLM", "possible", "an LLM"],
+      ["they might", "possible", "might they"],
+      ["Are", "error", "Is"],
+      ["misfortune", "error", "misfortunes"],
+      ["confident", "error", "confidence"],
+    ];
+    for (const [marked, confidence, fix] of required) {
+      const issue = issues.find(({ start, end }) => source.slice(start, end) === marked);
+      assert.ok(issue, marked);
+      assert.deepEqual([issue.confidence, issue.suggestions[0]?.label], [confidence, fix], marked);
+    }
+  });
+
+  it("treat a missing subject as a sentence fragment", () => {
+    const texts = new TextChecker(loadData());
+    const find = (source: string, type: WritingType): string[] => {
+      const { issues } = texts.check(source, { variant: "auto", levels: STARTING_LEVELS[type] });
+      return issues
+        .filter(({ ruleId }) => ruleId.startsWith("CUSTOM_MISSING_IT"))
+        .map(({ confidence }) => confidence);
+    };
+    assert.deepEqual(find("Is very difficult to learn English.", "fiction"), []);
+    assert.deepEqual(find("Is very difficult to learn English.", "email"), ["possible"]);
+    assert.deepEqual(find('"Is very difficult to learn English." He sighed.', "email"), []);
+  });
+
+  it("do not flag tricky but correct sentences", () => {
+    const sentences = [
+      "I hope you had fun last night.",
+      "He is tired after last night.",
+      "You are family.",
+      "He turned demon.",
+      "They found motel after motel.",
+      "This always happens.",
+      "Were my brother here, he would laugh.",
+      "Are my brother and I in trouble?",
+      "It smells like wolf.",
+      "His voice was perfectly calm.",
+      "What you want is up to you.",
+      "You know what I would do?",
+      "Is all well?",
+    ];
+    for (const text of sentences) {
+      const found = checker.check(text, "en-US").filter(({ ruleId }) => {
+        return rules.some(({ id }) => ruleId.startsWith(id));
+      });
+      assert.deepEqual(found, [], text);
+    }
+  });
+});

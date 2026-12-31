@@ -1,0 +1,3931 @@
+{
+  "about": "Extra rules for mistakes that LanguageTool misses. A draft stays off until the developer of NAB Grammar Checker approves it with: npm.cmd run custom-rules -- approve ID. An approval ends when the rule is changed. The patterns use the same format as LanguageTool's rules in data/generated/grammar-rules.jsonl, with 'role' for the most likely role of a word.",
+  "rules": [
+    {
+      "id": "CUSTOM_PAST_TIME",
+      "name": "Yesterday I go (went)",
+      "check": "C8",
+      "category": "GRAMMAR",
+      "confidence": "possible",
+      "group": "tense",
+      "reference": "https://dictionary.cambridge.org/grammar/british-grammar/past-simple",
+      "origin": "NAB custom addition",
+      "explanation": "A time in the past, such as \"yesterday\" or \"last week\", needs the past tense.",
+      "patterns": [
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "yesterday",
+                "exceptions": [
+                  {
+                    "text": "since|from|until|till|by|than|like|as|of|before|after|about|the",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": ",",
+                "min": 0
+              },
+              {
+                "or": [
+                  {
+                    "text": "I|you|he|she|it|we|they",
+                    "regex": true
+                  },
+                  {
+                    "role": "NNP"
+                  }
+                ]
+              },
+              {
+                "role": "RB",
+                "min": 0
+              },
+              {
+                "role": "VBP|VBZ|VB",
+                "exceptions": [
+                  {
+                    "text": "think|believe|know|guess|remember|wonder|mean|suppose|hope|swear",
+                    "regex": true,
+                    "inflected": true
+                  },
+                  {
+                    "text": "read|put|cut|let|set|hit|hurt|shut|quit|cost|bet|spread|split|burst|cast|shed|beat",
+                    "regex": true
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              4,
+              5
+            ]
+          },
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "token": 5,
+                  "postag": "VBD",
+                  "postag_regexp": "no"
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "last",
+                "exceptions": [
+                  {
+                    "text": "since|from|until|till|by|than|like|as|of|before|after|about|the",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "night|week|month|year|weekend|spring|summer|autumn|fall|winter|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December",
+                "regex": true
+              },
+              {
+                "text": ",",
+                "min": 0
+              },
+              {
+                "or": [
+                  {
+                    "text": "I|you|he|she|it|we|they",
+                    "regex": true
+                  },
+                  {
+                    "role": "NNP"
+                  }
+                ]
+              },
+              {
+                "role": "RB",
+                "min": 0
+              },
+              {
+                "role": "VBP|VBZ|VB",
+                "exceptions": [
+                  {
+                    "text": "think|believe|know|guess|remember|wonder|mean|suppose|hope|swear",
+                    "regex": true,
+                    "inflected": true
+                  },
+                  {
+                    "text": "read|put|cut|let|set|hit|hurt|shut|quit|cost|bet|spread|split|burst|cast|shed|beat",
+                    "regex": true
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              5,
+              6
+            ]
+          },
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "token": 6,
+                  "postag": "VBD",
+                  "postag_regexp": "no"
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "or": [
+                  {
+                    "role": "CD"
+                  },
+                  {
+                    "text": "a|an|few|several|many|couple",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "(minute|hour|day|week|month|year)s?",
+                "regex": true
+              },
+              {
+                "text": "ago"
+              },
+              {
+                "text": ",",
+                "min": 0
+              },
+              {
+                "or": [
+                  {
+                    "text": "I|you|he|she|it|we|they",
+                    "regex": true
+                  },
+                  {
+                    "role": "NNP"
+                  }
+                ]
+              },
+              {
+                "role": "RB",
+                "min": 0
+              },
+              {
+                "role": "VBP|VBZ|VB",
+                "exceptions": [
+                  {
+                    "text": "think|believe|know|guess|remember|wonder|mean|suppose|hope|swear",
+                    "regex": true,
+                    "inflected": true
+                  },
+                  {
+                    "text": "read|put|cut|let|set|hit|hurt|shut|quit|cost|bet|spread|split|burst|cast|shed|beat",
+                    "regex": true
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              6,
+              7
+            ]
+          },
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "token": 7,
+                  "postag": "VBD",
+                  "postag_regexp": "no"
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "yesterday",
+                "exceptions": [
+                  {
+                    "text": "since|from|until|till|by|than|like|as|of|before|after|about|the",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": ",",
+                "min": 0
+              },
+              {
+                "text": "my|your|his|her|our|their|the|this|that",
+                "regex": true
+              },
+              {
+                "role": "NN"
+              },
+              {
+                "role": "RB",
+                "min": 0
+              },
+              {
+                "role": "VBP|VBZ",
+                "exceptions": [
+                  {
+                    "text": "think|believe|know|guess|remember|wonder|say|hear|mean|suppose|miss|love|hate|see|feel",
+                    "regex": true,
+                    "inflected": true
+                  },
+                  {
+                    "text": "read|put|cut|let|set|hit|hurt|shut|quit|cost|bet|spread|split|burst|cast|shed|beat",
+                    "regex": true
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              5,
+              6
+            ]
+          },
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "token": 6,
+                  "postag": "VBD",
+                  "postag_regexp": "no"
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "last",
+                "exceptions": [
+                  {
+                    "text": "since|from|until|till|by|than|like|as|of|before|after|about|the",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "night|week|month|year|weekend|spring|summer|autumn|fall|winter|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December",
+                "regex": true
+              },
+              {
+                "text": ",",
+                "min": 0
+              },
+              {
+                "text": "my|your|his|her|our|their|the|this|that",
+                "regex": true
+              },
+              {
+                "role": "NN"
+              },
+              {
+                "role": "RB",
+                "min": 0
+              },
+              {
+                "role": "VBP|VBZ",
+                "exceptions": [
+                  {
+                    "text": "think|believe|know|guess|remember|wonder|say|hear|mean|suppose|miss|love|hate|see|feel",
+                    "regex": true,
+                    "inflected": true
+                  },
+                  {
+                    "text": "read|put|cut|let|set|hit|hurt|shut|quit|cost|bet|spread|split|burst|cast|shed|beat",
+                    "regex": true
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              6,
+              7
+            ]
+          },
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "token": 7,
+                  "postag": "VBD",
+                  "postag_regexp": "no"
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "I|you|he|she|it|we|they",
+                "regex": true,
+                "exceptions": [
+                  {
+                    "text": "that|what|who|when|if|do|did|does|will|would|can|could|to",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "role": "RB",
+                "min": 0
+              },
+              {
+                "role": "VBP|VBZ",
+                "skip": 6,
+                "exceptions": [
+                  {
+                    "text": "think|believe|know|guess|remember|wonder|say|hear|mean|suppose|miss|love|hate|see|feel",
+                    "regex": true,
+                    "inflected": true
+                  },
+                  {
+                    "text": "read|put|cut|let|set|hit|hurt|shut|quit|cost|bet|spread|split|burst|cast|shed|beat",
+                    "regex": true
+                  },
+                  {
+                    "text": ",|;|:|forget|that|what|who|when|if|and|but|or|because|where|how",
+                    "regex": true,
+                    "scope": "next"
+                  },
+                  {
+                    "role": "VBD|VBN|MD|VBG",
+                    "scope": "next"
+                  }
+                ]
+              },
+              {
+                "text": "yesterday",
+                "exceptions": [
+                  {
+                    "text": "since|from|until|till|by|than|like|as|of|before|after|about|the",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "not_when": [
+            {
+              "tokens": [
+                {
+                  "role": "VBP|VBZ"
+                },
+                {
+                  "text": "yesterday",
+                  "exceptions": [
+                    {
+                      "text": "since|from|until|till|by|than|like|as|of|before|after|about|the",
+                      "regex": true,
+                      "scope": "previous"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "token": 3,
+                  "postag": "VBD",
+                  "postag_regexp": "no"
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "I|you|he|she|it|we|they",
+                "regex": true,
+                "exceptions": [
+                  {
+                    "text": "that|what|who|when|if|do|did|does|will|would|can|could|to",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "role": "RB",
+                "min": 0
+              },
+              {
+                "role": "VBP|VBZ",
+                "skip": 6,
+                "exceptions": [
+                  {
+                    "text": "think|believe|know|guess|remember|wonder|say|hear|mean|suppose|miss|love|hate|see|feel",
+                    "regex": true,
+                    "inflected": true
+                  },
+                  {
+                    "text": "read|put|cut|let|set|hit|hurt|shut|quit|cost|bet|spread|split|burst|cast|shed|beat",
+                    "regex": true
+                  },
+                  {
+                    "text": ",|;|:|forget|that|what|who|when|if|and|but|or|because|where|how",
+                    "regex": true,
+                    "scope": "next"
+                  },
+                  {
+                    "role": "VBD|VBN|MD|VBG",
+                    "scope": "next"
+                  }
+                ]
+              },
+              {
+                "text": "last",
+                "exceptions": [
+                  {
+                    "text": "since|from|until|till|by|than|like|as|of|before|after|about|the",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "night|week|month|year|weekend|spring|summer|autumn|fall|winter|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December",
+                "regex": true
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "not_when": [
+            {
+              "tokens": [
+                {
+                  "role": "VBP|VBZ"
+                },
+                {
+                  "text": "last",
+                  "exceptions": [
+                    {
+                      "text": "since|from|until|till|by|than|like|as|of|before|after|about|the",
+                      "regex": true,
+                      "scope": "previous"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "token": 3,
+                  "postag": "VBD",
+                  "postag_regexp": "no"
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "I|you|he|she|it|we|they",
+                "regex": true,
+                "exceptions": [
+                  {
+                    "text": "that|what|who|when|if|do|did|does|will|would|can|could|to",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "role": "RB",
+                "min": 0
+              },
+              {
+                "role": "VBP|VBZ",
+                "skip": 6,
+                "exceptions": [
+                  {
+                    "text": "think|believe|know|guess|remember|wonder|say|hear|mean|suppose|miss|love|hate|see|feel",
+                    "regex": true,
+                    "inflected": true
+                  },
+                  {
+                    "text": "read|put|cut|let|set|hit|hurt|shut|quit|cost|bet|spread|split|burst|cast|shed|beat",
+                    "regex": true
+                  },
+                  {
+                    "text": ",|;|:|forget|that|what|who|when|if|and|but|or|because|where|how",
+                    "regex": true,
+                    "scope": "next"
+                  },
+                  {
+                    "role": "VBD|VBN|MD|VBG",
+                    "scope": "next"
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "role": "CD"
+                  },
+                  {
+                    "text": "a|an|few|several|many|couple",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "(minute|hour|day|week|month|year)s?",
+                "regex": true
+              },
+              {
+                "text": "ago"
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "not_when": [
+            {
+              "tokens": [
+                {
+                  "role": "VBP|VBZ"
+                },
+                {
+                  "or": [
+                    {
+                      "role": "CD"
+                    },
+                    {
+                      "text": "a|an|few|several|many|couple",
+                      "regex": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "token": 3,
+                  "postag": "VBD",
+                  "postag_regexp": "no"
+                }
+              }
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "Yesterday I go to school.",
+          "marker": [
+            12,
+            14
+          ],
+          "corrections": [
+            "went"
+          ]
+        },
+        {
+          "text": "Last week she call me.",
+          "marker": [
+            14,
+            18
+          ],
+          "corrections": [
+            "called"
+          ]
+        },
+        {
+          "text": "Two days ago, we meet him.",
+          "marker": [
+            17,
+            21
+          ],
+          "corrections": [
+            "met"
+          ]
+        },
+        {
+          "text": "Yesterday my brother come home late.",
+          "marker": [
+            21,
+            25
+          ],
+          "corrections": [
+            "came"
+          ]
+        },
+        {
+          "text": "I buy a new book yesterday.",
+          "marker": [
+            2,
+            5
+          ],
+          "corrections": [
+            "bought"
+          ]
+        },
+        {
+          "text": "He visits me last night.",
+          "marker": [
+            3,
+            9
+          ],
+          "corrections": [
+            "visited"
+          ]
+        },
+        {
+          "text": "Yesterday Mike go to the bar.",
+          "marker": [
+            15,
+            17
+          ],
+          "corrections": [
+            "went"
+          ]
+        },
+        {
+          "text": "Last night I see a woman.",
+          "marker": [
+            13,
+            16
+          ],
+          "corrections": [
+            "saw"
+          ]
+        }
+      ],
+      "right": [
+        "Yesterday I went to school.",
+        "I think he came yesterday.",
+        "I know what happened yesterday.",
+        "Since yesterday I feel sick.",
+        "I remember last summer.",
+        "They still talk about last night.",
+        "He says that she left yesterday.",
+        "It is colder than yesterday.",
+        "Last week I read two books.",
+        "I need you to forget yesterday.",
+        "Yesterday, I think, was better."
+      ],
+      "approved": true,
+      "checksum": "a7c7a4793db5d5e3"
+    },
+    {
+      "id": "CUSTOM_ALTHOUGH_BUT",
+      "name": "Although ..., but",
+      "check": "C17",
+      "category": "GRAMMAR",
+      "confidence": "possible",
+      "origin": "NAB custom addition",
+      "explanation": "\"Although\" already shows the contrast, so the second part does not need \"but\".",
+      "patterns": [
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "although|though",
+                "regex": true,
+                "skip": -1,
+                "exceptions": [
+                  {
+                    "text": "as",
+                    "scope": "previous"
+                  },
+                  {
+                    "text": ";|:",
+                    "regex": true,
+                    "scope": "next"
+                  }
+                ]
+              },
+              {
+                "text": ","
+              },
+              {
+                "text": "but"
+              }
+            ],
+            "marker": [
+              1,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              ","
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "although|though",
+                "regex": true,
+                "skip": -1,
+                "exceptions": [
+                  {
+                    "text": "as",
+                    "scope": "previous"
+                  },
+                  {
+                    "text": ",|;|:|nothing|anything|no|none|all",
+                    "regex": true,
+                    "scope": "next"
+                  }
+                ]
+              },
+              {
+                "text": "but"
+              },
+              {
+                "text": "I|he|she|we|they",
+                "regex": true
+              }
+            ],
+            "marker": [
+              1,
+              2
+            ]
+          },
+          "not_when": [
+            {
+              "tokens": [
+                {
+                  "text": ","
+                },
+                {
+                  "text": "but"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "Although it was late, but he stayed.",
+          "marker": [
+            20,
+            25
+          ],
+          "corrections": [
+            ","
+          ]
+        },
+        {
+          "text": "Even though I was tired, but I went out.",
+          "marker": [
+            23,
+            28
+          ],
+          "corrections": [
+            ","
+          ]
+        },
+        {
+          "text": "Though she is young, but she knows a lot.",
+          "marker": [
+            19,
+            24
+          ],
+          "corrections": [
+            ","
+          ]
+        },
+        {
+          "text": "Although he is a tiger but he likes salads.",
+          "marker": [
+            23,
+            26
+          ],
+          "corrections": []
+        }
+      ],
+      "right": [
+        "Although it was late, he stayed.",
+        "Although it was late, he stayed, but she left.",
+        "It was late, but he stayed.",
+        "He looked as though he was ill, but he was fine."
+      ],
+      "approved": true,
+      "checksum": "0ea5b0301a103537"
+    },
+    {
+      "id": "CUSTOM_BECAUSE_SO",
+      "name": "Because ..., so",
+      "check": "C17",
+      "category": "GRAMMAR",
+      "confidence": "possible",
+      "origin": "NAB custom addition",
+      "explanation": "\"Because\" already gives the reason, so the second part does not need \"so\".",
+      "patterns": [
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "because",
+                "skip": -1,
+                "exceptions": [
+                  {
+                    "text": ";|:",
+                    "regex": true,
+                    "scope": "next"
+                  }
+                ]
+              },
+              {
+                "text": ","
+              },
+              {
+                "text": "so"
+              },
+              {
+                "or": [
+                  {
+                    "text": "I|you|he|she|it|we|they|this|that|the|my|your|his|her|our|their|there",
+                    "regex": true
+                  },
+                  {
+                    "role": "NNP"
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              2,
+              4
+            ]
+          },
+          "suggestions": [
+            [
+              ","
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "Because it was raining, so we stayed at home.",
+          "marker": [
+            22,
+            26
+          ],
+          "corrections": [
+            ","
+          ]
+        },
+        {
+          "text": "Because he was ill, so he did not come.",
+          "marker": [
+            18,
+            22
+          ],
+          "corrections": [
+            ","
+          ]
+        }
+      ],
+      "right": [
+        "Because it was raining, we stayed at home.",
+        "It was raining, so we stayed at home.",
+        "Because it was late, so many people left."
+      ],
+      "approved": true,
+      "checksum": "af23ce001563865f"
+    },
+    {
+      "id": "CUSTOM_PERSON_ARTICLE",
+      "name": "She is teacher (a teacher)",
+      "check": "C3",
+      "category": "GRAMMAR",
+      "confidence": "error",
+      "reference": "https://dictionary.cambridge.org/grammar/british-grammar/a-an-and-the",
+      "origin": "NAB custom addition",
+      "explanation": "A job or kind of person needs an article: \"a\" or \"an\".",
+      "patterns": [
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "or": [
+                  {
+                    "text": "I|you|he|she|who",
+                    "regex": true
+                  },
+                  {
+                    "role": "NNP"
+                  }
+                ],
+                "exceptions": [
+                  {
+                    "text": "what|as|whether|how|and|or|is|was|are|were",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "am|is|are|'m|'s|'re|was|were",
+                "regex": true
+              },
+              {
+                "text": "not|n't|also|now|already|still|just|only|once|really",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "teacher|doctor|student|engineer|writer|author|nurse|lawyer|programmer|developer|designer|driver|farmer|singer|actor|actress|artist|musician|dancer|scientist|researcher|journalist|photographer|translator|waiter|waitress|soldier|policeman|policewoman|firefighter|chef|baker|butcher|carpenter|plumber|electrician|mechanic|accountant|dentist|surgeon|vet|pilot|sailor|hunter|librarian|secretary|shopkeeper|beginner|genius|liar|thief|murderer",
+                "regex": true,
+                "exceptions": [
+                  {
+                    "text": "[A-Z].*",
+                    "regex": true,
+                    "case_sensitive": true
+                  }
+                ]
+              },
+              {
+                "text": "\\.|,|!|\\?|;|and|but|or|at|in|from|now|too|because|who|when|for|here|there",
+                "regex": true
+              }
+            ],
+            "marker": [
+              3,
+              4
+            ]
+          },
+          "suggestions": [
+            [
+              "a/an \\4"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "my|your|his|her|our|their",
+                "regex": true
+              },
+              {
+                "role": "NN"
+              },
+              {
+                "text": "is|was|'s",
+                "regex": true
+              },
+              {
+                "text": "not|n't|also|now|already|still|just|only|once|really",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "teacher|doctor|student|engineer|writer|author|nurse|lawyer|programmer|developer|designer|driver|farmer|singer|actor|actress|artist|musician|dancer|scientist|researcher|journalist|photographer|translator|waiter|waitress|soldier|policeman|policewoman|firefighter|chef|baker|butcher|carpenter|plumber|electrician|mechanic|accountant|dentist|surgeon|vet|pilot|sailor|hunter|librarian|secretary|shopkeeper|beginner|genius|liar|thief|murderer",
+                "regex": true,
+                "exceptions": [
+                  {
+                    "text": "[A-Z].*",
+                    "regex": true,
+                    "case_sensitive": true
+                  }
+                ]
+              },
+              {
+                "text": "\\.|,|!|\\?|;|and|but|or|at|in|from|now|too|because|who|when|for|here|there",
+                "regex": true
+              }
+            ],
+            "marker": [
+              4,
+              5
+            ]
+          },
+          "suggestions": [
+            [
+              "a/an \\5"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "to"
+              },
+              {
+                "text": "be|become",
+                "regex": true
+              },
+              {
+                "text": "teacher|doctor|student|engineer|writer|author|nurse|lawyer|programmer|developer|designer|driver|farmer|singer|actor|actress|artist|musician|dancer|scientist|researcher|journalist|photographer|translator|waiter|waitress|soldier|policeman|policewoman|firefighter|chef|baker|butcher|carpenter|plumber|electrician|mechanic|accountant|dentist|surgeon|vet|pilot|sailor|hunter|librarian|secretary|shopkeeper|beginner|genius|liar|thief|murderer",
+                "regex": true,
+                "exceptions": [
+                  {
+                    "text": "[A-Z].*",
+                    "regex": true,
+                    "case_sensitive": true
+                  }
+                ]
+              },
+              {
+                "text": "\\.|,|!|\\?|;|and|but|or|at|in|from|now|too|because|who|when|for|here|there",
+                "regex": true
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "a/an \\3"
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "She is teacher.",
+          "marker": [
+            7,
+            14
+          ],
+          "corrections": [
+            "a teacher"
+          ]
+        },
+        {
+          "text": "He was also engineer, I think.",
+          "marker": [
+            12,
+            20
+          ],
+          "corrections": [
+            "an engineer"
+          ]
+        },
+        {
+          "text": "My mother is nurse in a big hospital.",
+          "marker": [
+            13,
+            18
+          ],
+          "corrections": [
+            "a nurse"
+          ]
+        },
+        {
+          "text": "I'm student and I like music.",
+          "marker": [
+            4,
+            11
+          ],
+          "corrections": [
+            "a student"
+          ]
+        },
+        {
+          "text": "Harry is mechanic.",
+          "marker": [
+            9,
+            17
+          ],
+          "corrections": [
+            "a mechanic"
+          ]
+        },
+        {
+          "text": "She wants to be doctor.",
+          "marker": [
+            16,
+            22
+          ],
+          "corrections": [
+            "a doctor"
+          ]
+        }
+      ],
+      "right": [
+        "She is a teacher.",
+        "He is an engineer.",
+        "She is teacher of the year.",
+        "They are students.",
+        "My mother is a nurse.",
+        "She wants to be a doctor.",
+        "He is doctor to the king.",
+        "Amy and Lily are scientists."
+      ],
+      "approved": true,
+      "checksum": "8e9a387191c27af7"
+    },
+    {
+      "id": "CUSTOM_CREATURE_ARTICLE",
+      "name": "Castiel is angel (an angel)",
+      "check": "C3",
+      "category": "GRAMMAR",
+      "confidence": "possible",
+      "reference": "https://dictionary.cambridge.org/grammar/british-grammar/a-an-and-the",
+      "origin": "NAB custom addition",
+      "explanation": "A countable noun in the singular needs an article: \"a\", \"an\" or \"the\".",
+      "patterns": [
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "or": [
+                  {
+                    "text": "I|you|he|she|who",
+                    "regex": true
+                  },
+                  {
+                    "role": "NNP"
+                  }
+                ],
+                "exceptions": [
+                  {
+                    "text": "what|as|whether|how|and|or|is|was|are|were",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "am|is|are|'m|'s|'re|was|were",
+                "regex": true
+              },
+              {
+                "text": "not|n't|also|now|already|still|just|only|once|really",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "child|vampire|witch|demon|angel|ghost|werewolf|monster|prophet|god|goddess|king|queen|prince|princess",
+                "regex": true,
+                "exceptions": [
+                  {
+                    "text": "[A-Z].*",
+                    "regex": true,
+                    "case_sensitive": true
+                  }
+                ]
+              },
+              {
+                "text": "\\.|,|!|\\?|;|and|but|or|at|in|from|now|too|because|who|when|for|here|there",
+                "regex": true
+              }
+            ],
+            "marker": [
+              3,
+              4
+            ]
+          },
+          "suggestions": [
+            [
+              "a/an \\4"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "my|your|his|her|our|their",
+                "regex": true
+              },
+              {
+                "role": "NN"
+              },
+              {
+                "text": "is|was|'s",
+                "regex": true
+              },
+              {
+                "text": "not|n't|also|now|already|still|just|only|once|really",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "child|vampire|witch|demon|angel|ghost|werewolf|monster|prophet|god|goddess|king|queen|prince|princess",
+                "regex": true,
+                "exceptions": [
+                  {
+                    "text": "[A-Z].*",
+                    "regex": true,
+                    "case_sensitive": true
+                  }
+                ]
+              },
+              {
+                "text": "\\.|,|!|\\?|;|and|but|or|at|in|from|now|too|because|who|when|for|here|there",
+                "regex": true
+              }
+            ],
+            "marker": [
+              4,
+              5
+            ]
+          },
+          "suggestions": [
+            [
+              "a/an \\5"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "to"
+              },
+              {
+                "text": "be|become",
+                "regex": true
+              },
+              {
+                "text": "child|vampire|witch|demon|angel|ghost|werewolf|monster|prophet|god|goddess|king|queen|prince|princess",
+                "regex": true,
+                "exceptions": [
+                  {
+                    "text": "[A-Z].*",
+                    "regex": true,
+                    "case_sensitive": true
+                  }
+                ]
+              },
+              {
+                "text": "\\.|,|!|\\?|;|and|but|or|at|in|from|now|too|because|who|when|for|here|there",
+                "regex": true
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "a/an \\3"
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "Bill is vampire.",
+          "marker": [
+            8,
+            15
+          ],
+          "corrections": [
+            "a vampire"
+          ]
+        },
+        {
+          "text": "He was only child.",
+          "marker": [
+            12,
+            17
+          ],
+          "corrections": [
+            "a child"
+          ]
+        },
+        {
+          "text": "She is witch, not a fortune teller.",
+          "marker": [
+            7,
+            12
+          ],
+          "corrections": [
+            "a witch"
+          ]
+        }
+      ],
+      "right": [
+        "Her grandma is a werewolf.",
+        "He is Angel of the Lord",
+        "He is human.",
+        "He is a human.",
+        "He is Angel, the vampire.",
+        "She was queen of the south."
+      ],
+      "approved": true,
+      "checksum": "78d787d40b3dc1f7"
+    },
+    {
+      "id": "CUSTOM_OBJECT_ARTICLE",
+      "name": "I bought car (a car)",
+      "check": "C3",
+      "category": "GRAMMAR",
+      "confidence": "possible",
+      "reference": "https://dictionary.cambridge.org/grammar/british-grammar/a-an-and-the",
+      "origin": "NAB custom addition",
+      "explanation": "A countable noun in the singular needs an article or another word before it, such as \"a\", \"the\" or \"my\".",
+      "patterns": [
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "buy|sell|own|have|need|want|get|find|lose|write|draw|wear|carry|drive|ride|rent|borrow|steal|repair|fix|build|choose|make",
+                "regex": true,
+                "inflected": true,
+                "tag": "VB.*",
+                "tag_regex": true
+              },
+              {
+                "text": "car|house|book|phone|laptop|computer|bike|bicycle|dog|cat|horse|ticket|chair|table|shirt|dress|hat|coat|jacket|bag|gift|present|camera|pen|pencil|letter|movie|story|question|problem|idea|plan|friend|girlfriend|boyfriend|job|knife|cup|bottle|sandwich|apple|banana|umbrella|mirror|key|picture|song|poem|dictionary|website|tool|mistake|decision|gun|sword|motel|motorcycle|LLM",
+                "regex": true,
+                "exceptions": [
+                  {
+                    "text": "[A-Z][a-z].*",
+                    "regex": true,
+                    "case_sensitive": true
+                  }
+                ]
+              },
+              {
+                "text": "under|on|\\.|,|!|\\?|;|and|but|because|yesterday|today|tomorrow|last|that|which|in|at|from|for|to|with|when|so|too|now",
+                "regex": true
+              }
+            ],
+            "marker": [
+              1,
+              2
+            ]
+          },
+          "suggestions": [
+            [
+              "a/an \\2"
+            ],
+            [
+              "the \\2"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "buy|sell|own|have|need|want|get|find|lose|write|draw|wear|carry|drive|ride|rent|borrow|steal|repair|fix|build|choose|make",
+                "regex": true,
+                "inflected": true,
+                "tag": "VB.*",
+                "tag_regex": true
+              },
+              {
+                "role": "JJ",
+                "exceptions": [
+                  {
+                    "text": "own|enough|more|less|other|another|such|any|some|no|each|every|either|neither|much|many|both|same",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "car|house|book|phone|laptop|computer|bike|bicycle|dog|cat|horse|ticket|chair|table|shirt|dress|hat|coat|jacket|bag|gift|present|camera|pen|pencil|letter|movie|story|question|problem|idea|plan|friend|girlfriend|boyfriend|job|knife|cup|bottle|sandwich|apple|banana|umbrella|mirror|key|picture|song|poem|dictionary|website|tool|mistake|decision|gun|sword|motel|motorcycle|LLM",
+                "regex": true
+              },
+              {
+                "text": "under|on|\\.|,|!|\\?|;|and|but|because|yesterday|today|tomorrow|last|that|which|in|at|from|for|to|with|when|so|too|now",
+                "regex": true
+              }
+            ],
+            "marker": [
+              1,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "a/an \\2 \\3"
+            ],
+            [
+              "the \\2 \\3"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "there"
+              },
+              {
+                "text": "is|was|'s",
+                "regex": true
+              },
+              {
+                "text": "car|house|book|phone|laptop|computer|bike|bicycle|dog|cat|horse|ticket|chair|table|shirt|dress|hat|coat|jacket|bag|gift|present|camera|pen|pencil|letter|movie|story|question|problem|idea|plan|friend|girlfriend|boyfriend|job|knife|cup|bottle|sandwich|apple|banana|umbrella|mirror|key|picture|song|poem|dictionary|website|tool|mistake|decision|gun|sword|motel|motorcycle|LLM",
+                "regex": true
+              },
+              {
+                "text": "under|on|\\.|,|!|\\?|;|and|but|because|yesterday|today|tomorrow|last|that|which|in|at|from|for|to|with|when|so|too|now",
+                "regex": true
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "a/an \\3"
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "I bought car.",
+          "marker": [
+            9,
+            12
+          ],
+          "corrections": [
+            "a car",
+            "the car"
+          ]
+        },
+        {
+          "text": "She has question for you.",
+          "marker": [
+            8,
+            16
+          ],
+          "corrections": [
+            "a question",
+            "the question"
+          ]
+        },
+        {
+          "text": "They don't have LLM in the background.",
+          "marker": [
+            16,
+            19
+          ],
+          "corrections": [
+            "an LLM",
+            "the LLM"
+          ]
+        },
+        {
+          "text": "He made mistake, but nobody saw it.",
+          "marker": [
+            8,
+            15
+          ],
+          "corrections": [
+            "a mistake",
+            "the mistake"
+          ]
+        },
+        {
+          "text": "He bought new car.",
+          "marker": [
+            10,
+            17
+          ],
+          "corrections": [
+            "a new car",
+            "the new car"
+          ]
+        },
+        {
+          "text": "There is dog in the car.",
+          "marker": [
+            9,
+            12
+          ],
+          "corrections": [
+            "a dog"
+          ]
+        }
+      ],
+      "right": [
+        "I bought a car.",
+        "She has a question for you.",
+        "I bought car insurance.",
+        "They have LLMs.",
+        "I bought two books.",
+        "She likes to make friends.",
+        "He has another car.",
+        "They want more coffee."
+      ],
+      "approved": true,
+      "checksum": "3ebc8f19d3c032a9"
+    },
+    {
+      "id": "CUSTOM_THIS_PLURAL",
+      "name": "this ideas (these ideas)",
+      "check": "C4",
+      "category": "GRAMMAR",
+      "confidence": "error",
+      "origin": "NAB custom addition",
+      "explanation": "\"This\" needs a noun in the singular. For more than one, write \"these\".",
+      "patterns": [
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "this"
+              },
+              {
+                "role": "JJ|NN|NNP",
+                "min": 0,
+                "max": 2,
+                "exceptions": [
+                  {
+                    "text": "[A-Z][a-z].*",
+                    "regex": true,
+                    "case_sensitive": true
+                  }
+                ]
+              },
+              {
+                "role": "NNS",
+                "exceptions": [
+                  {
+                    "text": "series|species|means|news|crossroads|headquarters|times",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "role": "MD|VBP|VBD|VBZ|VB"
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "token": 3,
+                  "postag": "NN(:UN?)?",
+                  "postag_regexp": "yes"
+                }
+              }
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "This bullshits must stop.",
+          "marker": [
+            5,
+            14
+          ],
+          "corrections": [
+            "bullshit"
+          ]
+        },
+        {
+          "text": "I wrote it before this whole AI bullshits start invading the world.",
+          "marker": [
+            32,
+            41
+          ],
+          "corrections": [
+            "bullshit"
+          ]
+        },
+        {
+          "text": "This old books are heavy.",
+          "marker": [
+            9,
+            14
+          ],
+          "corrections": [
+            "book"
+          ]
+        }
+      ],
+      "right": [
+        "These bullshits must stop.",
+        "This bullshit must stop.",
+        "This means war.",
+        "This sports car is fast.",
+        "This makes sense.",
+        "The things that people say are nice.",
+        "This series is good."
+      ],
+      "approved": true,
+      "checksum": "9e4d1deeb8bc4387"
+    },
+    {
+      "id": "CUSTOM_THOSE_SINGULAR",
+      "name": "those misfortune (those misfortunes)",
+      "check": "C4",
+      "category": "GRAMMAR",
+      "confidence": "error",
+      "origin": "NAB custom addition",
+      "explanation": "\"These\" and \"those\" need a noun in the plural.",
+      "patterns": [
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "these|those",
+                "regex": true,
+                "exceptions": [
+                  {
+                    "text": "am|is|are|'m|'s|'re|was|were",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "role": "NN",
+                "exceptions": [
+                  {
+                    "text": "family|team|staff|crew|police|group|band|class|government|company|audience|couple|majority|rest|number|half|lot|pair|variety|range|following|public|press|army|crowd|committee|public|hair|data|people|cattle|youth|sort|kind|type|percent|top|bottom|fish|deer|sheep|moose|aircraft|spacecraft|offspring|one|poor|dead|few|damn|folk|kind|sort|shrimp|salmon|.*(ing|ese|s)|.*-.*",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "\\.|,|:|;|!|\\?|are|were|have|had|that|who|which|in|on|at|from",
+                "regex": true
+              }
+            ],
+            "marker": [
+              1,
+              2
+            ]
+          },
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "token": 2,
+                  "postag": "NNS",
+                  "postag_regexp": "no"
+                }
+              }
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "The fortunate thing out of all those misfortune.",
+          "marker": [
+            37,
+            47
+          ],
+          "corrections": [
+            "misfortunes"
+          ]
+        },
+        {
+          "text": "I hate these monster.",
+          "marker": [
+            13,
+            20
+          ],
+          "corrections": [
+            "monsters"
+          ]
+        },
+        {
+          "text": "Those book are heavy.",
+          "marker": [
+            6,
+            10
+          ],
+          "corrections": [
+            "books"
+          ]
+        }
+      ],
+      "right": [
+        "Those misfortunes are over.",
+        "I hate this monster.",
+        "Those people are nice.",
+        "Those are heavy.",
+        "Are those pie?",
+        "Those gleaming, dazzling parties ended.",
+        "Be careful about those bull-fights."
+      ],
+      "approved": true,
+      "checksum": "36352c07d4a5d430"
+    },
+    {
+      "id": "CUSTOM_ARE_SINGULAR",
+      "name": "Are their plan (Is their plan)",
+      "check": "C6",
+      "category": "GRAMMAR",
+      "confidence": "error",
+      "reference": "https://dictionary.cambridge.org/grammar/british-grammar/subject-verb-agreement",
+      "origin": "NAB custom addition",
+      "explanation": "The subject after the verb is singular, so the verb must be singular too.",
+      "patterns": [
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "or": [
+                  {
+                    "tag": "SENT_START"
+                  },
+                  {
+                    "text": ",|:|and|but|so|or|then|\"|“",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "are"
+              },
+              {
+                "text": "the|this|that|my|your|his|her|its|our|their",
+                "regex": true
+              },
+              {
+                "role": "JJ|VBN",
+                "min": 0,
+                "max": 2
+              },
+              {
+                "role": "NN",
+                "exceptions": [
+                  {
+                    "text": "family|team|staff|crew|police|group|band|class|government|company|audience|couple|majority|rest|number|half|lot|pair|variety|range|following|public|press|army|crowd|committee|public|hair|data|people|cattle|youth|sort|kind|type|percent|top|bottom",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "role": "RB|JJ|JJR|VBN|VBG|IN|DT",
+                "exceptions": [
+                  {
+                    "text": "and|or",
+                    "regex": true
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              1,
+              2
+            ]
+          },
+          "not_when": [
+            {
+              "tokens": [
+                {
+                  "text": "are",
+                  "skip": 8
+                },
+                {
+                  "text": "and|or|,",
+                  "regex": true
+                }
+              ]
+            }
+          ],
+          "suggestions": [
+            [
+              "is"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "or": [
+                  {
+                    "tag": "SENT_START"
+                  },
+                  {
+                    "text": ",|:|and|but|so|or|then|\"|“",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "were"
+              },
+              {
+                "text": "the|this|that|my|your|his|her|its|our|their",
+                "regex": true
+              },
+              {
+                "role": "JJ|VBN",
+                "min": 0,
+                "max": 2
+              },
+              {
+                "role": "NN",
+                "exceptions": [
+                  {
+                    "text": "family|team|staff|crew|police|group|band|class|government|company|audience|couple|majority|rest|number|half|lot|pair|variety|range|following|public|press|army|crowd|committee|public|hair|data|people|cattle|youth|sort|kind|type|percent|top|bottom",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "role": "RB|JJ|JJR|VBN|VBG|IN|DT",
+                "exceptions": [
+                  {
+                    "text": "and|or",
+                    "regex": true
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              1,
+              2
+            ]
+          },
+          "not_when": [
+            {
+              "tokens": [
+                {
+                  "text": "were",
+                  "skip": 8
+                },
+                {
+                  "text": "and|or|,",
+                  "regex": true
+                }
+              ]
+            }
+          ],
+          "suggestions": [
+            [
+              "was"
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "Are their free plan really as good as they say?",
+          "marker": [
+            0,
+            3
+          ],
+          "corrections": [
+            "Is"
+          ]
+        },
+        {
+          "text": "Were your sister happy about it?",
+          "marker": [
+            0,
+            4
+          ],
+          "corrections": [
+            "Was"
+          ]
+        },
+        {
+          "text": "I asked, but are the door still open?",
+          "marker": [
+            13,
+            16
+          ],
+          "corrections": [
+            "is"
+          ]
+        }
+      ],
+      "right": [
+        "Is their free plan good?",
+        "Are their free plans good?",
+        "Are your mother and father happy?",
+        "Were the crew ready?",
+        "Are my hair and nails fine?"
+      ],
+      "approved": true,
+      "checksum": "265f1a93a4510f8d"
+    },
+    {
+      "id": "CUSTOM_WITH_ADJECTIVE",
+      "name": "with confident (with confidence)",
+      "check": "C9",
+      "category": "COLLOCATIONS",
+      "confidence": "error",
+      "origin": "NAB custom addition",
+      "explanation": "\"With\" needs a noun here, not an adjective.",
+      "patterns": [
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "with",
+                "exceptions": [
+                  {
+                    "text": "be|is|are|was|were|happy|angry|patient|wrong|done|up|fine|good|okay|OK",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "such|great|much|so|more|some",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "confident"
+              },
+              {
+                "text": "\\.|!|\\?|;|that|when|because|as|in|at|on|for",
+                "regex": true
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "confidence"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "with",
+                "exceptions": [
+                  {
+                    "text": "be|is|are|was|were|happy|angry|patient|wrong|done|up|fine|good|okay|OK",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "such|great|much|so|more|some",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "angry"
+              },
+              {
+                "text": "\\.|!|\\?|;|that|when|because|as|in|at|on|for",
+                "regex": true
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "anger"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "with",
+                "exceptions": [
+                  {
+                    "text": "be|is|are|was|were|happy|angry|patient|wrong|done|up|fine|good|okay|OK",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "such|great|much|so|more|some",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "happy"
+              },
+              {
+                "text": "\\.|!|\\?|;|that|when|because|as|in|at|on|for",
+                "regex": true
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "happiness"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "with",
+                "exceptions": [
+                  {
+                    "text": "be|is|are|was|were|happy|angry|patient|wrong|done|up|fine|good|okay|OK",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "such|great|much|so|more|some",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "sad"
+              },
+              {
+                "text": "\\.|!|\\?|;|that|when|because|as|in|at|on|for",
+                "regex": true
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "sadness"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "with",
+                "exceptions": [
+                  {
+                    "text": "be|is|are|was|were|happy|angry|patient|wrong|done|up|fine|good|okay|OK",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "such|great|much|so|more|some",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "proud"
+              },
+              {
+                "text": "\\.|!|\\?|;|that|when|because|as|in|at|on|for",
+                "regex": true
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "pride"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "with",
+                "exceptions": [
+                  {
+                    "text": "be|is|are|was|were|happy|angry|patient|wrong|done|up|fine|good|okay|OK",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "such|great|much|so|more|some",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "excited"
+              },
+              {
+                "text": "\\.|!|\\?|;|that|when|because|as|in|at|on|for",
+                "regex": true
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "excitement"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "with",
+                "exceptions": [
+                  {
+                    "text": "be|is|are|was|were|happy|angry|patient|wrong|done|up|fine|good|okay|OK",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "such|great|much|so|more|some",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "honest"
+              },
+              {
+                "text": "\\.|!|\\?|;|that|when|because|as|in|at|on|for",
+                "regex": true
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "honesty"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "with",
+                "exceptions": [
+                  {
+                    "text": "be|is|are|was|were|happy|angry|patient|wrong|done|up|fine|good|okay|OK",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "such|great|much|so|more|some",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "brave"
+              },
+              {
+                "text": "\\.|!|\\?|;|that|when|because|as|in|at|on|for",
+                "regex": true
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "bravery"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "with",
+                "exceptions": [
+                  {
+                    "text": "be|is|are|was|were|happy|angry|patient|wrong|done|up|fine|good|okay|OK",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "such|great|much|so|more|some",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "careful"
+              },
+              {
+                "text": "\\.|!|\\?|;|that|when|because|as|in|at|on|for",
+                "regex": true
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "care"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "with",
+                "exceptions": [
+                  {
+                    "text": "be|is|are|was|were|happy|angry|patient|wrong|done|up|fine|good|okay|OK",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "such|great|much|so|more|some",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "curious"
+              },
+              {
+                "text": "\\.|!|\\?|;|that|when|because|as|in|at|on|for",
+                "regex": true
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "curiosity"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "with",
+                "exceptions": [
+                  {
+                    "text": "be|is|are|was|were|happy|angry|patient|wrong|done|up|fine|good|okay|OK",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "such|great|much|so|more|some",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "jealous"
+              },
+              {
+                "text": "\\.|!|\\?|;|that|when|because|as|in|at|on|for",
+                "regex": true
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "jealousy"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "with",
+                "exceptions": [
+                  {
+                    "text": "be|is|are|was|were|happy|angry|patient|wrong|done|up|fine|good|okay|OK",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "such|great|much|so|more|some",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "certain"
+              },
+              {
+                "text": "\\.|!|\\?|;|that|when|because|as|in|at|on|for",
+                "regex": true
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "certainty"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "with",
+                "exceptions": [
+                  {
+                    "text": "be|is|are|was|were|happy|angry|patient|wrong|done|up|fine|good|okay|OK",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "such|great|much|so|more|some",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "surprised"
+              },
+              {
+                "text": "\\.|!|\\?|;|that|when|because|as|in|at|on|for",
+                "regex": true
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "surprise"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "with",
+                "exceptions": [
+                  {
+                    "text": "be|is|are|was|were|happy|angry|patient|wrong|done|up|fine|good|okay|OK",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "such|great|much|so|more|some",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "disappointed"
+              },
+              {
+                "text": "\\.|!|\\?|;|that|when|because|as|in|at|on|for",
+                "regex": true
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "disappointment"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "with",
+                "exceptions": [
+                  {
+                    "text": "be|is|are|was|were|happy|angry|patient|wrong|done|up|fine|good|okay|OK",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "such|great|much|so|more|some",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "enthusiastic"
+              },
+              {
+                "text": "\\.|!|\\?|;|that|when|because|as|in|at|on|for",
+                "regex": true
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "enthusiasm"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "with",
+                "exceptions": [
+                  {
+                    "text": "be|is|are|was|were|happy|angry|patient|wrong|done|up|fine|good|okay|OK",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "such|great|much|so|more|some",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "embarrassed"
+              },
+              {
+                "text": "\\.|!|\\?|;|that|when|because|as|in|at|on|for",
+                "regex": true
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "embarrassment"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "with",
+                "exceptions": [
+                  {
+                    "text": "be|is|are|was|were|happy|angry|patient|wrong|done|up|fine|good|okay|OK",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "such|great|much|so|more|some",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "desperate"
+              },
+              {
+                "text": "\\.|!|\\?|;|that|when|because|as|in|at|on|for",
+                "regex": true
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "desperation"
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "I know with confident that it works.",
+          "marker": [
+            12,
+            21
+          ],
+          "corrections": [
+            "confidence"
+          ]
+        },
+        {
+          "text": "She smiled with proud when he won.",
+          "marker": [
+            16,
+            21
+          ],
+          "corrections": [
+            "pride"
+          ]
+        },
+        {
+          "text": "He shouted with angry.",
+          "marker": [
+            16,
+            21
+          ],
+          "corrections": [
+            "anger"
+          ]
+        }
+      ],
+      "right": [
+        "I know with confidence that it works.",
+        "He walked with confident steps.",
+        "She works with proud people.",
+        "He is happy with careful work.",
+        "She lives with happy, noisy people.",
+        "What is wrong with sad?"
+      ],
+      "approved": true,
+      "checksum": "6c1971da265043f8"
+    },
+    {
+      "id": "CUSTOM_LIKE_BARE_NOUN",
+      "name": "like locust passing (like locusts)",
+      "check": "C4",
+      "category": "GRAMMAR",
+      "confidence": "possible",
+      "reference": "https://dictionary.cambridge.org/grammar/british-grammar/a-an-and-the",
+      "origin": "NAB custom addition",
+      "explanation": "A countable noun in the singular needs an article after \"like\". Otherwise, write the plural.",
+      "patterns": [
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "like",
+                "exceptions": [
+                  {
+                    "text": "I|you|we|they|to|would|'d|not|n't|really|do|don't|smells?|smelled|smelling|tastes?|tasted|tasting|reeks?|reeked",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "locust|wolf|cat|dog|bird|horse|ghost|child|baby|kid|king|queen|bee|ant|spider|snake|rat|mouse|butterfly|puppy|kitten|lion|tiger|rabbit|bear|monkey|soldier|thief|leaf|star|snowflake|wave|arrow|knife|stone|shadow|robot|machine|puppet|zombie",
+                "regex": true
+              },
+              {
+                "or": [
+                  {
+                    "role": "VBG"
+                  },
+                  {
+                    "text": "in|on|through|under|from|\\.|,|!",
+                    "regex": true
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              1,
+              2
+            ]
+          },
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "token": 2,
+                  "postag": "NNS",
+                  "postag_regexp": "no"
+                }
+              }
+            ],
+            [
+              "a/an \\2"
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "The virus spread like locust passing through the field.",
+          "marker": [
+            22,
+            28
+          ],
+          "corrections": [
+            "locusts",
+            "a locust"
+          ]
+        },
+        {
+          "text": "He cried like baby.",
+          "marker": [
+            14,
+            18
+          ],
+          "corrections": [
+            "a baby",
+            "babies"
+          ]
+        }
+      ],
+      "right": [
+        "They spread like locusts passing through the field.",
+        "He cried like a baby.",
+        "I like cat videos.",
+        "They like dog shows.",
+        "It smells like dog in here."
+      ],
+      "approved": true,
+      "checksum": "fdf55457db4993fb"
+    },
+    {
+      "id": "CUSTOM_ADS_NOUN",
+      "name": "ads line (ad line)",
+      "check": "C4",
+      "category": "GRAMMAR",
+      "confidence": "possible",
+      "origin": "NAB custom addition",
+      "explanation": "The first noun in a compound is usually singular: \"ad\", not \"ads\".",
+      "patterns": [
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "ads"
+              },
+              {
+                "text": "(line|campaign|agency|banner|space|revenue|page|blocker|text|slogan|company|video|image|link|copy|budget|industry)s?|agencies|companies|copies",
+                "regex": true
+              }
+            ],
+            "marker": [
+              0,
+              1
+            ]
+          },
+          "suggestions": [
+            [
+              "ad"
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "They wrote those webpage ads lines with AI.",
+          "marker": [
+            25,
+            28
+          ],
+          "corrections": [
+            "ad"
+          ]
+        },
+        {
+          "text": "I use an ads blocker.",
+          "marker": [
+            9,
+            12
+          ],
+          "corrections": [
+            "ad"
+          ]
+        }
+      ],
+      "right": [
+        "They wrote those ad lines with AI.",
+        "I saw two ads yesterday.",
+        "The ads were funny."
+      ],
+      "approved": true,
+      "checksum": "a1435fb8fd094a62"
+    },
+    {
+      "id": "CUSTOM_IS_ADVERB",
+      "name": "is correctly (is correct)",
+      "check": "C14",
+      "category": "GRAMMAR",
+      "confidence": "possible",
+      "origin": "NAB custom addition",
+      "explanation": "After \"be\", an adverb needs a verb or an adjective. If you describe the subject, use the adjective without \"-ly\".",
+      "patterns": [
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "role": "NN|NNS|NNP|PRP",
+                "exceptions": [
+                  {
+                    "text": "how|what|as|where|than|that|it",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "is|are|was|were",
+                "regex": true
+              },
+              {
+                "text": "very|so|too|really|quite|only",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "correctly|quickly|slowly|easily|carefully|properly|badly|beautifully|quietly|loudly|happily|sadly|angrily|dangerously|perfectly|differently|strangely|terribly|wonderfully|nicely|automatically|successfully",
+                "regex": true
+              },
+              {
+                "text": "\\.|!|\\?|only",
+                "regex": true
+              }
+            ],
+            "marker": [
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "role": "NN|NNS"
+              },
+              {
+                "text": "is|are|was|were",
+                "regex": true
+              },
+              {
+                "text": "correctly|quickly|slowly|easily|carefully|properly|badly|beautifully|quietly|loudly|happily|sadly|angrily|dangerously|perfectly|differently|strangely|terribly|wonderfully|nicely|automatically|successfully",
+                "regex": true
+              },
+              {
+                "text": ","
+              },
+              {
+                "text": ".+",
+                "regex": true,
+                "exceptions": [
+                  {
+                    "role": "RB"
+                  },
+                  {
+                    "text": "and|but|or|if|as|though|yet",
+                    "regex": true
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          }
+        }
+      ],
+      "wrong": [
+        {
+          "text": "Their free plan is correctly only.",
+          "marker": [
+            19,
+            28
+          ],
+          "corrections": [
+            "correct"
+          ]
+        },
+        {
+          "text": "The food was badly.",
+          "marker": [
+            13,
+            18
+          ],
+          "corrections": [
+            "bad"
+          ]
+        },
+        {
+          "text": "The free plan is correctly.",
+          "marker": [
+            17,
+            26
+          ],
+          "corrections": [
+            "correct"
+          ]
+        }
+      ],
+      "right": [
+        "The answer is correct.",
+        "The word is correctly spelled.",
+        "He is slowly but surely learning.",
+        "She was quickly, quietly moving.",
+        "The report was badly written."
+      ],
+      "approved": true,
+      "checksum": "33623ff158b179c1"
+    },
+    {
+      "id": "CUSTOM_QUESTION_ORDER",
+      "name": "What they might do? (might they)",
+      "check": "C16",
+      "category": "GRAMMAR",
+      "confidence": "possible",
+      "reference": "https://dictionary.cambridge.org/grammar/british-grammar/questions-wh-questions",
+      "origin": "NAB custom addition",
+      "explanation": "In a question, the helper verb comes before the subject.",
+      "patterns": [
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "or": [
+                  {
+                    "tag": "SENT_START"
+                  },
+                  {
+                    "text": "then|so|and|but|\"|“",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "what|why|how|where|when|whom",
+                "regex": true
+              },
+              {
+                "text": "else|exactly",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "I|you|he|she|it|we|they",
+                "regex": true
+              },
+              {
+                "text": "might|may|can|could|will|would|shall|should|must",
+                "regex": true,
+                "skip": -1,
+                "exceptions": [
+                  {
+                    "text": ",|;|:|if",
+                    "regex": true,
+                    "scope": "next"
+                  },
+                  {
+                    "role": "VBD|VBZ|MD",
+                    "scope": "next"
+                  }
+                ]
+              },
+              {
+                "text": "\\?",
+                "regex": true
+              }
+            ],
+            "marker": [
+              3,
+              5
+            ]
+          },
+          "suggestions": [
+            [
+              "\\5 \\4"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "or": [
+                  {
+                    "tag": "SENT_START"
+                  },
+                  {
+                    "text": "then|so|and|but|\"|“",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "what|why|how|where|when|whom",
+                "regex": true
+              },
+              {
+                "text": "else|exactly",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "I|you|he|she|it|we|they",
+                "regex": true
+              },
+              {
+                "text": "am|is|are|was|were|have|has",
+                "regex": true,
+                "skip": -1,
+                "exceptions": [
+                  {
+                    "text": ",|;|:|if",
+                    "regex": true,
+                    "scope": "next"
+                  },
+                  {
+                    "role": "VBD|VBZ|MD",
+                    "scope": "next"
+                  }
+                ]
+              },
+              {
+                "text": "\\?",
+                "regex": true
+              }
+            ],
+            "marker": [
+              3,
+              5
+            ]
+          },
+          "suggestions": [
+            [
+              "\\5 \\4"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "or": [
+                  {
+                    "tag": "SENT_START"
+                  },
+                  {
+                    "text": "then|so|and|but|\"|“",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "what|why|how|where|when|whom",
+                "regex": true
+              },
+              {
+                "text": "I|you|we|they",
+                "regex": true
+              },
+              {
+                "role": "VBP|VB",
+                "exceptions": [
+                  {
+                    "text": "am|is|are|'m|'s|'re|was|were|have|been",
+                    "regex": true,
+                    "inflected": false
+                  }
+                ]
+              },
+              {
+                "text": "\\?",
+                "regex": true
+              }
+            ],
+            "marker": [
+              2,
+              4
+            ]
+          },
+          "suggestions": [
+            [
+              "do \\3 \\4"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "if",
+                "skip": -1,
+                "exceptions": [
+                  {
+                    "text": ";|:",
+                    "regex": true,
+                    "scope": "next"
+                  }
+                ]
+              },
+              {
+                "text": ","
+              },
+              {
+                "text": "what|why|how|where|when|whom",
+                "regex": true
+              },
+              {
+                "text": "else|exactly",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "I|you|he|she|it|we|they",
+                "regex": true
+              },
+              {
+                "text": "might|may|can|could|will|would|shall|should|must",
+                "regex": true,
+                "skip": -1,
+                "exceptions": [
+                  {
+                    "text": ",|;|:|if",
+                    "regex": true,
+                    "scope": "next"
+                  },
+                  {
+                    "role": "VBD|VBZ|MD",
+                    "scope": "next"
+                  }
+                ]
+              },
+              {
+                "text": "\\?",
+                "regex": true
+              }
+            ],
+            "marker": [
+              4,
+              6
+            ]
+          },
+          "suggestions": [
+            [
+              "\\6 \\5"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "if",
+                "skip": -1,
+                "exceptions": [
+                  {
+                    "text": ";|:",
+                    "regex": true,
+                    "scope": "next"
+                  }
+                ]
+              },
+              {
+                "text": ","
+              },
+              {
+                "text": "what|why|how|where|when|whom",
+                "regex": true
+              },
+              {
+                "text": "else|exactly",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "I|you|he|she|it|we|they",
+                "regex": true
+              },
+              {
+                "text": "am|is|are|was|were|have|has",
+                "regex": true,
+                "skip": -1,
+                "exceptions": [
+                  {
+                    "text": ",|;|:|if",
+                    "regex": true,
+                    "scope": "next"
+                  },
+                  {
+                    "role": "VBD|VBZ|MD",
+                    "scope": "next"
+                  }
+                ]
+              },
+              {
+                "text": "\\?",
+                "regex": true
+              }
+            ],
+            "marker": [
+              4,
+              6
+            ]
+          },
+          "suggestions": [
+            [
+              "\\6 \\5"
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "But if they have AI for that, then what else they might use AI for?",
+          "marker": [
+            45,
+            55
+          ],
+          "corrections": [
+            "might they"
+          ]
+        },
+        {
+          "text": "Why you are late?",
+          "marker": [
+            4,
+            11
+          ],
+          "corrections": [
+            "are you"
+          ]
+        },
+        {
+          "text": "Where I can buy it?",
+          "marker": [
+            6,
+            11
+          ],
+          "corrections": [
+            "can I"
+          ]
+        },
+        {
+          "text": "What he should do now?",
+          "marker": [
+            5,
+            14
+          ],
+          "corrections": [
+            "should he"
+          ]
+        },
+        {
+          "text": "What you want?",
+          "marker": [
+            5,
+            13
+          ],
+          "corrections": [
+            "do you want"
+          ]
+        },
+        {
+          "text": "If they have AI for that, what else they might use AI for?",
+          "marker": [
+            36,
+            46
+          ],
+          "corrections": [
+            "might they"
+          ]
+        }
+      ],
+      "right": [
+        "What else might they use AI for?",
+        "Why are you late?",
+        "I wonder what they might do.",
+        "Do you know where I can buy it?",
+        "What they might do is unclear.",
+        "Who cares what he should do?",
+        "How lucky you are!",
+        "If they have AI for that, what else might they use AI for?",
+        "If he calls, do you know where he is?",
+        "Do you know who he is, where he is?"
+      ],
+      "approved": true,
+      "checksum": "b97dff6a4486e6c2"
+    },
+    {
+      "id": "CUSTOM_UNCOUNTABLE_PLURAL",
+      "name": "furnitures (furniture)",
+      "check": "C5",
+      "category": "GRAMMAR",
+      "confidence": "error",
+      "reference": "https://dictionary.cambridge.org/grammar/british-grammar/uncountable-nouns",
+      "origin": "NAB custom addition",
+      "explanation": "This noun has no plural, because it cannot be counted.",
+      "patterns": [
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "furnitures",
+                "exceptions": [
+                  {
+                    "text": "he|she|it|who|and",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              }
+            ]
+          },
+          "suggestions": [
+            [
+              "furniture"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "homeworks",
+                "exceptions": [
+                  {
+                    "text": "he|she|it|who|and",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              }
+            ]
+          },
+          "suggestions": [
+            [
+              "homework"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "equipments",
+                "exceptions": [
+                  {
+                    "text": "he|she|it|who|and",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              }
+            ]
+          },
+          "suggestions": [
+            [
+              "equipment"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "luggages",
+                "exceptions": [
+                  {
+                    "text": "he|she|it|who|and",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              }
+            ]
+          },
+          "suggestions": [
+            [
+              "luggage"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "baggages",
+                "exceptions": [
+                  {
+                    "text": "he|she|it|who|and",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              }
+            ]
+          },
+          "suggestions": [
+            [
+              "baggage"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "advices",
+                "exceptions": [
+                  {
+                    "text": "he|she|it|who|and",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              }
+            ]
+          },
+          "suggestions": [
+            [
+              "advice"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "knowledges",
+                "exceptions": [
+                  {
+                    "text": "he|she|it|who|and",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              }
+            ]
+          },
+          "suggestions": [
+            [
+              "knowledge"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "softwares",
+                "exceptions": [
+                  {
+                    "text": "he|she|it|who|and",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              }
+            ]
+          },
+          "suggestions": [
+            [
+              "software"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "hardwares",
+                "exceptions": [
+                  {
+                    "text": "he|she|it|who|and",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              }
+            ]
+          },
+          "suggestions": [
+            [
+              "hardware"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "sceneries",
+                "exceptions": [
+                  {
+                    "text": "he|she|it|who|and",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              }
+            ]
+          },
+          "suggestions": [
+            [
+              "scenery"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "machineries",
+                "exceptions": [
+                  {
+                    "text": "he|she|it|who|and",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              }
+            ]
+          },
+          "suggestions": [
+            [
+              "machinery"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "jewelleries",
+                "exceptions": [
+                  {
+                    "text": "he|she|it|who|and",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              }
+            ]
+          },
+          "suggestions": [
+            [
+              "jewellery"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "feedbacks",
+                "exceptions": [
+                  {
+                    "text": "he|she|it|who|and",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              }
+            ]
+          },
+          "suggestions": [
+            [
+              "feedback"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "housings",
+                "exceptions": [
+                  {
+                    "text": "he|she|it|who|and",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              }
+            ]
+          },
+          "suggestions": [
+            [
+              "housing"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "slangs",
+                "exceptions": [
+                  {
+                    "text": "he|she|it|who|and",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              }
+            ]
+          },
+          "suggestions": [
+            [
+              "slang"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "bullshits",
+                "exceptions": [
+                  {
+                    "text": "he|she|it|who|and",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              }
+            ]
+          },
+          "suggestions": [
+            [
+              "bullshit"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "garbages",
+                "exceptions": [
+                  {
+                    "text": "he|she|it|who|and",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              }
+            ]
+          },
+          "suggestions": [
+            [
+              "garbage"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "rubbishes",
+                "exceptions": [
+                  {
+                    "text": "he|she|it|who|and",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              }
+            ]
+          },
+          "suggestions": [
+            [
+              "rubbish"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "musics",
+                "exceptions": [
+                  {
+                    "text": "he|she|it|who|and",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              }
+            ]
+          },
+          "suggestions": [
+            [
+              "music"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "poetries",
+                "exceptions": [
+                  {
+                    "text": "he|she|it|who|and",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              }
+            ]
+          },
+          "suggestions": [
+            [
+              "poetry"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "the|these|those|many|some|any|more|several|my|your|his|her|our|their",
+                "regex": true
+              },
+              {
+                "text": "evidences"
+              }
+            ],
+            "marker": [
+              1,
+              2
+            ]
+          },
+          "suggestions": [
+            [
+              "evidence"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "the|these|those|many|some|any|more|several|my|your|his|her|our|their",
+                "regex": true
+              },
+              {
+                "text": "researches"
+              }
+            ],
+            "marker": [
+              1,
+              2
+            ]
+          },
+          "suggestions": [
+            [
+              "research"
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "We bought new furnitures.",
+          "marker": [
+            14,
+            24
+          ],
+          "corrections": [
+            "furniture"
+          ]
+        },
+        {
+          "text": "I have a lot of homeworks today.",
+          "marker": [
+            16,
+            25
+          ],
+          "corrections": [
+            "homework"
+          ]
+        },
+        {
+          "text": "Thank you for your feedbacks.",
+          "marker": [
+            19,
+            28
+          ],
+          "corrections": [
+            "feedback"
+          ]
+        },
+        {
+          "text": "The evidences are clear.",
+          "marker": [
+            4,
+            13
+          ],
+          "corrections": [
+            "evidence"
+          ]
+        }
+      ],
+      "right": [
+        "We bought new furniture.",
+        "I have a lot of homework today.",
+        "She works and he bullshits.",
+        "Mandatory trainings are common."
+      ],
+      "approved": true,
+      "checksum": "320ca4431e75513e"
+    },
+    {
+      "id": "CUSTOM_MISSING_IT",
+      "name": "Is very difficult (It is)",
+      "check": "C19",
+      "category": "GRAMMAR",
+      "confidence": "possible",
+      "group": "fragment",
+      "reference": "https://dictionary.cambridge.org/grammar/british-grammar/subjects",
+      "origin": "NAB custom addition",
+      "explanation": "This sentence has no subject. A statement usually needs one, such as \"it\".",
+      "patterns": [
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "is|was",
+                "regex": true
+              },
+              {
+                "text": "not|n't",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "very|so|too|really|quite|also|always|still",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "role": "JJ",
+                "skip": -1,
+                "exceptions": [
+                  {
+                    "text": "\\?|\"|”",
+                    "regex": true,
+                    "scope": "next"
+                  }
+                ]
+              },
+              {
+                "text": "\\.",
+                "regex": true
+              }
+            ],
+            "marker": [
+              1,
+              2
+            ]
+          },
+          "suggestions": [
+            [
+              "It ",
+              {
+                "match": {
+                  "token": 2,
+                  "case_conversion": "alllower"
+                }
+              }
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "Is very difficult to learn English.",
+          "marker": [
+            0,
+            2
+          ],
+          "corrections": [
+            "It is"
+          ]
+        },
+        {
+          "text": "Was cold and dark outside.",
+          "marker": [
+            0,
+            3
+          ],
+          "corrections": [
+            "It was"
+          ]
+        }
+      ],
+      "right": [
+        "It is very difficult to learn English.",
+        "Is it difficult?",
+        "Is tall Tom here?",
+        "Is anybody there?"
+      ],
+      "approved": true,
+      "checksum": "bd95faa2832c49c3"
+    }
+  ]
+}

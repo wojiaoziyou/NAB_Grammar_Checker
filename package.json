@@ -13,6 +13,7 @@
     "typecheck": "tsc",
     "test": "node --test --test-concurrency=1 \"tests/*/*.test.ts\"",
     "check-rules": "node scripts/check-rules.ts",
+    "custom-rules": "node scripts/custom-rules.ts",
     "measure": "node scripts/measure.ts",
     "false-alarms": "node scripts/false-alarms.ts"
   },

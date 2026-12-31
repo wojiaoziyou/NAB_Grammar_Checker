@@ -47,6 +47,7 @@ export function readData(read: (path: string) => string, allRules = false): Engi
     properNames: table("proper-names.txt"),
     contextWords: rows("context-words.jsonl"),
     grammarRules: rows("grammar-rules.jsonl"),
+    customRules: rows("custom-rules.jsonl"),
     roleRules: rows("role-rules.jsonl"),
     sentenceRules: rows("sentence-rules.jsonl"),
     builtInChecks: JSON.parse(read("rules/built-in.json")).checks,

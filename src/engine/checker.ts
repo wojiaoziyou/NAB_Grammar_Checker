@@ -54,7 +54,7 @@ export class Checker {
       this.#matcher,
       this.lexicon,
     );
-    const enabled = data.grammarRules
+    const enabled = [...data.grammarRules, ...data.customRules]
       .filter((rule) => data.ruleStatus.get(rule.id) !== "off")
       .map((rule) => ({
         ...rule,

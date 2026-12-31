@@ -50,6 +50,7 @@ jobs:
         # and the tests with a browser only run on Windows.
         run: >
           node --test --test-concurrency=1
+          tests/engine/custom-rules.test.ts
           tests/engine/document.test.ts
           tests/engine/markdown.test.ts
           tests/engine/rules.test.ts

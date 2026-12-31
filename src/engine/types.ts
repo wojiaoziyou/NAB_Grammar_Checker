@@ -20,6 +20,8 @@ export interface WordSpec {
   negate_tag?: boolean;
   chunk?: string;
   chunk_regex?: string;
+  /** A regular expression for the likely role. Only custom rules use it. */
+  role?: string;
   space_before?: string;
   /** Which word an exception looks at: this one, the next or the previous. */
   scope?: string;
@@ -88,6 +90,8 @@ export interface GrammarRuleSpec {
   suggestions?: TextPart[][];
   short?: string;
   url?: string;
+  /** Where the rule comes from, if it is not from LanguageTool. */
+  source?: string;
   examples: { wrong: WrongExample[]; right: string[] };
 }
 
@@ -170,6 +174,8 @@ export interface EngineData {
   properNames: string;
   contextWords: ContextWordsSpec[];
   grammarRules: GrammarRuleSpec[];
+  /** The approved rules from `rules/custom/rules.json`. */
+  customRules: GrammarRuleSpec[];
   roleRules: RoleRuleSpec[];
   sentenceRules: SentenceRuleSpec[];
   builtInChecks: BuiltInCheckSpec[];

@@ -27,6 +27,8 @@ interface Condition {
   readonly tag: TextTest | null;
   readonly negateTag: boolean;
   readonly phrase: TextTest | null;
+  /** Tests the most likely role, while "tag" accepts any possible role. */
+  readonly role: RegExp | null;
   readonly spaceBefore: boolean | null;
   readonly exceptions: Condition[];
   readonly nextExceptions: Condition[];
@@ -174,6 +176,7 @@ export class PatternMatcher {
   readonly #lexicon: Lexicon;
   readonly #conditions = new Map<string, Condition>();
   readonly #signatures = new Map<string, Signature>();
+  #usesLikelyRoles = false;
 
   constructor(lexicon: Lexicon) {
     this.#lexicon = lexicon;
@@ -270,6 +273,7 @@ export class PatternMatcher {
       tag: null,
       negateTag: false,
       phrase: null,
+      role: null,
       spaceBefore: null,
       exceptions: [],
       nextExceptions: options.flatMap((option) => option.nextExceptions),
@@ -294,6 +298,7 @@ export class PatternMatcher {
     const nextExceptions = scoped("next");
     const previousExceptions = scoped("previous");
     const words = spec.text === undefined || spec.negate ? null : literalWords(spec);
+    this.#usesLikelyRoles ||= spec.role !== undefined;
     const condition: Condition = {
       id: this.#conditions.size,
       options: null,
@@ -304,6 +309,7 @@ export class PatternMatcher {
       tag: tagTest(spec),
       negateTag: spec.negate_tag ?? false,
       phrase: phraseTest(spec),
+      role: spec.role === undefined ? null : new RegExp(`^(?:${spec.role})$`),
       spaceBefore: spaceTest(spec),
       exceptions,
       nextExceptions,
@@ -322,6 +328,7 @@ export class PatternMatcher {
 
   #signatureOf(token: Token): Signature {
     let key = `${token.spaceBefore ? 1 : 0}${token.text}\t${token.phrases.join()}`;
+    if (this.#usesLikelyRoles) key += `\t${token.role}`;
     for (const reading of token.readings) key += `\t${reading.lemma}/${reading.tag}`;
     let signature = this.#signatures.get(key);
     if (signature === undefined) {
@@ -361,6 +368,7 @@ export class PatternMatcher {
     ) {
       return false;
     }
+    if (condition.role !== null && !condition.role.test(token.role)) return false;
     // Without a text, "negate" belongs to the phrase condition.
     if (condition.text === null && condition.negate && condition.phrase === null) {
       return false;

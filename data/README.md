@@ -16,6 +16,8 @@ Then test the rules on their own examples, which updates `rule-status.tsv`:
 npm.cmd run check-rules
 ```
 
+`custom-rules.jsonl` is made from [`rules/custom/rules.json`](../rules/custom/rules.json) by `npm.cmd run custom-rules`.
+
 Do not edit anything in `sources` or `generated` by hand. To keep or drop a LanguageTool rule, edit [`rules/selection.json`](../rules/selection.json) and rebuild.
 
 ## Sources
@@ -43,13 +45,14 @@ LanguageTool's word lists are built from older lists with their own terms. Keep 
 
 LanguageTool's build scripts ([US](https://github.com/languagetool-org/languagetool/blob/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/make_en_us_dict.sh), [UK](https://github.com/languagetool-org/languagetool/blob/v5.9/languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/make_en_gb_dict.sh)) name the source of the frequencies. How the words were counted is not documented.
 
-`role-counts.tsv` is made from the treebank, so it is under CC BY-SA 4.0. `old-words.tsv` is made from Webster's dictionary, which is in the public domain. The other generated files follow LanguageTool's terms. The MIT licence of this repository does not cover this folder.
+`role-counts.tsv` is made from the treebank, so it is under CC BY-SA 4.0. `old-words.tsv` is made from Webster's dictionary, which is in the public domain. `custom-rules.jsonl` belongs to this project. The other generated files follow LanguageTool's terms. The MIT licence of this repository does not cover the rest of this folder.
 
 ## Generated files
 
 | File | Contents |
 |---|---|
 | `grammar-rules.jsonl` | Grammar rules in use, one per line |
+| `custom-rules.jsonl` | The extra rules that are approved. Empty until the first approval |
 | `role-rules.jsonl` | Rules that choose between the roles of a word, such as noun or verb |
 | `rule-status.tsv` | Rules that fail some of their own examples, and are limited or switched off |
 | `sentence-rules.jsonl` | Where a sentence ends, including exceptions such as "Dr." |

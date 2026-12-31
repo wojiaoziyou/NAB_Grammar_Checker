@@ -478,6 +478,11 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
     assert.deepEqual(await rows(), ["recieve → receive"]);
   });
 
+  it("shows the approved custom rules", async () => {
+    await paste("Dean is hunter.");
+    assert.deepEqual(await rows(), ["hunter → a hunter"]);
+  });
+
   it("follows the writing type and its settings", async () => {
     const choose = async (id: string, value: string): Promise<void> => {
       await browser.run(`(() => {

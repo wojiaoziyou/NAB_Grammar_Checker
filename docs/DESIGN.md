@@ -77,7 +77,7 @@ Highlighted text and error list
 | Informal words | LT's rules for words such as "gonna", and our own code for "ain't" |
 | Contractions | LT only knows "wasn't" and "it's", so our own code covers the others. The message is adapted from LT |
 | Old-fashioned English | Words from Webster's 1913, and old verb forms such as "knowest" and "goeth", which our own code recognises. They are accepted everywhere, only in dialogue, or nowhere. Where they are not accepted, they are possible issues with their meaning or modern form |
-| Tense and time words | LT's `PERFECT_TENSE_SINCE`. `MISSING_PAST_TENSE` fails its own examples, so it is off. More rules come in milestone 6 |
+| Tense and time words | LT's `PERFECT_TENSE_SINCE`. `MISSING_PAST_TENSE` fails its own examples, so it is off. The extra rule `CUSTOM_PAST_TIME` covers words such as "yesterday" and "last week" |
 
 **Old words must not hide typos.** Many old words look like typos: "wich" is also an old word for a village. So an old word that looks like a modern one is never accepted silently. It stays an error if the modern word is common, and is a possible issue otherwise. The dictionary's label and an added ending ("moisty") make an old word more likely. "Knowest" needs a "thou" in its sentence. A capital letter in the middle of a sentence means a name.
 
@@ -148,6 +148,7 @@ data/sources/       downloaded originals, with licences and checksums
 data/generated/     readable files made by the scripts
 rules/selection.json  which LT rules are kept or dropped, and why
 rules/custom/       extra rules, created, reviewed and approved by the developer of NAB Grammar Checker
+rules/custom/rules.json  the extra rules, with their approval
 rules/custom/vocabulary.json  the developer's own words and typos
 rules/built-in.json   texts for checks that are program code, such as a/an
 scripts/            Python: convert the dictionary, rules and counts
@@ -163,25 +164,33 @@ dist/               the finished HTML file, not in Git
 
 These cover mistakes that LT misses. AI or the developer drafts the whole rule: pattern, explanation, suggestion and examples. The developer reviews, changes, approves the needed ones or deletes the unwanted ones.
 
-```yaml
-id: CUSTOM_EXAMPLE_ID      # extra rules always start with CUSTOM_
-category: C4
-confidence: error          # error or possible
-origin: ai-drafted         # or developer, if the developer of NAB Grammar Checker manually writes it
-explanation: >
-  ...
-reference: ...             # link to a human-written grammar page, if there is one
-pattern: ...
-suggestion: ...
-wrong:                     # must be flagged
-  - ...
-right:                     # must not be flagged
-  - ...
-approved: false            # only the developer of NAB Grammar Checker changes this to true
+The rules are in `rules/custom/rules.json`:
+
+| Field | Meaning |
+|---|---|
+| `id`, `name` | Extra rules always start with `CUSTOM_` |
+| `check` | The requirement it belongs to, such as C4 |
+| `confidence` | `error` or `possible` |
+| `group` | Only if the writing type changes it, such as `tense` |
+| `origin` | `ai-drafted`, or `developer` if the developer of NAB Grammar Checker writes or overwrites it |
+| `explanation` | The reason shown on the page |
+| `reference` | Link to a human-written grammar page, if there is one |
+| `patterns` | What to find, with suggestions. Same format as LT's rules in `grammar-rules.jsonl`, plus `role`: the most likely role of a word |
+| `wrong` | Examples that must be flagged, with the marked place and the corrections |
+| `right` | Examples that must not be flagged |
+| `approved`, `checksum` | Set by the `approve` command below, only when the developer of NAB Grammar Checker decides so |
+
+```powershell
+npm.cmd run custom-rules                      # test all rules, publish the approved ones
+npm.cmd run custom-rules -- evidence          # what each rule finds in correct texts
+npm.cmd run custom-rules -- approve CUSTOM_X  # approve rules as they are now
+npm.cmd run custom-rules -- reject CUSTOM_X   # turn rules off again
 ```
 
-- The build **refuses to enable** a rule without an origin, an explanation, both kinds of examples and approval (T4, T6).
-- If an approved rule is changed later, its approval is reset to `false`.
+Only approved rules are written to `data/generated/custom-rules.jsonl`, which the checker reads. Drafts are never in the page.
+
+- A rule **cannot be approved** without an origin, an explanation and both kinds of examples, or if one of its examples gives another result (T4, T6).
+- The checksum covers the whole rule. If an approved rule is changed later, its approval is reset to `false`.
 - The page labels these rules, for example "Source: the developer of NAB Grammar Checker" (for the rules that are created, reviewed, and approved by the developer manually, with or without AI drafting). They are never mixed in with LT rules.
 - Drafts come in small batches. Each one shows the rule, its examples and any false alarms it caused in the test texts, so there is evidence to judge it by.
 
@@ -212,7 +221,7 @@ This file is part of the tool. Words added on the page later (U6) go into the pe
 | Although it was late, but he stayed. | Possible |
 | I bought car. | Possible |
 
-Some of these may start working once the phrase grouper improves. Extra rules are only drafted for those still missing after milestone 3.
+The first 16 extra rules, approved in milestone 6, fill all of these gaps. A test keeps it that way. In 140,000 words of correct texts, they raise one possible issue and no errors.
 
 ## 7. The page
 
@@ -286,8 +295,8 @@ Each milestone must pass its check before the next one starts.
 | 3 | Phrase grouper and false-alarm tuning (**done**) | No more than 1 false alarm per 1,000 words for "error" rules |
 | 4 | Markdown, spelling, whole-text checks and merger (**done**) | Markdown and position tests pass |
 | 5 | The page (**done**) | The developer can check a real text from start to finish |
-| 6 | Extra rules | The developer has approved or rejected every draft, and the sample testing passage gives the required results |
-| 7 | Writing types, settings and backup (**done**) | All "must" requirements pass, except the gaps that milestone 6 fills: C3 and parts of C4, C5, C6, C8 and C9 |
+| 6 | Extra rules (**done**) | The developer has approved or rejected every draft, and the sample testing passage gives the required results; filled the last gaps: C3 and parts of C4, C5, C6, C8 and C9 |
+| 7 | Writing types, settings and backup (**done**) | All "must" requirements pass. |
 
 ## 11. Risks
 
