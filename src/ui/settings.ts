@@ -12,6 +12,10 @@ import {
 
 const KEY = "nab-grammar-checker";
 
+/** "system" follows the light or dark mode of Windows. */
+export const THEMES = ["system", "light", "dark"] as const;
+export type Theme = (typeof THEMES)[number];
+
 export interface DisabledRule {
   topic: string;
   name: string;
@@ -25,6 +29,7 @@ export interface Settings {
   showPossible: boolean;
   /** Show Markdown symbols instead of what they mean. */
   isRaw: boolean;
+  theme: Theme;
   words: string[];
   disabledRules: DisabledRule[];
 }
@@ -67,13 +72,14 @@ function readLevels(found: unknown): Settings["levels"] {
 
 function readSettings(found: unknown): Settings {
   const stored = isRecord(found) ? found : {};
-  const { variant, writingType, words, disabledRules } = stored;
+  const { variant, writingType, theme, words, disabledRules } = stored;
   return {
     variant: variant === "en-US" || variant === "en-GB" ? variant : "auto",
     writingType: WRITING_TYPES.find((type) => type === writingType) ?? "fiction",
     levels: readLevels(stored["levels"]),
     showPossible: stored["showPossible"] === true,
     isRaw: stored["isRaw"] === true,
+    theme: THEMES.find((one) => one === theme) ?? "system",
     words: Array.isArray(words) ? words.filter((word) => typeof word === "string") : [],
     disabledRules: Array.isArray(disabledRules) ? disabledRules.filter(isRule) : [],
   };

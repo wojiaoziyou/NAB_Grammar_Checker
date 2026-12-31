@@ -25,12 +25,14 @@ import {
   loadSettings,
   readBackup,
   saveSettings,
+  type Theme,
   TYPE_CHECKS,
   withLevel,
   writeBackup,
 } from "./settings.ts";
 import { type Mark, TextField } from "./text-field.ts";
 import { type Edit, moveRange, type TextRange, TextStore } from "./text-store.ts";
+import { showTheme } from "./theme.ts";
 
 /** Wait for a pause in typing before checking again. */
 const TYPING_PAUSE = 700;
@@ -105,6 +107,7 @@ class Page {
   readonly #possible = byId<HTMLInputElement>("possible");
   readonly #variant = byId<HTMLSelectElement>("variant");
   readonly #type = byId<HTMLSelectElement>("type");
+  readonly #theme = byId<HTMLSelectElement>("theme");
 
   /** The problems of the last check, moved along with later changes. */
   #issues: TextIssue[] = [];
@@ -203,6 +206,11 @@ class Page {
     this.#type.addEventListener("change", () => {
       this.#settings.writingType = this.#type.value as WritingType;
       this.#changeSettings();
+    });
+    this.#theme.addEventListener("change", () => {
+      this.#settings.theme = this.#theme.value as Theme;
+      saveSettings(this.#settings);
+      showTheme(this.#settings.theme);
     });
     const backup = byId<HTMLInputElement>("backup");
     byId("export").addEventListener("click", () => this.#saveBackup());
@@ -678,6 +686,8 @@ class Page {
     const { words, disabledRules } = this.#settings;
     this.#variant.value = this.#settings.variant;
     this.#type.value = this.#settings.writingType;
+    this.#theme.value = this.#settings.theme;
+    showTheme(this.#settings.theme);
     this.#possible.checked = this.#settings.showPossible;
     this.#showLevels();
     const showList = (id: string, names: string[], button: string, remove: (at: number) => void) => {

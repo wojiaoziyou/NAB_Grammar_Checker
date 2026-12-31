@@ -586,6 +586,45 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
     assert.deepEqual(await rows(), []);
   });
 
+  it("has a light and a dark theme, from the first moment on", async () => {
+    const back = (): Promise<string> => browser.run("getComputedStyle(document.body).backgroundColor");
+    const [light, dark] = ["rgb(244, 243, 239)", "rgb(29, 31, 33)"];
+    const setSystem = (value: string): Promise<unknown> =>
+      browser.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value }] });
+    const choose = (theme: string): Promise<void> =>
+      browser.run(`(() => {
+        const menu = document.querySelector("#theme");
+        menu.value = "${theme}";
+        menu.dispatchEvent(new Event("change"));
+      })()`);
+    try {
+      await setSystem("light");
+      assert.equal(await back(), light);
+      await setSystem("dark");
+      assert.equal(await back(), dark);
+      await choose("light");
+      assert.equal(await back(), light);
+      await setSystem("light");
+      await choose("dark");
+      assert.equal(await back(), dark);
+
+      const { identifier } = await browser.send("Page.addScriptToEvaluateOnNewDocument", {
+        source: `new MutationObserver(() => {
+          if (document.body !== null) window.first ??= getComputedStyle(document.body).backgroundColor;
+        }).observe(document, { childList: true, subtree: true });`,
+      }) as { identifier: string };
+      await browser.send("Page.reload");
+      await browser.until(`window.first !== undefined && ${READY}`);
+      await browser.send("Page.removeScriptToEvaluateOnNewDocument", { identifier });
+      assert.equal(await browser.run("window.first"), dark);
+      assert.equal(await browser.run(`document.querySelector("#theme").value`), "dark");
+      await choose("system");
+      assert.equal(await back(), light);
+    } finally {
+      await browser.send("Emulation.setEmulatedMedia", { features: [] });
+    }
+  });
+
   it("saves and restores a backup without the text", async () => {
     await paste("We met Khinssa and Khorrsa. I'm gonna go.");
     await click("Khinssa");

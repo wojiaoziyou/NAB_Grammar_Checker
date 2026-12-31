@@ -7,6 +7,7 @@
 <meta name="google" content="notranslate">
 <title>NAB Grammar Checker</title>
 <link rel="icon" type="image/png" href="{{icon}}">
+<script>{{start}}</script>
 <style>{{style}}</style>
 </head>
 <body>
@@ -49,6 +50,17 @@
     <ol id="issues"></ol>
     <details id="choices">
       <summary>Settings</summary>
+      <h2>Appearance</h2>
+      <ul>
+        <li>
+          <label for="theme">Theme</label>
+          <select id="theme">
+            <option value="system">Same as system (default)</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </li>
+      </ul>
       <h2 id="levels-title"></h2>
       <ul id="levels"></ul>
       <h2>Personal dictionary</h2>

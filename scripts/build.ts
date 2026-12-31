@@ -88,11 +88,13 @@ export function buildPage(): string {
   const readUi = (name: string): string =>
     readFileSync(join(UI, name), "utf8").replaceAll("\r\n", "\n");
   const style = readUi("page.css");
+  // Both scripts of the page use the same names, so this one gets its own scope.
+  const start = checkScript("start.ts", `(() => {\n${joinModules(join(UI, "start.ts"))}})();\n`);
   const page = checkScript("page.ts", joinModules(join(UI, "page.ts")));
   // Block everything except the parts of this file (T3).
   const policy = [
     "default-src 'none'",
-    `script-src ${hashOf(page)}`,
+    `script-src ${hashOf(start)} ${hashOf(page)}`,
     `style-src ${hashOf(style)}`,
     "worker-src blob:",
     // Only images inside this file, for the icon.
@@ -103,6 +105,7 @@ export function buildPage(): string {
   const parts: Record<string, string> = {
     policy,
     icon: `data:image/png;base64,${readFileSync(ICON).toString("base64")}`,
+    start,
     style,
     page,
     data: embedData(),

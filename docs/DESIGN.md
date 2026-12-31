@@ -261,6 +261,7 @@ The first 16 extra rules, approved in milestone 6, fill all of these gaps. A tes
 - "Turn off this rule" also turns off LT's related rules about the same mistake. Two of LT's groups collect unrelated mistakes, and there only the one rule is turned off.
 - "Ignore once" and the undo history stay in memory and disappear when the page closes.
 - The word count at the bottom changes with the text. Markdown signs on their own are not counted, but words inside code and links are.
+- The page has light and dark colors. It follows Windows, unless "Settings" says otherwise. A small script at the top of the page sets the colors before the data is loaded.
 - The writing type is chosen at the top and starts with Fiction. Its checks can be changed under "Settings".
 
 **The finished file.** `npm.cmd run build` writes `dist/nab-grammar-checker.html` (28 MB). It holds the page, its icon, the engine and all data as readable text. Our own script only removes the types and joins the files, so nobody else's program code is in it. The file is not in Git, because it can be built again at any time.
