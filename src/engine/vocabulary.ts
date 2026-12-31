@@ -32,7 +32,7 @@ export class TypoCheck {
             ruleId: spec.id,
             ruleName: `${spec.wrong} → ${spec.right}`,
             category: "TYPOS",
-            confidence: "error",
+            confidence: spec.confidence,
             start,
             end: start + found.length,
             message: spec.explanation,

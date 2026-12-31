@@ -36,7 +36,7 @@ describe("spelling (C1)", () => {
 
   it("knows Cas, but not Cass", () => {
     assert.deepEqual(find("I saw Cas. It was Cas's hat and Cas' coat."), []);
-    assert.deepEqual(find("I saw Cass."), ["Cass -> Cas"]);
+    assert.deepEqual(find("I saw Cass."), ["Cass -> Cas?"]);
   });
 
   it("skips addresses, file names and tags", () => {

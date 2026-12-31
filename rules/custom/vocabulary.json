@@ -1,5 +1,5 @@
 {
-  "about": "Your own words and typos. 'words' are always accepted, with a role such as NNP (a name), NN (a noun), NN:U (a noun without a plural), NN:UN (with or without a plural), NNS (a plural noun), JJ (an adjective) or VB, VBP, VBZ, VBD, VBN, VBG (verb forms). A word with several roles has one row for each. Possessives such as Cas's and Cas' are accepted automatically. 'typos' are always flagged.",
+  "about": "Custom words and typos defined by the developer of NAB Grammar Checker based on common usage during writing. 'words' are always accepted, with a role such as NNP (a name), NN (a noun), NN:U (a noun without a plural), NN:UN (with or without a plural), NNS (a plural noun), JJ (an adjective) or VB, VBP, VBZ, VBD, VBN, VBG (verb forms). A word with several roles has one row for each. Possessives such as Cas's and Cas' are accepted automatically. 'typos' are always flagged, with the confidence 'error' or 'possible'.",
   "words": [
     {"word": "Cas", "tag": "NNP"},
     {"word": "Castiel", "tag": "NNP"},
@@ -50,6 +50,7 @@
       "id": "CUSTOM_TYPO_CASS",
       "wrong": "Cass",
       "right": "Cas",
+      "confidence": "possible",
       "explanation": "\"Cass\" is a typo of \"Cas\".",
       "origin": "the developer of NAB Grammar Checker, destiel fandom",
       "examples": {

@@ -143,6 +143,7 @@ export interface TypoSpec {
   id: string;
   wrong: string;
   right: string;
+  confidence: Confidence;
   explanation: string;
   origin: string;
   examples: { wrong: string[]; right: string[] };
