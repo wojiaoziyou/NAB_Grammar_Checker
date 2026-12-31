@@ -3,7 +3,7 @@
 import { type Lexicon, type Reading, startsWithCapital } from "./lexicon.ts";
 import type { PatternMatch } from "./patterns.ts";
 import { toJavaScript, wholeWord } from "./regex.ts";
-import type { Token } from "./tokens.ts";
+import type { Textunit } from "./textunits.ts";
 import type { GrammarRuleSpec, MatchSpec, TextPart } from "./types.ts";
 
 /** Tags that ask for an article instead of another form of the word. */
@@ -72,11 +72,11 @@ function targetTag(spec: MatchSpec, readings: readonly Reading[]): string {
 }
 
 /** Return the forms of the word that `spec` asks for, such as its plural. */
-function inflect(spec: MatchSpec, token: Token, lexicon: Lexicon): string[] {
+function inflect(spec: MatchSpec, textunit: Textunit, lexicon: Lexicon): string[] {
   const wanted = spec.postag!;
-  if (wanted === INDEFINITE_ARTICLE) return [withArticle(lowerFirst(token.text), lexicon)];
+  if (wanted === INDEFINITE_ARTICLE) return [withArticle(lowerFirst(textunit.text), lexicon)];
   if (wanted === ANY_ARTICLE) {
-    const word = lowerFirst(token.text);
+    const word = lowerFirst(textunit.text);
     return [withArticle(word, lexicon), `the ${word}`];
   }
   const useArticle = wanted.endsWith("\\+INDT");
@@ -87,14 +87,14 @@ function inflect(spec: MatchSpec, token: Token, lexicon: Lexicon): string[] {
     spec.postag_regexp === "yes" ||
     spec.postag_replace !== undefined ||
     spec.lemma !== undefined;
-  const tag = isPattern ? targetTag(formSpec, token.readings) : wanted;
+  const tag = isPattern ? targetTag(formSpec, textunit.readings) : wanted;
   // Not every tag is marked as a pattern, although some contain "VB.*". A noun
   // can have extra information, such as "NN:UN".
   const pattern = tagPattern(/^NNS?$/.test(tag) ? `${tag}(:.+)?` : tag);
   const lemmas =
     spec.lemma !== undefined
       ? [spec.lemma]
-      : [...new Set(token.readings.map((reading) => reading.lemma))];
+      : [...new Set(textunit.readings.map((reading) => reading.lemma))];
   const forms = new Set<string>();
   for (const lemma of lemmas) {
     if (lemma === null) continue;
@@ -121,11 +121,11 @@ export function changeText(spec: MatchSpec, word: string): string {
   return convertCase(changed, spec.case_conversion, word);
 }
 
-/** Return the word, or the forms of it, that `spec` copies from `token`. */
-export function copiedForms(spec: MatchSpec, token: Token, lexicon: Lexicon): string[] {
-  if (spec.postag === undefined) return [changeText(spec, spec.lemma ?? token.text)];
-  return inflect(spec, token, lexicon).map((form) =>
-    convertCase(form, spec.case_conversion, token.text),
+/** Return the word, or the forms of it, that `spec` copies from `textunit`. */
+export function copiedForms(spec: MatchSpec, textunit: Textunit, lexicon: Lexicon): string[] {
+  if (spec.postag === undefined) return [changeText(spec, spec.lemma ?? textunit.text)];
+  return inflect(spec, textunit, lexicon).map((form) =>
+    convertCase(form, spec.case_conversion, textunit.text),
   );
 }
 
@@ -135,19 +135,19 @@ export interface WordSource {
   forms(spec: MatchSpec): string[];
 }
 
-/** Read the words from the tokens a pattern matched. */
+/** Read the words from the text units a pattern matched. */
 export function matchedWords(
   match: PatternMatch,
-  tokens: readonly Token[],
+  textunits: readonly Textunit[],
   text: string,
   lexicon: Lexicon,
 ): WordSource {
   const spanAt = (number: number): readonly [number, number] | null =>
     // Some rules count one word too many and mean the last one.
     match.spans[Math.min(number, match.spans.length) - 1] ?? null;
-  const tokenAt = (number: number): Token | null => {
+  const textunitAt = (number: number): Textunit | null => {
     const span = spanAt(number);
-    return span === null ? null : tokens[span[1]]!;
+    return span === null ? null : textunits[span[1]]!;
   };
   return {
     plain: (number) => {
@@ -155,17 +155,17 @@ export function matchedWords(
       if (span === null) return "";
       const [first, last] = span;
       return first === last
-        ? tokens[first]!.text
-        : text.slice(tokens[first]!.start, tokens[last]!.end);
+        ? textunits[first]!.text
+        : text.slice(textunits[first]!.start, textunits[last]!.end);
     },
     forms: (spec) => {
-      const token = tokenAt(spec.token);
-      if (token === null) return [""];
-      const forms = copiedForms(spec, token, lexicon);
+      const textunit = textunitAt(spec.textunit);
+      if (textunit === null) return [""];
+      const forms = copiedForms(spec, textunit, lexicon);
       if (spec.include_skipped === undefined) return forms;
-      const following = match.spans.slice(spec.token).find((span) => span !== null);
-      const until = following === undefined ? token.end : tokens[following![0]]!.start;
-      const skipped = text.slice(token.end, until).trimEnd();
+      const following = match.spans.slice(spec.textunit).find((span) => span !== null);
+      const until = following === undefined ? textunit.end : textunits[following![0]]!.start;
+      const skipped = text.slice(textunit.end, until).trimEnd();
       return spec.include_skipped === "following"
         ? [skipped.trimStart()]
         : forms.map((form) => form + skipped);

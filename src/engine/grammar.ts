@@ -14,7 +14,7 @@ import { toJavaScript } from "./regex.ts";
 import type { TextRange } from "./sentences.ts";
 import type { Speller } from "./spelling.ts";
 import { changeText, fillTexts, matchedWords, type WordSource } from "./suggestions.ts";
-import { Token } from "./tokens.ts";
+import { Textunit } from "./textunits.ts";
 import type { GrammarRuleSpec, Issue, MatchSpec, Variant } from "./types.ts";
 
 export const RULE_SOURCE = "LanguageTool 5.9";
@@ -27,14 +27,14 @@ interface GrammarRule {
   readonly filter: Filter | null;
 }
 
-/** A copy of the tokens with the roles from before the role rules. */
-function withRawRoles(tokens: readonly Token[]): Token[] {
-  return tokens.map((token) => {
-    const { text, start, end, spaceBefore, rawReadings, phrases } = token;
-    const copy = new Token(text, start, end, spaceBefore, rawReadings);
+/** A copy of the text units with the roles from before the role rules. */
+function withRawRoles(textunits: readonly Textunit[]): Textunit[] {
+  return textunits.map((textunit) => {
+    const { text, start, end, spaceBefore, rawReadings, phrases } = textunit;
+    const copy = new Textunit(text, start, end, spaceBefore, rawReadings);
     copy.phrases = phrases;
-    copy.uncertain = token.uncertain;
-    copy.role = token.role;
+    copy.uncertain = textunit.uncertain;
+    copy.role = textunit.role;
     return copy;
   });
 }
@@ -78,11 +78,11 @@ export class GrammarRules {
   check(
     text: string,
     range: TextRange,
-    tokens: readonly Token[],
+    textunits: readonly Textunit[],
     variant: Variant | null,
     only: string | null = null,
   ): Issue[] {
-    const sentence = wordsOf(tokens);
+    const sentence = wordsOf(textunits);
     const issues: Issue[] = [];
     for (const number of this.#index.candidates(sentence)) {
       const rule = this.#rules[number]!;
@@ -90,53 +90,53 @@ export class GrammarRules {
       if (only !== null && spec.id !== only) continue;
       if (spec.variant !== undefined && spec.variant !== variant) continue;
       if (rule.regexp !== null) {
-        issues.push(...this.#checkText(rule, rule.regexp, text, range, tokens, sentence, variant));
+        issues.push(...this.#checkText(rule, rule.regexp, text, range, textunits, sentence, variant));
       } else if (this.#matcher.canMatch(rule.pattern!, sentence)) {
-        issues.push(...this.#checkTokens(rule, rule.pattern!, text, tokens, sentence, variant));
+        issues.push(...this.#checkTextunits(rule, rule.pattern!, text, textunits, sentence, variant));
       }
     }
     return issues;
   }
 
-  /** Return the numbers of the tokens that an exception protects. */
+  /** Return the numbers of the text units that an exception protects. */
   #protected(
     rule: GrammarRule,
-    tokens: readonly Token[],
+    textunits: readonly Textunit[],
     sentence: SentenceWords,
   ): Set<number> {
-    const protectedTokens = new Set<number>();
+    const protectedTextunits = new Set<number>();
     for (const pattern of rule.notWhen) {
       if (!this.#matcher.canMatch(pattern, sentence)) continue;
-      for (const match of this.#matcher.find(pattern, tokens)) {
+      for (const match of this.#matcher.find(pattern, textunits)) {
         const from = pattern.hasMarker ? match.markedFirst : match.first;
         const to = pattern.hasMarker ? match.markedLast : match.last;
-        for (let i = from; i <= to; i++) protectedTokens.add(i);
+        for (let i = from; i <= to; i++) protectedTextunits.add(i);
       }
     }
-    return protectedTokens;
+    return protectedTextunits;
   }
 
-  #checkTokens(
+  #checkTextunits(
     rule: GrammarRule,
     pattern: Pattern,
     text: string,
-    sentenceTokens: readonly Token[],
+    sentenceTextunits: readonly Textunit[],
     sentence: SentenceWords,
     variant: Variant | null,
   ): Issue[] {
-    let tokens = sentenceTokens;
+    let textunits = sentenceTextunits;
     if (pattern.usesRawRoles) {
-      tokens = withRawRoles(sentenceTokens);
-      this.#matcher.sign(tokens);
+      textunits = withRawRoles(sentenceTextunits);
+      this.#matcher.sign(textunits);
     }
-    let matches = this.#matcher.find(pattern, tokens);
+    let matches = this.#matcher.find(pattern, textunits);
     if (matches.length === 0) return [];
     if (rule.notWhen.length > 0) {
-      const blocked = this.#protected(rule, tokens, sentence);
-      if (blocked.size > 0) matches = this.#matcher.find(pattern, tokens, blocked);
+      const blocked = this.#protected(rule, textunits, sentence);
+      if (blocked.size > 0) matches = this.#matcher.find(pattern, textunits, blocked);
     }
     return matches
-      .map((match) => this.#report(rule, pattern, match, text, tokens, variant))
+      .map((match) => this.#report(rule, pattern, match, text, textunits, variant))
       .filter((issue) => issue !== null);
   }
 
@@ -145,27 +145,27 @@ export class GrammarRules {
     pattern: Pattern,
     match: PatternMatch,
     text: string,
-    tokens: readonly Token[],
+    textunits: readonly Textunit[],
     variant: Variant | null,
   ): Issue | null {
-    // The first token only marks the start of the sentence.
+    // The first text unit only marks the start of the sentence.
     const markedFirst = Math.max(match.markedFirst, match.markedLast === 0 ? 0 : 1);
-    let start = tokens[markedFirst]!.start;
-    const end = tokens[match.markedLast]!.end;
-    const words = matchedWords(match, tokens, text, this.#lexicon);
+    let start = textunits[markedFirst]!.start;
+    const end = textunits[match.markedLast]!.end;
+    const words = matchedWords(match, textunits, text, this.#lexicon);
     // "LLM" and "I" have capitals in the middle of a sentence too. LanguageTool's
     // rules expect them to count, custom rules do not.
     const isOwnRule = rule.spec.source !== undefined;
     const capitalise =
-      startsWithCapital(tokens[markedFirst]!.text) && (!isOwnRule || markedFirst === 1);
-    const uncertain = this.#matcher.isUncertain(pattern, match, tokens);
-    const lastTokens = match.spans.map((span) => (span === null ? null : tokens[span[1]]!));
-    const filled = this.#fill(rule, words, capitalise, text.slice(start, end), variant, lastTokens);
+      startsWithCapital(textunits[markedFirst]!.text) && (!isOwnRule || markedFirst === 1);
+    const uncertain = this.#matcher.isUncertain(pattern, match, textunits);
+    const lastTextunits = match.spans.map((span) => (span === null ? null : textunits[span[1]]!));
+    const filled = this.#fill(rule, words, capitalise, text.slice(start, end), variant, lastTextunits);
     if (filled === null) return null;
     filled.suggestions = this.#fitSpaces(filled.suggestions, text, start, end);
     // A comma belongs directly after the previous word: "Tom like" -> "Tom, like".
     if (markedFirst > 1 && filled.suggestions.some((s) => s.startsWith(","))) {
-      const previousEnd = tokens[markedFirst - 1]!.end;
+      const previousEnd = textunits[markedFirst - 1]!.end;
       const space = text.slice(previousEnd, start);
       filled.suggestions = filled.suggestions.map((s) =>
         s.startsWith(",") ? s : space + s,
@@ -181,26 +181,26 @@ export class GrammarRules {
     regexp: RegExp,
     text: string,
     range: TextRange,
-    tokens: readonly Token[],
+    textunits: readonly Textunit[],
     sentence: SentenceWords,
     variant: Variant | null,
   ): Issue[] {
     const issues: Issue[] = [];
     const matches = [...text.slice(range.start, range.end).matchAll(regexp)];
     if (matches.length === 0) return issues;
-    const blocked = this.#protected(rule, tokens, sentence);
+    const blocked = this.#protected(rule, textunits, sentence);
     for (const found of matches) {
       const marked = found[rule.spec.regexp!.group ?? 0] ?? found[0];
       if (marked === "") continue;
       const start = range.start + found.index + found[0].indexOf(marked);
       const end = start + marked.length;
       const isBlocked = [...blocked].some(
-        (i) => tokens[i]!.start < end && tokens[i]!.end > start,
+        (i) => textunits[i]!.start < end && textunits[i]!.end > start,
       );
       if (isBlocked) continue;
       const words: WordSource = {
         plain: (number) => found[number] ?? "",
-        forms: (spec: MatchSpec) => [changeText(spec, found[spec.token] ?? "")],
+        forms: (spec: MatchSpec) => [changeText(spec, found[spec.textunit] ?? "")],
       };
       const filled = this.#fill(rule, words, false, marked, variant, []);
       if (filled === null) continue;
@@ -217,7 +217,7 @@ export class GrammarRules {
     capitalise: boolean,
     marked: string,
     variant: Variant | null,
-    tokens: readonly (Token | null)[],
+    textunits: readonly (Textunit | null)[],
   ): { message: string; suggestions: string[] } | null {
     const { message, suggestions: all } = fillTexts(rule.spec, words, capitalise);
     let suggestions: string[] | null = all;
@@ -228,7 +228,7 @@ export class GrammarRules {
       if (suggestions.length === 0) return null;
     }
     if (rule.filter !== null) {
-      suggestions = rule.filter({ marked, suggestions, tokens, variant });
+      suggestions = rule.filter({ marked, suggestions, textunits, variant });
       if (suggestions === null) return null;
     }
     suggestions = suggestions.map((suggestion) => this.#chooseArticle(suggestion));

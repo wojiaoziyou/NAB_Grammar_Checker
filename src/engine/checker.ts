@@ -13,7 +13,7 @@ import { RoleChooser } from "./roles.ts";
 import { SentenceSplitter, type TextRange } from "./sentences.ts";
 import { Speller } from "./spelling.ts";
 import { BuiltInTexts } from "./texts.ts";
-import { type Token, tokenize } from "./tokens.ts";
+import { type Textunit, toTextunits } from "./textunits.ts";
 import { InformalWords, TypoCheck } from "./vocabulary.ts";
 import { WordChecks } from "./words.ts";
 import type {
@@ -96,11 +96,11 @@ export class Checker {
   }
 
   /** Split a sentence into words and find the role of each (steps 3 to 6). */
-  analyse(text: string, range: TextRange, untilRoleRule: string | null = null): Token[] {
-    const tokens = tokenize(text, range, this.lexicon);
-    groupPhrases(tokens, this.#guesser);
-    this.#roles.choose(tokens, text, untilRoleRule);
-    return tokens;
+  analyse(text: string, range: TextRange, untilRoleRule: string | null = null): Textunit[] {
+    const textunits = toTextunits(text, range, this.lexicon);
+    groupPhrases(textunits, this.#guesser);
+    this.#roles.choose(textunits, text, untilRoleRule);
+    return textunits;
   }
 
   /**
@@ -127,17 +127,17 @@ export class Checker {
 
   #checkSentence(sentence: string, variant: Variant | null): Issue[] {
     const range = { start: 0, end: sentence.length };
-    const tokens = this.analyse(sentence, range);
+    const textunits = this.analyse(sentence, range);
     const issues = [
-      ...this.#grammar.check(sentence, range, tokens, variant),
-      ...checkArticles(tokens, this.lexicon, this.texts),
-      ...checkLists(tokens, this.texts),
-      ...checkContractions(tokens, this.texts),
-      ...this.#typos.check(tokens),
-      ...this.#informalWords.check(tokens),
-      ...this.#rareWords.flatMap((rule) => rule.check(tokens, variant)),
-      ...this.speller.check(tokens, sentence, variant),
-      ...this.#words.check(tokens, sentence, variant),
+      ...this.#grammar.check(sentence, range, textunits, variant),
+      ...checkArticles(textunits, this.lexicon, this.texts),
+      ...checkLists(textunits, this.texts),
+      ...checkContractions(textunits, this.texts),
+      ...this.#typos.check(textunits),
+      ...this.#informalWords.check(textunits),
+      ...this.#rareWords.flatMap((rule) => rule.check(textunits, variant)),
+      ...this.speller.check(textunits, sentence, variant),
+      ...this.#words.check(textunits, sentence, variant),
     ];
     return withoutContradictions(issues, sentence).sort((a, b) => a.start - b.start || a.end - b.end);
   }
@@ -145,10 +145,10 @@ export class Checker {
   /** Return the errors one rule finds. Used to test the rules one by one. */
   checkRule(text: string, ruleId: string, variant: Variant): Issue[] {
     return this.sentences(text).flatMap((range) => {
-      const tokens = this.analyse(text, range);
+      const textunits = this.analyse(text, range);
       const rare = this.#rareWords.find(({ spec }) => spec.id === ruleId);
-      if (rare !== undefined) return rare.check(tokens, variant);
-      return this.#grammar.check(text, range, tokens, variant, ruleId);
+      if (rare !== undefined) return rare.check(textunits, variant);
+      return this.#grammar.check(text, range, textunits, variant, ruleId);
     });
   }
 }

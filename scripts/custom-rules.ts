@@ -106,7 +106,7 @@ export function problemsOf(rule: CustomRule, checker: Checker): string[] {
   if ((rule.explanation ?? "").trim() === "") problems.push("it has no explanation");
   if (!rule.wrong?.length || !rule.right?.length) problems.push("it needs both kinds of examples");
   const positions = rule.patterns.flatMap(({ pattern, not_when = [] }) => {
-    return [pattern, ...not_when].flatMap(({ tokens }) => tokens);
+    return [pattern, ...not_when].flatMap(({ textunits }) => textunits);
   });
   if (positions.some((item) => "or" in item && Object.keys(item).length > 1)) {
     problems.push('conditions beside "or" are ignored, so they belong inside one of its options');

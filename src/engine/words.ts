@@ -1,7 +1,7 @@
 /** Checks on the words of one sentence: repeats, names and confused words. */
 
 import type { BuiltInTexts } from "./texts.ts";
-import type { Token } from "./tokens.ts";
+import type { Textunit } from "./textunits.ts";
 import type { EngineData, Issue, Variant } from "./types.ts";
 
 /** Repeating one of these is almost always a slip. */
@@ -64,29 +64,29 @@ export class WordChecks {
     }));
   }
 
-  check(tokens: readonly Token[], text: string, variant: Variant | null): Issue[] {
+  check(textunits: readonly Textunit[], text: string, variant: Variant | null): Issue[] {
     return [
-      ...this.#repeatedWords(tokens),
-      ...this.#phrases(tokens, text, variant),
-      ...this.#confusedWords(tokens),
+      ...this.#repeatedWords(textunits),
+      ...this.#phrases(textunits, text, variant),
+      ...this.#confusedWords(textunits),
     ];
   }
 
-  #repeatedWords(tokens: readonly Token[]): Issue[] {
+  #repeatedWords(textunits: readonly Textunit[]): Issue[] {
     const issues: Issue[] = [];
-    for (let i = 2; i < tokens.length; i++) {
-      const [before, token] = [tokens[i - 1]!, tokens[i]!];
-      const { lower } = token;
-      if (lower !== before.lower || !token.spaceBefore || !/^\p{L}+$/u.test(lower)) continue;
-      const isName = /^\p{Lu}/u.test(before.text) && /^\p{Lu}/u.test(token.text) && i > 2;
-      const isTripled = tokens[i + 1]?.lower === lower || tokens[i - 2]!.lower === lower;
+    for (let i = 2; i < textunits.length; i++) {
+      const [before, textunit] = [textunits[i - 1]!, textunits[i]!];
+      const { lower } = textunit;
+      if (lower !== before.lower || !textunit.spaceBefore || !/^\p{L}+$/u.test(lower)) continue;
+      const isName = /^\p{Lu}/u.test(before.text) && /^\p{Lu}/u.test(textunit.text) && i > 2;
+      const isTripled = textunits[i + 1]?.lower === lower || textunits[i - 2]!.lower === lower;
       if (isName || isTripled || MEANT_TWICE.has(lower)) continue;
       const isFunctionWord =
         FUNCTION_VERBS.has(lower) ||
-        token.rawReadings.some(({ tag }) => tag !== null && FUNCTION_TAGS.test(tag));
+        textunit.rawReadings.some(({ tag }) => tag !== null && FUNCTION_TAGS.test(tag));
       const canBeRight = /^(had|that|is|was|do|did|it|you|her|in|on)$/.test(lower);
       if (lower === "had" || lower === "that") continue;
-      const place = { start: before.start, end: token.end };
+      const place = { start: before.start, end: textunit.end };
       issues.push(
         this.#texts.issue("EN_REPEATED_WORD", "found", place, [before.text], {
           confidence: isFunctionWord && !canBeRight ? "error" : "possible",
@@ -97,13 +97,13 @@ export class WordChecks {
   }
 
   /** Find names with wrong capitals, and words that should be replaced. */
-  #phrases(tokens: readonly Token[], text: string, variant: Variant | null): Issue[] {
+  #phrases(textunits: readonly Textunit[], text: string, variant: Variant | null): Issue[] {
     const issues: Issue[] = [];
     const lowerText = text.toLowerCase();
     const isTitle = /\p{Lu}/u.test(text) && !/(?<![\p{L}'’])\p{Ll}/u.test(text);
-    for (const token of tokens.slice(1)) {
-      const { start } = token;
-      const first = firstWord(token.text);
+    for (const textunit of textunits.slice(1)) {
+      const { start } = textunit;
+      const first = firstWord(textunit.text);
       const placeOf = (phrase: string): { start: number; end: number } | null => {
         const end = start + phrase.length;
         const isWhole = !/[\p{L}\p{N}]/u.test(text[end] ?? "");
@@ -136,22 +136,22 @@ export class WordChecks {
   }
 
   /** "I have proscribed antibiotics": the other words show what is meant. */
-  #confusedWords(tokens: readonly Token[]): Issue[] {
+  #confusedWords(textunits: readonly Textunit[]): Issue[] {
     const issues: Issue[] = [];
     for (const { words, matches, contexts, explanations } of this.#pairs) {
       for (const [used, meant] of [[0, 1], [1, 0]] as const) {
-        const token = tokens.find(({ text }) => words[used]!.test(text));
-        const has = (context: RegExp): boolean => tokens.some(({ text }) => context.test(text));
-        if (token === undefined || !has(contexts[meant]!) || has(contexts[used]!)) continue;
-        const right = token.text.replace(matches[used]!, matches[meant]!);
+        const textunit = textunits.find(({ text }) => words[used]!.test(text));
+        const has = (context: RegExp): boolean => textunits.some(({ text }) => context.test(text));
+        if (textunit === undefined || !has(contexts[meant]!) || has(contexts[used]!)) continue;
+        const right = textunit.text.replace(matches[used]!, matches[meant]!);
         const known = explanations[used] !== undefined && explanations[meant] !== undefined;
         const values = {
-          word: token.text,
+          word: textunit.text,
           wrongMeaning: explanations[used] ?? "",
           rightMeaning: explanations[meant] ?? "",
         };
         issues.push(
-          this.#texts.issue("EN_CONFUSED_WORD", known ? "explained" : "found", token, [right], {
+          this.#texts.issue("EN_CONFUSED_WORD", known ? "explained" : "found", textunit, [right], {
             values,
           }),
         );

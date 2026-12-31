@@ -11,7 +11,7 @@ import { performance } from "node:perf_hooks";
 import { TextChecker } from "../src/engine/document.ts";
 import { RoleGuesser } from "../src/engine/guess.ts";
 import type { Reading } from "../src/engine/lexicon.ts";
-import { SENTENCE_START, Token } from "../src/engine/tokens.ts";
+import { SENTENCE_START, Textunit } from "../src/engine/textunits.ts";
 import { type LabelledWord, readCorrectTexts } from "./correct-texts.ts";
 import { loadData } from "./load-data.ts";
 
@@ -72,13 +72,13 @@ let correct = 0;
 let certain = 0;
 let certainCorrect = 0;
 for (const sentence of texts.flatMap((text) => text.sentences)) {
-  const tokens = sentence.map(({ word }) => {
+  const textunits = sentence.map(({ word }) => {
     const text = word.replaceAll("’", "'");
     const known = checker.checker.lexicon.lookUp(text);
-    return new Token(text, 0, text.length, true, known.length > 0 ? known : UNKNOWN);
+    return new Textunit(text, 0, text.length, true, known.length > 0 ? known : UNKNOWN);
   });
-  const start = new Token("", 0, 0, false, [{ lemma: null, tag: SENTENCE_START }]);
-  const roles = guesser.guess([start, ...tokens]).slice(1);
+  const start = new Textunit("", 0, 0, false, [{ lemma: null, tag: SENTENCE_START }]);
+  const roles = guesser.guess([start, ...textunits]).slice(1);
   sentence.forEach((labelled, index) => {
     if (!/[\p{L}\p{N}]/u.test(labelled.word)) return;
     const role = roles[index]!;

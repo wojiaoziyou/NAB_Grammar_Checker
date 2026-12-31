@@ -19,7 +19,7 @@ export interface Signature {
   results: Uint8Array;
 }
 
-export class Token {
+export class Textunit {
   /** The word with straight apostrophes, which is what the rules expect. */
   readonly text: string;
   readonly lower: string;
@@ -119,11 +119,11 @@ function* pieces(text: string): Generator<string> {
   yield* plain(text.slice(start));
 }
 
-/** Split a sentence into words. The first token marks the sentence start. */
-export function tokenize(text: string, range: TextRange, lexicon: Lexicon): Token[] {
+/** Split a sentence into words. The first text unit marks the sentence start. */
+export function toTextunits(text: string, range: TextRange, lexicon: Lexicon): Textunit[] {
   const sentence = text.slice(range.start, range.end);
   const startReading = [{ lemma: null, tag: SENTENCE_START }];
-  const tokens = [new Token("", range.start, range.start, false, startReading)];
+  const textunits = [new Textunit("", range.start, range.start, false, startReading)];
   let position = range.start;
   let spaceBefore = false;
   for (const piece of pieces(sentence)) {
@@ -140,13 +140,13 @@ export function tokenize(text: string, range: TextRange, lexicon: Lexicon): Toke
       const word = part.length > 1 ? part : text.slice(position, end);
       const known = lexicon.lookUp(word);
       const readings = known.length > 0 ? known : [{ lemma: null, tag: null }];
-      tokens.push(new Token(word, position, end, spaceBefore, readings));
+      textunits.push(new Textunit(word, position, end, spaceBefore, readings));
       position = end;
       spaceBefore = false;
     }
   }
-  const last = tokens[tokens.length - 1]!;
+  const last = textunits[textunits.length - 1]!;
   last.readings = [...last.readings, { lemma: null, tag: SENTENCE_END }];
   last.rawReadings = last.readings;
-  return tokens;
+  return textunits;
 }

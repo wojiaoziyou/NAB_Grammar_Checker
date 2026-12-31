@@ -2,7 +2,7 @@
 
 import type { Lexicon } from "./lexicon.ts";
 import { wholeWord } from "./regex.ts";
-import type { Token } from "./tokens.ts";
+import type { Textunit } from "./textunits.ts";
 import { matchCase, type Speller } from "./spelling.ts";
 import type { FilterSpec, Variant } from "./types.ts";
 
@@ -10,8 +10,8 @@ export interface FilterInput {
   /** The highlighted text. */
   marked: string;
   suggestions: string[];
-  /** The last token of each matched position, or null if it was left out. */
-  tokens: readonly (Token | null)[];
+  /** The last text unit of each matched position, or null if it was left out. */
+  textunits: readonly (Textunit | null)[];
   /** Null accepts both American and British spelling. */
   variant: Variant | null;
 }
@@ -76,9 +76,9 @@ export function createFilter(spec: FilterSpec, lexicon: Lexicon, speller: Spelle
     case "AdverbFilter": {
       const args = /^adverb:\\(\d+) noun:\\(\d+)$/.exec(spec.args);
       if (args === null) throw new Error(`unknown filter arguments: ${spec.args}`);
-      return ({ tokens }) => {
-        const adverb = tokens[Number(args[1]) - 1];
-        const noun = tokens[Number(args[2]) - 1];
+      return ({ textunits }) => {
+        const adverb = textunits[Number(args[1]) - 1];
+        const noun = textunits[Number(args[2]) - 1];
         if (!adverb || !noun) return [];
         const adjective = adjectiveOf(adverb.text, lexicon);
         return adjective === null ? [] : [`${adjective} ${noun.text}`];
@@ -94,9 +94,9 @@ export function createFilter(spec: FilterSpec, lexicon: Lexicon, speller: Spelle
       const args = /^wordFrom:(\S+) desiredPostag:(\S+)/.exec(spec.args);
       if (args === null) throw new Error(`unknown filter arguments: ${spec.args}`);
       const tag = wholeWord(args[2]!, true);
-      return ({ marked, tokens, variant }) => {
-        const token = args[1] === "marker" ? null : tokens[Number(args[1]) - 1];
-        const word = token?.text ?? marked;
+      return ({ marked, textunits, variant }) => {
+        const textunit = args[1] === "marker" ? null : textunits[Number(args[1]) - 1];
+        const word = textunit?.text ?? marked;
         const fitting = speller
           .similar(word, variant, MANY_WORDS)
           .filter((other) => lexicon.lookUp(other).some((r) => tag.test(r.tag!)))

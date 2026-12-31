@@ -10,7 +10,7 @@ import {
   wordsOf,
 } from "./patterns.ts";
 import { wholeWord } from "./regex.ts";
-import { SENTENCE_END, type Token } from "./tokens.ts";
+import { SENTENCE_END, type Textunit } from "./textunits.ts";
 import type { RoleRuleSpec } from "./types.ts";
 
 interface Phrase {
@@ -74,8 +74,8 @@ export class RoleChooser {
       pattern: matcher.compile(spec.pattern),
       notWhen: (spec.not_when ?? []).map((pattern) => matcher.compile(pattern)),
       tag: spec.tag === undefined ? null : tagMatcher(spec.tag),
-      positionTags: spec.pattern.tokens.map((token) => {
-        const word = "and" in token ? token.and[0]! : "or" in token ? token.or[0]! : token;
+      positionTags: spec.pattern.textunits.map((textunit) => {
+        const word = "and" in textunit ? textunit.and[0]! : "or" in textunit ? textunit.or[0]! : textunit;
         return word.tag === undefined ? null : tagMatcher(word.tag);
       }),
       partial: partialWordFilter(spec),
@@ -107,23 +107,23 @@ export class RoleChooser {
    *
    * `until` stops after the rule with that id, which is only useful for tests.
    */
-  choose(tokens: readonly Token[], text: string, until: string | null = null): void {
-    this.#markPhrases(tokens, text);
-    this.#matcher.sign(tokens);
-    const sentence = wordsOf(tokens);
+  choose(textunits: readonly Textunit[], text: string, until: string | null = null): void {
+    this.#markPhrases(textunits, text);
+    this.#matcher.sign(textunits);
+    const sentence = wordsOf(textunits);
     // The rules can change base forms but not words, so the list stays complete.
     for (const number of this.#index.candidates(sentence)) {
       const rule = this.#rules[number]!;
       if (until !== null && number > this.#positionOf(until)) return;
       if (this.#matcher.canMatch(rule.pattern, sentence)) {
         const matches = this.#matcher
-          .find(rule.pattern, tokens)
-          .filter((match) => this.#isAllowed(rule, match, tokens));
+          .find(rule.pattern, textunits)
+          .filter((match) => this.#isAllowed(rule, match, textunits));
         for (const match of matches) {
-          this.#apply(rule, match, tokens);
-          addWords(sentence, tokens.slice(match.first, match.last + 1));
+          this.#apply(rule, match, textunits);
+          addWords(sentence, textunits.slice(match.first, match.last + 1));
         }
-        if (matches.length > 0) this.#matcher.sign(tokens);
+        if (matches.length > 0) this.#matcher.sign(textunits);
       }
     }
   }
@@ -132,20 +132,20 @@ export class RoleChooser {
     return this.#rules.findIndex((rule) => rule.spec.id === id);
   }
 
-  #markPhrases(tokens: readonly Token[], text: string): void {
+  #markPhrases(textunits: readonly Textunit[], text: string): void {
     let at = 1;
-    while (at < tokens.length) {
-      const start = tokens[at]!.start;
-      const first = /^[\p{L}\p{N}]+|^./u.exec(tokens[at]!.text)![0];
+    while (at < textunits.length) {
+      const start = textunits[at]!.start;
+      const first = /^[\p{L}\p{N}]+|^./u.exec(textunits[at]!.text)![0];
       let length = 1;
       for (const phrase of this.#phrases.get(first) ?? []) {
         const end = start + phrase.words.length;
         if (!text.startsWith(phrase.words, start)) continue;
-        const last = tokens.findIndex((token, i) => i >= at && token.end === end);
+        const last = textunits.findIndex((textunit, i) => i >= at && textunit.end === end);
         if (last < 0) continue;
         for (let i = at; i <= last; i++) {
-          setReadings(tokens[i]!, [phrase.reading]);
-          tokens[i]!.ignoreSpelling = true;
+          setReadings(textunits[i]!, [phrase.reading]);
+          textunits[i]!.ignoreSpelling = true;
         }
         length = last - at + 1;
         break;
@@ -154,11 +154,11 @@ export class RoleChooser {
     }
   }
 
-  #isAllowed(rule: RoleRule, match: PatternMatch, tokens: readonly Token[]): boolean {
+  #isAllowed(rule: RoleRule, match: PatternMatch, textunits: readonly Textunit[]): boolean {
     if (rule.partial !== null) {
       const span = match.spans[rule.partial.position];
       if (span === null || span === undefined) return false;
-      const part = rule.partial.word.exec(tokens[span[1]]!.text)?.[1];
+      const part = rule.partial.word.exec(textunits[span[1]]!.text)?.[1];
       const tag = rule.partial.tag;
       if (part === undefined) return false;
       const readings = this.#lexicon.lookUp(part);
@@ -166,41 +166,41 @@ export class RoleChooser {
     }
     return !rule.notWhen.some((pattern) =>
       this.#matcher
-        .find(pattern, tokens)
+        .find(pattern, textunits)
         .some(
           (other) => other.markedFirst <= match.last && other.markedLast >= match.first,
         ),
     );
   }
 
-  #apply(rule: RoleRule, match: PatternMatch, tokens: readonly Token[]): void {
+  #apply(rule: RoleRule, match: PatternMatch, textunits: readonly Textunit[]): void {
     const { spec } = rule;
-    const marked = tokens.slice(match.markedFirst, match.markedLast + 1);
+    const marked = textunits.slice(match.markedFirst, match.markedLast + 1);
     const first = marked[0]!;
     if (spec.readings !== undefined) {
       if (spec.readings.length !== marked.length) return;
-      marked.forEach((token, index) => {
+      marked.forEach((textunit, index) => {
         const { tag, lemma } = spec.readings![index]!;
-        const reading = { tag, lemma: lemma ?? token.text };
-        const roles = rolesOf(token);
+        const reading = { tag, lemma: lemma ?? textunit.text };
+        const roles = rolesOf(textunit);
         if (spec.action === "add") {
-          setReadings(token, [...roles.filter((role) => role.tag !== null), reading]);
+          setReadings(textunit, [...roles.filter((role) => role.tag !== null), reading]);
         } else if (spec.action === "remove") {
           const isRemoved = (role: Reading): boolean =>
             role.tag === tag && (lemma === undefined || role.lemma === lemma);
-          setReadings(token, roles.filter((role) => !isRemoved(role)));
+          setReadings(textunit, roles.filter((role) => !isRemoved(role)));
         } else {
-          setReadings(token, [reading]);
+          setReadings(textunit, [reading]);
         }
       });
       return;
     }
     switch (spec.action) {
       case "ignore_spelling":
-        for (const token of marked) token.ignoreSpelling = true;
+        for (const textunit of marked) textunit.ignoreSpelling = true;
         break;
       case "filterall":
-        this.#filterAll(rule, match, tokens);
+        this.#filterAll(rule, match, textunits);
         break;
       case "filter":
         keepRoles(first, rule.tag!);
@@ -222,29 +222,29 @@ export class RoleChooser {
     }
   }
 
-  #filterAll(rule: RoleRule, match: PatternMatch, tokens: readonly Token[]): void {
+  #filterAll(rule: RoleRule, match: PatternMatch, textunits: readonly Textunit[]): void {
     for (let i = rule.pattern.marker[0]; i < rule.pattern.marker[1]; i++) {
       const span = match.spans[i];
       const accepts = rule.positionTags[i];
       if (span === null || span === undefined || !accepts) continue;
-      for (const token of tokens.slice(span[0], span[1] + 1)) keepRoles(token, accepts);
+      for (const textunit of textunits.slice(span[0], span[1] + 1)) keepRoles(textunit, accepts);
     }
   }
 }
 
-function rolesOf(token: Token): Reading[] {
-  return token.readings.filter((reading) => reading.tag !== SENTENCE_END);
+function rolesOf(textunit: Textunit): Reading[] {
+  return textunit.readings.filter((reading) => reading.tag !== SENTENCE_END);
 }
 
 /** Keep only the accepted roles, unless that would remove all of them. */
-function keepRoles(token: Token, accepts: (tag: string) => boolean): void {
-  const kept = rolesOf(token).filter(({ tag }) => tag !== null && accepts(tag));
-  if (kept.length > 0) setReadings(token, kept);
+function keepRoles(textunit: Textunit, accepts: (tag: string) => boolean): void {
+  const kept = rolesOf(textunit).filter(({ tag }) => tag !== null && accepts(tag));
+  if (kept.length > 0) setReadings(textunit, kept);
 }
 
-function setReadings(token: Token, roles: Reading[]): void {
-  const isLast = token.hasTag(SENTENCE_END);
+function setReadings(textunit: Textunit, roles: Reading[]): void {
+  const isLast = textunit.hasTag(SENTENCE_END);
   const readings = roles.length > 0 ? roles : [{ lemma: null, tag: null }];
-  token.readings = isLast ? [...readings, { lemma: null, tag: SENTENCE_END }] : readings;
-  token.signature = null;
+  textunit.readings = isLast ? [...readings, { lemma: null, tag: SENTENCE_END }] : readings;
+  textunit.signature = null;
 }

@@ -38,7 +38,7 @@ export interface WordSpec {
 export type PositionSpec = WordSpec | { and: WordSpec[] } | { or: WordSpec[] };
 
 export interface PatternSpec {
-  tokens: PositionSpec[];
+  textunits: PositionSpec[];
   /** First highlighted position, and the position after the last one. */
   marker?: [number, number];
   case_sensitive?: boolean;
@@ -48,7 +48,7 @@ export interface PatternSpec {
 
 /** Copies a matched word, optionally changing its case, spelling or form. */
 export interface MatchSpec {
-  token: number;
+  textunit: number;
   case_conversion?: string;
   regexp_match?: string;
   regexp_replace?: string;

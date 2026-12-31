@@ -5,7 +5,7 @@ import { startsWithCapital } from "./lexicon.ts";
 import { PLACEHOLDER } from "./markdown.ts";
 import { type OldWord, OldWords } from "./old-words.ts";
 import type { BuiltInTexts } from "./texts.ts";
-import type { Token } from "./tokens.ts";
+import type { Textunit } from "./textunits.ts";
 import type { EngineData, Issue, Variant } from "./types.ts";
 
 export const SPELLING_ID = "EN_SPELLING";
@@ -180,68 +180,68 @@ export class Speller {
   }
 
   /** Return the misspelled words. Without a variant, both are accepted. */
-  check(tokens: readonly Token[], text: string, variant: Variant | null): Issue[] {
+  check(textunits: readonly Textunit[], text: string, variant: Variant | null): Issue[] {
     const issues: Issue[] = [];
     const lowerText = text.toLowerCase();
     let phraseEnd = 0;
-    tokens.forEach((token, index) => {
-      for (const phrase of this.#phrases.get(token.lower) ?? []) {
-        const end = token.start + phrase.length;
+    textunits.forEach((textunit, index) => {
+      for (const phrase of this.#phrases.get(textunit.lower) ?? []) {
+        const end = textunit.start + phrase.length;
         const isWhole = !/[\p{L}\p{N}]/u.test(text[end] ?? "");
-        if (isWhole && lowerText.startsWith(phrase, token.start)) {
+        if (isWhole && lowerText.startsWith(phrase, textunit.start)) {
           phraseEnd = Math.max(phraseEnd, end);
         }
       }
-      if (index === 0 || token.start < phraseEnd) return;
-      const issue = this.#checkWord(token, index, tokens, variant);
-      if (issue !== null && !isInAddress(text, token.start)) issues.push(issue);
+      if (index === 0 || textunit.start < phraseEnd) return;
+      const issue = this.#checkWord(textunit, index, textunits, variant);
+      if (issue !== null && !isInAddress(text, textunit.start)) issues.push(issue);
     });
     return issues;
   }
 
   #checkWord(
-    token: Token,
+    textunit: Textunit,
     index: number,
-    tokens: readonly Token[],
+    textunits: readonly Textunit[],
     variant: Variant | null,
   ): Issue | null {
-    const word = token.text;
+    const word = textunit.text;
     const isIgnored =
-      token.ignoreSpelling ||
+      textunit.ignoreSpelling ||
       word.includes(PLACEHOLDER) ||
       !/^['\p{L}\p{M}-]{2,}$/u.test(word) ||
       !/\p{Script=Latin}/u.test(word) ||
-      this.#typos.has(token.lower);
+      this.#typos.has(textunit.lower);
     if (isIgnored) return null;
 
     const isKnown = this.#isAccepted(word, variant);
     const contraction = this.#contractions.get(word);
     if (contraction !== undefined) {
-      return this.#texts.issue(CONTRACTION_ID, "found", token, contraction, {
+      return this.#texts.issue(CONTRACTION_ID, "found", textunit, contraction, {
         confidence: isKnown ? "possible" : "error",
       });
     }
-    if (isKnown || this.#isPart(token, tokens[index + 1])) return null;
+    if (isKnown || this.#isPart(textunit, textunits[index + 1])) return null;
 
     if (variant !== null && this.#isAccepted(word, null)) {
       // Many rare words are only in one of the two lists. That says nothing
       // about American or British English.
-      const pair = this.#inVariant(token.lower, variant);
-      if (pair === token.lower) return null;
+      const pair = this.#inVariant(textunit.lower, variant);
+      if (pair === textunit.lower) return null;
       const name = variant === "en-US" ? "British English" : "American English";
-      return this.#texts.issue(VARIANT_ID, "found", token, matchCase(word, [pair]), {
+      return this.#texts.issue(VARIANT_ID, "found", textunit, matchCase(word, [pair]), {
         values: { word, name },
       });
     }
 
-    const readings = token.rawReadings.filter(({ tag }) => tag !== null && tag !== "SENT_END");
+    const readings = textunit.rawReadings.filter(({ tag }) => tag !== null && tag !== "SENT_END");
     const isCapital = startsWithCapital(word);
     if (isCapital && readings.some(({ tag }) => tag!.startsWith("NNP"))) return null;
     const similar = matchCase(word, this.similar(word, variant));
     // "ChatGPT" is a name, but "JavaSript" may still be a typo of "JavaScript".
     const isBrand = /\p{Ll}\p{Lu}/u.test(word);
     const suggestions = similar.filter((one) => !isBrand || /\p{Ll}\p{Lu}/u.test(one));
-    const isStart = index === 1 || (index === 2 && !/\p{L}/u.test(tokens[1]!.text));
+    const isStart = index === 1 || (index === 2 && !/\p{L}/u.test(textunits[1]!.text));
     // The dictionary has many rare words that the spelling lists lack.
     const isSure =
       readings.length === 0 &&
@@ -249,10 +249,10 @@ export class Speller {
       this.#isLikelyTypo(word, suggestions[0]?.toLowerCase());
     // In the middle of a sentence, a capital letter means a name.
     if (!isCapital || isStart) {
-      const old = this.#checkOldWord(token, tokens, suggestions, isSure);
+      const old = this.#checkOldWord(textunit, textunits, suggestions, isSure);
       if (old !== null) return old;
     }
-    const issue = this.#texts.issue(SPELLING_ID, "found", token, suggestions, {
+    const issue = this.#texts.issue(SPELLING_ID, "found", textunit, suggestions, {
       confidence: isSure ? "error" : "possible",
     });
     if (!isSure) issue.unknownWord = word;
@@ -261,42 +261,42 @@ export class Speller {
 
   /** Return an issue if the word was in use in 1913. The writing type may accept it. */
   #checkOldWord(
-    token: Token,
-    tokens: readonly Token[],
+    textunit: Textunit,
+    textunits: readonly Textunit[],
     suggestions: readonly string[],
     isSure: boolean,
   ): Issue | null {
     let issue: Issue;
-    const old = this.#oldWords.find(token.text);
+    const old = this.#oldWords.find(textunit.text);
     if (old !== null) {
       // "wich" is an old word for a village, but nearly always means "which".
       const first = suggestions.find((one) => !one.includes(" "))?.toLowerCase();
       // Any short word is close to some other short word.
       const isSimilar =
-        token.text.length < 4 || this.#isLikelyTypo(token.text, first) || isSpellingOf(old, first);
+        textunit.text.length < 4 || this.#isLikelyTypo(textunit.text, first) || isSpellingOf(old, first);
       const isMarked = /^(obsolete|archaic|poetic|dialect)$/.test(old.label);
-      const isExtended = first !== undefined && token.lower.startsWith(first);
+      const isExtended = first !== undefined && textunit.lower.startsWith(first);
       const trust = !isMarked ? "unmarked" : isExtended ? "extended" : "marked";
       const isTypo = isSure && this.#lexicon.frequency(first ?? "") >= LIKELY_LEVELS[trust];
       const message = isTypo ? "typo" : old.label === "" ? "plain" : "labelled";
       const values = { label: old.label, definition: old.definition };
-      issue = this.#texts.issue(OLD_WORD_ID, message, token, suggestions, {
+      issue = this.#texts.issue(OLD_WORD_ID, message, textunit, suggestions, {
         confidence: isTypo ? "error" : "possible",
         values,
       });
       if (isTypo) return { ...issue, isDoubtful: true };
       issue.isDoubtful = isSimilar;
     } else {
-      const form = this.#oldWords.readForm(token.text);
+      const form = this.#oldWords.readForm(textunit.text);
       if (form === null) return null;
-      const hasThou = tokens.some(({ lower }) => /^(thou|thee|thy|thine|ye)$/.test(lower));
+      const hasThou = textunits.some(({ lower }) => /^(thou|thee|thy|thine|ye)$/.test(lower));
       if (form.person === "second" && !hasThou) return null;
-      const modern = matchCase(token.text, form.modern);
-      issue = this.#texts.issue(OLD_FORM_ID, form.person, token, modern, {
+      const modern = matchCase(textunit.text, form.modern);
+      issue = this.#texts.issue(OLD_FORM_ID, form.person, textunit, modern, {
         values: { verb: form.verb },
       });
     }
-    issue.unknownWord = token.text;
+    issue.unknownWord = textunit.text;
     return issue;
   }
 
@@ -349,11 +349,11 @@ export class Speller {
     );
   }
 
-  /** Return whether the token only makes sense together with its neighbour. */
-  #isPart(token: Token, next: Token | undefined): boolean {
-    if (/^'/.test(token.text)) return true;
+  /** Return whether the text unit only makes sense together with its neighbour. */
+  #isPart(textunit: Textunit, next: Textunit | undefined): boolean {
+    if (/^'/.test(textunit.text)) return true;
     const joins = next !== undefined && !next.spaceBefore && /^(n't|')/.test(next.text);
-    return joins && (CONTRACTION_PARTS.has(token.lower) || next.text === "'" && token.text.length < 3);
+    return joins && (CONTRACTION_PARTS.has(textunit.lower) || next.text === "'" && textunit.text.length < 3);
   }
 
   #candidatesFor(variant: Variant): Map<number, Candidate[]> {

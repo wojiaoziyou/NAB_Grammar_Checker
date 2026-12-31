@@ -1,7 +1,7 @@
 /** Finds rare words that are probably a slip for a very common word: "abut" for "about". */
 
 import type { Lexicon } from "./lexicon.ts";
-import type { Token } from "./tokens.ts";
+import type { Textunit } from "./textunits.ts";
 import type { GrammarRuleSpec, Issue, RareWordSpec, Variant } from "./types.ts";
 
 const LETTERS = [..."abcdefghijklmnopqrstuvwxyz"];
@@ -43,16 +43,16 @@ export class RareWords {
     this.#ignored = new Set([...settings.never_flag, ...ownWords].map((w) => w.toLowerCase()));
   }
 
-  check(tokens: readonly Token[], variant: Variant | null): Issue[] {
+  check(textunits: readonly Textunit[], variant: Variant | null): Issue[] {
     const issues: Issue[] = [];
-    tokens.forEach((token, index) => {
-      const { text, lower } = token;
+    textunits.forEach((textunit, index) => {
+      const { text, lower } = textunit;
       if (text.length < this.#settings.min_length || !/^[A-Za-z]?[a-z]+$/.test(text)) return;
-      const isStart = index === 1 || (index === 2 && !/\p{L}/u.test(tokens[1]!.text));
+      const isStart = index === 1 || (index === 2 && !/\p{L}/u.test(textunits[1]!.text));
       // In the middle of a sentence, a capital letter means a name.
       if (text !== lower && !isStart) return;
       // The speller reports words that are not accepted, and "abut-" is only a part.
-      if (!this.#isAccepted(lower, variant) || !this.#isRare(token)) return;
+      if (!this.#isAccepted(lower, variant) || !this.#isRare(textunit)) return;
       const common = this.#commonWords(lower);
       if (common.length === 0) return;
       const suggestions =
@@ -62,8 +62,8 @@ export class RareWords {
         ruleName: this.spec.name,
         category: this.spec.category,
         confidence: this.spec.confidence ?? "possible",
-        start: token.start,
-        end: token.end,
+        start: textunit.start,
+        end: textunit.end,
         message: this.spec.message.join(""),
         suggestions,
         source: this.spec.source ?? "",
@@ -78,8 +78,8 @@ export class RareWords {
   }
 
   /** "wails" is as familiar as "wail", so the base forms count too. */
-  #isRare(token: Token): boolean {
-    const forms = [token.lower, ...token.rawReadings.map(({ lemma }) => lemma ?? token.lower)];
+  #isRare(textunit: Textunit): boolean {
+    const forms = [textunit.lower, ...textunit.rawReadings.map(({ lemma }) => lemma ?? textunit.lower)];
     return forms.every((form) => {
       const isRare = this.#lexicon.frequency(form) <= this.#settings.rare_at_most;
       return isRare && !this.#ignored.has(form.toLowerCase());

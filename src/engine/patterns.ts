@@ -3,7 +3,7 @@
 import type { Lexicon, Reading } from "./lexicon.ts";
 import { possibleWords, wholeWord } from "./regex.ts";
 import { copiedForms } from "./suggestions.ts";
-import { SENTENCE_END, type Signature, type Token } from "./tokens.ts";
+import { SENTENCE_END, type Signature, type Textunit } from "./textunits.ts";
 import type { MatchSpec, PatternSpec, PositionSpec, WordSpec } from "./types.ts";
 
 const NOT_TESTED = 0;
@@ -59,14 +59,14 @@ export interface Pattern {
   readonly rarestTag: TextTest | null;
 }
 
-/** Which tokens matched each position: [first, last], or null if left out. */
+/** Which text units matched each position: [first, last], or null if left out. */
 export type Spans = readonly (readonly [number, number] | null)[];
 
 export interface PatternMatch {
   readonly spans: Spans;
   readonly first: number;
   readonly last: number;
-  /** The highlighted tokens. */
+  /** The highlighted text units. */
   readonly markedFirst: number;
   readonly markedLast: number;
 }
@@ -79,30 +79,30 @@ export interface SentenceWords {
   readonly tags: Set<string>;
 }
 
-export function wordsOf(tokens: readonly Token[]): SentenceWords {
+export function wordsOf(textunits: readonly Textunit[]): SentenceWords {
   const sentence: SentenceWords = { words: new Set(), lemmas: new Set(), tags: new Set() };
-  addWords(sentence, tokens);
+  addWords(sentence, textunits);
   return sentence;
 }
 
-/** Add the words of `tokens`, for example after their roles have changed. */
-export function addWords(sentence: SentenceWords, tokens: readonly Token[]): void {
-  for (const token of tokens) {
-    sentence.words.add(token.lower);
-    sentence.lemmas.add(token.lower);
-    for (const reading of token.readings) {
+/** Add the words of `textunits`, for example after their roles have changed. */
+export function addWords(sentence: SentenceWords, textunits: readonly Textunit[]): void {
+  for (const textunit of textunits) {
+    sentence.words.add(textunit.lower);
+    sentence.lemmas.add(textunit.lower);
+    for (const reading of textunit.readings) {
       if (reading.lemma !== null) sentence.lemmas.add(reading.lemma.toLowerCase());
       sentence.tags.add(reading.tag ?? UNKNOWN_TAG);
     }
     // The last word also has the tag for the end of the sentence.
-    if (isUntagged(token)) sentence.tags.add(UNKNOWN_TAG);
+    if (isUntagged(textunit)) sentence.tags.add(UNKNOWN_TAG);
   }
 }
 
 const UNKNOWN_TAG = "UNKNOWN";
 
-function isUntagged(token: Token): boolean {
-  return !token.readings.some((r) => r.tag !== null && r.tag !== SENTENCE_END);
+function isUntagged(textunit: Textunit): boolean {
+  return !textunit.readings.some((r) => r.tag !== null && r.tag !== SENTENCE_END);
 }
 
 function addTo(index: Map<string, number[]>, word: string, number: number): void {
@@ -184,7 +184,7 @@ export class PatternMatcher {
 
   compile(spec: PatternSpec): Pattern {
     const inherited = spec.case_sensitive ?? false;
-    const positions = spec.tokens.map((item) => this.#position(item, inherited));
+    const positions = spec.textunits.map((item) => this.#position(item, inherited));
     const required = positions
       .filter((position) => !position.optional && position.condition.words !== null)
       .map(({ condition }) => ({
@@ -320,16 +320,16 @@ export class PatternMatcher {
     return condition;
   }
 
-  /** Give each token the signature it shares with equal tokens. */
-  sign(tokens: readonly Token[]): void {
+  /** Give each text unit the signature it shares with equal text units. */
+  sign(textunits: readonly Textunit[]): void {
     if (this.#signatures.size > MAX_SIGNATURES) this.#signatures.clear();
-    for (const token of tokens) token.signature ??= this.#signatureOf(token);
+    for (const textunit of textunits) textunit.signature ??= this.#signatureOf(textunit);
   }
 
-  #signatureOf(token: Token): Signature {
-    let key = `${token.spaceBefore ? 1 : 0}${token.text}\t${token.phrases.join()}`;
-    if (this.#usesLikelyRoles) key += `\t${token.role}`;
-    for (const reading of token.readings) key += `\t${reading.lemma}/${reading.tag}`;
+  #signatureOf(textunit: Textunit): Signature {
+    let key = `${textunit.spaceBefore ? 1 : 0}${textunit.text}\t${textunit.phrases.join()}`;
+    if (this.#usesLikelyRoles) key += `\t${textunit.role}`;
+    for (const reading of textunit.readings) key += `\t${reading.lemma}/${reading.tag}`;
     let signature = this.#signatures.get(key);
     if (signature === undefined) {
       signature = { results: new Uint8Array((this.#conditions.size >> 2) + 1) };
@@ -338,45 +338,45 @@ export class PatternMatcher {
     return signature;
   }
 
-  #holds(condition: Condition, token: Token): boolean {
-    const { results } = token.signature!;
+  #holds(condition: Condition, textunit: Textunit): boolean {
+    const { results } = textunit.signature!;
     const byte = condition.id >> 2;
     const shift = (condition.id & 3) << 1;
     const known = (results[byte]! >> shift) & 3;
     if (known !== NOT_TESTED) return known === YES;
-    const result = this.#test(condition, token);
+    const result = this.#test(condition, textunit);
     results[byte]! |= (result ? YES : NO) << shift;
     return result;
   }
 
-  #test(condition: Condition, token: Token): boolean {
+  #test(condition: Condition, textunit: Textunit): boolean {
     if (condition.options !== null) {
-      const holds = (option: Condition): boolean => this.#holds(option, token);
+      const holds = (option: Condition): boolean => this.#holds(option, textunit);
       return condition.needsAll
         ? condition.options.every(holds)
         : condition.options.some(holds);
     }
     if (
       condition.spaceBefore !== null &&
-      condition.spaceBefore !== token.spaceBefore
+      condition.spaceBefore !== textunit.spaceBefore
     ) {
       return false;
     }
     if (
       condition.phrase !== null &&
-      token.phrases.some(condition.phrase) === condition.negate
+      textunit.phrases.some(condition.phrase) === condition.negate
     ) {
       return false;
     }
-    if (condition.role !== null && !condition.role.test(token.role)) return false;
+    if (condition.role !== null && !condition.role.test(textunit.role)) return false;
     // Without a text, "negate" belongs to the phrase condition.
     if (condition.text === null && condition.negate && condition.phrase === null) {
       return false;
     }
-    const unknown = isUntagged(token);
+    const unknown = isUntagged(textunit);
     const fits = (reading: Reading): boolean => {
       if (condition.text !== null) {
-        const word = condition.inflected ? (reading.lemma ?? token.text) : token.text;
+        const word = condition.inflected ? (reading.lemma ?? textunit.text) : textunit.text;
         if (condition.text(word) === condition.negate) return false;
       }
       if (condition.tag === null) return true;
@@ -386,8 +386,8 @@ export class PatternMatcher {
       return tagFits !== condition.negateTag;
     };
     return (
-      token.readings.some(fits) &&
-      !condition.exceptions.some((exception) => this.#holds(exception, token))
+      textunit.readings.some(fits) &&
+      !condition.exceptions.some((exception) => this.#holds(exception, textunit))
     );
   }
 
@@ -404,20 +404,20 @@ export class PatternMatcher {
    * Return every place where `pattern` matches.
    *
    * Words are taken from left to right without going back, which is how the
-   * original rules were written and tested. `blocked` tokens never match.
+   * original rules were written and tested. `blocked` text units never match.
    */
   find(
     pattern: Pattern,
-    tokens: readonly Token[],
+    textunits: readonly Textunit[],
     blocked: ReadonlySet<number> | null = null,
   ): PatternMatch[] {
     const matches: PatternMatch[] = [];
-    const lastStart = tokens.length - pattern.positions.length + pattern.optionalCount;
+    const lastStart = textunits.length - pattern.positions.length + pattern.optionalCount;
     const first = pattern.positions[0]!;
     for (let start = 0; start <= lastStart; start++) {
       // Most patterns fail on their first word, so test that before the rest.
-      if (!first.optional && !this.#holds(first.condition, tokens[start]!)) continue;
-      const spans = this.#matchFrom(pattern, tokens, start, blocked);
+      if (!first.optional && !this.#holds(first.condition, textunits[start]!)) continue;
+      const spans = this.#matchFrom(pattern, textunits, start, blocked);
       if (spans === null) continue;
       const found = spans.filter((span) => span !== null);
       if (found.length === 0) continue;
@@ -438,12 +438,12 @@ export class PatternMatcher {
 
   #matchFrom(
     pattern: Pattern,
-    tokens: readonly Token[],
+    textunits: readonly Textunit[],
     start: number,
     blocked: ReadonlySet<number> | null,
   ): Spans | null {
     const { positions } = pattern;
-    const count = tokens.length;
+    const count = textunits.length;
     const spans: ([number, number] | null)[] = [];
     let next = start;
     let skip = 0;
@@ -454,19 +454,19 @@ export class PatternMatcher {
       const { condition } = position;
       if (at >= count || blocked?.has(at)) return false;
       if (position.sameAs !== null) {
-        if (!this.#isCopy(position, position.sameAs, tokens, spans, at)) return false;
+        if (!this.#isCopy(position, position.sameAs, textunits, spans, at)) return false;
       }
-      if (!this.#holds(condition, tokens[at]!)) return false;
+      if (!this.#holds(condition, textunits[at]!)) return false;
       if (
         at > 0 &&
-        condition.previousExceptions.some((e) => this.#holds(e, tokens[at - 1]!))
+        condition.previousExceptions.some((e) => this.#holds(e, textunits[at - 1]!))
       ) {
         return false;
       }
       return !(
         position.skip === 0 &&
         at + 1 < count &&
-        condition.nextExceptions.some((e) => this.#holds(e, tokens[at + 1]!))
+        condition.nextExceptions.some((e) => this.#holds(e, textunits[at + 1]!))
       );
     };
 
@@ -477,7 +477,7 @@ export class PatternMatcher {
       for (let at = next; at <= last; at++) {
         if (
           skip !== 0 &&
-          previous?.nextExceptions.some((e) => this.#holds(e, tokens[at]!))
+          previous?.nextExceptions.some((e) => this.#holds(e, textunits[at]!))
         ) {
           break;
         }
@@ -522,21 +522,21 @@ export class PatternMatcher {
     return false;
   }
 
-  /** Return whether the token repeats the earlier word that `spec` refers to. */
+  /** Return whether the text unit repeats the earlier word that `spec` refers to. */
   #isCopy(
     position: Position,
     spec: MatchSpec,
-    tokens: readonly Token[],
+    textunits: readonly Textunit[],
     spans: Spans,
     at: number,
   ): boolean {
-    const span = spans[spec.token];
-    const token = tokens[at]!;
+    const span = spans[spec.textunit];
+    const textunit = textunits[at]!;
     if (span === null || span === undefined) return false;
-    const copies = copiedForms(spec, tokens[span[1]]!, this.#lexicon);
+    const copies = copiedForms(spec, textunits[span[1]]!, this.#lexicon);
     const words = position.condition.inflected
-      ? token.readings.map((reading) => reading.lemma ?? token.text)
-      : [token.text];
+      ? textunit.readings.map((reading) => reading.lemma ?? textunit.text)
+      : [textunit.text];
     return copies.some((copy) =>
       words.some((word) =>
         position.caseSensitive
@@ -547,13 +547,13 @@ export class PatternMatcher {
   }
 
   /** Return whether a match relied on a word whose role was only a guess. */
-  isUncertain(pattern: Pattern, match: PatternMatch, tokens: readonly Token[]): boolean {
+  isUncertain(pattern: Pattern, match: PatternMatch, textunits: readonly Textunit[]): boolean {
     return match.spans.some((span, index) => {
       if (span === null) return false;
       const { condition } = pattern.positions[index]!;
       const conditions = condition.options ?? [condition];
       if (!conditions.some((c) => c.tag !== null || c.phrase !== null)) return false;
-      return tokens.slice(span[0], span[1] + 1).some((token) => token.uncertain);
+      return textunits.slice(span[0], span[1] + 1).some((textunit) => textunit.uncertain);
     });
   }
 }

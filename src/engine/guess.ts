@@ -7,7 +7,7 @@
  */
 
 import type { Lexicon } from "./lexicon.ts";
-import { SENTENCE_END, type Token } from "./tokens.ts";
+import { SENTENCE_END, type Textunit } from "./textunits.ts";
 
 export interface GuessedRole {
   tag: string;
@@ -79,41 +79,41 @@ export class RoleGuesser {
     this.#lexicon = lexicon;
   }
 
-  /** Return the roles `token` can have, without looking at its neighbours. */
-  #weigh(token: Token): { weights: Weights; examples: number } {
-    let known = this.#known.get(token.text);
+  /** Return the roles `textunit` can have, without looking at its neighbours. */
+  #weigh(textunit: Textunit): { weights: Weights; examples: number } {
+    let known = this.#known.get(textunit.text);
     if (known === undefined) {
       const weights: Weights = new Map();
-      for (const { tag } of token.rawReadings) {
+      for (const { tag } of textunit.rawReadings) {
         // Tags such as "PRP_S3SM" only add details about a pronoun.
         if (tag === null || tag === SENTENCE_END || tag.includes("_")) continue;
         const base = tag.split(":")[0]!;
         weights.set(base, GENERAL_WEIGHTS[base] ?? 0.5);
       }
       let examples = 0;
-      for (const [tag, count] of this.#lexicon.roleCounts(token.text) ?? []) {
+      for (const [tag, count] of this.#lexicon.roleCounts(textunit.text) ?? []) {
         // Labels that the dictionary does not know are often names or slips.
         const isListed = weights.has(tag) || weights.size === 0 || count > 2;
         if (isListed) weights.set(tag, (weights.get(tag) ?? 0) + count);
         examples += count;
       }
-      if (weights.size === 0) known = { weights: guessUnknown(token.text), examples: 0 };
+      if (weights.size === 0) known = { weights: guessUnknown(textunit.text), examples: 0 };
       else known = { weights, examples };
-      this.#known.set(token.text, known);
+      this.#known.set(textunit.text, known);
     }
     return known;
   }
 
-  /** Return the roles of all tokens. The first token is the sentence start. */
-  guess(tokens: readonly Token[]): GuessedRole[] {
-    return new SentenceGuess(tokens, (token) => this.#weigh(token)).run();
+  /** Return the roles of all text units. The first text unit is the sentence start. */
+  guess(textunits: readonly Textunit[]): GuessedRole[] {
+    return new SentenceGuess(textunits, (textunit) => this.#weigh(textunit)).run();
   }
 }
 
 /** Works through one sentence from left to right. */
 class SentenceGuess {
-  readonly #tokens: readonly Token[];
-  readonly #weigh: (token: Token) => { weights: Weights; examples: number };
+  readonly #textunits: readonly Textunit[];
+  readonly #weigh: (textunit: Textunit) => { weights: Weights; examples: number };
   readonly #roles: GuessedRole[] = [{ tag: "START", certain: true }];
   /** The clause already has a verb with a tense. */
   #hasVerb = false;
@@ -122,18 +122,18 @@ class SentenceGuess {
   readonly #isTitle: boolean;
 
   constructor(
-    tokens: readonly Token[],
-    weigh: (token: Token) => { weights: Weights; examples: number },
+    textunits: readonly Textunit[],
+    weigh: (textunit: Textunit) => { weights: Weights; examples: number },
   ) {
-    this.#tokens = tokens;
+    this.#textunits = textunits;
     this.#weigh = weigh;
-    const long = tokens.filter((token) => /^\p{L}{4,}/u.test(token.text));
-    const capitals = long.filter((token) => /^\p{Lu}/u.test(token.text));
+    const long = textunits.filter((textunit) => /^\p{L}{4,}/u.test(textunit.text));
+    const capitals = long.filter((textunit) => /^\p{Lu}/u.test(textunit.text));
     this.#isTitle = long.length > 1 && capitals.length / long.length > 0.7;
   }
 
   run(): GuessedRole[] {
-    for (let index = 1; index < this.#tokens.length; index++) {
+    for (let index = 1; index < this.#textunits.length; index++) {
       const role = this.#guessOne(index);
       this.#roles.push(role);
       this.#remember(index, role.tag);
@@ -142,10 +142,10 @@ class SentenceGuess {
   }
 
   #lower(index: number): string {
-    return this.#tokens[index]?.lower ?? "";
+    return this.#textunits[index]?.lower ?? "";
   }
 
-  /** Return the nearest earlier token that is not a quote or in `skipped`. */
+  /** Return the nearest earlier text unit that is not a quote or in `skipped`. */
   #before(index: number, skipped: (index: number) => boolean = () => false): number {
     let at = index - 1;
     while (at > 0 && (isQuote(this.#lower(at)) || skipped(at))) at--;
@@ -158,12 +158,12 @@ class SentenceGuess {
 
   /** Return the most common role of a later word, or its text if it is a sign. */
   #likely(index: number): string {
-    const token = this.#tokens[index];
-    if (token === undefined) return "END";
-    if (!isWord(token.text)) return token.text;
+    const textunit = this.#textunits[index];
+    if (textunit === undefined) return "END";
+    if (!isWord(textunit.text)) return textunit.text;
     let best = "";
     let highest = -1;
-    for (const [tag, weight] of this.#weigh(token).weights) {
+    for (const [tag, weight] of this.#weigh(textunit).weights) {
       if (weight > highest) [best, highest] = [tag, weight];
     }
     return best;
@@ -174,7 +174,7 @@ class SentenceGuess {
     for (let at = index; at < index + 4; at++) {
       const tag = this.#likely(at);
       if (isNoun(tag)) return true;
-      const canBeNoun = [...(this.#tokens[at] ? this.#weigh(this.#tokens[at]!).weights.keys() : [])];
+      const canBeNoun = [...(this.#textunits[at] ? this.#weigh(this.#textunits[at]!).weights.keys() : [])];
       if (at === index && isDescribing(tag) === false && !canBeNoun.some(isNoun)) return false;
       if (!isDescribing(tag) && tag !== "CD") return canBeNoun.some(isNoun) && !isVerb(tag);
     }
@@ -209,19 +209,19 @@ class SentenceGuess {
   }
 
   #guessOne(index: number): GuessedRole {
-    const token = this.#tokens[index]!;
+    const textunit = this.#textunits[index]!;
     if (this.#isPossessive(index)) return { tag: "POS", certain: true };
-    if (!isWord(token.text)) return { tag: token.text, certain: true };
+    if (!isWord(textunit.text)) return { tag: textunit.text, certain: true };
     const special = this.#specialWord(index);
     if (special !== null) return { tag: special, certain: true };
-    const { weights: all, examples } = this.#weigh(token);
+    const { weights: all, examples } = this.#weigh(textunit);
     if (this.#isName(index, all)) {
       const isPlural = all.has("NNS") || all.has("NNPS");
       return { tag: isPlural && !all.has("NN") ? "NNPS" : "NNP", certain: true };
     }
     if (all.size === 1) {
       const [tag] = all.keys();
-      return { tag: this.#baseOrPresent(index, tag!), certain: examples > 0 || token.rawReadings[0]!.tag !== null };
+      return { tag: this.#baseOrPresent(index, tag!), certain: examples > 0 || textunit.rawReadings[0]!.tag !== null };
     }
 
     const weights = new Map(all);
@@ -271,10 +271,10 @@ class SentenceGuess {
 
   /** Tell the apostrophe in "Cas' book" from a closing quote. */
   #isPossessive(index: number): boolean {
-    const token = this.#tokens[index]!;
+    const textunit = this.#textunits[index]!;
     return (
-      /^['’]$/.test(token.text) &&
-      !token.spaceBefore &&
+      /^['’]$/.test(textunit.text) &&
+      !textunit.spaceBefore &&
       this.#lower(index - 1).endsWith("s") &&
       isNoun(this.#roles[index - 1]!.tag) &&
       this.#nounFollows(index + 1)
@@ -283,10 +283,10 @@ class SentenceGuess {
 
   /** Return whether a capital letter marks the word as a name. */
   #isName(index: number, weights: Weights): boolean {
-    const { text } = this.#tokens[index]!;
+    const { text } = this.#textunits[index]!;
     if (!/^\p{Lu}/u.test(text) || text === "I" || this.#isTitle) return false;
     if ([...weights.keys()].every((tag) => !/^(NN|JJ|VB)/.test(tag))) return false;
-    const before = this.#tokens[index - 1]!;
+    const before = this.#textunits[index - 1]!;
     if (index === 1 || /^["“‘:•—–(\[]$/.test(before.text)) return false;
     // "English" and "German" are adjectives before a noun.
     return !(weights.has("JJ") && !weights.has("NNP") && this.#nounFollows(index + 1));

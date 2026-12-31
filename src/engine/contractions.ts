@@ -1,7 +1,7 @@
 /** Contractions such as "don't", for texts that should be formal. */
 
 import type { BuiltInTexts } from "./texts.ts";
-import type { Token } from "./tokens.ts";
+import type { Textunit } from "./textunits.ts";
 import type { Issue } from "./types.ts";
 
 const CHECK_ID = "EN_CONTRACTIONS";
@@ -20,20 +20,20 @@ function capitaliseLike(model: string, text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-export function checkContractions(tokens: readonly Token[], texts: BuiltInTexts): Issue[] {
-  const isQuestion = tokens.some(({ text }) => text === "?");
+export function checkContractions(textunits: readonly Textunit[], texts: BuiltInTexts): Issue[] {
+  const isQuestion = textunits.some(({ text }) => text === "?");
   const issues: Issue[] = [];
-  for (let i = 2; i < tokens.length; i++) {
-    const [before, token] = [tokens[i - 1]!, tokens[i]!];
-    if (token.spaceBefore) continue;
-    const ending = token.lower.replace("’", "'");
-    const next = tokens[i + 1];
-    const place = { start: before.start, end: token.end };
+  for (let i = 2; i < textunits.length; i++) {
+    const [before, textunit] = [textunits[i - 1]!, textunits[i]!];
+    if (textunit.spaceBefore) continue;
+    const ending = textunit.lower.replace("’", "'");
+    const next = textunits[i + 1];
+    const place = { start: before.start, end: textunit.end };
     let full: string[] | null = null;
 
     if (ending === "n't") {
       if (before.lower === "ai") {
-        issues.push(aintIssue(tokens, i, texts));
+        issues.push(aintIssue(textunits, i, texts));
         continue;
       }
       const verb = capitaliseLike(before.text, BEFORE_NOT[before.lower] ?? before.lower);
@@ -41,7 +41,7 @@ export function checkContractions(tokens: readonly Token[], texts: BuiltInTexts)
         // "Don't you know?" is "Do you not know?"
         place.end = next.end;
         full = [`${verb} ${next.text} not`];
-      } else if (isQuestion && isSubjectNext(tokens, i)) {
+      } else if (isQuestion && isSubjectNext(textunits, i)) {
         full = [];
       } else {
         full = [verb.toLowerCase() === "can" ? `${verb}not` : `${verb} not`];
@@ -58,31 +58,31 @@ export function checkContractions(tokens: readonly Token[], texts: BuiltInTexts)
       full = [`${before.text} ${ENDINGS[ending.slice(1)]}`];
     }
     if (full === null) continue;
-    const word = `${before.text}${token.text}`;
+    const word = `${before.text}${textunit.text}`;
     issues.push(texts.issue(CHECK_ID, "found", place, full, { values: { word } }));
   }
   return issues;
 }
 
 /** "ain't" can stand for several words, depending on the subject. */
-function aintIssue(tokens: readonly Token[], index: number, texts: BuiltInTexts): Issue {
-  const [subject, before, token] = [tokens[index - 2]!, tokens[index - 1]!, tokens[index]!];
-  const values = { word: `${before.text}${token.text}` };
+function aintIssue(textunits: readonly Textunit[], index: number, texts: BuiltInTexts): Issue {
+  const [subject, before, textunit] = [textunits[index - 2]!, textunits[index - 1]!, textunits[index]!];
+  const values = { word: `${before.text}${textunit.text}` };
   if (subject.lower === "i") {
-    const place = { start: subject.start, end: token.end };
+    const place = { start: subject.start, end: textunit.end };
     return texts.issue(AINT_ID, "found", place, ["I'm not"], { values });
   }
   const isPlural = /^(you|we|they)$/.test(subject.lower) || /^NNP?S$/.test(subject.role);
   const forms = isPlural ? ["aren't", "haven't"] : ["isn't", "hasn't"];
-  if (tokens[index + 1]?.role === "VBN") forms.reverse();
-  const place = { start: before.start, end: token.end };
+  if (textunits[index + 1]?.role === "VBN") forms.reverse();
+  const place = { start: before.start, end: textunit.end };
   const fixed = forms.map((form) => capitaliseLike(before.text, form));
   return texts.issue(AINT_ID, "found", place, fixed, { values });
 }
 
 /** Return whether the subject comes after the verb: "Isn't the sea blue?" */
-function isSubjectNext(tokens: readonly Token[], index: number): boolean {
-  const before = tokens[index - 2]!;
+function isSubjectNext(textunits: readonly Textunit[], index: number): boolean {
+  const before = textunits[index - 2]!;
   const isFirst = index === 2 || /^(,|and|but|so|why|what|who|where|when|how)$/.test(before.lower);
-  return isFirst && !/^(VB|RB|MD)/.test(tokens[index + 1]?.role ?? "");
+  return isFirst && !/^(VB|RB|MD)/.test(textunits[index + 1]?.role ?? "");
 }

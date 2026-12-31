@@ -1,6 +1,6 @@
 /** The developer's own words and typos, from `rules/custom/vocabulary.json`. */
 
-import type { Token } from "./tokens.ts";
+import type { Textunit } from "./textunits.ts";
 import type { Issue, OwnWordSpec, TypoSpec } from "./types.ts";
 
 export const VOCABULARY_SOURCE = "Custom rule by the developer";
@@ -25,9 +25,9 @@ export class InformalWords {
     this.#words = new Map(informal.map((spec) => [spec.word.toLowerCase(), spec]));
   }
 
-  check(tokens: readonly Token[]): Issue[] {
-    return tokens.flatMap((token) => {
-      const spec = this.#words.get(token.lower);
+  check(textunits: readonly Textunit[]): Issue[] {
+    return textunits.flatMap((textunit) => {
+      const spec = this.#words.get(textunit.lower);
       if (spec === undefined) return [];
       const { word, standard } = spec;
       const meaning = standard === undefined ? "." : ` for "${standard}".`;
@@ -37,10 +37,10 @@ export class InformalWords {
         category: "STYLE",
         confidence: "possible",
         group: "informal",
-        start: token.start,
-        end: token.end,
+        start: textunit.start,
+        end: textunit.end,
         message: `"${word}" is informal${meaning}`,
-        suggestions: standard === undefined ? [] : [likeCase(token.text, standard)],
+        suggestions: standard === undefined ? [] : [likeCase(textunit.text, standard)],
         source: VOCABULARY_SOURCE,
       };
       return [issue];
@@ -56,15 +56,15 @@ export class TypoCheck {
     this.#typos = specs.map((spec) => ({ spec, pattern: typoPattern(spec.wrong) }));
   }
 
-  check(tokens: readonly Token[]): Issue[] {
+  check(textunits: readonly Textunit[]): Issue[] {
     const issues: Issue[] = [];
-    for (const token of tokens) {
+    for (const textunit of textunits) {
       // Web and e-mail addresses must stay as they are.
-      if (/[/@]|^www\./.test(token.text)) continue;
+      if (/[/@]|^www\./.test(textunit.text)) continue;
       for (const { spec, pattern } of this.#typos) {
-        for (const match of token.text.matchAll(pattern)) {
+        for (const match of textunit.text.matchAll(pattern)) {
           const found = match[0];
-          const start = token.start + match.index;
+          const start = textunit.start + match.index;
           issues.push({
             ruleId: spec.id,
             ruleName: `${spec.wrong} → ${spec.right}`,

@@ -7,7 +7,7 @@
  */
 
 import type { BuiltInTexts } from "./texts.ts";
-import type { Token } from "./tokens.ts";
+import type { Textunit } from "./textunits.ts";
 import type { Issue } from "./types.ts";
 
 export const SERIAL_COMMA_ID = "EN_SERIAL_COMMA";
@@ -26,28 +26,28 @@ interface Part {
 }
 
 class ListFinder {
-  readonly #tokens: readonly Token[];
+  readonly #textunits: readonly Textunit[];
 
-  constructor(tokens: readonly Token[]) {
-    this.#tokens = tokens;
+  constructor(textunits: readonly Textunit[]) {
+    this.#textunits = textunits;
   }
 
   #role(index: number): string {
-    return this.#tokens[index]?.role ?? "";
+    return this.#textunits[index]?.role ?? "";
   }
 
   #isSign(index: number): boolean {
-    return !/^['’]?[\p{L}\p{N}$€£]/u.test(this.#tokens[index]?.text ?? "");
+    return !/^['’]?[\p{L}\p{N}$€£]/u.test(this.#textunits[index]?.text ?? "");
   }
 
   /** Return whether the "and" at `index` ends a list and has no comma. */
   isMissingComma(index: number): boolean {
-    const tokens = this.#tokens;
-    const pair = `${tokens[index - 1]!.lower} ${tokens[index + 1]?.lower}`;
+    const textunits = this.#textunits;
+    const pair = `${textunits[index - 1]!.lower} ${textunits[index + 1]?.lower}`;
     if (this.#isSign(index - 1) || this.#isSign(index + 1) || PAIRS.has(pair)) return false;
     let comma = index - 1;
     while (comma > 1 && !this.#isSign(comma)) comma--;
-    if (tokens[comma]!.text !== "," || index - comma > MAX_ITEM_LENGTH) return false;
+    if (textunits[comma]!.text !== "," || index - comma > MAX_ITEM_LENGTH) return false;
     let start = comma;
     while (start > 1 && !this.#isSign(start - 1)) start--;
     if (start === comma) return false;
@@ -72,7 +72,7 @@ class ListFinder {
     const kindOf = (at: number): string | null => {
       const role = this.#role(at);
       if (role.startsWith("JJ")) return "adjective";
-      return role === "RB" && this.#tokens[at]!.lower.endsWith("ly") ? "adverb" : null;
+      return role === "RB" && this.#textunits[at]!.lower.endsWith("ly") ? "adverb" : null;
     };
     const kind = kindOf(first.end - 1);
     return (
@@ -102,7 +102,7 @@ class ListFinder {
       // "She was standing there, laughing at him and crying" has only two.
       const place = this.#find(first, "VBG");
       if (place === null || place === end) return false;
-      return !/^(is|are|was|were|be|been|am|'s|'re|'m)$/.test(this.#tokens[place - 1]!.lower);
+      return !/^(is|are|was|were|be|been|am|'s|'re|'m)$/.test(this.#textunits[place - 1]!.lower);
     }
     if (this.#role(second) === "TO") {
       const place = this.#find(first, "TO");
@@ -120,7 +120,7 @@ class ListFinder {
 
   /** Return whether the dictionary lists the role, even if it is not the likely one. */
   #canBe(at: number, tag: string): boolean {
-    return this.#tokens[at]?.rawReadings.some((reading) => reading.tag === tag) ?? false;
+    return this.#textunits[at]?.rawReadings.some((reading) => reading.tag === tag) ?? false;
   }
 
   /** Return the last word of the part with the likely role `tag`. */
@@ -134,18 +134,18 @@ class ListFinder {
     const noun = this.#lastNoun(first);
     const lastEnd = this.#nounEnd(last);
     if (noun === null || !this.#isNounPart(middle)) return false;
-    const next = this.#tokens[last + 1]?.lower;
-    if (this.#tokens[last]!.lower === "so" && (next === "on" || next === "forth")) return true;
-    if (lastEnd === null || TIME_WORDS.test(this.#tokens[noun.end - 1]!.lower)) return false;
+    const next = this.#textunits[last + 1]?.lower;
+    if (this.#textunits[last]!.lower === "so" && (next === "on" || next === "forth")) return true;
+    if (lastEnd === null || TIME_WORDS.test(this.#textunits[noun.end - 1]!.lower)) return false;
 
     const kinds = [middle.start, last].map((at) => this.#startOf(at));
     if (kinds[0] === "pronoun" || (kinds[1] !== "pronoun" && kinds[0] !== kinds[1])) return false;
     if (kinds[1] === "pronoun" && kinds[0] !== "determiner") return false;
     // "Tom, a teacher and a father" and "Tom, director and owner" are one person.
     const isName = /^(NNPS?|PRP)$/.test(this.#role(noun.end - 1));
-    const isExplained = /^(an?|the|one)$/.test(this.#tokens[middle.start]!.lower) ||
+    const isExplained = /^(an?|the|one)$/.test(this.#textunits[middle.start]!.lower) ||
       this.#role(middle.start) === "NN";
-    if ((isName && isExplained) || this.#tokens[lastEnd]?.text === ",") return false;
+    if ((isName && isExplained) || this.#textunits[lastEnd]?.text === ",") return false;
 
     const isWhole = noun.start === first.start;
     let after = lastEnd;
@@ -153,7 +153,7 @@ class ListFinder {
     if (/^(VB[DZP]|MD)$/.test(this.#role(after))) return isWhole;
     if (!this.#isIntroduction(first)) return true;
     // "In the morning, the man and the woman from London left"
-    for (let i = lastEnd; i < this.#tokens.length && this.#tokens[i]!.text !== ","; i++) {
+    for (let i = lastEnd; i < this.#textunits.length && this.#textunits[i]!.text !== ","; i++) {
       if (/^(VB[DZP]|MD)$/.test(this.#role(i))) return false;
     }
     return true;
@@ -161,7 +161,7 @@ class ListFinder {
 
   /** Return whether the part only leads to the main sentence: "When it rains," */
   #isIntroduction({ start }: Part): boolean {
-    return /^(IN|TO|WRB)$/.test(this.#role(start)) || this.#tokens[start]!.phrases[0] === "B-SBAR";
+    return /^(IN|TO|WRB)$/.test(this.#role(start)) || this.#textunits[start]!.phrases[0] === "B-SBAR";
   }
 
   #startOf(at: number): "determiner" | "pronoun" | "bare" {
@@ -172,11 +172,11 @@ class ListFinder {
 
   /** Return where the noun phrase that starts at `start` ends, or null. */
   #nounEnd(start: number): number | null {
-    if (!this.#tokens[start]?.phrases.some((phrase) => phrase.startsWith("B-NP"))) return null;
+    if (!this.#textunits[start]?.phrases.some((phrase) => phrase.startsWith("B-NP"))) return null;
     let at = start;
-    while (!this.#tokens[at]!.phrases.some((phrase) => phrase.startsWith("E-NP"))) {
+    while (!this.#textunits[at]!.phrases.some((phrase) => phrase.startsWith("E-NP"))) {
       at++;
-      if (at >= this.#tokens.length) return null;
+      if (at >= this.#textunits.length) return null;
     }
     return at + 1;
   }
@@ -197,15 +197,15 @@ class ListFinder {
   }
 }
 
-export function checkLists(tokens: readonly Token[], texts: BuiltInTexts): Issue[] {
-  const finder = new ListFinder(tokens);
+export function checkLists(textunits: readonly Textunit[], texts: BuiltInTexts): Issue[] {
+  const finder = new ListFinder(textunits);
   const issues: Issue[] = [];
-  for (let index = 4; index < tokens.length - 1; index++) {
-    const token = tokens[index]!;
-    if (!/^(and|or)$/.test(token.lower) || !finder.isMissingComma(index)) continue;
-    const before = tokens[index - 1]!;
-    const place = { start: before.start, end: token.end };
-    const suggestion = `${before.text}, ${token.text}`;
+  for (let index = 4; index < textunits.length - 1; index++) {
+    const textunit = textunits[index]!;
+    if (!/^(and|or)$/.test(textunit.lower) || !finder.isMissingComma(index)) continue;
+    const before = textunits[index - 1]!;
+    const place = { start: before.start, end: textunit.end };
+    const suggestion = `${before.text}, ${textunit.text}`;
     issues.push(texts.issue(SERIAL_COMMA_ID, "found", place, [suggestion]));
   }
   return issues;

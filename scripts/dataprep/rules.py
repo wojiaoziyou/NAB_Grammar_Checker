@@ -18,7 +18,7 @@ from dataprep.selection import Decision, Selection
 JsonValue = Union[None, bool, int, str, List["JsonValue"], Dict[str, "JsonValue"]]
 
 YES_NO = {"yes": True, "no": False}
-TOKEN_FLAGS = {
+TEXTUNIT_FLAGS = {
     "regexp": "regex",
     "case_sensitive": "case_sensitive",
     "inflected": "inflected",
@@ -26,14 +26,14 @@ TOKEN_FLAGS = {
     "postag_regexp": "tag_regex",
     "negate_pos": "negate_tag",
 }
-TOKEN_TEXTS = {
+TEXTUNIT_TEXTS = {
     "postag": "tag",
     "chunk": "chunk",
     "chunk_re": "chunk_regex",
     "spacebefore": "space_before",
     "scope": "scope",
 }
-TOKEN_NUMBERS = ("min", "max", "skip")
+TEXTUNIT_NUMBERS = ("min", "max", "skip")
 MATCH_ATTRIBUTES = (
     "no",
     "case_conversion",
@@ -113,7 +113,7 @@ def convert_match(element: ET.Element) -> dict[str, JsonValue]:
     """Convert <match>, which copies or re-inflects an already matched word."""
     _check_attributes(element, MATCH_ATTRIBUTES)
     _check_children(element, ())
-    result: dict[str, JsonValue] = {"token": int(element.attrib["no"])}
+    result: dict[str, JsonValue] = {"textunit": int(element.attrib["no"])}
     for name, value in element.attrib.items():
         if name != "no":
             result[name] = value
@@ -123,40 +123,40 @@ def convert_match(element: ET.Element) -> dict[str, JsonValue]:
     return result
 
 
-def convert_token(element: ET.Element) -> dict[str, JsonValue]:
+def convert_textunit(element: ET.Element) -> dict[str, JsonValue]:
     """Convert <token> or <exception> into its conditions."""
-    _check_attributes(element, (*TOKEN_FLAGS, *TOKEN_TEXTS, *TOKEN_NUMBERS))
+    _check_attributes(element, (*TEXTUNIT_FLAGS, *TEXTUNIT_TEXTS, *TEXTUNIT_NUMBERS))
     _check_children(element, ("exception", "match"))
     result: dict[str, JsonValue] = {}
     text = _own_text(element)
     if text:
         result["text"] = text
     for name, value in element.attrib.items():
-        if name in TOKEN_FLAGS:
-            result[TOKEN_FLAGS[name]] = YES_NO[value]
-        elif name in TOKEN_TEXTS:
-            result[TOKEN_TEXTS[name]] = value
+        if name in TEXTUNIT_FLAGS:
+            result[TEXTUNIT_FLAGS[name]] = YES_NO[value]
+        elif name in TEXTUNIT_TEXTS:
+            result[TEXTUNIT_TEXTS[name]] = value
         else:
             result[name] = int(value)
     matches = element.findall("match")
     if len(matches) > 1:
-        raise RuleFormatError("a token may only copy one other token")
+        raise RuleFormatError("a text unit may only copy one other text unit")
     if matches:
         result["same_as"] = convert_match(matches[0])
     exceptions = element.findall("exception")
     if exceptions:
-        result["exceptions"] = [convert_token(item) for item in exceptions]
+        result["exceptions"] = [convert_textunit(item) for item in exceptions]
     return result
 
 
 def _convert_item(element: ET.Element) -> dict[str, JsonValue]:
-    """Convert one position of a pattern: a token or a choice between tokens."""
+    """Convert one position of a pattern: a text unit or a choice between text units."""
     if element.tag == "token":
-        return convert_token(element)
+        return convert_textunit(element)
     if element.tag in ("and", "or"):
         _check_attributes(element, ())
         _check_children(element, ("token",))
-        return {element.tag: [convert_token(option) for option in element]}
+        return {element.tag: [convert_textunit(option) for option in element]}
     raise RuleFormatError(f"unexpected <{element.tag}> in a pattern")
 
 
@@ -167,7 +167,7 @@ def convert_pattern(element: ET.Element) -> dict[str, JsonValue]:
     """
     _check_attributes(element, ("case_sensitive", "raw_pos"))
     items: list[JsonValue] = []
-    result: dict[str, JsonValue] = {"tokens": items}
+    result: dict[str, JsonValue] = {"textunits": items}
     for child in element:
         if child.tag == "marker":
             if "marker" in result:

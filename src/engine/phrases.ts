@@ -7,7 +7,7 @@
  */
 
 import type { RoleGuesser } from "./guess.ts";
-import type { Token } from "./tokens.ts";
+import type { Textunit } from "./textunits.ts";
 
 const PLURAL_PRONOUNS = new Set(["we", "they", "us", "them", "these", "those"]);
 /** "I saw Cas yesterday": the day is a phrase of its own. */
@@ -35,7 +35,7 @@ const OTHER_PHRASES: Record<string, string> = {
 
 /** Return the end of the noun phrase that starts at `start`, or null. */
 function nounPhraseEnd(
-  tokens: readonly Token[],
+  textunits: readonly Textunit[],
   tags: readonly string[],
   start: number,
 ): number | null {
@@ -49,7 +49,7 @@ function nounPhraseEnd(
   let lastNoun: number | null = null;
   for (; at < tags.length; at++) {
     const tag = tags[at]!;
-    if (lastNoun !== null && DAYS.has(tokens[at]!.lower)) break;
+    if (lastNoun !== null && DAYS.has(textunits[at]!.lower)) break;
     if (isNoun(tag)) lastNoun = at;
     else if (/^(JJ[RS]?|CD|\$|-)$/.test(tag)) continue;
     else if (lastNoun === null && (tag === "RBR" || tag === "RBS")) continue;
@@ -61,7 +61,7 @@ function nounPhraseEnd(
     const isPair =
       lastNoun === start &&
       tags[start] === "NNP" &&
-      tokens[start + 1]?.lower === "and" &&
+      textunits[start + 1]?.lower === "and" &&
       tags[start + 2] === "NNP" &&
       !isNoun(tags[start + 3] ?? "");
     return isPair ? start + 2 : lastNoun;
@@ -70,26 +70,26 @@ function nounPhraseEnd(
   return hasStart && contentStart === start + 1 && tags[start] !== "POS" ? start : null;
 }
 
-/** Set the phrase position of every token, and mark guessed roles. */
-export function groupPhrases(tokens: readonly Token[], guesser: RoleGuesser): void {
-  const roles = guesser.guess(tokens);
+/** Set the phrase position of every text unit, and mark guessed roles. */
+export function groupPhrases(textunits: readonly Textunit[], guesser: RoleGuesser): void {
+  const roles = guesser.guess(textunits);
   const tags = roles.map((role) => role.tag);
-  tokens.forEach((token, index) => {
-    token.uncertain = !roles[index]!.certain;
-    token.role = roles[index]!.tag;
+  textunits.forEach((textunit, index) => {
+    textunit.uncertain = !roles[index]!.certain;
+    textunit.role = roles[index]!.tag;
   });
 
   let at = 1;
-  while (at < tokens.length) {
-    const token = tokens[at]!;
+  while (at < textunits.length) {
+    const textunit = textunits[at]!;
     const tag = tags[at]!;
     if (["PRP", "WP", "EX", "WDT"].includes(tag)) {
-      const kind = PLURAL_PRONOUNS.has(token.lower) ? "plural" : "singular";
-      token.phrases = [`B-NP-${kind}`, `E-NP-${kind}`];
+      const kind = PLURAL_PRONOUNS.has(textunit.lower) ? "plural" : "singular";
+      textunit.phrases = [`B-NP-${kind}`, `E-NP-${kind}`];
       at++;
       continue;
     }
-    const nounEnd = nounPhraseEnd(tokens, tags, at);
+    const nounEnd = nounPhraseEnd(textunits, tags, at);
     if (nounEnd !== null) {
       const kind = /^NNP?S$/.test(tags[nounEnd]!) ? "plural" : "singular";
       for (let i = at; i <= nounEnd; i++) {
@@ -97,7 +97,7 @@ export function groupPhrases(tokens: readonly Token[], guesser: RoleGuesser): vo
         if (i === at) phrases.push(`B-NP-${kind}`);
         if (i === nounEnd) phrases.push(`E-NP-${kind}`);
         if (phrases.length === 0) phrases.push(`I-NP-${kind}`);
-        tokens[i]!.phrases = phrases;
+        textunits[i]!.phrases = phrases;
       }
       at = nounEnd + 1;
       continue;
@@ -105,7 +105,7 @@ export function groupPhrases(tokens: readonly Token[], guesser: RoleGuesser): vo
     // "to" belongs to a verb in "to go", but not in "to school".
     if (isVerb(tag) || tag === "MD" || (tag === "TO" && tags[at + 1] === "VB")) {
       let isFirst = true;
-      while (at < tokens.length) {
+      while (at < textunits.length) {
         const current = tags[at]!;
         const next = tags[at + 1] ?? "";
         const isInside =
@@ -114,14 +114,14 @@ export function groupPhrases(tokens: readonly Token[], guesser: RoleGuesser): vo
           (current === "TO" && next === "VB") ||
           (current === "RB" && isVerb(next));
         if (!isInside) break;
-        tokens[at]!.phrases = [isFirst ? "B-VP" : "I-VP"];
+        textunits[at]!.phrases = [isFirst ? "B-VP" : "I-VP"];
         isFirst = false;
         at++;
       }
       continue;
     }
-    const isClauseWord = tag === "IN" && CLAUSE_WORDS.has(token.lower);
-    token.phrases = [isClauseWord ? "B-SBAR" : (OTHER_PHRASES[tag] ?? "O")];
+    const isClauseWord = tag === "IN" && CLAUSE_WORDS.has(textunit.lower);
+    textunit.phrases = [isClauseWord ? "B-SBAR" : (OTHER_PHRASES[tag] ?? "O")];
     at++;
   }
 }

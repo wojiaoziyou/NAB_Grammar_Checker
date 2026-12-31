@@ -158,7 +158,7 @@ def test_rule_keeps_every_condition() -> None:
         """
     )
     assert rule["pattern"] == {
-        "tokens": [
+        "textunits": [
             {},
             {
                 "text": "go",
@@ -171,10 +171,10 @@ def test_rule_keeps_every_condition() -> None:
         ],
         "marker": [1, 2],
     }
-    assert rule["not_when"] == [{"tokens": [{"text": "so"}]}]
+    assert rule["not_when"] == [{"textunits": [{"text": "so"}]}]
     assert rule["message"] == [
         "Use ",
-        {"suggestion": [{"match": {"token": 2, "postag": "VBZ"}}]},
+        {"suggestion": [{"match": {"textunit": 2, "postag": "VBZ"}}]},
         ".",
     ]
     assert rule["examples"] == {
@@ -202,11 +202,11 @@ def test_unknown_conditions_stop_the_build(pattern: str) -> None:
         )
 
 
-def test_no_token_is_lost(converted_rules: rules.ConvertedRules) -> None:
+def test_no_textunit_is_lost(converted_rules: rules.ConvertedRules) -> None:
     """The kept rules have exactly as many words as the original XML."""
 
     def count(item: dict[str, rules.JsonValue]) -> int:
-        """Count the tokens at one position of a pattern."""
+        """Count the text units at one position of a pattern."""
         options = item.get("and", item.get("or"))
         return 1 if options is None else len(options)
 
@@ -220,7 +220,7 @@ def test_no_token_is_lost(converted_rules: rules.ConvertedRules) -> None:
             if rule is None or pattern is None:
                 continue
             expected = len(list(pattern.iter("token")))
-            assert sum(map(count, rule["pattern"]["tokens"])) == expected
+            assert sum(map(count, rule["pattern"]["textunits"])) == expected
             compared += 1
     assert compared > 4000
 
