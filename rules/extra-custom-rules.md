@@ -21,6 +21,8 @@ grammar:
 
 commonly confused words:
 
+(need to: first test which ones are already covered or repeated; find the good candidates, filter out the ones not possible with rules)
+
 1. abhorrent, aberrant
 2. abdicate, abrogate, arrogate
 3. accept, except
