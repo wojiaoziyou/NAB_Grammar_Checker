@@ -43,10 +43,10 @@ const ROWS = 200;
 const CHECK_NAMES: Record<TypeCheck, string> = {
   fragment: "Incomplete sentences",
   dialogue: "Grammar in dialogue",
-  informal: "Informal English (gonna, what you want?)",
-  contraction: "Contractions (don't)",
+  informal: "Informal English",
+  contraction: "Contractions",
   tense: "Tense and time words",
-  old: "Old-fashioned English",
+  old: "Old English",
 };
 const LEVEL_NAMES: Record<Level, string> = {
   off: "Off",
@@ -637,7 +637,7 @@ class Page {
   #showLevels(): void {
     const { writingType, levels } = this.#settings;
     const typeName = this.#type.selectedOptions[0]?.textContent ?? "";
-    byId("levels-title").textContent = `Checks for ${typeName.toLowerCase()} texts`;
+    byId("levels-title").textContent = `Rules for current writing type "${typeName}"`;
     const current = levelsOf(this.#settings);
     const items = TYPE_CHECKS.map((check) => {
       const menu = create("select");
