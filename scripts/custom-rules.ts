@@ -22,6 +22,7 @@ import type {
   Confidence,
   GrammarRuleSpec,
   PatternSpec,
+  RareWordSpec,
   TextPart,
   WrongExample,
 } from "../src/engine/types.ts";
@@ -56,6 +57,8 @@ export interface CustomRule {
   /** A page about this mistake that was written by people. */
   reference?: string;
   patterns: CustomPattern[];
+  /** Compares how common words are, instead of patterns. */
+  rare_word?: RareWordSpec;
   wrong: WrongExample[];
   right: string[];
   approved: boolean;
@@ -83,16 +86,16 @@ export function isApproved(rule: CustomRule): boolean {
 
 /** Turn a rule into one engine rule for each of its patterns. */
 export function toSpecs(rule: CustomRule): GrammarRuleSpec[] {
-  const { id, name, check, category, confidence, group, explanation } = rule;
-  return rule.patterns.map((one, index) => ({
-    id: `${id}[${index + 1}]`,
+  const { id, name, check, category, confidence, group, explanation, rare_word } = rule;
+  const shared = {
     name, check, category, confidence,
     ...(group && { group }),
-    ...one,
     message: [explanation],
     source: SOURCE,
     examples: { wrong: [], right: [] },
-  }));
+  };
+  if (rare_word !== undefined) return [{ id, ...shared, rare_word }];
+  return rule.patterns.map((one, index) => ({ id: `${id}[${index + 1}]`, ...shared, ...one }));
 }
 
 /** Return everything that keeps a rule from being used (T4, T6). */

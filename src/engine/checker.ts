@@ -8,6 +8,7 @@ import { Lexicon } from "./lexicon.ts";
 import { checkLists } from "./lists.ts";
 import { PatternMatcher } from "./patterns.ts";
 import { groupPhrases } from "./phrases.ts";
+import { RareWords } from "./rare-words.ts";
 import { RoleChooser } from "./roles.ts";
 import { SentenceSplitter, type TextRange } from "./sentences.ts";
 import { Speller } from "./spelling.ts";
@@ -36,6 +37,7 @@ export class Checker {
   readonly #grammar: GrammarRules;
   readonly #words: WordChecks;
   readonly #typos: TypoCheck;
+  readonly #rareWords: RareWords[];
   /** Results per sentence, so a fix only rechecks the sentence it changed. */
   readonly #remembered = new Map<string, Issue[]>();
 
@@ -54,7 +56,14 @@ export class Checker {
       this.#matcher,
       this.lexicon,
     );
-    const enabled = [...data.grammarRules, ...data.customRules]
+    const { words, typos } = data.vocabulary;
+    const settled = [...words.map(({ word }) => word), ...typos.map(({ wrong }) => wrong)];
+    this.#rareWords = data.customRules.flatMap((rule) => {
+      if (rule.rare_word === undefined) return [];
+      return new RareWords(rule, rule.rare_word, this.lexicon, settled);
+    });
+    const patternRules = data.customRules.filter((rule) => rule.rare_word === undefined);
+    const enabled = [...data.grammarRules, ...patternRules]
       .filter((rule) => data.ruleStatus.get(rule.id) !== "off")
       .map((rule) => ({
         ...rule,
@@ -107,6 +116,7 @@ export class Checker {
       ...checkLists(tokens, this.texts),
       ...checkContractions(tokens, this.texts),
       ...this.#typos.check(tokens),
+      ...this.#rareWords.flatMap((rule) => rule.check(tokens, variant)),
       ...this.speller.check(tokens, sentence, variant),
       ...this.#words.check(tokens, sentence, variant),
     ].sort((a, b) => a.start - b.start || a.end - b.end);
@@ -116,6 +126,8 @@ export class Checker {
   checkRule(text: string, ruleId: string, variant: Variant): Issue[] {
     return this.sentences(text).flatMap((range) => {
       const tokens = this.analyse(text, range);
+      const rare = this.#rareWords.find(({ spec }) => spec.id === ruleId);
+      if (rare !== undefined) return rare.check(tokens, variant);
       return this.#grammar.check(text, range, tokens, variant, ruleId);
     });
   }

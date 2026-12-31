@@ -14,6 +14,7 @@ import {
   PUBLISHED_PATH,
   publishedTable,
   readRules,
+  toSpecs,
 } from "../../scripts/custom-rules.ts";
 import { loadData } from "../../scripts/load-data.ts";
 
@@ -95,6 +96,24 @@ describe("the custom rules", () => {
     assert.deepEqual(find('"Is very difficult to learn English." He sighed.', "email"), []);
     assert.deepEqual(find("Why you are late?", "fiction"), []);
     assert.deepEqual(find("Why you are late?", "email"), ["possible"]);
+  });
+
+  it("only suspect rare words that are neither names nor listed", () => {
+    const [spec] = rules.filter(({ id }) => id === "CUSTOM_RARE_WORD").flatMap(toSpecs);
+    assert.ok(spec);
+    const texts = new TextChecker({ ...loadData(), customRules: [spec] });
+    const find = (source: string, words?: Set<string>): string[] => {
+      return texts
+        .check(source, { variant: "en-US", ...(words && { words }) })
+        .issues.filter(({ ruleId }) => ruleId === spec.id)
+        .map(({ suggestions }) => suggestions[0]!.label);
+    };
+    assert.deepEqual(find("Currant plans are good."), ["Current"]);
+    assert.deepEqual(find("We met Currant there."), []);
+    assert.deepEqual(find("They moaned and winced."), []);
+    // The personal dictionary settles it too.
+    assert.deepEqual(find("We ate a currant bun."), ["current"]);
+    assert.deepEqual(find("We ate a currant bun.", new Set(["currant"])), []);
   });
 
   it("do not flag tricky but correct sentences", () => {

@@ -176,6 +176,7 @@ The rules are in `rules/custom/rules.json`:
 | `explanation` | The reason shown on the page |
 | `reference` | Link to a human-written grammar page, if there is one |
 | `patterns` | What to find, with suggestions. Same format as LT's rules in `grammar-rules.jsonl`, plus `role`: the most likely role of a word |
+| `rare_word` | For `CUSTOM_RARE_WORD` only (not using patterns): finds rare words that are one letter away from a very common one. It has the limits for both frequencies, the shortest length, and the words that are never flagged. Words in the vocabulary or the personal dictionary are never flagged either |
 | `wrong` | Examples that must be flagged, with the marked place and the corrections |
 | `right` | Examples that must not be flagged |
 | `approved`, `checksum` | Set by the `approve` command below, only when the developer of NAB Grammar Checker decides so |
@@ -221,7 +222,7 @@ This file is part of the tool. Words added on the page later (U6) go into the pe
 | Although it was late, but he stayed. | Possible |
 | I bought car. | Possible |
 
-The first 16 extra rules, approved in milestone 6, fill all of these gaps. A test keeps it that way. In 140,000 words of correct texts, they raise one possible issue and no errors.
+The first 16 extra rules, approved in milestone 6, fill all of these gaps. A test keeps it that way. In 140,000 words of correct texts, they raise one possible issue and no errors. Another 29, approved later, find typos that are real words, such as "form" for "from". 28 of them look at the neighbouring words, and `CUSTOM_RARE_WORD` compares how common the words are.
 
 ## 7. The page
 

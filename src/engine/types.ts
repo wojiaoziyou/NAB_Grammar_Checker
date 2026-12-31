@@ -73,7 +73,17 @@ export interface WrongExample {
   corrections?: string[];
 }
 
+/** When a rare word is probably a slip. The levels are those of `Lexicon.frequency`. */
+export interface RareWordSpec {
+  rare_at_most: number;
+  common_at_least: number;
+  min_length: number;
+  never_flag: string[];
+}
+
 export interface GrammarRuleSpec {
+  /** Compares how common words are, instead of a pattern. Custom rules only. */
+  rare_word?: RareWordSpec;
   id: string;
   variant?: Variant;
   name: string;
