@@ -60,7 +60,7 @@ Confidence: **Error** = almost certainly wrong, **Possible** = needs human judge
 | C13 | Repeated words | the the | M | Error, except "had had" and "that that" |
 | C14 | Commonly confused words | its/it's, then/than, could of | M | Depends on the pattern |
 | C15 | Consistency within one text | colour and color | M | Possible |
-| C16 | Question word order | what else they might use? | S | Possible |
+| C16 | Question word order | what else they might use? | S | Possible, follows "Informal words" in section 7 |
 | C17 | Double connectors | Although..., but... | S | Possible |
 | C18 | Comma splices | It was late, I went home. | S | Possible |
 | C19 | Missing subject or verb | Is very difficult. | S | Possible |
@@ -139,8 +139,8 @@ Sample passage from README.md before beta correction. The tool must give these r
 | like locust passing | locusts | Possible |
 | they don't have LLM | an LLM | Possible, once "LLM" is known as a countable noun |
 | webpage ads lines | ad lines | Possible |
-| free plan is correctly | none | Possible, without a suggestion |
-| what else they might use AI for? | might they | Possible (C16, should) |
+| free plan is correctly | correct | Possible |
+| what else they might use AI for? | might they | Possible (C16, should), off in Fiction and Blog |
 
 ## 10. Not in the current tool
 

@@ -33,6 +33,9 @@ const RULES_PATH = join(PROJECT_DIR, "rules", "custom", "rules.json");
 export const PUBLISHED_PATH = join(GENERATED_DIR, "custom-rules.jsonl");
 const SOURCE = "Custom rule by the developer of NAB Grammar Checker";
 
+/** An AI draft, a rule by the developer, or a draft that the developer took over. */
+const ORIGINS = ["ai-drafted", "developer", "NAB custom addition"];
+
 interface CustomPattern {
   pattern: PatternSpec;
   not_when?: PatternSpec[];
@@ -47,7 +50,7 @@ export interface CustomRule {
   category: string;
   confidence: Confidence;
   group?: CheckGroup;
-  /** Who wrote the draft: "ai-drafted" or "developer". */
+  /** One of `ORIGINS`. */
   origin: string;
   explanation: string;
   /** A page about this mistake that was written by people. */
@@ -96,9 +99,15 @@ export function toSpecs(rule: CustomRule): GrammarRuleSpec[] {
 export function problemsOf(rule: CustomRule, checker: Checker): string[] {
   const problems: string[] = [];
   if (!/^CUSTOM_[A-Z_]+$/.test(rule.id)) problems.push("the id must start with CUSTOM_");
-  if (!["ai-drafted", "developer"].includes(rule.origin)) problems.push("it has no origin");
+  if (!ORIGINS.includes(rule.origin)) problems.push("it has no origin");
   if ((rule.explanation ?? "").trim() === "") problems.push("it has no explanation");
   if (!rule.wrong?.length || !rule.right?.length) problems.push("it needs both kinds of examples");
+  const positions = rule.patterns.flatMap(({ pattern, not_when = [] }) => {
+    return [pattern, ...not_when].flatMap(({ tokens }) => tokens);
+  });
+  if (positions.some((item) => "or" in item && Object.keys(item).length > 1)) {
+    problems.push('conditions beside "or" are ignored, so they belong inside one of its options');
+  }
   if (problems.length > 0) return problems;
 
   const ids = toSpecs(rule).map((spec) => spec.id);

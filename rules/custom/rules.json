@@ -717,7 +717,7 @@
         "Yesterday, I think, was better."
       ],
       "approved": true,
-      "checksum": "a7c7a4793db5d5e3"
+      "checksum": "02418a5d128fb823"
     },
     {
       "id": "CUSTOM_ALTHOUGH_BUT",
@@ -858,7 +858,7 @@
         "He looked as though he was ill, but he was fine."
       ],
       "approved": true,
-      "checksum": "0ea5b0301a103537"
+      "checksum": "7c3a6eb27368feea"
     },
     {
       "id": "CUSTOM_BECAUSE_SO",
@@ -944,7 +944,7 @@
         "Because it was late, so many people left."
       ],
       "approved": true,
-      "checksum": "af23ce001563865f"
+      "checksum": "b353b1c64967055a"
     },
     {
       "id": "CUSTOM_PERSON_ARTICLE",
@@ -967,13 +967,6 @@
                   },
                   {
                     "role": "NNP"
-                  }
-                ],
-                "exceptions": [
-                  {
-                    "text": "what|as|whether|how|and|or|is|was|are|were",
-                    "regex": true,
-                    "scope": "previous"
                   }
                 ]
               },
@@ -1170,11 +1163,11 @@
         "Amy and Lily are scientists."
       ],
       "approved": true,
-      "checksum": "8e9a387191c27af7"
+      "checksum": "484dcc18100ac6f8"
     },
     {
       "id": "CUSTOM_CREATURE_ARTICLE",
-      "name": "Castiel is angel (an angel)",
+      "name": "He is vampire (a vampire)",
       "check": "C3",
       "category": "GRAMMAR",
       "confidence": "possible",
@@ -1193,13 +1186,6 @@
                   },
                   {
                     "role": "NNP"
-                  }
-                ],
-                "exceptions": [
-                  {
-                    "text": "what|as|whether|how|and|or|is|was|are|were",
-                    "regex": true,
-                    "scope": "previous"
                   }
                 ]
               },
@@ -1364,7 +1350,7 @@
         "She was queen of the south."
       ],
       "approved": true,
-      "checksum": "78d787d40b3dc1f7"
+      "checksum": "31631306f00a7e0a"
     },
     {
       "id": "CUSTOM_OBJECT_ARTICLE",
@@ -1567,7 +1553,7 @@
         "They want more coffee."
       ],
       "approved": true,
-      "checksum": "3ebc8f19d3c032a9"
+      "checksum": "063e975819aa44b5"
     },
     {
       "id": "CUSTOM_THIS_PLURAL",
@@ -1669,7 +1655,7 @@
         "This series is good."
       ],
       "approved": true,
-      "checksum": "9e4d1deeb8bc4387"
+      "checksum": "eea8bcc99c437818"
     },
     {
       "id": "CUSTOM_THOSE_SINGULAR",
@@ -1768,7 +1754,7 @@
         "Be careful about those bull-fights."
       ],
       "approved": true,
-      "checksum": "36352c07d4a5d430"
+      "checksum": "c4f044462b431b57"
     },
     {
       "id": "CUSTOM_ARE_SINGULAR",
@@ -1961,7 +1947,7 @@
         "Are my hair and nails fine?"
       ],
       "approved": true,
-      "checksum": "265f1a93a4510f8d"
+      "checksum": "af97244c13f87c7d"
     },
     {
       "id": "CUSTOM_WITH_ADJECTIVE",
@@ -2643,7 +2629,7 @@
         "What is wrong with sad?"
       ],
       "approved": true,
-      "checksum": "6c1971da265043f8"
+      "checksum": "cd768a503d6dc21d"
     },
     {
       "id": "CUSTOM_LIKE_BARE_NOUN",
@@ -2655,6 +2641,213 @@
       "origin": "NAB custom addition",
       "explanation": "A countable noun in the singular needs an article after \"like\". Otherwise, write the plural.",
       "patterns": [
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "I|you|he|she",
+                "regex": true
+              },
+              {
+                "tag": "VB.*|MD|RB|RP|IN|PRP",
+                "tag_regex": true,
+                "min": 1,
+                "max": 5,
+                "exceptions": [
+                  {
+                    "text": "like|we|they|us|them",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "like",
+                "exceptions": [
+                  {
+                    "text": "I|you|we|they|to|would|'d|not|n't|really|do|don't|smells?|smelled|smelling|tastes?|tasted|tasting|reeks?|reeked",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "locust|wolf|cat|dog|bird|horse|ghost|child|baby|kid|king|queen|bee|ant|spider|snake|rat|mouse|butterfly|puppy|kitten|lion|tiger|rabbit|bear|monkey|soldier|thief|leaf|star|snowflake|wave|arrow|knife|stone|shadow|robot|machine|puppet|zombie",
+                "regex": true
+              },
+              {
+                "or": [
+                  {
+                    "role": "VBG"
+                  },
+                  {
+                    "text": "in|on|through|under|from|\\.|,|!",
+                    "regex": true
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              3,
+              4
+            ]
+          },
+          "suggestions": [
+            [
+              "a/an \\4"
+            ],
+            [
+              {
+                "match": {
+                  "token": 4,
+                  "postag": "NNS",
+                  "postag_regexp": "no"
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "role": "NNP",
+                "exceptions": [
+                  {
+                    "text": "and|or",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "tag": "VB.*|MD|RB|RP|IN|PRP",
+                "tag_regex": true,
+                "min": 1,
+                "max": 5,
+                "exceptions": [
+                  {
+                    "text": "like|we|they|us|them",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "like",
+                "exceptions": [
+                  {
+                    "text": "I|you|we|they|to|would|'d|not|n't|really|do|don't|smells?|smelled|smelling|tastes?|tasted|tasting|reeks?|reeked",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "locust|wolf|cat|dog|bird|horse|ghost|child|baby|kid|king|queen|bee|ant|spider|snake|rat|mouse|butterfly|puppy|kitten|lion|tiger|rabbit|bear|monkey|soldier|thief|leaf|star|snowflake|wave|arrow|knife|stone|shadow|robot|machine|puppet|zombie",
+                "regex": true
+              },
+              {
+                "or": [
+                  {
+                    "role": "VBG"
+                  },
+                  {
+                    "text": "in|on|through|under|from|\\.|,|!",
+                    "regex": true
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              3,
+              4
+            ]
+          },
+          "suggestions": [
+            [
+              "a/an \\4"
+            ],
+            [
+              {
+                "match": {
+                  "token": 4,
+                  "postag": "NNS",
+                  "postag_regexp": "no"
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "or": [
+                  {
+                    "text": "it"
+                  },
+                  {
+                    "role": "NN",
+                    "exceptions": [
+                      {
+                        "text": "and|or",
+                        "regex": true,
+                        "scope": "previous"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "VB.*|MD|RB|RP|IN|PRP",
+                "tag_regex": true,
+                "min": 1,
+                "max": 5,
+                "exceptions": [
+                  {
+                    "text": "like|we|they|us|them",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "like",
+                "exceptions": [
+                  {
+                    "text": "I|you|we|they|to|would|'d|not|n't|really|do|don't|smells?|smelled|smelling|tastes?|tasted|tasting|reeks?|reeked",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "locust|wolf|cat|dog|bird|horse|ghost|child|baby|kid|king|queen|bee|ant|spider|snake|rat|mouse|butterfly|puppy|kitten|lion|tiger|rabbit|bear|monkey|soldier|thief|leaf|star|snowflake|wave|arrow|knife|stone|shadow|robot|machine|puppet|zombie",
+                "regex": true
+              },
+              {
+                "text": "in|on|through|under|from|\\.|,|!",
+                "regex": true
+              }
+            ],
+            "marker": [
+              3,
+              4
+            ]
+          },
+          "suggestions": [
+            [
+              "a/an \\4"
+            ],
+            [
+              {
+                "match": {
+                  "token": 4,
+                  "postag": "NNS",
+                  "postag_regexp": "no"
+                }
+              }
+            ]
+          ]
+        },
         {
           "pattern": {
             "tokens": [
@@ -2689,6 +2882,155 @@
               2
             ]
           },
+          "not_when": [
+            {
+              "tokens": [
+                {
+                  "text": "I|you|he|she",
+                  "regex": true
+                },
+                {
+                  "tag": "VB.*|MD|RB|RP|IN|PRP",
+                  "tag_regex": true,
+                  "min": 1,
+                  "max": 5,
+                  "exceptions": [
+                    {
+                      "text": "like|we|they|us|them",
+                      "regex": true
+                    }
+                  ]
+                },
+                {
+                  "text": "like",
+                  "exceptions": [
+                    {
+                      "text": "I|you|we|they|to|would|'d|not|n't|really|do|don't|smells?|smelled|smelling|tastes?|tasted|tasting|reeks?|reeked",
+                      "regex": true,
+                      "scope": "previous"
+                    }
+                  ]
+                },
+                {
+                  "text": "locust|wolf|cat|dog|bird|horse|ghost|child|baby|kid|king|queen|bee|ant|spider|snake|rat|mouse|butterfly|puppy|kitten|lion|tiger|rabbit|bear|monkey|soldier|thief|leaf|star|snowflake|wave|arrow|knife|stone|shadow|robot|machine|puppet|zombie",
+                  "regex": true
+                },
+                {
+                  "or": [
+                    {
+                      "role": "VBG"
+                    },
+                    {
+                      "text": "in|on|through|under|from|\\.|,|!",
+                      "regex": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tokens": [
+                {
+                  "role": "NNP",
+                  "exceptions": [
+                    {
+                      "text": "and|or",
+                      "regex": true,
+                      "scope": "previous"
+                    }
+                  ]
+                },
+                {
+                  "tag": "VB.*|MD|RB|RP|IN|PRP",
+                  "tag_regex": true,
+                  "min": 1,
+                  "max": 5,
+                  "exceptions": [
+                    {
+                      "text": "like|we|they|us|them",
+                      "regex": true
+                    }
+                  ]
+                },
+                {
+                  "text": "like",
+                  "exceptions": [
+                    {
+                      "text": "I|you|we|they|to|would|'d|not|n't|really|do|don't|smells?|smelled|smelling|tastes?|tasted|tasting|reeks?|reeked",
+                      "regex": true,
+                      "scope": "previous"
+                    }
+                  ]
+                },
+                {
+                  "text": "locust|wolf|cat|dog|bird|horse|ghost|child|baby|kid|king|queen|bee|ant|spider|snake|rat|mouse|butterfly|puppy|kitten|lion|tiger|rabbit|bear|monkey|soldier|thief|leaf|star|snowflake|wave|arrow|knife|stone|shadow|robot|machine|puppet|zombie",
+                  "regex": true
+                },
+                {
+                  "or": [
+                    {
+                      "role": "VBG"
+                    },
+                    {
+                      "text": "in|on|through|under|from|\\.|,|!",
+                      "regex": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tokens": [
+                {
+                  "or": [
+                    {
+                      "text": "it"
+                    },
+                    {
+                      "role": "NN",
+                      "exceptions": [
+                        {
+                          "text": "and|or",
+                          "regex": true,
+                          "scope": "previous"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "VB.*|MD|RB|RP|IN|PRP",
+                  "tag_regex": true,
+                  "min": 1,
+                  "max": 5,
+                  "exceptions": [
+                    {
+                      "text": "like|we|they|us|them",
+                      "regex": true
+                    }
+                  ]
+                },
+                {
+                  "text": "like",
+                  "exceptions": [
+                    {
+                      "text": "I|you|we|they|to|would|'d|not|n't|really|do|don't|smells?|smelled|smelling|tastes?|tasted|tasting|reeks?|reeked",
+                      "regex": true,
+                      "scope": "previous"
+                    }
+                  ]
+                },
+                {
+                  "text": "locust|wolf|cat|dog|bird|horse|ghost|child|baby|kid|king|queen|bee|ant|spider|snake|rat|mouse|butterfly|puppy|kitten|lion|tiger|rabbit|bear|monkey|soldier|thief|leaf|star|snowflake|wave|arrow|knife|stone|shadow|robot|machine|puppet|zombie",
+                  "regex": true
+                },
+                {
+                  "text": "in|on|through|under|from|\\.|,|!",
+                  "regex": true
+                }
+              ]
+            }
+          ],
           "suggestions": [
             [
               {
@@ -2727,6 +3069,28 @@
             "a baby",
             "babies"
           ]
+        },
+        {
+          "text": "They cried like baby.",
+          "marker": [
+            16,
+            20
+          ],
+          "corrections": [
+            "babies",
+            "a baby"
+          ]
+        },
+        {
+          "text": "The boy ran like horse.",
+          "marker": [
+            17,
+            22
+          ],
+          "corrections": [
+            "a horse",
+            "horses"
+          ]
         }
       ],
       "right": [
@@ -2737,7 +3101,7 @@
         "It smells like dog in here."
       ],
       "approved": true,
-      "checksum": "fdf55457db4993fb"
+      "checksum": "31a547fe1887f8a4"
     },
     {
       "id": "CUSTOM_ADS_NOUN",
@@ -2799,7 +3163,7 @@
         "The ads were funny."
       ],
       "approved": true,
-      "checksum": "a1435fb8fd094a62"
+      "checksum": "0b9616ee0f0924eb"
     },
     {
       "id": "CUSTOM_IS_ADVERB",
@@ -2833,7 +3197,7 @@
                 "min": 0
               },
               {
-                "text": "correctly|quickly|slowly|easily|carefully|properly|badly|beautifully|quietly|loudly|happily|sadly|angrily|dangerously|perfectly|differently|strangely|terribly|wonderfully|nicely|automatically|successfully",
+                "text": "correctly|quickly|slowly|carefully|properly|badly|beautifully|quietly|loudly|sadly|dangerously|perfectly|differently|strangely|wonderfully|nicely|successfully",
                 "regex": true
               },
               {
@@ -2845,7 +3209,160 @@
               3,
               4
             ]
-          }
+          },
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "token": 4,
+                  "regexp_match": "ly$",
+                  "regexp_replace": ""
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "role": "NN|NNS|NNP|PRP",
+                "exceptions": [
+                  {
+                    "text": "how|what|as|where|than|that|it",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "is|are|was|were",
+                "regex": true
+              },
+              {
+                "text": "very|so|too|really|quite|only",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "easily|happily|angrily",
+                "regex": true
+              },
+              {
+                "text": "\\.|!|\\?|only",
+                "regex": true
+              }
+            ],
+            "marker": [
+              3,
+              4
+            ]
+          },
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "token": 4,
+                  "regexp_match": "ily$",
+                  "regexp_replace": "y"
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "role": "NN|NNS|NNP|PRP",
+                "exceptions": [
+                  {
+                    "text": "how|what|as|where|than|that|it",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "is|are|was|were",
+                "regex": true
+              },
+              {
+                "text": "very|so|too|really|quite|only",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "terribly"
+              },
+              {
+                "text": "\\.|!|\\?|only",
+                "regex": true
+              }
+            ],
+            "marker": [
+              3,
+              4
+            ]
+          },
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "token": 4,
+                  "regexp_match": "ly$",
+                  "regexp_replace": "le"
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "role": "NN|NNS|NNP|PRP",
+                "exceptions": [
+                  {
+                    "text": "how|what|as|where|than|that|it",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "is|are|was|were",
+                "regex": true
+              },
+              {
+                "text": "very|so|too|really|quite|only",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "automatically"
+              },
+              {
+                "text": "\\.|!|\\?|only",
+                "regex": true
+              }
+            ],
+            "marker": [
+              3,
+              4
+            ]
+          },
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "token": 4,
+                  "regexp_match": "ally$",
+                  "regexp_replace": ""
+                }
+              }
+            ]
+          ]
         },
         {
           "pattern": {
@@ -2858,7 +3375,7 @@
                 "regex": true
               },
               {
-                "text": "correctly|quickly|slowly|easily|carefully|properly|badly|beautifully|quietly|loudly|happily|sadly|angrily|dangerously|perfectly|differently|strangely|terribly|wonderfully|nicely|automatically|successfully",
+                "text": "correctly|quickly|slowly|carefully|properly|badly|beautifully|quietly|loudly|sadly|dangerously|perfectly|differently|strangely|wonderfully|nicely|successfully",
                 "regex": true
               },
               {
@@ -2882,7 +3399,160 @@
               2,
               3
             ]
-          }
+          },
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "token": 3,
+                  "regexp_match": "ly$",
+                  "regexp_replace": ""
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "role": "NN|NNS"
+              },
+              {
+                "text": "is|are|was|were",
+                "regex": true
+              },
+              {
+                "text": "easily|happily|angrily",
+                "regex": true
+              },
+              {
+                "text": ","
+              },
+              {
+                "text": ".+",
+                "regex": true,
+                "exceptions": [
+                  {
+                    "role": "RB"
+                  },
+                  {
+                    "text": "and|but|or|if|as|though|yet",
+                    "regex": true
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "token": 3,
+                  "regexp_match": "ily$",
+                  "regexp_replace": "y"
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "role": "NN|NNS"
+              },
+              {
+                "text": "is|are|was|were",
+                "regex": true
+              },
+              {
+                "text": "terribly"
+              },
+              {
+                "text": ","
+              },
+              {
+                "text": ".+",
+                "regex": true,
+                "exceptions": [
+                  {
+                    "role": "RB"
+                  },
+                  {
+                    "text": "and|but|or|if|as|though|yet",
+                    "regex": true
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "token": 3,
+                  "regexp_match": "ly$",
+                  "regexp_replace": "le"
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "role": "NN|NNS"
+              },
+              {
+                "text": "is|are|was|were",
+                "regex": true
+              },
+              {
+                "text": "automatically"
+              },
+              {
+                "text": ","
+              },
+              {
+                "text": ".+",
+                "regex": true,
+                "exceptions": [
+                  {
+                    "role": "RB"
+                  },
+                  {
+                    "text": "and|but|or|if|as|though|yet",
+                    "regex": true
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "token": 3,
+                  "regexp_match": "ally$",
+                  "regexp_replace": ""
+                }
+              }
+            ]
+          ]
         }
       ],
       "wrong": [
@@ -2925,7 +3595,7 @@
         "The report was badly written."
       ],
       "approved": true,
-      "checksum": "33623ff158b179c1"
+      "checksum": "9ae4b53311de4a34"
     },
     {
       "id": "CUSTOM_QUESTION_ORDER",
@@ -2933,6 +3603,7 @@
       "check": "C16",
       "category": "GRAMMAR",
       "confidence": "possible",
+      "group": "informal",
       "reference": "https://dictionary.cambridge.org/grammar/british-grammar/questions-wh-questions",
       "origin": "NAB custom addition",
       "explanation": "In a question, the helper verb comes before the subject.",
@@ -3303,7 +3974,7 @@
         "Do you know who he is, where he is?"
       ],
       "approved": true,
-      "checksum": "b97dff6a4486e6c2"
+      "checksum": "49feb597ca02f7e9"
     },
     {
       "id": "CUSTOM_UNCOUNTABLE_PLURAL",
@@ -3829,7 +4500,7 @@
         "Mandatory trainings are common."
       ],
       "approved": true,
-      "checksum": "320ca4431e75513e"
+      "checksum": "57b6034394c94367"
     },
     {
       "id": "CUSTOM_MISSING_IT",
@@ -3925,7 +4596,7 @@
         "Is anybody there?"
       ],
       "approved": true,
-      "checksum": "bd95faa2832c49c3"
+      "checksum": "6d3fcddb33b815db"
     }
   ]
 }

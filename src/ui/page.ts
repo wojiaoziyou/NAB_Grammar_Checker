@@ -41,7 +41,7 @@ const ROWS = 200;
 const CHECK_NAMES: Record<TypeCheck, string> = {
   fragment: "Incomplete sentences",
   dialogue: "Grammar in dialogue",
-  informal: "Informal words (gonna)",
+  informal: "Informal English (gonna, what you want?)",
   contraction: "Contractions (don't)",
   tense: "Tense and time words",
   old: "Old-fashioned English",

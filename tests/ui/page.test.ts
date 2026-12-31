@@ -479,8 +479,8 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
   });
 
   it("shows the approved custom rules", async () => {
-    await paste("Dean is hunter.");
-    assert.deepEqual(await rows(), ["hunter → a hunter"]);
+    await paste("Harry is mechanic.");
+    assert.deepEqual(await rows(), ["mechanic → a mechanic"]);
   });
 
   it("follows the writing type and its settings", async () => {

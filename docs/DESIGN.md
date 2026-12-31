@@ -74,7 +74,7 @@ Highlighted text and error list
 |---|---|
 | Incomplete sentences | LT's 8 `SENTENCE_FRAGMENT` rules, which LT itself ships switched off. Never in headings, lists or speech |
 | Grammar in dialogue | Everything between quotation marks, also over several paragraphs. Only grammar and word choice are affected, so a typo stays an error. Speech in single quotation marks is not recognised, because they look like apostrophes |
-| Informal words | LT's rules for words such as "gonna", and our own code for "ain't" |
+| Informal words | LT's rules for words such as "gonna", our own code for "ain't", and the extra rule for question word order ("What you want?") |
 | Contractions | LT only knows "wasn't" and "it's", so our own code covers the others. The message is adapted from LT |
 | Old-fashioned English | Words from Webster's 1913, and old verb forms such as "knowest" and "goeth", which our own code recognises. They are accepted everywhere, only in dialogue, or nowhere. Where they are not accepted, they are possible issues with their meaning or modern form |
 | Tense and time words | LT's `PERFECT_TENSE_SINCE`. `MISSING_PAST_TENSE` fails its own examples, so it is off. The extra rule `CUSTOM_PAST_TIME` covers words such as "yesterday" and "last week" |
@@ -172,7 +172,7 @@ The rules are in `rules/custom/rules.json`:
 | `check` | The requirement it belongs to, such as C4 |
 | `confidence` | `error` or `possible` |
 | `group` | Only if the writing type changes it, such as `tense` |
-| `origin` | `ai-drafted`, or `developer` if the developer of NAB Grammar Checker writes or overwrites it |
+| `origin` | `ai-drafted`, or `developer` if the developer of NAB Grammar Checker writes or overwrites it, or `NAB custom addition` for a draft that the developer has reviewed and taken over |
 | `explanation` | The reason shown on the page |
 | `reference` | Link to a human-written grammar page, if there is one |
 | `patterns` | What to find, with suggestions. Same format as LT's rules in `grammar-rules.jsonl`, plus `role`: the most likely role of a word |
@@ -215,7 +215,7 @@ This file is part of the tool. Words added on the page later (U6) go into the pe
 | like locust passing | Possible |
 | they don't have LLM | Possible |
 | webpage ads lines | Possible |
-| free plan is correctly | Possible, no suggestion |
+| free plan is correctly | Possible |
 | what else they might use AI for? | Possible |
 | Yesterday I go to school. | Possible |
 | Although it was late, but he stayed. | Possible |

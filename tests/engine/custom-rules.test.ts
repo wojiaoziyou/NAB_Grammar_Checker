@@ -62,13 +62,13 @@ describe("the custom rules", () => {
     ].join("\n\n");
     const { issues } = new TextChecker(loadData()).check(source, {
       variant: "auto",
-      levels: STARTING_LEVELS.blog,
+      levels: STARTING_LEVELS.email,
     });
-    const required: [string, string, string | undefined][] = [
+    const required: [string, string, string][] = [
       ["bullshits", "error", "bullshit"],
       ["locust", "possible", "locusts"],
       ["ads", "possible", "ad"],
-      ["correctly", "possible", undefined],
+      ["correctly", "possible", "correct"],
       ["LLM", "possible", "an LLM"],
       ["they might", "possible", "might they"],
       ["Are", "error", "Is"],
@@ -82,17 +82,19 @@ describe("the custom rules", () => {
     }
   });
 
-  it("treat a missing subject as a sentence fragment", () => {
+  it("follow the writing type", () => {
     const texts = new TextChecker(loadData());
     const find = (source: string, type: WritingType): string[] => {
       const { issues } = texts.check(source, { variant: "auto", levels: STARTING_LEVELS[type] });
       return issues
-        .filter(({ ruleId }) => ruleId.startsWith("CUSTOM_MISSING_IT"))
+        .filter(({ ruleId }) => /^CUSTOM_(MISSING_IT|QUESTION_ORDER)/.test(ruleId))
         .map(({ confidence }) => confidence);
     };
     assert.deepEqual(find("Is very difficult to learn English.", "fiction"), []);
     assert.deepEqual(find("Is very difficult to learn English.", "email"), ["possible"]);
     assert.deepEqual(find('"Is very difficult to learn English." He sighed.', "email"), []);
+    assert.deepEqual(find("Why you are late?", "fiction"), []);
+    assert.deepEqual(find("Why you are late?", "email"), ["possible"]);
   });
 
   it("do not flag tricky but correct sentences", () => {
@@ -110,6 +112,8 @@ describe("the custom rules", () => {
       "What you want is up to you.",
       "You know what I would do?",
       "Is all well?",
+      "He is Angel of the Lord.",
+      "I am angel of the Lord.",
     ];
     for (const text of sentences) {
       const found = checker.check(text, "en-US").filter(({ ruleId }) => {
