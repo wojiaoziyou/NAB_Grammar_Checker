@@ -17519,7 +17519,16 @@
                     "regex": true
                   },
                   {
-                    "role": "NN|NNS|VBZ|NNP",
+                    "role": "NN|NNS|NNP",
+                    "scope": "next"
+                  },
+                  {
+                    "role": "VBP",
+                    "scope": "next"
+                  },
+                  {
+                    "text": "are|were|have|do",
+                    "regex": true,
                     "scope": "next"
                   }
                 ]
@@ -17539,6 +17548,57 @@
                   "postag_regexp": "no"
                 }
               }
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "another"
+              },
+              {
+                "role": "JJ",
+                "exceptions": [
+                  {
+                    "text": "few"
+                  }
+                ],
+                "min": 0
+              },
+              {
+                "role": "NNS",
+                "exceptions": [
+                  {
+                    "text": "thousands|millions|hundreds|dozens|billions|species|series|means|crossroads|headquarters|ones|people|times|works|barracks|.*ics",
+                    "regex": true
+                  },
+                  {
+                    "role": "NN|NNS|NNP",
+                    "scope": "next"
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "role": "VBP"
+                  },
+                  {
+                    "text": "are|were|have|do",
+                    "regex": true
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              0,
+              1
+            ]
+          },
+          "suggestions": [
+            [
+              "other"
             ]
           ]
         },
@@ -17583,6 +17643,16 @@
           ]
         },
         {
+          "text": "Another books is here.",
+          "marker": [
+            8,
+            13
+          ],
+          "corrections": [
+            "book"
+          ]
+        },
+        {
           "text": "I met another friends there.",
           "marker": [
             14,
@@ -17612,7 +17682,7 @@
         "This is another species of bird."
       ],
       "approved": true,
-      "checksum": "b2b87af86279a701"
+      "checksum": "b450fcc116d58d7d"
     },
     {
       "id": "CUSTOM_ONE_OF_SINGULAR",

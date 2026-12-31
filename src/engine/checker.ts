@@ -26,6 +26,22 @@ import type {
 /** Sentences to remember, enough for a text of about 100,000 words. */
 const MAX_REMEMBERED = 8000;
 
+/**
+ * Leave out "is -> are" in "This books is heavy." when "books -> book" is reported.
+ *
+ * Together, the two corrections would give "This book are heavy."
+ */
+function withoutContradictions(issues: readonly Issue[], sentence: string): Issue[] {
+  const singular = /(^|[^\p{L}])(this|another|each|every)(\s+[\p{L}'-]+){1,2}$/iu;
+  return issues.filter((issue) => {
+    if (!issue.ruleId.startsWith("AGREEMENT_SENT_START[")) return true;
+    return !issues.some((noun) => {
+      const isBefore = noun.end < issue.start && sentence.slice(noun.end, issue.start).trim() === "";
+      return isBefore && noun.confidence === "error" && singular.test(sentence.slice(0, noun.end));
+    });
+  });
+}
+
 export class Checker {
   readonly lexicon: Lexicon;
   readonly texts: BuiltInTexts;
@@ -112,7 +128,7 @@ export class Checker {
   #checkSentence(sentence: string, variant: Variant | null): Issue[] {
     const range = { start: 0, end: sentence.length };
     const tokens = this.analyse(sentence, range);
-    return [
+    const issues = [
       ...this.#grammar.check(sentence, range, tokens, variant),
       ...checkArticles(tokens, this.lexicon, this.texts),
       ...checkLists(tokens, this.texts),
@@ -122,7 +138,8 @@ export class Checker {
       ...this.#rareWords.flatMap((rule) => rule.check(tokens, variant)),
       ...this.speller.check(tokens, sentence, variant),
       ...this.#words.check(tokens, sentence, variant),
-    ].sort((a, b) => a.start - b.start || a.end - b.end);
+    ];
+    return withoutContradictions(issues, sentence).sort((a, b) => a.start - b.start || a.end - b.end);
   }
 
   /** Return the errors one rule finds. Used to test the rules one by one. */
