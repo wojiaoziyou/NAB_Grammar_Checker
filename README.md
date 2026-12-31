@@ -28,9 +28,7 @@ Welcome to the ~~ghost~~ AI apocalypse.
 
 <br>
 
-(PS: I recognize that the coding of this tool involves AI (it's Opus 5.6 specifically), but I consider since it's only used as an efficiency tool instead of a creation tool, therefore it does not violate my own no-AI (for writing/editing/any creative work) rule. And the hardcoded built-in rulesets and the code are manually reviewed.
-
-The ready-to-use grammar checker tool at the end of the day does not include or utilize any LLM when checking the input texts.)
+(PS: I recognize that the coding of this tool involves AI (it's Opus 5.6 specifically), but I consider since it's only used as an efficiency tool instead of a creation tool, therefore it does not violate my own no-AI (for writing/editing/any creative work) rule. And the hardcoded built-in rulesets and the code are manually reviewed. The ready-to-use grammar checker tool at the end of the day does not include or utilize any LLM when checking the input texts.)
 
 ------
 
@@ -62,4 +60,6 @@ Some of my friends are also interested in using it, that's why I'm publishing it
 
 **Q:** This thing is not smart enough; it can't find all the mistakes in my writing.
 
-**A:** No shit it's not smart, you idjit, nowadays only the gen-AI are "smart", ain't it? You're here for a reason, otherwise feel free to just go out there using those "AI-powered" grammar checkers everywhere. And if you're still here, know that no-AI means all this grammar checker tool does is just checking the text against a few thousand grammar rules one by one, so if something is not in the rulebook, then it's not marked. If you want it to be marked, I'll need to add that rule. (I will keep adding if I find some in my own writing, but it's never gonna be as "smart" as gen-AI, because, proudly, it ain't that.)
+**A:** No shit it's not smart, you idjit, nowadays only the gen-AI is "smart", innit? You're here for a reason, otherwise feel free to just go out there using those "AI-powered" grammar checkers everywhere. And if you're still here, know that no-AI means all this grammar checker tool does is just checking the text against a few thousand grammar rules one by one, so if something is not in the rulebook, then it's not marked. If you want it to be marked, I'll need to add that rule.
+
+(I will keep adding more rules if I find some in my own writing, but it's never gonna be as "smart" as gen-AI, because, proudly, it ain't that and will never be.)
