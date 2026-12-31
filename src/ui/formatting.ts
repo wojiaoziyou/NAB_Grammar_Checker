@@ -251,6 +251,11 @@ export class FormattedText {
     return !this.#isUnformatted(line);
   }
 
+  /** Return whether the place is in an empty line that is shown as a gap. */
+  isInGap(place: number): boolean {
+    return this.#isGap(this.#lineAround(place));
+  }
+
   /** Return whether the line belongs to code or something else without paragraphs. */
   #isUnformatted({ start, end }: TextRange): boolean {
     return this.#spans.some(

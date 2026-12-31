@@ -174,6 +174,8 @@ class Page {
     byId("paste").addEventListener("click", () => void this.#paste());
     byId("open").addEventListener("click", () => file.click());
     byId("copy").addEventListener("click", () => void this.#copy());
+    // The cursor must stay in the text.
+    byId("view").addEventListener("mousedown", (event) => event.preventDefault());
     byId("view").addEventListener("click", () => {
       this.#settings.isRaw = !this.#settings.isRaw;
       saveSettings(this.#settings);

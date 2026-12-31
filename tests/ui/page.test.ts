@@ -343,6 +343,58 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
     }
   });
 
+  it("keeps the cursor and the scroll position when the view changes", async () => {
+    // A real click, because it can take the focus away from the text.
+    const switchView = async (): Promise<void> => {
+      const place = await browser.run<{ x: number; y: number }>(`(() => {
+        const { x, y, width, height } = document.querySelector("#view").getBoundingClientRect();
+        return { x: x + width / 2, y: y + height / 2 };
+      })()`);
+      const mouse = { ...place, button: "left", clickCount: 1 };
+      await browser.send("Input.dispatchMouseEvent", { type: "mousePressed", ...mouse });
+      await browser.send("Input.dispatchMouseEvent", { type: "mouseReleased", ...mouse });
+      await settle();
+    };
+    const part = "# Title\n\nSome **bold** words in a paragraph.\n\n- one\n- two\n\n";
+    const source = part.repeat(40).trim();
+    const topOf = (line: number): Promise<number> =>
+      browser.run(`document.querySelectorAll("#text .line")[${line}].getBoundingClientRect().top`);
+    await paste(source);
+    const middle = 7 * 20 + 2;
+    await browser.run(`(() => {
+      const line = document.querySelectorAll("#text .line")[${middle}];
+      line.scrollIntoView({ block: "center" });
+      document.querySelector("#text").focus();
+      getSelection().setPosition(line.querySelector(".bold").firstChild, 2);
+    })()`);
+    const top = await topOf(middle);
+    for (let i = 0; i < 2; i++) {
+      await switchView();
+      assert.ok(Math.abs((await topOf(middle)) - top) < 2, `${await topOf(middle)} is not ${top}`);
+    }
+    await switchView();
+    await type("X");
+    const changed = source.split("\n");
+    changed[middle] = "Some **boXld** words in a paragraph.";
+    assert.equal(await shown(), changed.join("\n"));
+
+    // Without a cursor on the screen, the text at the top stays there.
+    await browser.run(`document.querySelectorAll("#text .line")[${7 * 30}].scrollIntoView()`);
+    const topLine = await topOf(7 * 30);
+    await switchView();
+    assert.ok(Math.abs((await topOf(7 * 30)) - topLine) < 2, `${await topOf(7 * 30)} is not ${topLine}`);
+
+    // An empty new paragraph keeps its cursor and its space.
+    await paste("One.\n\nTwo.");
+    await putCursor(0, 4);
+    await press("Enter", 13, { text: "\r" });
+    const last = await topOf(4);
+    for (let i = 0; i < 2; i++) await switchView();
+    assert.equal(await topOf(4), last);
+    await type("New.");
+    assert.equal(await shown(), "One.\n\nNew.\n\nTwo.");
+  });
+
   it("can be edited like a normal text field", async () => {
     await click("Show raw Markdown");
     await paste("One two.\r\n\r\nThree.\r\n");

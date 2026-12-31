@@ -92,10 +92,23 @@ export class TextField {
     return this.#isRaw;
   }
 
-  /** Show the Markdown symbols, or hide them and show what they mean. */
+  /**
+   * Show the Markdown symbols, or hide them and show what they mean.
+   *
+   * The cursor stays in the text and at the same height on the screen, although
+   * the lines above it change. Without a visible cursor, the first line stays.
+   */
   set isRaw(isRaw: boolean) {
+    const { value, selection } = this;
+    const hasCursor = this.#element.contains(getSelection()?.anchorNode ?? null);
+    const view = this.#element.closest("#editor");
+    const kept = this.#placeToKeep(hasCursor ? selection.start : null, view);
+    const top = this.#topOf(kept);
     this.#isRaw = isRaw;
-    this.value = this.value;
+    const isShown = hasCursor && !this.#format(value).isInGap(selection.start);
+    this.#draw(value, isShown ? selection.start : null);
+    if (hasCursor) this.select(selection.start, selection.end);
+    if (view !== null) view.scrollTop += this.#topOf(kept) - top;
   }
 
   get selection(): TextRange {
@@ -289,6 +302,34 @@ export class TextField {
       return best ?? { node: line, offset: 0 };
     }
     throw new RangeError(`the text has no place ${place}`);
+  }
+
+  /** Return the cursor, or the first line on the screen if the cursor is not there. */
+  #placeToKeep(cursor: number | null, view: Element | null): { place: number; isLine: boolean } {
+    const { top, bottom } = (view ?? this.#element).getBoundingClientRect();
+    if (cursor !== null) {
+      const kept = { place: cursor, isLine: false };
+      const height = this.#topOf(kept);
+      if (top <= height && height < bottom) return kept;
+    }
+    let place = 0;
+    for (const line of this.#element.children) {
+      const isText = line.textContent.trim() !== "";
+      if (isText && line.getBoundingClientRect().bottom > top) return { place, isLine: true };
+      place += line.textContent.length + 1;
+    }
+    return { place: 0, isLine: true };
+  }
+
+  /** Return where a place, or the line it is in, starts on the screen. */
+  #topOf({ place, isLine }: { place: number; isLine: boolean }): number {
+    const { node, offset } = this.#nodeAt(place);
+    const range = document.createRange();
+    range.setStart(node, offset);
+    // Hidden symbols and empty lines have no place of their own.
+    const letter = isLine ? undefined : range.getClientRects()[0];
+    const line = (node instanceof Element ? node : node.parentElement!).closest(".line")!;
+    return (letter ?? line.getBoundingClientRect()).top;
   }
 
   #scrollToCursor(): void {
