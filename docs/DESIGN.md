@@ -201,7 +201,7 @@ LT rules already have explanations and wrong examples. More than half have no ex
 
 `rules/custom/vocabulary.json` includes words and typos that the developer of NAB Grammar Checker decides and adds directly, because they are used frequently in the writing:
 
-- **Words** are always accepted, for example the name "Cas". Both possessives, "Cas's" and "Cas'", are accepted automatically.
+- **Words** are always accepted, for example the name "Cas". Both possessives, "Cas's" and "Cas'", are accepted automatically. A word can have the style `informal`, for example "idjit" for "idiot". It then follows the setting for informal words of the writing type, like "gonna".
 - **Typos** are always flagged, for example "Cass", with "Cas" as the suggestion. Each one is an `error` or `possible`: "Cass" is `possible` typo for "Cas" (manually written rule by the developer of NAB Grammar Checker). Each one has examples that are tested.
 
 This file is part of the tool. Words added on the page later (U6) go into the personal dictionary in the browser.

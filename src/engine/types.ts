@@ -159,9 +159,19 @@ export interface TypoSpec {
   examples: { wrong: string[]; right: string[] };
 }
 
+/** A word that is always spelled correctly. */
+export interface OwnWordSpec {
+  word: string;
+  tag: string;
+  /** Informal words follow the writing type, like "gonna". */
+  style?: "informal";
+  /** What to suggest instead of an informal word. */
+  standard?: string;
+}
+
 /** The developer's own words and typos. */
 export interface VocabularySpec {
-  words: { word: string; tag: string }[];
+  words: OwnWordSpec[];
   typos: TypoSpec[];
 }
 

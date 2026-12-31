@@ -73,6 +73,16 @@ describe("the writing types", () => {
     assert.deepEqual(find(text, STARTING_LEVELS.email), ["gonna?", "ain't?"]);
     assert.deepEqual(find(text, STARTING_LEVELS.academic), ["I'm?", "gonna?", "ain't?"]);
   });
+
+  it("find informal words of the vocabulary", () => {
+    const text = "Idjits! The idjit's car is here.";
+    assert.deepEqual(find(text, STARTING_LEVELS.fiction), []);
+    const { issues } = checker.check(text, { variant: "auto", levels: STARTING_LEVELS.email });
+    assert.deepEqual(
+      issues.map(({ confidence, suggestions }) => [confidence, suggestions[0]?.label]),
+      [["possible", "Idiots"], ["possible", "idiot"]],
+    );
+  });
 });
 
 describe("old-fashioned English", () => {

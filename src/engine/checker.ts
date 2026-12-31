@@ -14,7 +14,7 @@ import { SentenceSplitter, type TextRange } from "./sentences.ts";
 import { Speller } from "./spelling.ts";
 import { BuiltInTexts } from "./texts.ts";
 import { type Token, tokenize } from "./tokens.ts";
-import { TypoCheck } from "./vocabulary.ts";
+import { InformalWords, TypoCheck } from "./vocabulary.ts";
 import { WordChecks } from "./words.ts";
 import type {
   EngineData,
@@ -37,6 +37,7 @@ export class Checker {
   readonly #grammar: GrammarRules;
   readonly #words: WordChecks;
   readonly #typos: TypoCheck;
+  readonly #informalWords: InformalWords;
   readonly #rareWords: RareWords[];
   /** Results per sentence, so a fix only rechecks the sentence it changed. */
   readonly #remembered = new Map<string, Issue[]>();
@@ -71,6 +72,7 @@ export class Checker {
       })) as GrammarRuleSpec[];
     this.#grammar = new GrammarRules(enabled, this.#matcher, this.lexicon, this.speller);
     this.#typos = new TypoCheck(data.vocabulary.typos);
+    this.#informalWords = new InformalWords(data.vocabulary.words);
   }
 
   sentences(text: string): TextRange[] {
@@ -116,6 +118,7 @@ export class Checker {
       ...checkLists(tokens, this.texts),
       ...checkContractions(tokens, this.texts),
       ...this.#typos.check(tokens),
+      ...this.#informalWords.check(tokens),
       ...this.#rareWords.flatMap((rule) => rule.check(tokens, variant)),
       ...this.speller.check(tokens, sentence, variant),
       ...this.#words.check(tokens, sentence, variant),
