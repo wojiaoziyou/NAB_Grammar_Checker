@@ -70,7 +70,9 @@ describe("a and an", () => {
 describe("custom vocabulary", () => {
   it("passes the examples of every typo", () => {
     for (const { id, right, examples } of data.vocabulary.typos) {
-      for (const text of examples.wrong) assert.ok(fix(text, id).includes(right));
+      for (const text of examples.wrong) {
+        assert.ok(fix(text, id).toLowerCase().includes(right.toLowerCase()));
+      }
       for (const text of examples.right) assert.deepEqual(flagged(text), []);
     }
   });
@@ -81,6 +83,7 @@ describe("custom vocabulary", () => {
     assert.equal(fix("It is Cass' car.", rule), "It is Cas' car.");
     assert.equal(fix("A Cass-like smile.", rule), "A Cas-like smile.");
     assert.equal(fix("CASS!", rule), "CAS!");
+    assert.equal(fix("Abut ten came.", "CUSTOM_TYPO_ABUT"), "About ten came.");
     assert.deepEqual(flagged("Cassie and Cassandra saw https://a.org/Cass today."), []);
   });
 

@@ -57,6 +57,18 @@
         "wrong": ["Cass is here.", "This is Cass's book.", "This is Cass' book."],
         "right": ["Cas is here.", "This is Cas's book.", "This is Cas' book."]
       }
+    },
+    {
+      "id": "CUSTOM_TYPO_ABUT",
+      "wrong": "abut",
+      "right": "about",
+      "confidence": "possible",
+      "explanation": "\"Abut\" means \"to share a border\". It is often a typo of \"about\".",
+      "origin": "the developer of NAB Grammar Checker",
+      "examples": {
+        "wrong": ["Tell me abut it.", "It was abut time.", "Abut ten people came."],
+        "right": ["Tell me about it.", "One garden abuts the other."]
+      }
     }
   ]
 }

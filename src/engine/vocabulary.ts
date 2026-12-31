@@ -27,6 +27,8 @@ export class TypoCheck {
         for (const match of token.text.matchAll(pattern)) {
           const found = match[0];
           const isUpper = found.length > 1 && found === found.toUpperCase();
+          const isCapital = /^\p{Lu}/u.test(found);
+          const right = isCapital ? spec.right[0]!.toUpperCase() + spec.right.slice(1) : spec.right;
           const start = token.start + match.index;
           issues.push({
             ruleId: spec.id,
@@ -36,7 +38,7 @@ export class TypoCheck {
             start,
             end: start + found.length,
             message: spec.explanation,
-            suggestions: [isUpper ? spec.right.toUpperCase() : spec.right],
+            suggestions: [isUpper ? spec.right.toUpperCase() : right],
             source: VOCABULARY_SOURCE,
           });
         }

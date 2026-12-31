@@ -39,6 +39,10 @@ describe("spelling (C1)", () => {
     assert.deepEqual(find("I saw Cass."), ["Cass -> Cas?"]);
   });
 
+  it("prefers a typo of the vocabulary to a rule that misreads it", () => {
+    assert.deepEqual(find("It was abut time."), ["abut -> about?"]);
+  });
+
   it("skips addresses, file names and tags", () => {
     assert.deepEqual(find("See https://a.b/teh, me@teh.com, teh.txt, #teh and @adn."), []);
   });

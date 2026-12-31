@@ -61,6 +61,7 @@ function hasWord(words: ReadonlySet<string>, word: string): boolean {
  * Keep one issue where several overlap (U8).
  *
  * Errors win over possible issues. After that, issues with a suggestion win, and
+ * then the developer's own typos, because a grammar rule can misread a typo, and
  * then the longer one, because it takes more of the text into account. The style
  * of a quotation mark comes last, so that it never hides a mistake.
  */
@@ -68,7 +69,9 @@ export function mergeIssues(issues: readonly TextIssue[]): TextIssue[] {
   const rank = (issue: TextIssue): number =>
     issue.ruleId === ENGLISH_MARKS_ID
       ? -1
-      : (issue.confidence === "error" ? 2 : 0) + (issue.suggestions.length > 0 ? 1 : 0);
+      : (issue.confidence === "error" ? 4 : 0) +
+        (issue.suggestions.length > 0 ? 2 : 0) +
+        (issue.ruleId.startsWith("CUSTOM_TYPO_") ? 1 : 0);
   const sorted = [...issues].sort(
     (a, b) => rank(b) - rank(a) || b.end - b.start - (a.end - a.start) || a.start - b.start,
   );
