@@ -108,6 +108,21 @@
       }
     },
     {
+      "id": "CUSTOM_QUOTE_LEVELS", "name": "Double quotation marks outside, single ones inside (American English)", "check": "C11",
+      "category": "TYPOGRAPHY", "confidence": "possible", "source": "Custom rule by the developer of NAB Grammar Checker",
+      "messages": {
+        "outer": "American English uses double quotation marks (\") for speech and quotations. Single ones (') are for a quotation inside another quotation.",
+        "inner": "A quotation inside another quotation needs single quotation marks (') in American English."
+      },
+      "examples": {
+        "wrong": [
+          {"text": "'I am tired,' he said.", "marker": [0, 1], "corrections": ["\""]},
+          {"text": "\"He told me \"go home\" and left,\" she said.", "marker": [12, 13], "corrections": ["'"]}
+        ],
+        "right": ["\"He told me 'go home' and left,\" she said.", "The dogs' bowl is in the boys' room.", "'Twas the '90s, and he was sittin' there."]
+      }
+    },
+    {
       "id": "EN_SPACES", "name": "Use of whitespace before comma and before/after parentheses", "check": "C10",
       "category": "PUNCTUATION", "confidence": "error", "source": "LanguageTool 5.9",
       "messages": {

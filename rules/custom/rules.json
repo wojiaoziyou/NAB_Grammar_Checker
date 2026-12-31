@@ -14465,6 +14465,3264 @@
       ],
       "approved": true,
       "checksum": "2634b8e42b4300f0"
+    },
+    {
+      "id": "CUSTOM_SINGULAR_NOUN_VERB",
+      "name": "The dog bark (barks)",
+      "check": "C6",
+      "category": "GRAMMAR",
+      "confidence": "error",
+      "reference": "https://dictionary.cambridge.org/grammar/british-grammar/subject-verb-agreement",
+      "origin": "NAB custom addition",
+      "explanation": "The subject is singular, so the verb must be singular too.",
+      "patterns": [
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "or": [
+                  {
+                    "tag": "SENT_START"
+                  },
+                  {
+                    "text": "but|because|although|and yet",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "the|a|an|this|that|my|your|his|her|its|our|their|each|every|another|no",
+                "regex": true
+              },
+              {
+                "role": "JJ|JJR|JJS",
+                "min": 0
+              },
+              {
+                "role": "NN",
+                "exceptions": [
+                  {
+                    "text": "family|team|staff|crew|police|group|band|class|government|company|audience|couple|pair|majority|minority|rest|number|half|lot|lots|variety|range|following|public|press|army|crowd|committee|data|media|people|cattle|youth|fish|deer|sheep|series|species|means|aircraft|poor|rich|dead|young|old|wounded|sick|elite|enemy|gang|jury|bulk|remainder|few|many|other|others|two|three|four|dozen|hundred|thousand|kind|sort|type|handful|bunch|set|party|household|navy|council|board|folk|clergy|nobility|gentry|percent|quarter|third|most|best|living|blind|British|English|French|Irish|Chinese|Japanese|Spanish|Dutch|good|evil|combination|mixture|collection|host|score",
+                    "regex": true
+                  },
+                  {
+                    "text": ".*[^s]s",
+                    "regex": true
+                  },
+                  {
+                    "text": "[A-Z].*",
+                    "regex": true,
+                    "case_sensitive": true
+                  }
+                ]
+              },
+              {
+                "text": "are"
+              }
+            ],
+            "marker": [
+              4,
+              5
+            ]
+          },
+          "suggestions": [
+            [
+              "is"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "or": [
+                  {
+                    "tag": "SENT_START"
+                  },
+                  {
+                    "text": "but|because|although|and yet",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "the|a|an|this|that|my|your|his|her|its|our|their|each|every|another|no",
+                "regex": true
+              },
+              {
+                "role": "JJ|JJR|JJS",
+                "min": 0
+              },
+              {
+                "role": "NN",
+                "exceptions": [
+                  {
+                    "text": "family|team|staff|crew|police|group|band|class|government|company|audience|couple|pair|majority|minority|rest|number|half|lot|lots|variety|range|following|public|press|army|crowd|committee|data|media|people|cattle|youth|fish|deer|sheep|series|species|means|aircraft|poor|rich|dead|young|old|wounded|sick|elite|enemy|gang|jury|bulk|remainder|few|many|other|others|two|three|four|dozen|hundred|thousand|kind|sort|type|handful|bunch|set|party|household|navy|council|board|folk|clergy|nobility|gentry|percent|quarter|third|most|best|living|blind|British|English|French|Irish|Chinese|Japanese|Spanish|Dutch|good|evil|combination|mixture|collection|host|score",
+                    "regex": true
+                  },
+                  {
+                    "text": ".*[^s]s",
+                    "regex": true
+                  },
+                  {
+                    "text": "[A-Z].*",
+                    "regex": true,
+                    "case_sensitive": true
+                  }
+                ]
+              },
+              {
+                "text": "have"
+              }
+            ],
+            "marker": [
+              4,
+              5
+            ]
+          },
+          "suggestions": [
+            [
+              "has"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "the|a|an|this|that|my|your|his|her|its|our|their|each|every|another|no",
+                "regex": true
+              },
+              {
+                "role": "JJ|JJR|JJS",
+                "min": 0
+              },
+              {
+                "role": "NN",
+                "exceptions": [
+                  {
+                    "text": "family|team|staff|crew|police|group|band|class|government|company|audience|couple|pair|majority|minority|rest|number|half|lot|lots|variety|range|following|public|press|army|crowd|committee|data|media|people|cattle|youth|fish|deer|sheep|series|species|means|aircraft|poor|rich|dead|young|old|wounded|sick|elite|enemy|gang|jury|bulk|remainder|few|many|other|others|two|three|four|dozen|hundred|thousand|kind|sort|type|handful|bunch|set|party|household|navy|council|board|folk|clergy|nobility|gentry|percent|quarter|third|most|best|living|blind|British|English|French|Irish|Chinese|Japanese|Spanish|Dutch|good|evil|combination|mixture|collection|host|score",
+                    "regex": true
+                  },
+                  {
+                    "text": ".*[^s]s",
+                    "regex": true
+                  },
+                  {
+                    "text": "[A-Z].*",
+                    "regex": true,
+                    "case_sensitive": true
+                  }
+                ]
+              },
+              {
+                "text": "were",
+                "exceptions": [
+                  {
+                    "text": "to",
+                    "scope": "next"
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              4,
+              5
+            ]
+          },
+          "suggestions": [
+            [
+              "was"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "or": [
+                  {
+                    "tag": "SENT_START"
+                  },
+                  {
+                    "text": "but|because|although|and yet",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "the|a|an|this|that|my|your|his|her|its|our|their|each|every|another|no",
+                "regex": true
+              },
+              {
+                "role": "JJ|JJR|JJS",
+                "min": 0
+              },
+              {
+                "role": "NN",
+                "exceptions": [
+                  {
+                    "text": "family|team|staff|crew|police|group|band|class|government|company|audience|couple|pair|majority|minority|rest|number|half|lot|lots|variety|range|following|public|press|army|crowd|committee|data|media|people|cattle|youth|fish|deer|sheep|series|species|means|aircraft|poor|rich|dead|young|old|wounded|sick|elite|enemy|gang|jury|bulk|remainder|few|many|other|others|two|three|four|dozen|hundred|thousand|kind|sort|type|handful|bunch|set|party|household|navy|council|board|folk|clergy|nobility|gentry|percent|quarter|third|most|best|living|blind|British|English|French|Irish|Chinese|Japanese|Spanish|Dutch|good|evil|combination|mixture|collection|host|score",
+                    "regex": true
+                  },
+                  {
+                    "text": ".*[^s]s",
+                    "regex": true
+                  },
+                  {
+                    "text": "[A-Z].*",
+                    "regex": true,
+                    "case_sensitive": true
+                  }
+                ]
+              },
+              {
+                "text": "do"
+              },
+              {
+                "text": "n't|not",
+                "regex": true
+              }
+            ],
+            "marker": [
+              4,
+              5
+            ]
+          },
+          "suggestions": [
+            [
+              "does"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "the|a|an|this|that|my|your|his|her|its|our|their|each|every|another|no",
+                "regex": true
+              },
+              {
+                "role": "JJ|JJR|JJS",
+                "min": 0
+              },
+              {
+                "role": "NN",
+                "exceptions": [
+                  {
+                    "text": "family|team|staff|crew|police|group|band|class|government|company|audience|couple|pair|majority|minority|rest|number|half|lot|lots|variety|range|following|public|press|army|crowd|committee|data|media|people|cattle|youth|fish|deer|sheep|series|species|means|aircraft|poor|rich|dead|young|old|wounded|sick|elite|enemy|gang|jury|bulk|remainder|few|many|other|others|two|three|four|dozen|hundred|thousand|kind|sort|type|handful|bunch|set|party|household|navy|council|board|folk|clergy|nobility|gentry|percent|quarter|third|most|best|living|blind|British|English|French|Irish|Chinese|Japanese|Spanish|Dutch|good|evil|combination|mixture|collection|host|score",
+                    "regex": true
+                  },
+                  {
+                    "text": ".*[^s]s",
+                    "regex": true
+                  },
+                  {
+                    "text": "[A-Z].*",
+                    "regex": true,
+                    "case_sensitive": true
+                  }
+                ]
+              },
+              {
+                "text": "go|come|know|say|think|take|get|give|keep|seem|become|begin|bring|hear|sit|eat|write|speak|understand|believe|agree|live|tell|ask|buy|sell|send|teach|learn|lose|choose|grow|belong|contain|include|allow|require|remember|forget|enjoy|prefer|appear|happen|exist|remain|continue|carry|wear|sing|listen|make",
+                "regex": true,
+                "role": "VBP|VB"
+              }
+            ],
+            "marker": [
+              4,
+              5
+            ]
+          },
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "token": 5,
+                  "postag": "VBZ",
+                  "postag_regexp": "no"
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "the|a|an|this|that|my|your|his|her|its|our|their|each|every|another|no",
+                "regex": true
+              },
+              {
+                "role": "JJ|JJR|JJS",
+                "min": 0
+              },
+              {
+                "role": "NN",
+                "exceptions": [
+                  {
+                    "text": "family|team|staff|crew|police|group|band|class|government|company|audience|couple|pair|majority|minority|rest|number|half|lot|lots|variety|range|following|public|press|army|crowd|committee|data|media|people|cattle|youth|fish|deer|sheep|series|species|means|aircraft|poor|rich|dead|young|old|wounded|sick|elite|enemy|gang|jury|bulk|remainder|few|many|other|others|two|three|four|dozen|hundred|thousand|kind|sort|type|handful|bunch|set|party|household|navy|council|board|folk|clergy|nobility|gentry|percent|quarter|third|most|best|living|blind|British|English|French|Irish|Chinese|Japanese|Spanish|Dutch|good|evil|combination|mixture|collection|host|score",
+                    "regex": true
+                  },
+                  {
+                    "text": ".*[^s]s",
+                    "regex": true
+                  },
+                  {
+                    "text": "[A-Z].*",
+                    "regex": true,
+                    "case_sensitive": true
+                  }
+                ]
+              },
+              {
+                "text": "like|love|want|need|look|work|walk|sound|feel|play|run|turn|talk|sleep|smell|taste|cry|laugh|smile|bark|help|cost|start|stop|move|change|hope|use|try|show|hurt|open|close|drink|cook|dance|fall|stay|stand|leave|miss|hate|watch|wait",
+                "regex": true,
+                "role": "VBP|VB"
+              },
+              {
+                "role": "DT|PRP|PRP\\$|JJ|TO|IN|RB",
+                "exceptions": [
+                  {
+                    "text": "of|not|n't",
+                    "regex": true
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              4,
+              5
+            ]
+          },
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "token": 5,
+                  "postag": "VBZ",
+                  "postag_regexp": "no"
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "the|a|an|this|that|my|your|his|her|its|our|their|each|every|another|no",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "text": "mother|father|mom|mum|dad|brother|sister|teacher|friend|boy|girl|man|woman|child|student|doctor|wife|husband|son|daughter|uncle|aunt|cousin|neighbor|neighbour|boss|grandmother|grandfather|grandma|grandpa|baby|driver|writer|nurse|kid|dog|cat",
+                "regex": true
+              },
+              {
+                "text": "love|want|need|look|work|walk|sound|feel|play|run|turn|talk|sleep|smell|taste|cry|laugh|smile|bark|help|cost|start|stop|move|change|hope|use|try|show|hurt|open|close|drink|cook|dance|fall|stay|stand|leave|miss|hate|watch|wait",
+                "regex": true,
+                "exceptions": [
+                  {
+                    "text": "of|not|n't|\\.|!|\\?|,|and",
+                    "regex": true,
+                    "scope": "next"
+                  },
+                  {
+                    "role": "VB.*|MD",
+                    "scope": "next"
+                  }
+                ]
+              },
+              {
+                "text": ".+",
+                "regex": true,
+                "skip": -1,
+                "exceptions": [
+                  {
+                    "role": "VB.*|MD",
+                    "scope": "next"
+                  }
+                ]
+              },
+              {
+                "text": "\\.|!",
+                "regex": true
+              }
+            ],
+            "marker": [
+              4,
+              5
+            ]
+          },
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "token": 5,
+                  "postag": "VBZ",
+                  "postag_regexp": "no"
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "my|your|his|her|our|their|every|each",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "text": "mother|father|mom|mum|dad|brother|sister|teacher|friend|boy|girl|man|woman|child|student|doctor|wife|husband|son|daughter|uncle|aunt|cousin|neighbor|neighbour|boss|grandmother|grandfather|grandma|grandpa|baby|driver|writer|nurse|kid|dog|cat",
+                "regex": true
+              },
+              {
+                "text": "like"
+              },
+              {
+                "role": "NNS|NN|TO|VBG",
+                "exceptions": [
+                  {
+                    "role": "VB.*|MD",
+                    "scope": "next"
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              4,
+              5
+            ]
+          },
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "token": 5,
+                  "postag": "VBZ",
+                  "postag_regexp": "no"
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "role": "NNP",
+                "exceptions": [
+                  {
+                    "text": ".*s",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "were"
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "was"
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "The dog bark at night.",
+          "marker": [
+            8,
+            12
+          ],
+          "corrections": [
+            "barks"
+          ]
+        },
+        {
+          "text": "My brother like music.",
+          "marker": [
+            11,
+            15
+          ],
+          "corrections": [
+            "likes"
+          ]
+        },
+        {
+          "text": "The teacher have a new car.",
+          "marker": [
+            12,
+            16
+          ],
+          "corrections": [
+            "has"
+          ]
+        },
+        {
+          "text": "The door were open.",
+          "marker": [
+            9,
+            13
+          ],
+          "corrections": [
+            "was"
+          ]
+        },
+        {
+          "text": "The girl don't know.",
+          "marker": [
+            9,
+            11
+          ],
+          "corrections": [
+            "does"
+          ]
+        },
+        {
+          "text": "Each student have a book.",
+          "marker": [
+            13,
+            17
+          ],
+          "corrections": [
+            "has"
+          ]
+        },
+        {
+          "text": "My mother work in a bank.",
+          "marker": [
+            10,
+            14
+          ],
+          "corrections": [
+            "works"
+          ]
+        },
+        {
+          "text": "Mike were late.",
+          "marker": [
+            5,
+            9
+          ],
+          "corrections": [
+            "was"
+          ]
+        }
+      ],
+      "right": [
+        "The dog barks at night.",
+        "The dogs bark at night.",
+        "My brother and sister have a car.",
+        "The family are at home.",
+        "The dog walk was fun.",
+        "The poor have no choice.",
+        "The phone call from my mother was short.",
+        "The wrist watch of my father was old.",
+        "A man like him is rare.",
+        "My brother need not come.",
+        "A lot of people know him.",
+        "If my brother were here, he would laugh."
+      ],
+      "approved": true,
+      "checksum": "4d9607911f4d383b"
+    },
+    {
+      "id": "CUSTOM_FAR_SUBJECT",
+      "name": "The books on the table is (are)",
+      "check": "C6",
+      "category": "GRAMMAR",
+      "confidence": "possible",
+      "reference": "https://dictionary.cambridge.org/grammar/british-grammar/subject-verb-agreement",
+      "origin": "NAB custom addition",
+      "explanation": "The verb belongs to the first noun, not to the noun directly before the verb.",
+      "patterns": [
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "the|a|an|this|that|my|your|his|her|its|our|their",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NN",
+                "exceptions": [
+                  {
+                    "text": "family|team|staff|crew|police|group|band|class|government|company|audience|couple|pair|majority|minority|rest|number|half|lot|lots|variety|range|following|public|press|army|crowd|committee|data|media|people|cattle|youth|fish|deer|sheep|series|species|means|aircraft|poor|rich|dead|young|old|wounded|sick|elite|enemy|gang|jury|bulk|remainder|few|many|other|others|two|three|four|dozen|hundred|thousand|kind|sort|type|handful|bunch|set|party|household|navy|council|board|folk|clergy|nobility|gentry|percent|quarter|third|most|best|living|blind|British|English|French|Irish|Chinese|Japanese|Spanish|Dutch|good|evil|combination|mixture|collection|host|score",
+                    "regex": true
+                  },
+                  {
+                    "text": ".*[^s]s",
+                    "regex": true
+                  },
+                  {
+                    "text": "[A-Z].*",
+                    "regex": true,
+                    "case_sensitive": true
+                  }
+                ]
+              },
+              {
+                "text": "on|in|at|under|behind|near|from|beside|above|below|inside|outside|across|around",
+                "regex": true
+              },
+              {
+                "text": "the|a|an|this|that|my|your|his|her|our|their|these|those",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NN|NNS"
+              },
+              {
+                "text": "are"
+              }
+            ],
+            "marker": [
+              8,
+              9
+            ]
+          },
+          "suggestions": [
+            [
+              "is"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "the|a|an|this|that|my|your|his|her|its|our|their",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "text": "box|bag|list|bottle|cup|basket|piece|stack|pile|picture|photo|book|page|smell|sound|color|colour|price|quality|size|name|end|top|door|owner|importance|purpose|meaning|result|use|choice|taste|cost|life",
+                "regex": true
+              },
+              {
+                "text": "of"
+              },
+              {
+                "text": "the|a|an|this|that|my|your|his|her|our|their|these|those",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NN|NNS"
+              },
+              {
+                "text": "are"
+              }
+            ],
+            "marker": [
+              8,
+              9
+            ]
+          },
+          "suggestions": [
+            [
+              "is"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "the|a|an|this|that|my|your|his|her|its|our|their",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NN",
+                "exceptions": [
+                  {
+                    "text": "family|team|staff|crew|police|group|band|class|government|company|audience|couple|pair|majority|minority|rest|number|half|lot|lots|variety|range|following|public|press|army|crowd|committee|data|media|people|cattle|youth|fish|deer|sheep|series|species|means|aircraft|poor|rich|dead|young|old|wounded|sick|elite|enemy|gang|jury|bulk|remainder|few|many|other|others|two|three|four|dozen|hundred|thousand|kind|sort|type|handful|bunch|set|party|household|navy|council|board|folk|clergy|nobility|gentry|percent|quarter|third|most|best|living|blind|British|English|French|Irish|Chinese|Japanese|Spanish|Dutch|good|evil|combination|mixture|collection|host|score",
+                    "regex": true
+                  },
+                  {
+                    "text": ".*[^s]s",
+                    "regex": true
+                  },
+                  {
+                    "text": "[A-Z].*",
+                    "regex": true,
+                    "case_sensitive": true
+                  }
+                ]
+              },
+              {
+                "text": "on|in|at|under|behind|near|from|beside|above|below|inside|outside|across|around",
+                "regex": true
+              },
+              {
+                "text": "the|a|an|this|that|my|your|his|her|our|their|these|those",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NN|NNS"
+              },
+              {
+                "text": "have"
+              }
+            ],
+            "marker": [
+              8,
+              9
+            ]
+          },
+          "suggestions": [
+            [
+              "has"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "the|a|an|this|that|my|your|his|her|its|our|their",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "text": "box|bag|list|bottle|cup|basket|piece|stack|pile|picture|photo|book|page|smell|sound|color|colour|price|quality|size|name|end|top|door|owner|importance|purpose|meaning|result|use|choice|taste|cost|life",
+                "regex": true
+              },
+              {
+                "text": "of"
+              },
+              {
+                "text": "the|a|an|this|that|my|your|his|her|our|their|these|those",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NN|NNS"
+              },
+              {
+                "text": "have"
+              }
+            ],
+            "marker": [
+              8,
+              9
+            ]
+          },
+          "suggestions": [
+            [
+              "has"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "the|a|an|this|that|my|your|his|her|its|our|their",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NN",
+                "exceptions": [
+                  {
+                    "text": "family|team|staff|crew|police|group|band|class|government|company|audience|couple|pair|majority|minority|rest|number|half|lot|lots|variety|range|following|public|press|army|crowd|committee|data|media|people|cattle|youth|fish|deer|sheep|series|species|means|aircraft|poor|rich|dead|young|old|wounded|sick|elite|enemy|gang|jury|bulk|remainder|few|many|other|others|two|three|four|dozen|hundred|thousand|kind|sort|type|handful|bunch|set|party|household|navy|council|board|folk|clergy|nobility|gentry|percent|quarter|third|most|best|living|blind|British|English|French|Irish|Chinese|Japanese|Spanish|Dutch|good|evil|combination|mixture|collection|host|score",
+                    "regex": true
+                  },
+                  {
+                    "text": ".*[^s]s",
+                    "regex": true
+                  },
+                  {
+                    "text": "[A-Z].*",
+                    "regex": true,
+                    "case_sensitive": true
+                  }
+                ]
+              },
+              {
+                "text": "on|in|at|under|behind|near|from|beside|above|below|inside|outside|across|around",
+                "regex": true
+              },
+              {
+                "text": "the|a|an|this|that|my|your|his|her|our|their|these|those",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NN|NNS"
+              },
+              {
+                "text": "were"
+              }
+            ],
+            "marker": [
+              8,
+              9
+            ]
+          },
+          "suggestions": [
+            [
+              "was"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "the|a|an|this|that|my|your|his|her|its|our|their",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "text": "box|bag|list|bottle|cup|basket|piece|stack|pile|picture|photo|book|page|smell|sound|color|colour|price|quality|size|name|end|top|door|owner|importance|purpose|meaning|result|use|choice|taste|cost|life",
+                "regex": true
+              },
+              {
+                "text": "of"
+              },
+              {
+                "text": "the|a|an|this|that|my|your|his|her|our|their|these|those",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NN|NNS"
+              },
+              {
+                "text": "were"
+              }
+            ],
+            "marker": [
+              8,
+              9
+            ]
+          },
+          "suggestions": [
+            [
+              "was"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "the|these|those|my|your|his|her|its|our|their",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NNS",
+                "exceptions": [
+                  {
+                    "text": "news|series|species|means|headquarters|crossroads|politics|physics|mathematics|economics|lots|contents|remains",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "on|in|at|under|behind|near|from|beside|above|below|inside|outside|across|around|of|to|for",
+                "regex": true
+              },
+              {
+                "text": "the|a|an|this|that|my|your|his|her|our|their",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NN"
+              },
+              {
+                "text": "is"
+              }
+            ],
+            "marker": [
+              8,
+              9
+            ]
+          },
+          "suggestions": [
+            [
+              "are"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "the|these|those|my|your|his|her|its|our|their",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NNS",
+                "exceptions": [
+                  {
+                    "text": "news|series|species|means|headquarters|crossroads|politics|physics|mathematics|economics|lots|contents|remains",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "on|in|at|under|behind|near|from|beside|above|below|inside|outside|across|around|of|to|for",
+                "regex": true
+              },
+              {
+                "text": "the|a|an|this|that|my|your|his|her|our|their",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NN"
+              },
+              {
+                "text": "has"
+              }
+            ],
+            "marker": [
+              8,
+              9
+            ]
+          },
+          "suggestions": [
+            [
+              "have"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "the|these|those|my|your|his|her|its|our|their",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NNS",
+                "exceptions": [
+                  {
+                    "text": "news|series|species|means|headquarters|crossroads|politics|physics|mathematics|economics|lots|contents|remains",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "on|in|at|under|behind|near|from|beside|above|below|inside|outside|across|around|of|to|for",
+                "regex": true
+              },
+              {
+                "text": "the|a|an|this|that|my|your|his|her|our|their",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NN"
+              },
+              {
+                "text": "was"
+              }
+            ],
+            "marker": [
+              8,
+              9
+            ]
+          },
+          "suggestions": [
+            [
+              "were"
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "The book on the table are mine.",
+          "marker": [
+            22,
+            25
+          ],
+          "corrections": [
+            "is"
+          ]
+        },
+        {
+          "text": "The books on the table is mine.",
+          "marker": [
+            23,
+            25
+          ],
+          "corrections": [
+            "are"
+          ]
+        },
+        {
+          "text": "The list of names are long.",
+          "marker": [
+            18,
+            21
+          ],
+          "corrections": [
+            "is"
+          ]
+        },
+        {
+          "text": "The keys to the car was lost.",
+          "marker": [
+            20,
+            23
+          ],
+          "corrections": [
+            "were"
+          ]
+        }
+      ],
+      "right": [
+        "The book on the table is mine.",
+        "The books on the table are mine.",
+        "A number of students are here.",
+        "The keys to the car were lost."
+      ],
+      "approved": true,
+      "checksum": "9d9cff3581c1f00a"
+    },
+    {
+      "id": "CUSTOM_COMPOUND_SUBJECT",
+      "name": "Mike and Amy is (are)",
+      "check": "C6",
+      "category": "GRAMMAR",
+      "confidence": "possible",
+      "reference": "https://dictionary.cambridge.org/grammar/british-grammar/subject-verb-agreement",
+      "origin": "NAB custom addition",
+      "explanation": "Two people or things joined by \"and\" are a plural subject.",
+      "patterns": [
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "role": "NNP"
+              },
+              {
+                "text": "and"
+              },
+              {
+                "role": "NNP"
+              },
+              {
+                "text": "is"
+              }
+            ],
+            "marker": [
+              4,
+              5
+            ]
+          },
+          "suggestions": [
+            [
+              "are"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "role": "NNP"
+              },
+              {
+                "text": "and"
+              },
+              {
+                "role": "NNP"
+              },
+              {
+                "text": "was"
+              }
+            ],
+            "marker": [
+              4,
+              5
+            ]
+          },
+          "suggestions": [
+            [
+              "were"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "role": "NNP"
+              },
+              {
+                "text": "and"
+              },
+              {
+                "role": "NNP"
+              },
+              {
+                "text": "has"
+              }
+            ],
+            "marker": [
+              4,
+              5
+            ]
+          },
+          "suggestions": [
+            [
+              "have"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "the|my|your|his|her|our|their|a",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NN"
+              },
+              {
+                "text": "and"
+              },
+              {
+                "text": "the|my|your|his|her|our|their|a|I|he|she",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NN",
+                "min": 0
+              },
+              {
+                "text": "is"
+              }
+            ],
+            "marker": [
+              8,
+              9
+            ]
+          },
+          "suggestions": [
+            [
+              "are"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "the|my|your|his|her|our|their|a",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NN"
+              },
+              {
+                "text": "and"
+              },
+              {
+                "text": "the|my|your|his|her|our|their|a|I|he|she",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NN",
+                "min": 0
+              },
+              {
+                "text": "was"
+              }
+            ],
+            "marker": [
+              8,
+              9
+            ]
+          },
+          "suggestions": [
+            [
+              "were"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "the|my|your|his|her|our|their|a",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NN"
+              },
+              {
+                "text": "and"
+              },
+              {
+                "text": "the|my|your|his|her|our|their|a|I|he|she",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NN",
+                "min": 0
+              },
+              {
+                "text": "has"
+              }
+            ],
+            "marker": [
+              8,
+              9
+            ]
+          },
+          "suggestions": [
+            [
+              "have"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "he|she|I|you|they",
+                "regex": true
+              },
+              {
+                "text": "and"
+              },
+              {
+                "text": "he|she|I|you|they",
+                "regex": true
+              },
+              {
+                "text": "is"
+              }
+            ],
+            "marker": [
+              4,
+              5
+            ]
+          },
+          "suggestions": [
+            [
+              "are"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "he|she|I|you|they",
+                "regex": true
+              },
+              {
+                "text": "and"
+              },
+              {
+                "text": "he|she|I|you|they",
+                "regex": true
+              },
+              {
+                "text": "was"
+              }
+            ],
+            "marker": [
+              4,
+              5
+            ]
+          },
+          "suggestions": [
+            [
+              "were"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "he|she|I|you|they",
+                "regex": true
+              },
+              {
+                "text": "and"
+              },
+              {
+                "text": "he|she|I|you|they",
+                "regex": true
+              },
+              {
+                "text": "has"
+              }
+            ],
+            "marker": [
+              4,
+              5
+            ]
+          },
+          "suggestions": [
+            [
+              "have"
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "Mike and Amy is late.",
+          "marker": [
+            13,
+            15
+          ],
+          "corrections": [
+            "are"
+          ]
+        },
+        {
+          "text": "My brother and my sister was at home.",
+          "marker": [
+            25,
+            28
+          ],
+          "corrections": [
+            "were"
+          ]
+        },
+        {
+          "text": "He and I was friends.",
+          "marker": [
+            9,
+            12
+          ],
+          "corrections": [
+            "were"
+          ]
+        }
+      ],
+      "right": [
+        "Mike and Amy are late.",
+        "Bread and butter is cheap.",
+        "My brother and my sister were at home."
+      ],
+      "approved": true,
+      "checksum": "83076425ddd9a5bd"
+    },
+    {
+      "id": "CUSTOM_PLURAL_IS",
+      "name": "People is (are); there is many (are)",
+      "check": "C6",
+      "category": "GRAMMAR",
+      "confidence": "error",
+      "reference": "https://dictionary.cambridge.org/grammar/british-grammar/subject-verb-agreement",
+      "origin": "NAB custom addition",
+      "explanation": "This subject is plural noun form, so the verb must be plural too.",
+      "patterns": [
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "some|many|most|these|those|other|young|old",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "people"
+              },
+              {
+                "text": "is"
+              }
+            ],
+            "marker": [
+              3,
+              4
+            ]
+          },
+          "suggestions": [
+            [
+              "are"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "some|many|most|these|those|other|young|old",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "people"
+              },
+              {
+                "text": "was"
+              }
+            ],
+            "marker": [
+              3,
+              4
+            ]
+          },
+          "suggestions": [
+            [
+              "were"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "some|many|most|these|those|other|young|old",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "people"
+              },
+              {
+                "text": "has"
+              }
+            ],
+            "marker": [
+              3,
+              4
+            ]
+          },
+          "suggestions": [
+            [
+              "have"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "there"
+              },
+              {
+                "text": "is"
+              },
+              {
+                "text": "so|too|very|also|still|not|n't|only",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "many|several|numerous",
+                "regex": true
+              },
+              {
+                "role": "JJ|NNS|IN"
+              }
+            ],
+            "marker": [
+              1,
+              2
+            ]
+          },
+          "suggestions": [
+            [
+              "are"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "there"
+              },
+              {
+                "text": "was"
+              },
+              {
+                "text": "so|too|very|also|still|not|n't|only",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "many|several|numerous",
+                "regex": true
+              },
+              {
+                "role": "JJ|NNS|IN"
+              }
+            ],
+            "marker": [
+              1,
+              2
+            ]
+          },
+          "suggestions": [
+            [
+              "were"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "there"
+              },
+              {
+                "text": "is"
+              },
+              {
+                "text": "a"
+              },
+              {
+                "text": "few"
+              },
+              {
+                "role": "JJ|NNS|IN"
+              }
+            ],
+            "marker": [
+              1,
+              2
+            ]
+          },
+          "suggestions": [
+            [
+              "are"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "there"
+              },
+              {
+                "text": "was"
+              },
+              {
+                "text": "a"
+              },
+              {
+                "text": "few"
+              },
+              {
+                "role": "JJ|NNS|IN"
+              }
+            ],
+            "marker": [
+              1,
+              2
+            ]
+          },
+          "suggestions": [
+            [
+              "were"
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "People is strange.",
+          "marker": [
+            7,
+            9
+          ],
+          "corrections": [
+            "are"
+          ]
+        },
+        {
+          "text": "There is many people here.",
+          "marker": [
+            6,
+            8
+          ],
+          "corrections": [
+            "are"
+          ]
+        },
+        {
+          "text": "There was a few books on the desk.",
+          "marker": [
+            6,
+            9
+          ],
+          "corrections": [
+            "were"
+          ]
+        }
+      ],
+      "right": [
+        "People are strange.",
+        "There are many people here.",
+        "There is much to do.",
+        "There is many a man who would agree."
+      ],
+      "approved": true,
+      "checksum": "71a3b49f41279d4c"
+    },
+    {
+      "id": "CUSTOM_SINGULAR_PRONOUN",
+      "name": "everyone have (has)",
+      "check": "C6",
+      "category": "GRAMMAR",
+      "confidence": "error",
+      "reference": "https://dictionary.cambridge.org/grammar/british-grammar/subject-verb-agreement",
+      "origin": "NAB custom addition",
+      "explanation": "Words such as \"everyone\", \"each\" and \"one\" are singular, so the verb must be singular too.",
+      "patterns": [
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "or": [
+                  {
+                    "tag": "SENT_START"
+                  },
+                  {
+                    "text": "but|because|although|and yet",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "everyone|everybody|someone|somebody|anyone|anybody|nobody|everything|something|anything|nothing",
+                "regex": true
+              },
+              {
+                "text": "else",
+                "min": 0
+              },
+              {
+                "text": "are|were",
+                "regex": true,
+                "exceptions": [
+                  {
+                    "text": "were",
+                    "scope": "current"
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              3,
+              4
+            ]
+          },
+          "suggestions": [
+            [
+              "is"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "everyone|everybody|someone|somebody|anyone|anybody|nobody|everything|something|anything|nothing",
+                "regex": true
+              },
+              {
+                "text": "else",
+                "min": 0
+              },
+              {
+                "text": "were"
+              }
+            ],
+            "marker": [
+              3,
+              4
+            ]
+          },
+          "suggestions": [
+            [
+              "was"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "or": [
+                  {
+                    "tag": "SENT_START"
+                  },
+                  {
+                    "text": "but|because|although|and yet",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "no"
+              },
+              {
+                "text": "one"
+              },
+              {
+                "text": "are"
+              }
+            ],
+            "marker": [
+              3,
+              4
+            ]
+          },
+          "suggestions": [
+            [
+              "is"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "no"
+              },
+              {
+                "text": "one"
+              },
+              {
+                "text": "were"
+              }
+            ],
+            "marker": [
+              3,
+              4
+            ]
+          },
+          "suggestions": [
+            [
+              "was"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "or": [
+                  {
+                    "tag": "SENT_START"
+                  },
+                  {
+                    "text": "but|because|although|and yet",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "everyone|everybody|someone|somebody|anyone|anybody|nobody|everything|something|anything|nothing",
+                "regex": true
+              },
+              {
+                "text": "else",
+                "min": 0
+              },
+              {
+                "text": "have"
+              },
+              {
+                "or": [
+                  {
+                    "role": "VBN|DT|PRP\\$",
+                    "exceptions": [
+                      {
+                        "text": "a",
+                        "scope": "current"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "been|gone|left",
+                    "regex": true
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              3,
+              4
+            ]
+          },
+          "suggestions": [
+            [
+              "has"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "each"
+              },
+              {
+                "text": "are"
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "is"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "each"
+              },
+              {
+                "text": "were"
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "was"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "each"
+              },
+              {
+                "text": "have"
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "has"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "or": [
+                  {
+                    "text": "each|one",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "of"
+              },
+              {
+                "text": "the|them|us|you|these|those|my|your|his|her|our|their",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NNS",
+                "min": 0
+              },
+              {
+                "text": "have"
+              }
+            ],
+            "marker": [
+              6,
+              7
+            ]
+          },
+          "suggestions": [
+            [
+              "has"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "each|one",
+                "regex": true
+              },
+              {
+                "text": "of"
+              },
+              {
+                "text": "the|them|us|you|these|those|my|your|his|her|our|their",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NNS",
+                "min": 0
+              },
+              {
+                "text": "are"
+              }
+            ],
+            "marker": [
+              6,
+              7
+            ]
+          },
+          "suggestions": [
+            [
+              "is"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "each|one",
+                "regex": true
+              },
+              {
+                "text": "of"
+              },
+              {
+                "text": "the|them|us|you|these|those|my|your|his|her|our|their",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NNS",
+                "min": 0
+              },
+              {
+                "text": "were"
+              }
+            ],
+            "marker": [
+              6,
+              7
+            ]
+          },
+          "suggestions": [
+            [
+              "was"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "every"
+              },
+              {
+                "text": "one"
+              },
+              {
+                "text": "of"
+              },
+              {
+                "text": "the|them|us|you|these|those|my|your|his|her|our|their",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NNS",
+                "min": 0
+              },
+              {
+                "text": "have"
+              }
+            ],
+            "marker": [
+              7,
+              8
+            ]
+          },
+          "suggestions": [
+            [
+              "has"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "every"
+              },
+              {
+                "text": "one"
+              },
+              {
+                "text": "of"
+              },
+              {
+                "text": "the|them|us|you|these|those|my|your|his|her|our|their",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NNS",
+                "min": 0
+              },
+              {
+                "text": "are"
+              }
+            ],
+            "marker": [
+              7,
+              8
+            ]
+          },
+          "suggestions": [
+            [
+              "is"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "every"
+              },
+              {
+                "text": "one"
+              },
+              {
+                "text": "of"
+              },
+              {
+                "text": "the|them|us|you|these|those|my|your|his|her|our|their",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NNS",
+                "min": 0
+              },
+              {
+                "text": "were"
+              }
+            ],
+            "marker": [
+              7,
+              8
+            ]
+          },
+          "suggestions": [
+            [
+              "was"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "each|one",
+                "regex": true
+              },
+              {
+                "text": "of"
+              },
+              {
+                "text": "the|them|us|you|these|those|my|your|his|her|our|their",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NNS",
+                "min": 0
+              },
+              {
+                "text": "go|come|know|say|think|take|get|give|keep|seem|become|begin|bring|hear|sit|eat|write|speak|understand|believe|agree|live|tell|ask|buy|sell|send|teach|learn|lose|choose|grow|belong|contain|include|allow|require|remember|forget|enjoy|prefer|appear|happen|exist|remain|continue|carry|wear|sing|listen|make|like|love|want|need|look|work|walk|sound|feel|play|run|turn|talk|sleep|smell|taste|cry|laugh|smile|bark|help|cost|start|stop|move|change|hope|use|try|show|hurt|open|close|drink|cook|dance|fall|stay|stand|leave|miss|hate|watch|wait",
+                "regex": true,
+                "role": "VBP|VB"
+              }
+            ],
+            "marker": [
+              6,
+              7
+            ]
+          },
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "token": 7,
+                  "postag": "VBZ",
+                  "postag_regexp": "no"
+                }
+              }
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "Everyone have left.",
+          "marker": [
+            9,
+            13
+          ],
+          "corrections": [
+            "has"
+          ]
+        },
+        {
+          "text": "Everything are fine.",
+          "marker": [
+            11,
+            14
+          ],
+          "corrections": [
+            "is"
+          ]
+        },
+        {
+          "text": "Everyone were late.",
+          "marker": [
+            9,
+            13
+          ],
+          "corrections": [
+            "was"
+          ]
+        },
+        {
+          "text": "Each of them have a car.",
+          "marker": [
+            13,
+            17
+          ],
+          "corrections": [
+            "has"
+          ]
+        },
+        {
+          "text": "One of the boys are late.",
+          "marker": [
+            16,
+            19
+          ],
+          "corrections": [
+            "is"
+          ]
+        },
+        {
+          "text": "Each of my friends know him.",
+          "marker": [
+            19,
+            23
+          ],
+          "corrections": [
+            "knows"
+          ]
+        }
+      ],
+      "right": [
+        "Everyone has left.",
+        "Everybody have fun!",
+        "Each of them has a car.",
+        "They each have a car.",
+        "One of the boys is late.",
+        "Someone help me!",
+        "Let everyone know.",
+        "If everyone were here, we could start."
+      ],
+      "approved": true,
+      "checksum": "d12b9e45fddf2bbc"
+    },
+    {
+      "id": "CUSTOM_NEITHER_OF",
+      "name": "Neither of them are (is)",
+      "check": "C6",
+      "category": "GRAMMAR",
+      "confidence": "possible",
+      "group": "informal",
+      "reference": "https://dictionary.cambridge.org/grammar/british-grammar/subject-verb-agreement",
+      "origin": "NAB custom addition",
+      "explanation": "\"Neither\" and \"either\" are singular in formal English. A plural verb is common in speech.",
+      "patterns": [
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "neither|either",
+                "regex": true
+              },
+              {
+                "text": "of"
+              },
+              {
+                "text": "the|them|us|you|these|those|my|your|his|her|our|their",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NNS",
+                "min": 0
+              },
+              {
+                "text": "are"
+              }
+            ],
+            "marker": [
+              6,
+              7
+            ]
+          },
+          "suggestions": [
+            [
+              "is"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "neither|either",
+                "regex": true
+              },
+              {
+                "text": "of"
+              },
+              {
+                "text": "the|them|us|you|these|those|my|your|his|her|our|their",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NNS",
+                "min": 0
+              },
+              {
+                "text": "have"
+              }
+            ],
+            "marker": [
+              6,
+              7
+            ]
+          },
+          "suggestions": [
+            [
+              "has"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "neither|either",
+                "regex": true
+              },
+              {
+                "text": "of"
+              },
+              {
+                "text": "the|them|us|you|these|those|my|your|his|her|our|their",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NNS",
+                "min": 0
+              },
+              {
+                "text": "were"
+              }
+            ],
+            "marker": [
+              6,
+              7
+            ]
+          },
+          "suggestions": [
+            [
+              "was"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "neither|either",
+                "regex": true
+              },
+              {
+                "text": "of"
+              },
+              {
+                "text": "the|them|us|you|these|those|my|your|his|her|our|their",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "role": "NNS",
+                "min": 0
+              },
+              {
+                "text": "do"
+              }
+            ],
+            "marker": [
+              6,
+              7
+            ]
+          },
+          "suggestions": [
+            [
+              "does"
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "Neither of them are right.",
+          "marker": [
+            16,
+            19
+          ],
+          "corrections": [
+            "is"
+          ]
+        }
+      ],
+      "right": [
+        "Neither of them is right."
+      ],
+      "approved": true,
+      "checksum": "35035e8489b9a11b"
+    },
+    {
+      "id": "CUSTOM_PLURAL_PRONOUN",
+      "name": "both is (are)",
+      "check": "C6",
+      "category": "GRAMMAR",
+      "confidence": "error",
+      "reference": "https://dictionary.cambridge.org/grammar/british-grammar/subject-verb-agreement",
+      "origin": "NAB custom addition",
+      "explanation": "\"Both\", \"few\", \"many\", \"several\" and \"others\" are plural, so the verb must be plural too.",
+      "patterns": [
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "or": [
+                  {
+                    "tag": "SENT_START"
+                  },
+                  {
+                    "text": "but|because|although|and yet",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "both|few|many|several|others",
+                "regex": true
+              },
+              {
+                "text": "is"
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "not_when": [
+            {
+              "tokens": [
+                {
+                  "text": "many"
+                },
+                {
+                  "text": "is|was",
+                  "regex": true
+                },
+                {
+                  "text": "the|a",
+                  "regex": true
+                }
+              ]
+            }
+          ],
+          "suggestions": [
+            [
+              "are"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "or": [
+                  {
+                    "tag": "SENT_START"
+                  },
+                  {
+                    "text": "but|because|although|and yet",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "both|few|many|several|others",
+                "regex": true
+              },
+              {
+                "text": "was"
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "not_when": [
+            {
+              "tokens": [
+                {
+                  "text": "many"
+                },
+                {
+                  "text": "is|was",
+                  "regex": true
+                },
+                {
+                  "text": "the|a",
+                  "regex": true
+                }
+              ]
+            }
+          ],
+          "suggestions": [
+            [
+              "were"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "or": [
+                  {
+                    "tag": "SENT_START"
+                  },
+                  {
+                    "text": "but|because|although|and yet",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "both|few|many|several|others",
+                "regex": true
+              },
+              {
+                "text": "has"
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "not_when": [
+            {
+              "tokens": [
+                {
+                  "text": "many"
+                },
+                {
+                  "text": "is|was",
+                  "regex": true
+                },
+                {
+                  "text": "the|a",
+                  "regex": true
+                }
+              ]
+            }
+          ],
+          "suggestions": [
+            [
+              "have"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "or": [
+                  {
+                    "tag": "SENT_START"
+                  },
+                  {
+                    "text": "but|because|although|and yet",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "a|the",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "both|few|many|several",
+                "regex": true
+              },
+              {
+                "text": "of"
+              },
+              {
+                "text": "them|us|you|these|those",
+                "regex": true
+              },
+              {
+                "text": "is"
+              }
+            ],
+            "marker": [
+              5,
+              6
+            ]
+          },
+          "suggestions": [
+            [
+              "are"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "or": [
+                  {
+                    "tag": "SENT_START"
+                  },
+                  {
+                    "text": "but|because|although|and yet",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "a|the",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "both|few|many|several",
+                "regex": true
+              },
+              {
+                "text": "of"
+              },
+              {
+                "text": "them|us|you|these|those",
+                "regex": true
+              },
+              {
+                "text": "was"
+              }
+            ],
+            "marker": [
+              5,
+              6
+            ]
+          },
+          "suggestions": [
+            [
+              "were"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "or": [
+                  {
+                    "tag": "SENT_START"
+                  },
+                  {
+                    "text": "but|because|although|and yet",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "a|the",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "both|few|many|several",
+                "regex": true
+              },
+              {
+                "text": "of"
+              },
+              {
+                "text": "them|us|you|these|those",
+                "regex": true
+              },
+              {
+                "text": "has"
+              }
+            ],
+            "marker": [
+              5,
+              6
+            ]
+          },
+          "suggestions": [
+            [
+              "have"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "tag": "SENT_START"
+              },
+              {
+                "text": "both|few|many|several|others",
+                "regex": true
+              },
+              {
+                "text": "knows|thinks|says|goes|comes|seems|wants|likes|believes|remembers|understands|makes|takes|gets|gives|looks|feels|agrees|needs|loves|lives|works",
+                "regex": true
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "token": 3,
+                  "postag": "VBP",
+                  "postag_regexp": "no"
+                }
+              }
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "Both is here.",
+          "marker": [
+            5,
+            7
+          ],
+          "corrections": [
+            "are"
+          ]
+        },
+        {
+          "text": "Many of them was tired.",
+          "marker": [
+            13,
+            16
+          ],
+          "corrections": [
+            "were"
+          ]
+        },
+        {
+          "text": "Few knows the truth.",
+          "marker": [
+            4,
+            9
+          ],
+          "corrections": [
+            "know"
+          ]
+        },
+        {
+          "text": "Others thinks so.",
+          "marker": [
+            7,
+            13
+          ],
+          "corrections": [
+            "think"
+          ]
+        },
+        {
+          "text": "A few of them is here.",
+          "marker": [
+            14,
+            16
+          ],
+          "corrections": [
+            "are"
+          ]
+        }
+      ],
+      "right": [
+        "Both are here.",
+        "Many of them were tired.",
+        "Few know the truth.",
+        "Many is the time I have been there.",
+        "One of the others is late."
+      ],
+      "approved": true,
+      "checksum": "a49a9a11ccf979ee"
+    },
+    {
+      "id": "CUSTOM_ANOTHER_PLURAL",
+      "name": "another books (another book)",
+      "check": "C6",
+      "category": "GRAMMAR",
+      "confidence": "error",
+      "reference": "https://dictionary.cambridge.org/grammar/british-grammar/a-an-and-the",
+      "origin": "NAB custom addition",
+      "explanation": "\"Another\" needs a singular noun. For more than one, use \"other\".",
+      "patterns": [
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "another"
+              },
+              {
+                "role": "JJ",
+                "exceptions": [
+                  {
+                    "text": "few"
+                  }
+                ],
+                "min": 0
+              },
+              {
+                "role": "NNS",
+                "exceptions": [
+                  {
+                    "text": "thousands|millions|hundreds|dozens|billions|species|series|means|crossroads|headquarters|ones|people|times|works|barracks|.*ics",
+                    "regex": true
+                  },
+                  {
+                    "role": "NN|NNS|VBZ|NNP",
+                    "scope": "next"
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "token": 3,
+                  "postag": "NN",
+                  "postag_regexp": "no"
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "another"
+              },
+              {
+                "text": "ones|people",
+                "regex": true,
+                "exceptions": [
+                  {
+                    "role": "NN|NNS",
+                    "scope": "next"
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              0,
+              1
+            ]
+          },
+          "suggestions": [
+            [
+              "other"
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "Another books are here.",
+          "marker": [
+            0,
+            7
+          ],
+          "corrections": [
+            "Other"
+          ]
+        },
+        {
+          "text": "I met another friends there.",
+          "marker": [
+            14,
+            21
+          ],
+          "corrections": [
+            "friend"
+          ]
+        },
+        {
+          "text": "Another people came later.",
+          "marker": [
+            0,
+            7
+          ],
+          "corrections": [
+            "Other"
+          ]
+        }
+      ],
+      "right": [
+        "Another book is here.",
+        "Other books are here.",
+        "We waited another two weeks.",
+        "It took another few minutes.",
+        "He bought another sports car.",
+        "This is another species of bird."
+      ],
+      "approved": true,
+      "checksum": "b2b87af86279a701"
+    },
+    {
+      "id": "CUSTOM_ONE_OF_SINGULAR",
+      "name": "one of my friend (friends)",
+      "check": "C6",
+      "category": "GRAMMAR",
+      "confidence": "error",
+      "origin": "NAB custom addition",
+      "explanation": "After \"one of\", the noun must be plural, because you choose one from several.",
+      "patterns": [
+        {
+          "pattern": {
+            "tokens": [
+              {
+                "text": "one|two|three|some|many|most|several|both|each|all",
+                "regex": true
+              },
+              {
+                "text": "of"
+              },
+              {
+                "text": "my|your|his|her|our|their|these|those",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "text": "friend|brother|sister|teacher|student|book|car|cousin|uncle|aunt|child|son|daughter|colleague|classmate|neighbor|neighbour|dog|cat|idea|question|problem|story|movie|song|picture|letter|mistake|reason|dream|hand|eye|finger|leg|arm|shoe|room|house|friend|boy|girl|man|woman|day|night|trip|game|toy|gun|knife",
+                "regex": true,
+                "role": "NN"
+              },
+              {
+                "text": "\\.|,|!|\\?|;|is|was|are|were|has|have|had|who|that|came|said|told|and|in|at|from|will|can|could|would",
+                "regex": true
+              }
+            ],
+            "marker": [
+              4,
+              5
+            ]
+          },
+          "not_when": [
+            {
+              "tokens": [
+                {
+                  "text": "some|most|all|each",
+                  "regex": true
+                },
+                {
+                  "text": "of"
+                },
+                {
+                  "text": "my|your|his|her|our|their",
+                  "regex": true
+                },
+                {
+                  "role": "JJ",
+                  "min": 0
+                },
+                {
+                  "text": "story|day|night|trip|room|house|car|book|movie|song|picture|letter|game|dream",
+                  "regex": true
+                }
+              ]
+            }
+          ],
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "token": 5,
+                  "postag": "NNS",
+                  "postag_regexp": "no"
+                }
+              }
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "One of my friend is here.",
+          "marker": [
+            10,
+            16
+          ],
+          "corrections": [
+            "friends"
+          ]
+        },
+        {
+          "text": "I lost one of these book.",
+          "marker": [
+            20,
+            24
+          ],
+          "corrections": [
+            "books"
+          ]
+        }
+      ],
+      "right": [
+        "One of my friends is here.",
+        "One of the family is here.",
+        "Most of my day was free."
+      ],
+      "approved": true,
+      "checksum": "980aaf300776de4b"
     }
   ]
 }

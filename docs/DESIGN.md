@@ -66,6 +66,8 @@ Highlighted text and error list
 
 **Quotation marks and dots.** In a sentence that is all English, `“ ”`, `‘ ’` and `…` are always errors, with `"`, `'` and `...` as the suggestion. This includes the apostrophe in "don’t". It does not matter how often the text uses them (developer of NAB Grammar Checker's rule). They stay in sentences with Chinese or Japanese. If another problem overlaps one of these marks, that problem is shown first. The false-alarm test does not count them, because its texts use them on purpose.
 
+**Levels of quotation marks.** American English uses `"` outside and `'` for a quotation inside another one. Anything else is a possible issue, unless the text is British. Apostrophes such as "dogs'" and "'90s" are left alone.
+
 **Oxford comma.** Always shown as "possible". LT's own rules only cover lists of single nouns, so our own code adds longer nouns, adjectives, adverbs and verbs. The parts of the list must be alike, because a comma does not always mean a list ("When it rains, cats and dogs hide").
 
 **Writing types.** Each type decides how strict six kinds of checks are. The starting values are in section 7 of the requirements, and the user can change them for each type.
@@ -201,7 +203,7 @@ LT rules already have explanations and wrong examples. More than half have no ex
 
 `rules/custom/vocabulary.json` includes words and typos that the developer of NAB Grammar Checker decides and adds directly, because they are used frequently in the writing:
 
-- **Words** are always accepted, for example the name "Cas". Both possessives, "Cas's" and "Cas'", are accepted automatically. A word can have the style `informal`, for example "idjit" for "idiot". It then follows the setting for informal words of the writing type, like "gonna".
+- **Words** are always accepted, for example the name "Cas". Both possessives, "Cas's" and "Cas'", are accepted automatically. A word can have the style `informal`, for example "idjit" for "idiot" or "thru" for "through". It then follows the setting for informal words of the writing type, like "gonna".
 - **Typos** are always flagged, for example "Cass", with "Cas" as the suggestion. Each one is an `error` or `possible`: "Cass" is `possible` typo for "Cas" (manually written rule by the developer of NAB Grammar Checker). Each one has examples that are tested.
 
 This file is part of the tool. Words added on the page later (U6) go into the personal dictionary in the browser.
@@ -222,7 +224,7 @@ This file is part of the tool. Words added on the page later (U6) go into the pe
 | Although it was late, but he stayed. | Possible |
 | I bought car. | Possible |
 
-The first 16 extra rules, approved in milestone 6, fill all of these gaps. A test keeps it that way. In 140,000 words of correct texts, they raise one possible issue and no errors. Another 29, approved later, find typos that are real words, such as "form" for "from". 28 of them look at the neighbouring words, and `CUSTOM_RARE_WORD` compares how common the words are. A further 4 cover comma splices, "very like", "open the light" and "felt happily".
+The first 16 extra rules, approved in milestone 6, fill all of these gaps. A test keeps it that way. In 140,000 words of correct texts, they raise one possible issue and no errors. Another 29, approved later, find typos that are real words, such as "form" for "from". 28 of them look at the neighbouring words, and `CUSTOM_RARE_WORD` compares how common the words are. A further 4 cover comma splices, "very like", "open the light" and "felt happily". Another 9 cover the agreement of subject and verb, and words such as "everyone", "both" and "another".
 
 ## 7. The page
 

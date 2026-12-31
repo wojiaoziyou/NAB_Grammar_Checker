@@ -82,6 +82,7 @@ describe("the writing types", () => {
       issues.map(({ confidence, suggestions }) => [confidence, suggestions[0]?.label]),
       [["possible", "Idiots"], ["possible", "idiot"]],
     );
+    assert.deepEqual(find("We walked thru the drive-thru.", STARTING_LEVELS.email), ["thru?"]);
   });
 });
 

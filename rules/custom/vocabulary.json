@@ -45,7 +45,8 @@
     {"word": "nephilim", "tag": "NNS"},
     {"word": "wardings", "tag": "NNS"},
     {"word": "idjit", "tag": "NN", "style": "informal", "standard": "idiot"},
-    {"word": "idjits", "tag": "NNS", "style": "informal", "standard": "idiots"}
+    {"word": "idjits", "tag": "NNS", "style": "informal", "standard": "idiots"},
+    {"word": "thru", "tag": "IN", "style": "informal", "standard": "through"}
   ],
   "typos": [
     {

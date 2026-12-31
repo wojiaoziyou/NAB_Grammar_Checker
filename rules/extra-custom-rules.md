@@ -1,12 +1,6 @@
 grammar:
 
-1. subject-verb agreement: singular noun+singular verb, plural noun+plural verb
-2. indefinite pronoun for singular/plural:
-   1. singular: another, each, everybody, everyone
-   2. plural: both, few, many, others
-3. "thru" as informal slang word for "through"
-4. quotation marks (for US rule): single quotes are for quotes within quotes, double quotes are for speeches and some other things
-5. hyphens, en dashes, em dashes:
+1. hyphens, en dashes, em dashes:
    1. hyphens are joiners (e.g.: two nouns, adjectives and nouns, linked words to describe a noun, two-digit numbers, etc.): resulting thing must act as one unit
    2. en dash: best use is between dates and numbers (like date ranges, page ranges, etc., basically replacing the word "to")
    3. em dash: very versatile:
@@ -16,8 +10,8 @@ grammar:
       4. replace a colon for emphasis
       5. indicate a word or part of word that's missing
       6. and more
-6. comma after introductory phrases (e.g.: "First, ")
-7. "that"+noun needs the noun in the singular; for more than one, use "those"
+2. comma after introductory phrases (e.g.: "First, ")
+3. "that"+noun needs the noun in the singular; for more than one, use "those" (similar to "this" and "these")
 
 commonly confused words:
 

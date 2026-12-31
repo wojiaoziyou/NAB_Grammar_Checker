@@ -125,6 +125,7 @@ export class TextChecker {
       for (const issue of this.checker.check(block.text, used)) add(index, issue);
       const sentences = this.checker.sentences(block.text);
       for (const issue of this.#signs.check(block, sentences)) add(index, issue);
+      for (const issue of this.#signs.quoteLevels(block.text, quotes[index]!, used)) add(index, issue);
     });
     const found = [...unpaired, ...this.#consistency.check(blocks)];
     for (const { block, issue } of found) add(block, issue);

@@ -102,6 +102,18 @@ describe("signs (C10)", () => {
     assert.deepEqual(find('"Really?" he said. "Go!" she cried.'), []);
   });
 
+  it("wants double quotation marks outside and single ones inside, except in British English", () => {
+    const outer = ["' -> \"?", "' -> \"?"];
+    const inner = ["\" -> '?", "\" -> '?"];
+    assert.deepEqual(find("'I'm tired,' he said."), outer);
+    assert.deepEqual(find("'The dogs' bowl is full,' he said."), outer);
+    assert.deepEqual(find('"He told me "go home" and left," she said.'), inner);
+    assert.deepEqual(find('"He told me \'go home\' and left," she said.'), []);
+    assert.deepEqual(find("The dogs' bowl is in the boys' room. Rock 'n' roll was big in the '90s."), []);
+    const { issues } = checker.check("'I'm tired,' he said.", { variant: "en-GB" });
+    assert.deepEqual(issues, []);
+  });
+
   it("wants straight apostrophes and single quotation marks, however common the others are", () => {
     assert.deepEqual(find("I don’t know. She can’t come. He won't go."), ["’ -> '", "’ -> '"]);
     assert.deepEqual(find("It was Cas’s hat and Cas’ coat."), ["’ -> '", "’ -> '"]);

@@ -3,7 +3,7 @@
 import type { Block } from "./markdown.ts";
 import type { TextRange } from "./sentences.ts";
 import type { BuiltInTexts } from "./texts.ts";
-import type { Issue } from "./types.ts";
+import type { Issue, Variant } from "./types.ts";
 
 /** Full-width signs from a Chinese keyboard, with the English sign and its name. */
 const FULL_WIDTH: Record<string, [sign: string, name: string]> = {
@@ -29,6 +29,7 @@ const FULL_WIDTH_PATTERN = new RegExp(Object.keys(FULL_WIDTH).join("|"), "g");
 export const EAST_ASIAN = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
 
 export const ENGLISH_MARKS_ID = "CUSTOM_ENGLISH_MARKS";
+export const QUOTE_LEVELS_ID = "CUSTOM_QUOTE_LEVELS";
 
 /** Replace curly quotation marks, curly apostrophes and one-character ellipses. */
 export function toEnglishMarks(text: string): string {
@@ -47,6 +48,54 @@ function isInAddress(text: string, at: number): boolean {
   const before = /\S*$/.exec(text.slice(0, at))![0];
   const after = /^\S*/.exec(text.slice(at))![0];
   return /[/\\@]|^www\.|\.(com|org|net|io|js|ts|md|py|txt|html|pdf|docx?)\b/i.test(before + after);
+}
+
+/** Words that start with an apostrophe, not with a quotation mark: "'cause", "'em". */
+const CLIPPED =
+  /^(tis|twas|twere|twill|til|till|cause|cos|cuz|em|n|bout|round|kay|fraid|tween|sup|nother|nuff|course|gainst|neath|scuse|e|im|er|is|ave|ad|as|ere|ow|ome|ouse|and|ead|ole|ard|alf|ell|ope)(?![\p{L}])/u;
+
+/**
+ * Find single quotation marks that are not inside double ones.
+ *
+ * Only straight marks: curly ones are errors already, and must be shown as such.
+ */
+function singleQuotes(text: string, quotes: readonly TextRange[]): TextRange[] {
+  const isInside = (at: number): boolean => quotes.some((q) => q.start < at && at < q.end - 1);
+  const found: TextRange[] = [];
+  const opener = /(?<=^|[\s([—–-])'(?=[\p{L}"“])/gu;
+  for (const { index: start } of text.matchAll(opener)) {
+    if (start < (found.at(-1)?.end ?? 0) || isInside(start)) continue;
+    const next = text.slice(start + 1);
+    // "'Tis" stays an apostrophe, but "'Is it you?'" is a quotation.
+    if (CLIPPED.test(next) || /^(Tis|Twas|Twere|Twill|Cause|Til|Em)(?!\p{L})/u.test(next)) continue;
+    const closers = [...text.slice(start + 2).matchAll(/(?<=[^\s(])'(?=$|[\s.,!?;:)\]—–-])/gu)]
+      .map(({ index }) => start + 2 + index)
+      .filter((at) => !isInside(at));
+    // "the dogs' bowl" and "sittin' there" do not end a quotation, if a better mark follows.
+    const isDoubtful = (at: number): boolean => /(s|in|an|o)$/.test(text.slice(0, at)) && /^. ?\p{Ll}/u.test(text.slice(at));
+    const end = closers.find((at) => !isDoubtful(at)) ?? closers[0];
+    if (end !== undefined) found.push({ start, end: end + 1 });
+  }
+  return found;
+}
+
+/** Find the inner marks of `"He said "no" to me."`, where both levels look the same. */
+function sameInside(text: string): number[] {
+  const marks = [...text.matchAll(/"/g)].map(({ index: at }) => {
+    const opens = /[\s([—–-]|^$/.test(text[at - 1] ?? "") && /\S/.test(text[at + 1] ?? "");
+    const closes = /\S/.test(text[at - 1] ?? "") && /[\s.,!?;:)\]—–-]|^$/.test(text[at + 1] ?? "");
+    return { at, kind: opens === closes ? "?" : opens ? "(" : ")" };
+  });
+  const kinds = marks.map(({ kind }) => kind).join("");
+  // Only complete pairs, so that a misplaced space is not taken for an inner quotation.
+  if (!/^(\(\)|\((\(\))+\))*$/.test(kinds)) return [];
+  let depth = 0;
+  return marks.flatMap(({ at, kind }) => {
+    if (kind === "(") depth++;
+    const isInner = depth === 2;
+    if (kind === ")") depth--;
+    return isInner ? [at] : [];
+  });
 }
 
 /** A bracket or quotation mark without a partner. */
@@ -117,6 +166,25 @@ export class SignChecks {
       ...this.#fullWidth(text),
       ...this.#englishMarks(text, sentences),
       ...this.#sentenceStarts(block, sentences),
+    ];
+  }
+
+  /** Check which quotation marks are outside and which inside. British English varies. */
+  quoteLevels(text: string, quotes: readonly TextRange[], variant: Variant | null): Issue[] {
+    if (variant === "en-GB" || EAST_ASIAN.test(text)) return [];
+    const issue = (at: number, message: "outer" | "inner"): Issue => {
+      const right = message === "outer" ? '"' : "'";
+      return this.#texts.issue(QUOTE_LEVELS_ID, message, { start: at, end: at + 1 }, [right]);
+    };
+    const outer = singleQuotes(text, quotes);
+    const swapped = outer.flatMap(({ start, end }) => {
+      const inside = [...text.slice(start, end).matchAll(/"/g)];
+      return inside.map(({ index }) => issue(start + index, "inner"));
+    });
+    return [
+      ...outer.flatMap(({ start, end }) => [issue(start, "outer"), issue(end - 1, "outer")]),
+      ...swapped,
+      ...(outer.length > 0 ? [] : sameInside(text).map((at) => issue(at, "inner"))),
     ];
   }
 
