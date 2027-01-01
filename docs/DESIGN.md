@@ -222,7 +222,7 @@ This file is part of the tool. Words added on the page later (U6) go into the pe
 | Although it was late, but he stayed. | Possible |
 | I bought car. | Possible |
 
-The first 16 extra rules, approved in milestone 6, fill all of these gaps. A test keeps it that way. In 140,000 words of correct texts, they raise one possible issue and no errors. Another 29, approved later, find typos that are real words, such as "form" for "from". 28 of them look at the neighbouring words, and `CUSTOM_RARE_WORD` compares how common the words are. A further 4 cover comma splices, "very like", "open the light" and "felt happily". Another 9 cover the agreement of subject and verb, and words such as "everyone", "both" and "another".
+The first 16 extra rules, approved in milestone 6, fill all of these gaps. A test keeps it that way. In 140,000 words of correct texts, they raise one possible issue and no errors. Another 29, approved later, find typos that are real words, such as "form" for "from". 28 of them look at the neighbouring words, and `CUSTOM_RARE_WORD` compares how common the words are. A further 4 cover comma splices, "very like", "open the light" and "felt happily". Another 9 cover the agreement of subject and verb, and words such as "everyone", "both" and "another". The last 4 cover the comma after an introduction, such as "First," or "When he arrived,", and "that" before a plural noun.
 
 ## 7. The page
 

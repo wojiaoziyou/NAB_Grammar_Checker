@@ -32,7 +32,7 @@ const MAX_REMEMBERED = 8000;
  * Together, the two corrections would give "This book are heavy."
  */
 function withoutContradictions(issues: readonly Issue[], sentence: string): Issue[] {
-  const singular = /(^|[^\p{L}])(this|another|each|every)(\s+[\p{L}'-]+){1,2}$/iu;
+  const singular = /(^|[^\p{L}])(this|that|another|each|every)(\s+[\p{L}'-]+){1,2}$/iu;
   return issues.filter((issue) => {
     if (!issue.ruleId.startsWith("AGREEMENT_SENT_START[")) return true;
     return !issues.some((noun) => {

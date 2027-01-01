@@ -57,6 +57,7 @@ describe("the noun or the verb", () => {
   it("corrects only one of them", () => {
     assert.deepEqual(flagged("Another books is here."), ["books"]);
     assert.ok(!flagged("This books is heavy.").includes("is"));
+    assert.ok(!flagged("He knows that books is a noun.").includes("books"));
     assert.ok(!flagged("Every students is here.").includes("is"));
     assert.deepEqual(flagged("The books is heavy."), ["is"]);
   });
