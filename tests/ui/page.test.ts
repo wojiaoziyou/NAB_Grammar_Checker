@@ -8,6 +8,7 @@ import { after, afterEach, before, beforeEach, describe, it } from "node:test";
 import { pathToFileURL } from "node:url";
 
 import { buildPage } from "../../scripts/build.ts";
+import { readProjectFile } from "../../scripts/load-data.ts";
 import { Browser, hasBrowser } from "./browser.ts";
 
 const READY = `document.querySelector("#status")?.textContent === "Ready"`;
@@ -763,6 +764,11 @@ describe("the finished file", () => {
     const files = [...html.matchAll(/data-file="([^"]+)"/g)].map((match) => match[1]!);
     assert.ok(files.length > 15);
     assert.ok(files.every((path) => /^(data\/processed|rules)\//.test(path)));
+    // Every rule is there, only without the examples for the tests.
+    const name = "data/processed/grammar-rules.jsonl";
+    const embedded = new RegExp(`data-file="${name}">([^<]*)</script>`).exec(html)![1]!;
+    const read = (lines: string): { examples?: unknown }[] => lines.trim().split("\n").map((line) => JSON.parse(line));
+    assert.deepEqual(read(embedded), read(readProjectFile(name)).map(({ examples: _, ...rule }) => rule));
     const modules = [...html.matchAll(/^\/\/ (\S+\.ts)$/gm)].map((match) => match[1]!);
     assert.ok(modules.every((path) => path.startsWith("src/")));
   });
