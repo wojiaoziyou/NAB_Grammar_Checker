@@ -139,7 +139,7 @@ The "MSc." rule must not flag "I have an MSc.", where the full stop only ends th
 
 In addition, `rules/selection.json` limits rules to "possible" if they give advice that many careful writers ignore, such as optional commas, or if they flagged correct text in the tuning texts.
 
-**Webster's 1913:** its 53,000 words that modern lists do not have, with a label such as "obsolete" and a short meaning, are in `old-words.tsv`. They are only used for old-fashioned English (see section 3). The dictionary itself (28 MB) is not in Git, because `--fetch` downloads it again.
+**Webster's 1913:** its 53,000 words that modern lists do not have, with a label such as "obsolete" and a short meaning, are in `old-words.tsv`. They are only used for old-fashioned English (see section 3). The dictionary itself (28 MB) is not in Git; use `--fetch` to download it again.
 
 Everything is stored as readable text. The version, download address, licence and checksum of each source are recorded in `data/sources/sources.json`.
 
@@ -251,7 +251,7 @@ The first 16 extra rules, approved in milestone 6, fill all of these gaps. A tes
 - Possible issues are hidden by default. The status line says how many there are.
 - Clicking a highlight opens its problem in the list, and the other way round. After a fix, the next problem opens by itself.
 - **Fix all** corrects the same mistake everywhere, for example all curly quotation marks.
-- Markdown is shown rendered: bold, italic, headings, lists, links, quotations and code look like what they mean. A button under the text shows the raw text instead, and the choice is remembered.
+- Markdown is shown rendered: bold, italic, headings, lists, links, quotations and code look like what they mean. A button under the text can switch between raw and rendered text, and the choice is cached in the browser.
 - The Markdown symbols are always in the text and only hidden, so every copy is raw Markdown, also of a part of the text. Tables, pictures and HTML stay as they are written.
 - Changes in the rendered view never leave half a pair of symbols behind. The code applies them to the visible letters and then writes the symbols around what is left. A test tries every possible selection in several texts.
 - The browser draws the highlights over the text, so they fit both views.
@@ -283,7 +283,7 @@ The first 16 extra rules, approved in milestone 6, fill all of these gaps. A tes
 |---|---|
 | Rule examples | Every enabled rule flags its wrong examples and ignores its right ones |
 | The developer's sample testing passage, manually written | Section 9 of the requirements |
-| False alarms | Correct texts of different kinds, not only novels. Some are kept aside and never used for tuning |
+| False alarms | Correct texts of different kinds. Some are kept aside and never used for tuning |
 | Markdown | Pasting and copying without fixes gives exactly the same text. Highlights are in the right place |
 | Speed | 5,000 words under 3 s, recheck under 1 s |
 | Trust | No runtime libraries, no excluded files in the build, network requests blocked |

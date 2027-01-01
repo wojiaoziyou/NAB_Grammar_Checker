@@ -91,7 +91,7 @@ Articles, tense, prepositions, singular/plural and punctuation get the most rule
 | U2 | Each error shows the problem, the reason, suggestions, the category and the source. |
 | U3 | Click a suggestion to apply it. Undo is available. |
 | U4 | The text is rechecked after each fix, because one fix can cause or reveal another error. |
-| U5 | If there is no reliable suggestion, the tool says so instead of guessing. |
+| U5 | If there is no reliable suggestion, the tool says so. |
 | U6 | Options for each error: ignore once, turn off this rule, or add to the personal dictionary (typos only). |
 | U7 | "Possible issues" are hidden by default and can be shown, and errors can be filtered by category. |
 | U8 | Overlapping problems are combined, so one mistake gives one warning. |
@@ -144,7 +144,7 @@ Sample passage from README.md before beta correction. The tool must give these r
 
 ## 10. Not in the current tool
 
-### Future TODOs
+### Possible future TODOs
 
 - Checking while typing
 - *a* or *the* when it depends on the wider context
@@ -155,7 +155,7 @@ Sample passage from README.md before beta correction. The tool must give these r
 
 - Style advice such as passive voice, wordiness and long sentences
 - Rephrasing or rewriting
-- Meaning, facts or logic
+- Meaning, facts or logic checking
 
 ## 11. Possible sources to check during design
 
