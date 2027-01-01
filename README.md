@@ -30,7 +30,7 @@ Welcome to my humble one-man's safe house, I know, it's freaking ~~ghost~~ AI ap
 
 (PS: I recognize that the coding of this tool involves AI (it's Opus 5.6 specifically), but I consider since it's only used as an efficiency tool instead of a creation tool, therefore it does not violate my own no-AI (for writing/editing/any creative work) rule. And the hardcoded built-in rulesets and the code are manually reviewed. The ready-to-use grammar checker tool at the end of the day does not include or utilize any LLM when checking the input texts.)
 
-------
+<hr>
 
 Ok, now, seriously, you might be looking for some of these actually useful information instead of my venting:
 
