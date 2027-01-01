@@ -58,17 +58,6 @@ export function joinModules(entry: string): string {
   return `"use strict";\n${code}`;
 }
 
-/** Leave out the examples of rules, which only the tests need. */
-function withoutExamples(rules: string): string {
-  const lines = rules.split("\n").filter((line) => line !== "");
-  return lines
-    .map((line) => {
-      const { examples: _examples, ...rule } = JSON.parse(line) as Record<string, unknown>;
-      return `${JSON.stringify(rule)}\n`;
-    })
-    .join("");
-}
-
 /** Return the data files that the engine reads, as parts of the page. */
 function embedData(): string {
   const files = new Map<string, string>();
@@ -80,8 +69,7 @@ function embedData(): string {
   return [...files]
     .map(([path, content]) => {
       const isJson = /\.jsonl?$/.test(path);
-      const used = path.endsWith(".jsonl") ? withoutExamples(content) : content;
-      const safe = isJson ? used.replaceAll("<", "\\u003c") : used;
+      const safe = isJson ? content.replaceAll("<", "\\u003c") : content;
       return `<script type="text/plain" data-file="${path}">${checkScript(path, safe)}</script>`;
     })
     .join("\n");

@@ -263,7 +263,7 @@ The first 16 extra rules, approved in milestone 6, fill all of these gaps. A tes
 - The page has light and dark colors. It follows Windows, unless "Settings" says otherwise. A small script at the top of the page sets the colors before the data is loaded.
 - The writing type is chosen at the top and starts with Fiction. Its checks can be changed under "Settings".
 
-**The finished file.** `npm.cmd run build` writes `dist/nab-grammar-checker.html` (26 MB). It holds the page, its icon, the engine and all data as readable text. Only the examples of the rules are left out, because only the tests need them. Our own script only removes the types and joins the files, so nobody else's program code is in it. The file is not in Git, because it can be built again at any time.
+**The finished file.** `npm.cmd run build` writes `dist/nab-grammar-checker.html` (28 MB). It holds the page, its icon, the engine and all data as readable text. Our own script only removes the types and joins the files, so nobody else's program code is in it. The file is not in Git, because it can be built again at any time.
 
 **Releases.** Pushing a tag such as `1.2.3` to GitHub starts `.github/workflows/release.yml`. It checks the types, runs the tests that need no downloaded texts, builds the page and adds it to the release of that tag. Tags such as `1.2.3-beta.12345678` become pre-releases. The page is the same, byte for byte, as one built on Windows from the same files.
 
