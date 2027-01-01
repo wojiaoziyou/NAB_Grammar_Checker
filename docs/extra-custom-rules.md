@@ -311,8 +311,7 @@ commonly confused words:
 307. their, there, they're, there're
 308. throe, throw
 309. to, too, two
-310. toward (preferred in US English), towards (preferred in UK English): same for upward, downward, backward, forward
-311. troop, troupe
+310. troop, troupe
 312. turbid, turgid
 313. unconscionable, unconscious
 314. undo, undue
@@ -334,4 +333,3 @@ commonly confused words:
 330. wreck, wreak, reek
 331. yoke, yolk
 332. your, you're
-333. among, between: "between" two things/concepts/objects/people, "among" three or more things/concepts/objects/people
