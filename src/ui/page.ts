@@ -11,6 +11,8 @@ import {
 } from "../engine/writing-types.ts";
 import type { Answer, Request } from "./messages.ts";
 import {
+  CATEGORY_NAMES,
+  categoriesText,
   categoryOf,
   fixesForAll,
   moveIssue,
@@ -36,7 +38,6 @@ import { showTheme } from "./theme.ts";
 
 /** Wait for a pause in typing before checking again. */
 const TYPING_PAUSE = 700;
-const ALL_CATEGORIES = "All";
 /** How many problems the list shows at first, and how many more each time. */
 const ROWS = 200;
 
@@ -103,7 +104,8 @@ class Page {
   readonly #list = byId<HTMLOListElement>("issues");
   readonly #status = byId("status");
   readonly #notice = byId("notice");
-  readonly #category = byId<HTMLSelectElement>("category");
+  readonly #category = byId<HTMLButtonElement>("category");
+  readonly #categories = byId("categories");
   readonly #possible = byId<HTMLInputElement>("possible");
   readonly #variant = byId<HTMLSelectElement>("variant");
   readonly #type = byId<HTMLSelectElement>("type");
@@ -112,6 +114,7 @@ class Page {
   /** The problems of the last check, moved along with later changes. */
   #issues: TextIssue[] = [];
   #skipped: TextRange[] = [];
+  readonly #hiddenCategories = new Set<string>();
   #selected: TextIssue | null = null;
   #maxRows = ROWS;
   /** After a fix, select the first problem from this place on. */
@@ -132,6 +135,7 @@ class Page {
     this.#worker.addEventListener("error", ({ message }) => this.#fail(message));
     this.#listenToText();
     this.#listenToButtons();
+    this.#addCategories();
     this.#showChoices();
     this.#show();
   }
@@ -225,7 +229,6 @@ class Page {
       saveSettings(this.#settings);
       this.#show();
     });
-    this.#category.addEventListener("change", () => this.#show());
     window.addEventListener("beforeunload", (event) => {
       if (this.#store.isUncopied) event.preventDefault();
     });
@@ -397,11 +400,10 @@ class Page {
 
   /** The problems that the user did not hide. */
   #visibleIssues(): TextIssue[] {
-    const category = this.#category.value;
     return this.#unignoredIssues().filter(
       (issue) =>
         (this.#possible.checked || issue.confidence === "error") &&
-        (category === "" || category === ALL_CATEGORIES || categoryOf(issue) === category),
+        !this.#hiddenCategories.has(categoryOf(issue)),
     );
   }
 
@@ -441,19 +443,53 @@ class Page {
     }
   }
 
-  #showCategories(): void {
-    const counts = new Map<string, number>();
-    for (const issue of this.#unignoredIssues()) {
-      const category = categoryOf(issue);
-      counts.set(category, (counts.get(category) ?? 0) + 1);
-    }
-    const chosen = this.#category.value;
-    // Keep the choice after its last problem is fixed.
-    if (chosen !== "" && chosen !== ALL_CATEGORIES && !counts.has(chosen)) counts.set(chosen, 0);
-    const options = [...counts].sort().map(([name, count]) => {
-      return new Option(`${name} (${count})`, name, false, name === chosen);
+  /** Fill the menu with a checkbox for all categories and one for each. */
+  #addCategories(): void {
+    const hidden = this.#hiddenCategories;
+    const addBox = (name: string, change: (isChecked: boolean) => void): void => {
+      const box = create("input");
+      box.type = "checkbox";
+      box.value = name;
+      box.addEventListener("change", () => {
+        change(box.checked);
+        this.#show();
+      });
+      const label = create("label");
+      label.append(box, name, create("span", "count"));
+      this.#categories.append(label);
+    };
+    addBox("All", (isChecked) => {
+      hidden.clear();
+      if (!isChecked) for (const name of CATEGORY_NAMES) hidden.add(name);
     });
-    this.#category.replaceChildren(new Option("All", ALL_CATEGORIES), ...options);
+    for (const name of CATEGORY_NAMES) {
+      addBox(name, (isChecked) => {
+        if (isChecked) hidden.delete(name);
+        else hidden.add(name);
+      });
+    }
+    this.#categories.addEventListener("beforetoggle", () => {
+      const { left, bottom } = this.#category.getBoundingClientRect();
+      // Near the right edge of the window, the menu starts further to the left.
+      const start = `max(8px, min(${left}px, 100vw - 250px - 8px))`;
+      this.#categories.style.inset = `${bottom + 4}px auto auto ${start}`;
+      this.#categories.style.maxHeight = `calc(100vh - ${bottom + 4}px - 8px)`;
+    });
+    window.addEventListener("resize", () => this.#categories.hidePopover());
+  }
+
+  #showCategories(): void {
+    const hidden = this.#hiddenCategories;
+    const categories = this.#unignoredIssues().map(categoryOf);
+    for (const label of this.#categories.children) {
+      const box = label.querySelector("input")!;
+      const isAll = label === this.#categories.firstElementChild;
+      const count = isAll ? categories.length : categories.filter((one) => one === box.value).length;
+      label.querySelector(".count")!.textContent = String(count);
+      box.checked = isAll ? hidden.size === 0 : !hidden.has(box.value);
+      box.indeterminate = isAll && hidden.size > 0 && hidden.size < CATEGORY_NAMES.length;
+    }
+    this.#category.textContent = categoriesText(hidden);
   }
 
   /** Highlight the problems, and the parts that were not checked. */

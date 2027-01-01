@@ -45,7 +45,11 @@
     <div id="filters">
       <p id="status" role="status">Loading the rules…</p>
       <label><input id="possible" type="checkbox"> Show possible issues</label>
-      <label>Category <select id="category"></select></label>
+      <div>
+        <span id="category-label">Category</span>
+        <button id="category" type="button" popovertarget="categories" aria-labelledby="category-label category"></button>
+        <div id="categories" popover role="group" aria-label="Categories to show"></div>
+      </div>
     </div>
     <ol id="issues"></ol>
     <details id="choices">

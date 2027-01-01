@@ -526,12 +526,37 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
     await paste("We met Khinssa. I have a apple. I recieve it.");
     assert.deepEqual(await rows(), ["a → an", "recieve → receive"]);
     assert.equal(await status(), "2 errors (1 possible issue hidden)");
-    await browser.run(`(() => {
-      const list = document.querySelector("#category");
-      list.value = "Spelling";
-      list.dispatchEvent(new Event("change"));
-    })()`);
+    const button = `document.querySelector("#category")`;
+    const isOpen = `document.querySelector("#categories").matches(":popover-open")`;
+    const all = `document.querySelector("#categories input")`;
+    const toggle = (name: string): Promise<void> =>
+      browser.run(`document.querySelector('#categories input[value="${name}"]').click()`);
+    assert.equal(await browser.run(`${button}.textContent`), "All");
+    assert.ok(await browser.run(`[...document.querySelectorAll("#categories input")].every((box) => box.checked)`));
+    await browser.run(`${button}.click()`);
+    assert.ok(await browser.run(isOpen));
+    assert.ok(await browser.run(`(() => {
+      const { left, right, top, bottom } = document.querySelector("#categories").getBoundingClientRect();
+      return left >= 0 && right <= innerWidth && bottom <= innerHeight && top >= ${button}.getBoundingClientRect().bottom;
+    })()`), "the menu is under its button and inside the window");
+    await toggle("Spelling");
+    assert.deepEqual(await rows(), ["a → an"]);
+    assert.ok(await browser.run(`${all}.indeterminate`));
+    assert.match(await browser.run(`${button}.textContent`), /^\d of \d$/);
+    await toggle("All");
+    await toggle("All");
+    assert.deepEqual(await rows(), []);
+    assert.equal(await status(), "No problems shown (3 hidden)");
+    await toggle("Spelling");
     assert.deepEqual(await rows(), ["recieve → receive"]);
+    assert.equal(await browser.run(`${button}.textContent`), "Spelling");
+    await toggle("Grammar");
+    assert.deepEqual(await rows(), ["a → an", "recieve → receive"]);
+    await press("Escape", 27);
+    assert.ok(!(await browser.run(isOpen)));
+    // The choice stays when the text changes.
+    await paste("I have a apple, and I like it .");
+    assert.deepEqual(await rows(), ["a → an"]);
   });
 
   it("shows the approved custom rules", async () => {
@@ -678,7 +703,7 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
   it("shows HTML as text and cannot reach the network (T3)", async () => {
     browser.events.length = 0;
     await paste(`<img src="https://example.com/a.png" onerror="window.broken = 1"> I recieve <b>it</b>.`);
-    assert.equal(await browser.run(`document.querySelectorAll("main img, main b").length`), 0);
+    assert.equal(await browser.run(`document.querySelectorAll("#text :is(img, b), #issues :is(img, b)").length`), 0);
     assert.equal(await browser.run("window.broken === undefined"), true);
     for (const attempt of [
       `fetch("https://example.com/")`,

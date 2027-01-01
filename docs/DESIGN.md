@@ -40,7 +40,7 @@ Pasted Markdown
 Highlighted text and error list
 ```
 
-**1. Markdown reader.** Text is extracted with a map back to its original position (X4). Skipped inline code and URLs become a neutral placeholder word, so "run `x` now" does not look like a missing word.
+**1. Markdown reader.** Text is extracted with a map back to its original position (X4). Skipped inline code and URLs become a neutral placeholder word to avoid wrongly flagging as a missing word.
 
 **4. Word lookup.** LT's dictionary, converted to plain text (about 386,000 rows of word form, base form and role). Unknown words get a likely role from their ending.
 
@@ -261,6 +261,7 @@ The first 16 extra rules, approved in milestone 6, fill all of these gaps. A tes
 - "Turn off this rule" also turns off LT's related rules about the same mistake. Two of LT's groups collect unrelated mistakes, and there only the one rule is turned off.
 - "Ignore once" and the undo history stay in memory and disappear when the page closes.
 - The word count at the bottom changes with the text. Markdown signs on their own are not counted, but words inside code and links are.
+- The category menu has a checkbox for each category, and "all" are on at the start. All categories are always visible in the menu regardless they are enabled or disabled.
 - The page has light and dark colors. It follows Windows, unless "Settings" says otherwise. A small script at the top of the page sets the colors before the data is loaded.
 - The writing type is chosen at the top and starts with Fiction. Its checks can be changed under "Settings".
 

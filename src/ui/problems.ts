@@ -20,10 +20,14 @@ const CATEGORIES: Record<string, string> = {
   AMERICAN_ENGLISH_STYLE: "American and British",
 };
 
+const OTHER_CATEGORY = "Word choice";
+/** Everything that the page can filter by. */
+export const CATEGORY_NAMES = [...new Set([...Object.values(CATEGORIES), OTHER_CATEGORY])];
+
 export function categoryOf({ ruleId, category }: TextIssue): string {
   // LanguageTool files the Oxford comma under style.
   if (topicOf(ruleId) === "SERIAL_COMMA_ON") return "Punctuation";
-  return CATEGORIES[category] ?? "Word choice";
+  return CATEGORIES[category] ?? OTHER_CATEGORY;
 }
 
 /** "1,234 words". Signs on their own, such as "#" and "-", are not words. */
@@ -78,10 +82,19 @@ export function statusText(visible: readonly TextIssue[], all: readonly TextIssu
   const hidden = all.filter((issue) => !visible.includes(issue));
   if (hidden.length === 0) return countText(visible);
   if (hidden.some(({ confidence }) => confidence === "error")) {
-    return `${countText(visible)} (${hidden.length} hidden)`;
+    const shown = visible.length === 0 ? "No problems shown" : countText(visible);
+    return `${shown} (${hidden.length} hidden)`;
   }
   const count = visible.length === 0 ? "No errors found" : countText(visible);
   return `${count} (${hidden.length} possible ${hidden.length === 1 ? "issue" : "issues"} hidden)`;
+}
+
+/** What the button of the category menu says: "All", "Spelling" or "3 of 9". */
+export function categoriesText(hidden: ReadonlySet<string>): string {
+  const chosen = CATEGORY_NAMES.filter((name) => !hidden.has(name));
+  if (chosen.length === CATEGORY_NAMES.length) return "All";
+  if (chosen.length < 2) return chosen[0] ?? "None";
+  return `${chosen.length} of ${CATEGORY_NAMES.length}`;
 }
 
 /** "3 errors, 1 possible issue" */
