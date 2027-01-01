@@ -123,6 +123,26 @@
       }
     },
     {
+      "id": "CUSTOM_DASHES", "name": "Hyphens (-) for joined words, en-dash (-) for ranges, two hyphens (--) for an em-dash", "check": "C10",
+      "category": "TYPOGRAPHY", "confidence": "possible", "source": "Custom rule by the developer of NAB Grammar Checker",
+      "messages": {
+        "long": "Write an em-dash as two hyphens (--), not as '{sign}'.",
+        "range": "Between numbers, dates and joined words, use one hyphen (-) without spaces as an en-dash.",
+        "spaces": "In the middle of a sentence, put a space on both sides of the em-dash (--).",
+        "single": "One hyphen (-) joins word or words. For an em-dash, use two (--)."
+      },
+      "examples": {
+        "wrong": [
+          {"text": "She had one goal—to win.", "marker": [16, 17], "corrections": [" -- "]},
+          {"text": "He stopped - then he ran.", "marker": [11, 12], "corrections": ["--"]},
+          {"text": "I was going to say--but he left.", "marker": [18, 20], "corrections": [" -- "]},
+          {"text": "See pages 15–20.", "marker": [12, 13], "corrections": ["-"]},
+          {"text": "Wait --- what?", "marker": [5, 8], "corrections": ["--"]}
+        ],
+        "right": ["She had one goal -- to win.", "\"What the h--\" He stopped.", "A well-known author worked there in 2020-2024, see pages 15-20.", "Pre- and post-war houses."]
+      }
+    },
+    {
       "id": "EN_SPACES", "name": "Use of whitespace before comma and before/after parentheses", "check": "C10",
       "category": "PUNCTUATION", "confidence": "error", "source": "LanguageTool 5.9",
       "messages": {

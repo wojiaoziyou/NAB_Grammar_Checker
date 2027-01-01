@@ -130,7 +130,7 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
   });
 
   it("opens the problem that is clicked in the text", async () => {
-    await paste(`${"Some words that fill the line, and then I recieve a\tletter — wow 😀. ".repeat(12)}`);
+    await paste(`${"Some words that fill the line, and then I recieve a\tletter -- wow 😀. ".repeat(12)}`);
     const place = await browser.run<{ x: number; y: number }>(`(() => {
       const part = [...CSS.highlights.get("error")][2];
       const range = document.createRange();

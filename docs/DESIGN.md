@@ -64,6 +64,8 @@ Highlighted text and error list
 
 **Quotation marks and dots.** In a sentence that is all English, `“ ”`, `‘ ’` and `…` are always errors, with `"`, `'` and `...` as the suggestion. This includes the apostrophe in "don’t". It does not matter how often the text uses them (developer of NAB Grammar Checker's rule). They stay in sentences with Chinese or Japanese. If another problem overlaps one of these marks, that problem is shown first. The false-flag test does not count them, because its texts use them on purpose.
 
+**Hyphens and dashes.** One hyphen (`-`) joins words or is used as an en-dash for ranges ("well-known", "2020-2024", "pages 15-20"). Two hyphens (`--`) are an em-dash, with a space on both sides in the middle of a sentence, or no space if the usage is a word or sentence breaking off ("What the h--"). Anything else, such as a long dash character, `---` or a single hyphen with spaces, is a possible issue. In headings and lists, a single hyphen with spaces is accepted ("Chapter 1 - The start"). The tool never suggests a long dash character.
+
 **Levels of quotation marks.** American English uses `"` outside and `'` for a quotation inside another one. Anything else is a possible issue, unless the text is British. Apostrophes such as "dogs'" and "'90s" are left alone.
 
 **Oxford comma.** Always shown as "possible". LT's own rules only cover lists of single nouns, so our own code adds longer nouns, adjectives, adverbs and verbs. The parts of the list must be alike, because a comma does not always mean a list ("When it rains, cats and dogs hide").
@@ -116,7 +118,7 @@ In total, **4,944 grammar rules are kept and 696 are dropped**. The decisions ar
 | 1 | `APOSTROPHE_UPPERCASE_LETTER` (He'S) | Keep |
 | 3 | `BACHELOR_ABBR`, rules 1, 2 and 4 (B. Sc., MSc., B.Sc) | Keep as spelling (C1) |
 | 1 | `BOTH_ENUM` ("both" with three things) | Keep as "possible" |
-| 20 | `TWELFTH_OF_NEVER`, `INVALID_DATE` (June 31st, January 10 – 1) | Leave out: calendar facts |
+| 20 | `TWELFTH_OF_NEVER`, `INVALID_DATE` (June 31st, January 10 - 1) | Leave out: calendar facts |
 | 5 | `DATE_WEEKDAY` (weekday doesn't match a full date) | Leave out: calendar facts |
 | 4 | `YEAR_20001`, `WINTER_DDDDD` (May 20014) | Leave out: the developer of NAB Grammar Checker's decision |
 | 4 | `DATE_WEEKDAY_WITHOUT_YEAR` | Leave out: assumes the current year |

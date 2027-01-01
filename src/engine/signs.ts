@@ -1,5 +1,6 @@
 /** Checks on the signs in a block of text: spaces, brackets, quotes and capitals. */
 
+import { findDashes, rightDash } from "./dashes.ts";
 import type { Block } from "./markdown.ts";
 import type { TextRange } from "./sentences.ts";
 import type { BuiltInTexts } from "./texts.ts";
@@ -23,7 +24,7 @@ const FULL_WIDTH: Record<string, [sign: string, name: string]> = {
   "》": ['"', "quotation mark"],
   "「": ['"', "quotation mark"],
   "」": ['"', "quotation mark"],
-  "——": ["—", "dash"],
+  "——": ["--", "dash"],
 };
 const FULL_WIDTH_PATTERN = new RegExp(Object.keys(FULL_WIDTH).join("|"), "g");
 export const EAST_ASIAN = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
@@ -31,9 +32,14 @@ export const EAST_ASIAN = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}
 export const ENGLISH_MARKS_ID = "CUSTOM_ENGLISH_MARKS";
 export const QUOTE_LEVELS_ID = "CUSTOM_QUOTE_LEVELS";
 
-/** Replace curly quotation marks, curly apostrophes and one-character ellipses. */
+/** Replace curly marks, one-character ellipses and long dashes. */
 export function toEnglishMarks(text: string): string {
-  return text.replace(/[“”„]/g, '"').replace(/[‘’‚]/g, "'").replace(/…+/g, "...");
+  return text
+    .replace(/[“”„]/g, '"')
+    .replace(/[‘’‚]/g, "'")
+    .replace(/…+/g, "...")
+    .replace(/—/g, "--")
+    .replace(/–/g, "-");
 }
 
 const CLOSERS: Record<string, string> = { "(": ")", "[": "]", "{": "}" };
@@ -164,6 +170,7 @@ export class SignChecks {
     return [
       ...this.#spaces(text),
       ...this.#fullWidth(text),
+      ...this.#dashes(block),
       ...this.#englishMarks(text, sentences),
       ...this.#sentenceStarts(block, sentences),
     ];
@@ -234,8 +241,11 @@ export class SignChecks {
       const [sign, name] = FULL_WIDTH[match[0]]!;
       const opens = /[（【《「]/.test(match[0]);
       const spaceBefore = opens && isLetter(before) ? " " : "";
-      const spaceAfter = !opens && sign !== "—" && isLetter(after) ? " " : "";
-      const suggestion = spaceBefore + sign + spaceAfter;
+      const spaceAfter = !opens && isLetter(after) ? " " : "";
+      const suggestion =
+        match[0] === "——"
+          ? rightDash(text.slice(0, start), match[0], text.slice(end))
+          : spaceBefore + sign + spaceAfter;
       const values = { sign: match[0], name, suggestion: sign };
       const issue = this.#texts.issue(
         "EN_FULL_WIDTH", "found", { start, end }, [suggestion], { values },
@@ -243,6 +253,20 @@ export class SignChecks {
       issues.push(issue);
     }
     return issues;
+  }
+
+  #dashes({ text, kind }: Block): Issue[] {
+    return findDashes(text)
+      .filter(({ start, end, mistake }) => {
+        // "Chapter 1 - The start" and "Name - description" are common there.
+        if (mistake === "single" && kind !== "paragraph") return false;
+        const isQuoted = EAST_ASIAN.test(text[start - 1] ?? "") || EAST_ASIAN.test(text[end] ?? "");
+        return !isQuoted && !isInAddress(text, start);
+      })
+      .map(({ start, end, right, mistake }) => {
+        const values = { sign: text.slice(start, end).trim() };
+        return this.#texts.issue("CUSTOM_DASHES", mistake, { start, end }, [right], { values });
+      });
   }
 
   /** Find curly marks and "…" in sentences that are all English. */
