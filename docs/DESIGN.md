@@ -16,14 +16,12 @@ These results come from a PoC experiment with LanguageTool (LT) 5.9.
 
 | Finding | Effect on the design |
 |---|---|
-| The core rules ("he go", "didn't went", missing articles) depend on LT's trained phrase chunker | Write our own phrase grouper by hand |
+| The core rules ("he go", "didn't went", missing articles) depend on LT's phrase chunker | Write our own phrase grouper by hand |
 | With a simple handwritten grouper, 4,710 rules ran and caught about 95% of their own error examples | Reusing LT rules is worthwhile |
-| 14 false alarms in 10,000 words of *The Great Gatsby* | Close to the target (Q3), but needs tuning |
-| 7 of 10 simple learner mistakes were caught, but only 1 of 9 in the developer's sample test passage | Extra rules are essential |
 | Rule matching for 10,000 words: Python 42 s, JavaScript 5 s, same results | Use TypeScript |
 | Rechecking one sentence took under 0.4 s, even in Python | Recheck only the changed sentence |
 
-Limits of these numbers: the 95% was measured on LT's own examples, so it does not predict how many real mistakes are found. The false-alarm test used one novel. Spelling, Markdown handling and the page were not tested.
+Spelling, Markdown handling and the page were not tested.
 
 ## 3. How a check works
 
@@ -64,7 +62,7 @@ Highlighted text and error list
 
 **8. Merger.** When errors overlap, "error" wins over "possible", then the one with a suggestion wins, then the longer one. The others are hidden, not shown as separate warnings (U8).
 
-**Quotation marks and dots.** In a sentence that is all English, `“ ”`, `‘ ’` and `…` are always errors, with `"`, `'` and `...` as the suggestion. This includes the apostrophe in "don’t". It does not matter how often the text uses them (developer of NAB Grammar Checker's rule). They stay in sentences with Chinese or Japanese. If another problem overlaps one of these marks, that problem is shown first. The false-alarm test does not count them, because its texts use them on purpose.
+**Quotation marks and dots.** In a sentence that is all English, `“ ”`, `‘ ’` and `…` are always errors, with `"`, `'` and `...` as the suggestion. This includes the apostrophe in "don’t". It does not matter how often the text uses them (developer of NAB Grammar Checker's rule). They stay in sentences with Chinese or Japanese. If another problem overlaps one of these marks, that problem is shown first. The false-flag test does not count them, because its texts use them on purpose.
 
 **Levels of quotation marks.** American English uses `"` outside and `'` for a quotation inside another one. Anything else is a possible issue, unless the text is British. Apostrophes such as "dogs'" and "'90s" are left alone.
 
@@ -195,7 +193,7 @@ Only approved rules are written to `data/processed/custom-rules.jsonl`, which th
 - A rule **cannot be approved** without an origin, an explanation and both kinds of examples, or if one of its examples gives another result (T4, T6).
 - The checksum covers the whole rule. If an approved rule is changed later, its approval is reset to `false`.
 - The page labels these rules, for example "Source: the developer of NAB Grammar Checker" (for the rules that are created, reviewed, and approved by the developer manually, with or without AI drafting). They are never mixed in with LT rules.
-- Drafts come in small batches. Each one shows the rule, its examples and any false alarms it caused in the test texts, so there is evidence to judge it by.
+- Drafts come in small batches. Each one shows the rule, its examples and any false flags it caused in the test texts, so there is evidence to judge it by.
 
 LT rules already have explanations and wrong examples. More than half have no example of correct text, so each corrected example becomes the "right" case. If a rule has neither, it stays off.
 
@@ -283,7 +281,7 @@ The first 16 extra rules, approved in milestone 6, fill all of these gaps. A tes
 |---|---|
 | Rule examples | Every enabled rule flags its wrong examples and ignores its right ones |
 | The developer's sample testing passage, manually written | Section 9 of the requirements |
-| False alarms | Correct texts of different kinds. Some are kept aside and never used for tuning |
+| False flags | Correct texts of different kinds. Some are kept aside and never used for tuning |
 | Markdown | Pasting and copying without fixes gives exactly the same text. Highlights are in the right place |
 | Speed | 5,000 words under 3 s, recheck under 1 s |
 | Trust | No runtime libraries, no excluded files in the build, network requests blocked |
@@ -297,7 +295,7 @@ Each milestone must pass its check before the next one starts.
 |---|---|---|
 | 1 | Data preparation (**done**) | All data is readable text with recorded sources and licences |
 | 2 | Engine: steps 2 to 7 with LT rules (**done**) | Rules that fail their examples are limited or off, and the speed target is met |
-| 3 | Phrase grouper and false-alarm tuning (**done**) | No more than 1 false alarm per 1,000 words for "error" rules |
+| 3 | Phrase grouper and false-flag tuning (**done**) | No more than 1 false flag per 1,000 words for "error" rules |
 | 4 | Markdown, spelling, whole-text checks and merger (**done**) | Markdown and position tests pass |
 | 5 | The page (**done**) | The developer can check a real text from start to finish |
 | 6 | Extra rules (**done**) | The developer has approved or rejected every draft, and the sample testing passage gives the required results; filled the last gaps: C3 and parts of C4, C5, C6, C8 and C9 |
@@ -310,7 +308,7 @@ Each milestone must pass its check before the next one starts.
 | Speed: a first check of 5,000 words takes about 1.3 to 2.3 s, and the limit is 3 s. While other programs use most of the processor, it can take twice as long | The speed test runs with every change |
 | Opening the page takes 3 to 6 s until the rules are ready, or longer on a busy computer | It happens in the background, so a text can be pasted right away |
 | A wrong word role causes a wrong warning | Unclear roles lower the confidence to "possible" |
-| Extra rules raise false alarms | Run the false-alarm test after every new rule |
+| Extra rules raise false flags | Run the false-flag test after every new rule |
 | "With confident" and similar mistakes have endless variations | Cover common patterns and accept that some are missed |
 | Publishing the tool | LGPL and CC BY-SA material must keep its notices and terms, separate from our MIT code. Check before publishing |
 

@@ -8,13 +8,13 @@ import { ENGLISH_MARKS_ID } from "../../src/engine/signs.ts";
 import { describePlace, readCorrectTexts, readVerdicts } from "../../scripts/correct-texts.ts";
 import { loadData } from "../../scripts/load-data.ts";
 
-/** An error without a verdict counts as a false alarm. */
+/** An error without a verdict counts as a false flag. */
 const MAX_PER_1000_WORDS = 1;
 
-it("raises at most 1 false alarm per 1,000 words of correct text", () => {
+it("raises at most 1 false flag per 1,000 words of correct text", () => {
   const checker = new TextChecker(loadData());
   let words = 0;
-  let falseAlarms = 0;
+  let falseFlags = 0;
   const verdicts = readVerdicts("tuning");
   // Only the tuning texts: the others are kept for the final measurements.
   for (const text of readCorrectTexts("tuning")) {
@@ -24,9 +24,9 @@ it("raises at most 1 false alarm per 1,000 words of correct text", () => {
       if (issue.confidence !== "error" || issue.ruleId === ENGLISH_MARKS_ID) continue;
       const place = describePlace(text.text, issue);
       const verdict = verdicts.get(`${issue.ruleId}\t${text.id}\t${place}`);
-      if (verdict !== "real mistake") falseAlarms++;
+      if (verdict !== "true flag") falseFlags++;
     }
   }
   assert.ok(words > 90_000);
-  assert.ok((1000 * falseAlarms) / words <= MAX_PER_1000_WORDS, `${falseAlarms} in ${words} words`);
+  assert.ok((1000 * falseFlags) / words <= MAX_PER_1000_WORDS, `${falseFlags} in ${words} words`);
 });

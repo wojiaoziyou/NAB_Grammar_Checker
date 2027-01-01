@@ -15,7 +15,7 @@
     "check-rules": "node scripts/check-rules.ts",
     "custom-rules": "node scripts/custom-rules.ts",
     "measure": "node scripts/measure.ts",
-    "false-alarms": "node scripts/false-alarms.ts"
+    "false-flags": "node scripts/false-flags.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

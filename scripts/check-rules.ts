@@ -14,7 +14,7 @@ import { judge, type RuleResult, statusTable, testRule } from "./rule-tests.ts";
 
 function showProblems(result: RuleResult): void {
   const { id } = result;
-  for (const text of result.falseAlarms) console.log(`FALSE ALARM ${id}: ${text}`);
+  for (const text of result.falseFlags) console.log(`FALSE FLAG ${id}: ${text}`);
   for (const text of result.missed) console.log(`MISSED ${id}: ${text}`);
   for (const { text, expected, actual } of result.otherSuggestions) {
     console.log(`SUGGESTION ${id}: ${text} | ${expected.join(", ")} | ${actual.join(", ")}`);
@@ -38,4 +38,4 @@ console.log(`incorrect examples: ${sum((r) => r.wrongTotal)}`);
 console.log(`  missed: ${sum((r) => r.missed.length)}`);
 console.log(`  with other suggestions than expected: ${sum((r) => r.otherSuggestions.length)}`);
 console.log(`correct examples: ${sum((r) => r.rightTotal)}`);
-console.log(`  flagged by mistake: ${sum((r) => r.falseAlarms.length)}`);
+console.log(`  flagged by mistake: ${sum((r) => r.falseFlags.length)}`);

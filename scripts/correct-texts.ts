@@ -1,4 +1,4 @@
-/** Read the correct, human-written texts used to find false alarms. */
+/** Read the correct, human-written texts used to find false flags. */
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -80,9 +80,9 @@ export function describePlace(text: string, issue: { start: number; end: number 
   return `${before}[${marked}]${after}`.replace(/\s+/g, " ").trim();
 }
 
-/** Read which errors are real mistakes, by "rule, text and place". */
+/** Read which errors are true flags, by "rule, text and place". */
 export function readVerdicts(set: TextSet): ReadonlyMap<string, string> {
-  const path = join(PROJECT_DIR, `tests/false-alarms-${set}.tsv`);
+  const path = join(PROJECT_DIR, `tests/false-flags-${set}.tsv`);
   const verdicts = new Map<string, string>();
   for (const line of readFileSync(path, "utf8").trimEnd().split(/\r?\n/).slice(1)) {
     const [verdict, rule, id, place] = line.split("\t");

@@ -46,7 +46,7 @@ jobs:
       - run: npm run typecheck
 
       - name: Test
-        # checker.test.ts and false-alarms.test.ts need texts that are not in Git,
+        # checker.test.ts and false-flags.test.ts need texts that are not in Git,
         # and the tests with a browser only run on Windows.
         run: >
           node --test --test-concurrency=1

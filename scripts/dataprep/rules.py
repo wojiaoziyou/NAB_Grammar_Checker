@@ -1,7 +1,7 @@
 """Convert LanguageTool's XML rules into one readable JSON object per rule.
 
 Unknown XML tags and attributes stop the build. A rule that loses one of its
-conditions would still run, but would raise false alarms.
+conditions would still run, but would raise false flags.
 """
 
 from __future__ import annotations
@@ -226,7 +226,7 @@ def _convert_examples(rule: ET.Element) -> dict[str, JsonValue]:
             right.append("".join(example.itertext()))
         elif example.attrib["type"] != "triggers_error":
             raise RuleFormatError(f"unknown example type {example.attrib['type']}")
-        # "triggers_error" marks known false alarms, which prove nothing.
+        # "triggers_error" marks known false flags, which prove nothing.
     return {"wrong": wrong, "right": right}
 
 

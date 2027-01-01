@@ -119,12 +119,12 @@ The user picks one for each check. The same rules are used, with different setti
 | ID | Requirement |
 |---|---|
 | Q1 | Every rule has at least one incorrect example it must flag and one correct example it must not flag. |
-| Q2 | False alarms matter more than missed errors. A rule that often misfires is downgraded to "possible" or turned off. |
-| Q3 | "Error" rules are tested on correct, human-written texts. Target: no more than 1 false alarm per 1,000 words. |
+| Q2 | False flags matter more than missed errors. A rule that often misfires is downgraded to "possible" or turned off. |
+| Q3 | "Error" rules are tested on correct, human-written texts. Target: no more than 1 false flag per 1,000 words. |
 | Q4 | A 5,000-word text is checked in under 3 seconds, and a recheck after a fix takes under 1 second. |
 | Q5 | Texts of up to 20,000 words still work, but may be slower. |
 
-Q3 was measured in milestone 4: 0.65 false alarms per 1,000 words of unseen text. Details are in the design plan. For Q5, a first check of 20,000 words takes about 6 s, and a recheck 0.3 s.
+Q3 was measured in milestone 4: 0.65 false flags per 1,000 words of unseen text. Details are in the design plan. For Q5, a first check of 20,000 words takes about 6 s, and a recheck 0.3 s.
 
 ## 9. First acceptance test
 

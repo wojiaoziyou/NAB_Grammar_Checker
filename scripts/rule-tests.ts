@@ -3,8 +3,8 @@
 import type { Checker } from "../src/engine/checker.ts";
 import type { GrammarRuleSpec, RuleStatus } from "../src/engine/types.ts";
 
-/** Up to this share of false alarms, a rule is still useful as a hint. */
-const MAX_FALSE_ALARMS = 0.1;
+/** Up to this share of false flags, a rule is still useful as a hint. */
+const MAX_FALSE_FLAGS = 0.1;
 
 export interface RuleResult {
   id: string;
@@ -14,7 +14,7 @@ export interface RuleResult {
   /** Incorrect examples the rule did not flag. */
   missed: string[];
   /** Correct texts the rule flagged. */
-  falseAlarms: string[];
+  falseFlags: string[];
   /** Flagged examples with other suggestions than the rule's author expects. */
   otherSuggestions: { text: string; expected: string[]; actual: string[] }[];
 }
@@ -38,7 +38,7 @@ export function testRule(checker: Checker, rule: GrammarRuleSpec): RuleResult {
     wrongTotal: rule.examples.wrong.length,
     rightTotal: 0,
     missed: [],
-    falseAlarms: [],
+    falseFlags: [],
     otherSuggestions: [],
   };
   const correctTexts = [...rule.examples.right];
@@ -63,7 +63,7 @@ export function testRule(checker: Checker, rule: GrammarRuleSpec): RuleResult {
   result.rightTotal = correctTexts.length;
   for (const text of correctTexts) {
     if (checker.checkRule(text, rule.id, variant).length > 0) {
-      result.falseAlarms.push(text);
+      result.falseFlags.push(text);
     }
   }
   return result;
@@ -78,18 +78,18 @@ export interface Verdict {
 /**
  * Return how a rule must be limited, or null if it can be used as it is.
  *
- * Missing some of its examples is acceptable, but false alarms are not.
+ * Missing some of its examples is acceptable, but false flags are not.
  */
 export function judge(result: RuleResult): Verdict | null {
-  const { falseAlarms, missed, wrongTotal, rightTotal } = result;
+  const { falseFlags, missed, wrongTotal, rightTotal } = result;
   if (missed.length === wrongTotal) {
     return { status: "off", reason: "misses all of its examples", example: missed[0]! };
   }
-  if (falseAlarms.length === 0) return null;
+  if (falseFlags.length === 0) return null;
   return {
-    status: falseAlarms.length / rightTotal > MAX_FALSE_ALARMS ? "off" : "possible",
-    reason: `flags ${falseAlarms.length} of ${rightTotal} correct texts`,
-    example: falseAlarms[0]!,
+    status: falseFlags.length / rightTotal > MAX_FALSE_FLAGS ? "off" : "possible",
+    reason: `flags ${falseFlags.length} of ${rightTotal} correct texts`,
+    example: falseFlags[0]!,
   };
 }
 

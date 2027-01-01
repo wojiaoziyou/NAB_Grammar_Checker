@@ -1,14 +1,14 @@
 /**
- * Count the false alarms in correct, human-written texts (Q3).
+ * Count the false flags in correct, human-written texts (Q3).
  *
- * Even published texts have mistakes. The verdicts in `tests/false-alarms-*.tsv`
- * say which of the reported errors are real mistakes. Curly marks and
+ * Even published texts have mistakes. The verdicts in `tests/false-flags-*.tsv`
+ * say which of the reported errors are true flags. Curly marks and
  * "…" are left out, because these texts use them on purpose.
  *
  * Usage:
- *   npm.cmd run false-alarms                 the texts for tuning
- *   npm.cmd run false-alarms -- --final      the texts kept aside
- *   npm.cmd run false-alarms -- --details    also list every alarm
+ *   npm.cmd run false-flags                 the texts for tuning
+ *   npm.cmd run false-flags -- --final      the texts kept aside
+ *   npm.cmd run false-flags -- --details    also list every flag
  *
  * Use --final only to measure, never to improve the engine. Otherwise it no
  * longer shows how the engine does on new texts.
@@ -30,13 +30,13 @@ interface Total {
   words: number;
   error: number;
   possible: number;
-  falseAlarm: number;
+  falseFlag: number;
 }
 const totals = new Map<string, Total>();
 const rules = new Map<string, Record<Confidence, number>>();
 for (const { id, kind, text, words } of readCorrectTexts(set)) {
   for (const key of [kind, "all"]) {
-    const total = totals.get(key) ?? { words: 0, error: 0, possible: 0, falseAlarm: 0 };
+    const total = totals.get(key) ?? { words: 0, error: 0, possible: 0, falseFlag: 0 };
     totals.set(key, total);
     total.words += words;
   }
@@ -46,9 +46,9 @@ for (const { id, kind, text, words } of readCorrectTexts(set)) {
     totals.get("all")![issue.confidence]++;
     const place = describePlace(text, issue);
     const verdict = verdicts.get(`${issue.ruleId}\t${id}\t${place}`) ?? "not judged";
-    if (issue.confidence === "error" && verdict !== "real mistake") {
-      totals.get(kind)!.falseAlarm++;
-      totals.get("all")!.falseAlarm++;
+    if (issue.confidence === "error" && verdict !== "true flag") {
+      totals.get(kind)!.falseFlag++;
+      totals.get("all")!.falseFlag++;
     }
     const count = rules.get(issue.ruleId) ?? { error: 0, possible: 0 };
     count[issue.confidence]++;
@@ -62,11 +62,11 @@ for (const { id, kind, text, words } of readCorrectTexts(set)) {
 }
 
 console.log("per 1,000 words:");
-for (const [kind, { words, error, possible, falseAlarm }] of totals) {
+for (const [kind, { words, error, possible, falseFlag }] of totals) {
   const rate = (count: number): string => ((1000 * count) / words).toFixed(2);
   console.log(
     `  ${kind.padEnd(14)} ${String(words).padStart(7)} words` +
-      `  error ${rate(error)} (${error}), false alarms ${rate(falseAlarm)} (${falseAlarm})` +
+      `  error ${rate(error)} (${error}), false flags ${rate(falseFlag)} (${falseFlag})` +
       `  possible ${rate(possible)} (${possible})`,
   );
 }
