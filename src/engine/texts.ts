@@ -15,6 +15,11 @@ export class BuiltInTexts {
     this.#specs = new Map(specs.map((spec) => [spec.id, spec]));
   }
 
+  /** Return whether the check `id` is in use. */
+  has(id: string): boolean {
+    return this.#specs.has(id);
+  }
+
   /** Create an issue with one of the messages of the check `id`. */
   issue(
     id: string,

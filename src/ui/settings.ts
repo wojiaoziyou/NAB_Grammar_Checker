@@ -1,6 +1,6 @@
 /** The choices that the browser remembers. The text is never among them (T7). */
 
-import type { Variant } from "../engine/types.ts";
+import type { Additions, Variant } from "../engine/types.ts";
 import {
   type Level,
   type Levels,
@@ -21,7 +21,7 @@ export interface DisabledRule {
   name: string;
 }
 
-export interface Settings {
+export interface Settings extends Additions {
   variant: Variant | "auto";
   writingType: WritingType;
   /** Only the levels that differ from the starting values. */
@@ -80,6 +80,8 @@ function readSettings(found: unknown): Settings {
     showPossible: stored["showPossible"] === true,
     isRaw: stored["isRaw"] === true,
     theme: THEMES.find((one) => one === theme) ?? "system",
+    customRules: stored["customRules"] !== false,
+    customVocabulary: stored["customVocabulary"] !== false,
     words: Array.isArray(words) ? words.filter((word) => typeof word === "string") : [],
     disabledRules: Array.isArray(disabledRules) ? disabledRules.filter(isRule) : [],
   };

@@ -3,7 +3,7 @@
 import type { Textunit } from "./textunits.ts";
 import type { Issue, OwnWordSpec, TypoSpec } from "./types.ts";
 
-export const VOCABULARY_SOURCE = "Custom rule by the developer";
+export const VOCABULARY_SOURCE = "Custom rule by the developer of NAB Grammar Checker";
 
 function typoPattern(wrong: string): RegExp {
   const escaped = wrong.replace(/[\\^$.*+?()[\]{}|/]/g, "\\$&");

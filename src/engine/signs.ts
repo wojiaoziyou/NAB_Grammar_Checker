@@ -31,6 +31,7 @@ export const EAST_ASIAN = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}
 
 export const ENGLISH_MARKS_ID = "CUSTOM_ENGLISH_MARKS";
 export const QUOTE_LEVELS_ID = "CUSTOM_QUOTE_LEVELS";
+const DASHES_ID = "CUSTOM_DASHES";
 
 /** Replace curly marks, one-character ellipses and long dashes. */
 export function toEnglishMarks(text: string): string {
@@ -178,6 +179,7 @@ export class SignChecks {
 
   /** Check which quotation marks are outside and which inside. British English varies. */
   quoteLevels(text: string, quotes: readonly TextRange[], variant: Variant | null): Issue[] {
+    if (!this.#texts.has(QUOTE_LEVELS_ID)) return [];
     if (variant === "en-GB" || EAST_ASIAN.test(text)) return [];
     const issue = (at: number, message: "outer" | "inner"): Issue => {
       const right = message === "outer" ? '"' : "'";
@@ -256,6 +258,7 @@ export class SignChecks {
   }
 
   #dashes({ text, kind }: Block): Issue[] {
+    if (!this.#texts.has(DASHES_ID)) return [];
     return findDashes(text)
       .filter(({ start, end, mistake }) => {
         // "Chapter 1 - The start" and "Name - description" are common there.
@@ -265,12 +268,13 @@ export class SignChecks {
       })
       .map(({ start, end, right, mistake }) => {
         const values = { sign: text.slice(start, end).trim() };
-        return this.#texts.issue("CUSTOM_DASHES", mistake, { start, end }, [right], { values });
+        return this.#texts.issue(DASHES_ID, mistake, { start, end }, [right], { values });
       });
   }
 
   /** Find curly marks and "…" in sentences that are all English. */
   #englishMarks(text: string, sentences: readonly TextRange[]): Issue[] {
+    if (!this.#texts.has(ENGLISH_MARKS_ID)) return [];
     const issues: Issue[] = [];
     for (const { 0: sign, index: start } of text.matchAll(/[“”„‘’‚]|…+/g)) {
       const end = start + sign.length;

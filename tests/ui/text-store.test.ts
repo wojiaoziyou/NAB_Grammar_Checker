@@ -97,9 +97,9 @@ describe("the settings", () => {
   it("survive missing and damaged data", () => {
     const defaults = {
       variant: "auto", writingType: "fiction", levels: {}, showPossible: false, isRaw: false, theme: "system",
-      words: [], disabledRules: [],
+      customRules: true, customVocabulary: true, words: [], disabledRules: [],
     };
-    for (const stored of [null, "", "{", "[]", "3", '{"variant":"fr","theme":"pink","words":[1],"disabledRules":[{}],"levels":{"blog":{"tense":3}}}']) {
+    for (const stored of [null, "", "{", "[]", "3", '{"variant":"fr","theme":"pink","customRules":"no","words":[1],"disabledRules":[{}],"levels":{"blog":{"tense":3}}}']) {
       assert.deepEqual(parseSettings(stored), defaults);
     }
   });
@@ -115,7 +115,7 @@ describe("the settings", () => {
 
   it("come back from a backup file", () => {
     const settings = parseSettings(
-      '{"variant":"en-GB","writingType":"email","levels":{"email":{"tense":"off"}},"showPossible":false,"theme":"dark",' +
+      '{"variant":"en-GB","writingType":"email","levels":{"email":{"tense":"off"}},"showPossible":false,"theme":"dark","customRules":false,' +
         '"words":["Khinssa"],"disabledRules":[{"topic":"GONNA","name":"gonna"}]}',
     );
     assert.equal(settings.levels.email?.tense, "off");

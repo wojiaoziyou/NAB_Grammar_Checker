@@ -1,6 +1,6 @@
 /** Turn the contents of the data files into the engine's data. */
 
-import type { EngineData, RuleStatus } from "./types.ts";
+import type { Additions, EngineData, RuleStatus } from "./types.ts";
 
 const PROCESSED = "data/processed/";
 export const RULE_STATUS = `${PROCESSED}rule-status.tsv`;
@@ -53,5 +53,17 @@ export function readData(read: (path: string) => string, allRules = false): Engi
     builtInChecks: JSON.parse(read("rules/built-in.json")).checks,
     vocabulary: JSON.parse(read("rules/custom/vocabulary.json")),
     ruleStatus: allRules ? new Map() : readRuleStatus(read(RULE_STATUS)),
+  };
+}
+
+/** Leave out the rules or the words that this project added. */
+export function withAdditions(data: EngineData, additions: Additions): EngineData {
+  const { customRules, customVocabulary } = additions;
+  return {
+    ...data,
+    customRules: customRules ? data.customRules : [],
+    // A check that is program code is off without its texts.
+    builtInChecks: data.builtInChecks.filter(({ id }) => customRules || !id.startsWith("CUSTOM_")),
+    vocabulary: customVocabulary ? data.vocabulary : { words: [], typos: [] },
   };
 }

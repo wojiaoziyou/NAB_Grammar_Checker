@@ -2,7 +2,7 @@
 
 import type { TextIssue, TextReport } from "../engine/document.ts";
 import { isAboutWord, topicOf } from "../engine/topics.ts";
-import type { Variant } from "../engine/types.ts";
+import type { Additions, Variant } from "../engine/types.ts";
 import {
   type Level,
   STARTING_LEVELS,
@@ -27,6 +27,7 @@ import {
   loadSettings,
   readBackup,
   saveSettings,
+  type Settings,
   type Theme,
   TYPE_CHECKS,
   withLevel,
@@ -83,7 +84,7 @@ function createButton(text: string, className: string, action: () => void): HTML
 }
 
 /** Start the engine with the program code and the data inside this page. */
-function startWorker(): Worker {
+function startWorker(additions: Additions): Worker {
   const files = new Map<string, string>();
   for (const element of document.querySelectorAll<HTMLElement>("script[data-file]")) {
     files.set(element.dataset["file"]!, element.textContent);
@@ -91,14 +92,18 @@ function startWorker(): Worker {
   }
   const code = new Blob([byId("engine").textContent], { type: "text/javascript" });
   const worker = new Worker(URL.createObjectURL(code));
-  worker.postMessage({ type: "load", files } satisfies Request);
+  worker.postMessage({ type: "load", files, additions } satisfies Request);
   return worker;
 }
+
+const additionsOf = ({ customRules, customVocabulary }: Settings): Additions => {
+  return { customRules, customVocabulary };
+};
 
 class Page {
   readonly #store = new TextStore();
   #settings = loadSettings();
-  readonly #worker = startWorker();
+  readonly #worker = startWorker(additionsOf(this.#settings));
 
   readonly #text = new TextField(byId("text"), () => this.#takeOverTyping());
   readonly #list = byId<HTMLOListElement>("issues");
@@ -110,6 +115,8 @@ class Page {
   readonly #variant = byId<HTMLSelectElement>("variant");
   readonly #type = byId<HTMLSelectElement>("type");
   readonly #theme = byId<HTMLSelectElement>("theme");
+  readonly #customRules = byId<HTMLInputElement>("custom-rules");
+  readonly #customVocabulary = byId<HTMLInputElement>("custom-vocabulary");
 
   /** The problems of the last check, moved along with later changes. */
   #issues: TextIssue[] = [];
@@ -216,6 +223,15 @@ class Page {
       saveSettings(this.#settings);
       showTheme(this.#settings.theme);
     });
+    for (const box of [this.#customRules, this.#customVocabulary]) {
+      box.addEventListener("change", () => {
+        this.#settings.customRules = this.#customRules.checked;
+        this.#settings.customVocabulary = this.#customVocabulary.checked;
+        this.#changeSettings();
+        // The engine starts again, which takes longer than a check.
+        if (this.#isChecking) this.#status.textContent = "Loading the rules…";
+      });
+    }
     const backup = byId<HTMLInputElement>("backup");
     byId("export").addEventListener("click", () => this.#saveBackup());
     byId("import").addEventListener("click", () => backup.click());
@@ -343,6 +359,7 @@ class Page {
       levels: levelsOf(this.#settings),
       disabledTopics: new Set(this.#settings.disabledRules.map(({ topic }) => topic)),
       words: new Set(this.#settings.words),
+      additions: additionsOf(this.#settings),
     } satisfies Request);
     this.#list.ariaBusy = "true";
     this.#showStatus();
@@ -723,6 +740,8 @@ class Page {
     this.#variant.value = this.#settings.variant;
     this.#type.value = this.#settings.writingType;
     this.#theme.value = this.#settings.theme;
+    this.#customRules.checked = this.#settings.customRules;
+    this.#customVocabulary.checked = this.#settings.customVocabulary;
     showTheme(this.#settings.theme);
     this.#possible.checked = this.#settings.showPossible;
     this.#showLevels();

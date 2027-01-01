@@ -38,6 +38,12 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
     await browser.run(`navigator.clipboard.writeText = async (text) => { window.copied = text; }`);
   });
 
+  /** Load the page again. Without the mark, the old page could be taken for the new one. */
+  const reload = async (): Promise<void> => {
+    await browser.run("window.isOld = true");
+    await browser.send("Page.reload");
+    await browser.until(`window.isOld === undefined && ${READY}`);
+  };
   /** Wait until the newest text is checked. */
   const settle = async (): Promise<void> => {
     await browser.until(`document.querySelector("#issues").ariaBusy === "false"`);
@@ -174,8 +180,7 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
     assert.match(await visible(), /# A \*\*big\*\* title/);
     assert.equal(await copied(), text);
     // The choice is remembered.
-    await browser.send("Page.reload");
-    await browser.until(READY);
+    await reload();
     assert.equal(await browser.run(`document.querySelector("#view").textContent`), "Show rendered text");
   });
 
@@ -504,8 +509,7 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
     assert.match(stored, /SERIAL_COMMA_ON/);
     assert.doesNotMatch(stored, /apple|We met/);
 
-    await browser.send("Page.reload");
-    await browser.until(READY);
+    await reload();
     assert.equal(await shown(), "");
     await paste("Khinssa likes red, green and blue.");
     assert.deepEqual(await rows(), []);
@@ -515,8 +519,7 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
 
   it("hides possible issues and filters by category (U7)", async () => {
     await browser.run("localStorage.clear()");
-    await browser.send("Page.reload");
-    await browser.until(READY);
+    await reload();
     await paste("We met Khinssa.");
     assert.deepEqual(await rows(), []);
     assert.equal(await status(), "No errors found (1 possible issue hidden)");
@@ -648,6 +651,27 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
     } finally {
       await browser.send("Emulation.setEmulatedMedia", { features: [] });
     }
+  });
+
+  it("can leave out the custom rules and the custom vocabulary", async () => {
+    const toggle = async (id: string): Promise<void> => {
+      await browser.run(`document.querySelector("#${id}").click()`);
+      await settle();
+    };
+    const marked = (): Promise<string[]> => highlighted();
+    await paste("Harry is mechanic. I recieve “it”. We met Castiel.");
+    assert.deepEqual(await marked(), ["error: mechanic", "error: recieve", "error: “", "error: ”"]);
+    await toggle("custom-rules");
+    assert.deepEqual(await marked(), ["error: recieve"]);
+    await toggle("custom-vocabulary");
+    assert.deepEqual(await marked(), ["error: recieve", "possible: Castiel"]);
+    // The choice is remembered.
+    await reload();
+    await paste("Harry is mechanic. We met Castiel.");
+    assert.deepEqual(await marked(), ["possible: Castiel"]);
+    await toggle("custom-vocabulary");
+    await toggle("custom-rules");
+    assert.deepEqual(await marked(), ["error: mechanic"]);
   });
 
   it("saves and restores a backup without the text", async () => {

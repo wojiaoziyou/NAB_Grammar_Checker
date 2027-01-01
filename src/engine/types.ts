@@ -175,6 +175,12 @@ export interface VocabularySpec {
   typos: TypoSpec[];
 }
 
+/** Which additions of this project are used, next to the rules and words of others. */
+export interface Additions {
+  customRules: boolean;
+  customVocabulary: boolean;
+}
+
 /** The contents of the files in `data/processed` and `rules`. */
 export interface EngineData {
   wordForms: string;
