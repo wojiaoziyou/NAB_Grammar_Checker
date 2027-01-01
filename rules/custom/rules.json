@@ -20299,6 +20299,628 @@
       ],
       "approved": true,
       "checksum": "2b5d4cd07a70f914"
+    },
+    {
+      "id": "CUSTOM_TOWARD_US",
+      "name": "towards (toward) in American English",
+      "check": "C15",
+      "category": "AMERICAN_ENGLISH",
+      "confidence": "possible",
+      "variant": "en-US",
+      "origin": "NAB custom addition",
+      "explanation": "American English prefers the form without \"-s\": \"toward\", \"upward\", \"backward\".",
+      "patterns": [
+        {
+          "pattern": {
+            "textunits": [
+              {
+                "text": "towards"
+              }
+            ],
+            "marker": [
+              0,
+              1
+            ]
+          },
+          "suggestions": [
+            [
+              "toward"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "textunits": [
+              {
+                "text": "(?:up|down|back|in|out|on|home|after)wards",
+                "regex": true,
+                "exceptions": [
+                  {
+                    "text": "over",
+                    "scope": "previous"
+                  },
+                  {
+                    "text": "compatib.*",
+                    "regex": true,
+                    "scope": "next"
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              0,
+              1
+            ]
+          },
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "textunit": 1,
+                  "regexp_match": "s$",
+                  "regexp_replace": ""
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "textunits": [
+              {
+                "text": "forwards",
+                "exceptions": [
+                  {
+                    "role": "PRP|NNP|NN|DT|PRP\\$|JJ",
+                    "scope": "previous"
+                  },
+                  {
+                    "tag": "SENT_START",
+                    "scope": "previous"
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              0,
+              1
+            ]
+          },
+          "suggestions": [
+            [
+              "forward"
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "He walked towards the door.",
+          "marker": [
+            10,
+            17
+          ],
+          "corrections": [
+            "toward"
+          ]
+        },
+        {
+          "text": "She fell backwards.",
+          "marker": [
+            9,
+            18
+          ],
+          "corrections": [
+            "backward"
+          ]
+        },
+        {
+          "text": "They looked upwards.",
+          "marker": [
+            12,
+            19
+          ],
+          "corrections": [
+            "upward"
+          ]
+        },
+        {
+          "text": "She leaned forwards.",
+          "marker": [
+            11,
+            19
+          ],
+          "corrections": [
+            "forward"
+          ]
+        }
+      ],
+      "right": [
+        "He walked toward the door.",
+        "She leaned forward.",
+        "He bent over backwards to help.",
+        "He forwards the letters to her."
+      ],
+      "approved": true,
+      "checksum": "3076b38effdfc66f"
+    },
+    {
+      "id": "CUSTOM_TOWARDS_GB",
+      "name": "toward (towards) in British English",
+      "check": "C15",
+      "category": "BRITISH_ENGLISH",
+      "confidence": "possible",
+      "variant": "en-GB",
+      "origin": "NAB custom addition",
+      "explanation": "British English prefers the form with \"-s\": \"towards\", \"upwards\", \"backwards\" (except when it is used as an adjective before a noun).",
+      "patterns": [
+        {
+          "pattern": {
+            "textunits": [
+              {
+                "text": "toward"
+              }
+            ],
+            "marker": [
+              0,
+              1
+            ]
+          },
+          "suggestions": [
+            [
+              "towards"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "textunits": [
+              {
+                "text": "(?:up|down|back|in|out|after)ward",
+                "regex": true,
+                "role": "RB|IN"
+              },
+              {
+                "or": [
+                  {
+                    "text": "\\.|,|!|\\?|;|:|and|or|at|in|on|to|from|through|into|when|as|until|again|towards?|with|over",
+                    "regex": true
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              0,
+              1
+            ]
+          },
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "textunit": 1,
+                  "regexp_match": "$",
+                  "regexp_replace": "s"
+                }
+              }
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "He walked toward the door.",
+          "marker": [
+            10,
+            16
+          ],
+          "corrections": [
+            "towards"
+          ]
+        },
+        {
+          "text": "She fell backward.",
+          "marker": [
+            9,
+            17
+          ],
+          "corrections": [
+            "backwards"
+          ]
+        }
+      ],
+      "right": [
+        "He walked towards the door.",
+        "It was a backward step.",
+        "She leaned forward.",
+        "I look forward to it.",
+        "The prices show an upward trend."
+      ],
+      "approved": true,
+      "checksum": "1d0c7062622654ae"
+    },
+    {
+      "id": "CUSTOM_BETWEEN_AMONG",
+      "name": "between the three of us (among)",
+      "check": "C9",
+      "category": "CONFUSED_WORDS",
+      "confidence": "possible",
+      "reference": "https://dictionary.cambridge.org/grammar/british-grammar/between-or-among",
+      "origin": "NAB custom addition",
+      "explanation": "Use \"between\" for two things, \"among\" for three or more things, or for a group.",
+      "patterns": [
+        {
+          "pattern": {
+            "textunits": [
+              {
+                "text": "between",
+                "exceptions": [
+                  {
+                    "text": "choose|chooses|chose|chosen|choosing|choice|distinguish|distinguishes|distinguished|differentiate|difference|differences|distinction|connection|connections|link|links|relationship|relationships|relation|relations|agreement|treaty|war|somewhere|anywhere|torn|switch|switched|switching|alternate|alternated|alternating|space|spaces|gap|gaps|in|difference",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "the|these|those",
+                "regex": true
+              },
+              {
+                "role": "CD",
+                "exceptions": [
+                  {
+                    "text": "one|two|2|1|half|hundred|thousand",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "text": "of"
+              },
+              {
+                "text": "us|you|them",
+                "regex": true
+              }
+            ],
+            "marker": [
+              0,
+              1
+            ]
+          },
+          "suggestions": [
+            [
+              "among"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "textunits": [
+              {
+                "text": "between",
+                "exceptions": [
+                  {
+                    "text": "choose|chooses|chose|chosen|choosing|choice|distinguish|distinguishes|distinguished|differentiate|difference|differences|distinction|connection|connections|link|links|relationship|relationships|relation|relations|agreement|treaty|war|somewhere|anywhere|torn|switch|switched|switching|alternate|alternated|alternating|space|spaces|gap|gaps|in|difference",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "the|these|those|my|your|his|her|our|their",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "role": "CD",
+                "exceptions": [
+                  {
+                    "text": "one|two|2|1|half|hundred|thousand",
+                    "regex": true
+                  }
+                ]
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "text": "friends|people|children|kids|brothers|sisters|boys|girls|men|women|students|teachers|members|soldiers|guests|neighbors|neighbours|workers|players|others|colleagues|classmates|siblings|cousins|hunters|writers|readers",
+                "regex": true,
+                "exceptions": [
+                  {
+                    "text": "and|to|or|-|,",
+                    "regex": true,
+                    "scope": "next"
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              0,
+              1
+            ]
+          },
+          "suggestions": [
+            [
+              "among"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "textunits": [
+              {
+                "text": "between",
+                "exceptions": [
+                  {
+                    "text": "choose|chooses|chose|chosen|choosing|choice|distinguish|distinguishes|distinguished|differentiate|difference|differences|distinction|connection|connections|link|links|relationship|relationships|relation|relations|agreement|treaty|war|somewhere|anywhere|torn|switch|switched|switching|alternate|alternated|alternating|space|spaces|gap|gaps|in|difference",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "all|many|several",
+                "regex": true
+              },
+              {
+                "text": "of",
+                "min": 0
+              },
+              {
+                "text": "the|these|those|my|your|his|her|our|their",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "text": "friends|people|children|kids|brothers|sisters|boys|girls|men|women|students|teachers|members|soldiers|guests|neighbors|neighbours|workers|players|others|colleagues|classmates|siblings|cousins|hunters|writers|readers|them|us|you",
+                "regex": true,
+                "exceptions": [
+                  {
+                    "text": "and|to|or|-|,",
+                    "regex": true,
+                    "scope": "next"
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              0,
+              1
+            ]
+          },
+          "suggestions": [
+            [
+              "among"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "textunits": [
+              {
+                "text": "between",
+                "exceptions": [
+                  {
+                    "text": "choose|chooses|chose|chosen|choosing|choice|distinguish|distinguishes|distinguished|differentiate|difference|differences|distinction|connection|connections|link|links|relationship|relationships|relation|relations|agreement|treaty|war|somewhere|anywhere|torn|switch|switched|switching|alternate|alternated|alternating|space|spaces|gap|gaps|in|difference",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "the|a",
+                "regex": true
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "text": "crowd|audience|public|masses",
+                "regex": true,
+                "exceptions": [
+                  {
+                    "text": "and|to|or|-|,",
+                    "regex": true,
+                    "scope": "next"
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              0,
+              1
+            ]
+          },
+          "suggestions": [
+            [
+              "among"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "textunits": [
+              {
+                "text": "among|amongst",
+                "regex": true
+              },
+              {
+                "text": "the|these|those|my|your|his|her|our|their",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "two"
+              },
+              {
+                "role": "NNS|NN|JJ|IN",
+                "exceptions": [
+                  {
+                    "text": "hundred|thousand|million|dozen|groups|teams|families|sets",
+                    "regex": true
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              0,
+              1
+            ]
+          },
+          "suggestions": [
+            [
+              "between"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "textunits": [
+              {
+                "text": "among|amongst",
+                "regex": true
+              },
+              {
+                "role": "PRP"
+              },
+              {
+                "text": "and"
+              },
+              {
+                "role": "PRP|NNP",
+                "exceptions": [
+                  {
+                    "text": "and|,|'s|or",
+                    "regex": true,
+                    "scope": "next"
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              0,
+              1
+            ]
+          },
+          "suggestions": [
+            [
+              "between"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "textunits": [
+              {
+                "text": "among|amongst",
+                "regex": true
+              },
+              {
+                "role": "NNP"
+              },
+              {
+                "text": "and"
+              },
+              {
+                "role": "PRP|NNP",
+                "exceptions": [
+                  {
+                    "text": "and|,|'s|or",
+                    "regex": true,
+                    "scope": "next"
+                  },
+                  {
+                    "role": "NNP|NNS|NN",
+                    "scope": "next"
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              0,
+              1
+            ]
+          },
+          "suggestions": [
+            [
+              "between"
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "It is a secret between the three of us.",
+          "marker": [
+            15,
+            22
+          ],
+          "corrections": [
+            "among"
+          ]
+        },
+        {
+          "text": "Share it between the five children.",
+          "marker": [
+            9,
+            16
+          ],
+          "corrections": [
+            "among"
+          ]
+        },
+        {
+          "text": "She stood between the crowd.",
+          "marker": [
+            10,
+            17
+          ],
+          "corrections": [
+            "among"
+          ]
+        },
+        {
+          "text": "Choose among the two options.",
+          "marker": [
+            7,
+            12
+          ],
+          "corrections": [
+            "between"
+          ]
+        },
+        {
+          "text": "It is a fight among Harry and Lily.",
+          "marker": [
+            14,
+            19
+          ],
+          "corrections": [
+            "between"
+          ]
+        }
+      ],
+      "right": [
+        "It is a secret between you and me.",
+        "He sat between his friends.",
+        "She had to choose between the three boys.",
+        "He was the tallest among the five children.",
+        "Between three and four people came.",
+        "The room had nothing between the four walls.",
+        "Among others, Harry was there.",
+        "The difference between the three girls is small.",
+        "Among the two hundred guests was a thief."
+      ],
+      "approved": true,
+      "checksum": "ab6867d3a9f955d7"
     }
   ]
 }

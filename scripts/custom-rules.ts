@@ -24,6 +24,7 @@ import type {
   PatternSpec,
   RareWordSpec,
   TextPart,
+  Variant,
   WrongExample,
 } from "../src/engine/types.ts";
 import { describePlace, readCorrectTexts } from "./correct-texts.ts";
@@ -51,6 +52,8 @@ export interface CustomRule {
   category: string;
   confidence: Confidence;
   group?: CheckGroup;
+  /** Only for American or only for British English. */
+  variant?: Variant;
   /** One of `ORIGINS`. */
   origin: string;
   explanation: string;
@@ -86,10 +89,11 @@ export function isApproved(rule: CustomRule): boolean {
 
 /** Turn a rule into one engine rule for each of its patterns. */
 export function toSpecs(rule: CustomRule): GrammarRuleSpec[] {
-  const { id, name, check, category, confidence, group, explanation, rare_word } = rule;
+  const { id, name, check, category, confidence, group, variant, explanation, rare_word } = rule;
   const shared = {
     name, check, category, confidence,
     ...(group && { group }),
+    ...(variant && { variant }),
     message: [explanation],
     source: SOURCE,
     examples: { wrong: [], right: [] },
@@ -114,7 +118,7 @@ export function problemsOf(rule: CustomRule, checker: Checker): string[] {
   if (problems.length > 0) return problems;
 
   const ids = toSpecs(rule).map((spec) => spec.id);
-  const find = (text: string) => ids.flatMap((id) => checker.checkRule(text, id, "en-US"));
+  const find = (text: string) => ids.flatMap((id) => checker.checkRule(text, id, rule.variant ?? "en-US"));
   for (const example of rule.wrong) {
     const { text, marker, corrections = [] } = example;
     const [issue] = find(text);
@@ -154,7 +158,7 @@ function showEvidence(rules: readonly CustomRule[], checker: Checker): void {
     for (const { text } of texts) {
       for (const block of text.split("\n\n")) {
         for (const { id } of toSpecs(rule)) {
-          for (const issue of checker.checkRule(block, id, "en-US")) {
+          for (const issue of checker.checkRule(block, id, rule.variant ?? "en-US")) {
             const fixes = issue.suggestions.join(" | ");
             places.push(`${id}: ${describePlace(block, issue)} -> ${fixes}`);
           }

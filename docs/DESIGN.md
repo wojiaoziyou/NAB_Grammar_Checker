@@ -174,6 +174,7 @@ The rules are in `rules/custom/rules.json`:
 | `check` | The requirement it belongs to, such as C4 |
 | `confidence` | `error` or `possible` |
 | `group` | Only if the writing type changes it, such as `tense` |
+| `variant` | Only if the rule is for American (`en-US`) or British English (`en-GB`). It is off if the variant of the text is unknown |
 | `origin` | `ai-drafted`, or `developer` if the developer of NAB Grammar Checker writes or overwrites it, or `NAB custom addition` for a draft that the developer has reviewed and taken over |
 | `explanation` | The reason shown on the page |
 | `reference` | Link to a human-written grammar page, if there is one |
@@ -210,8 +211,6 @@ This file is part of the tool. Words added on the page later (U6) go into the pe
 
 ### Custom rules
 
-1. 16 rules to cover the following initially unfound issues using a quick paragraph written by the developer of NAB Grammar Checker:
-
 | Sentence | Required (section 9 of the requirements) |
 |---|---|
 | this whole AI bullshits start | Error |
@@ -226,15 +225,20 @@ This file is part of the tool. Words added on the page later (U6) go into the pe
 | Although it was late, but he stayed. | Possible |
 | I bought car. | Possible |
 
+1. 16 rules to cover the above initially unfound issues using a quick paragraph written by the developer of NAB Grammar Checker
 2. 29 rules to cover common typos between a rare word and a neighboring common word with little difference in typing, including `CUSTOM_RARE_WORD` that compares how common the words are
 3. 10 rules to cover the agreement of subject and verb, and agreement between indefinite pronouns and nouns, e.g.: "everyone", "everybody", "each", "every", "another" for singular; "both", "all", "other" for plural
 4. 3 rules to cover countable/uncountable nouns: "few", "fewer", "number", "many" for countable; "less", "amount", "much" for uncountable nouns
-5. other rules:
-  1. comma splice
-  2. comma after an introduction word (e.g.: "First, ")
-  3. "very like" -> "really like"
-  4. "open the light" -> "turn on the light"
-  5. "felt happily" -> "felt happy"
+5. 2 rules for "toward" (American) or "towards" (British), similarly for "upward", "downward", "backward", "forward" 
+6. other rules:
+   1. comma splice
+   2. comma after an introduction word (e.g.: "First, ")
+   3. "very like" -> "really like"
+   4. "open the light" -> "turn on the light"
+   5. "felt happily" -> "felt happy"
+   6. "between" for 2 things, "among" for 3+ things
+
+
 
 
 ## 7. The page

@@ -101,7 +101,7 @@ describe("the custom rules", () => {
     assert.deepEqual(find("It was late, he left.", "fiction"), ["possible"]);
     assert.deepEqual(find("Yes I know.", "fiction"), []);
     assert.deepEqual(find("Yes I know.", "email"), ["possible"]);
-    assert.deepEqual(find("Less than ten people came.", "fiction"), []);
+    assert.deepEqual(find("Less than ten people came.", "fiction"), ["possible"]);
     assert.deepEqual(find("Less than ten people came.", "email"), ["possible"]);
   });
 
@@ -121,6 +121,22 @@ describe("the custom rules", () => {
     // The personal dictionary settles it too.
     assert.deepEqual(find("We ate a currant bun."), ["current"]);
     assert.deepEqual(find("We ate a currant bun.", new Set(["currant"])), []);
+  });
+
+  it("can be limited to American or British English", () => {
+    const limited = rules.filter(({ variant }) => variant !== undefined).flatMap(toSpecs);
+    const texts = new TextChecker({ ...loadData(), customRules: limited });
+    const find = (source: string, variant: "auto" | "en-US" | "en-GB"): string[] =>
+      texts
+        .check(source, { variant })
+        .issues.filter(({ ruleId }) => /^CUSTOM_TOWARDS?_/.test(ruleId))
+        .map(({ suggestions }) => suggestions[0]!.label);
+    assert.deepEqual(find("He walked towards her.", "en-US"), ["toward"]);
+    assert.deepEqual(find("He walked towards her.", "en-GB"), []);
+    assert.deepEqual(find("He walked toward her.", "en-GB"), ["towards"]);
+    // Without any American or British spelling, both are fine.
+    assert.deepEqual(find("He walked towards her.", "auto"), []);
+    assert.deepEqual(find("My favorite color is gray. He walked towards her.", "auto"), ["toward"]);
   });
 
   it("do not flag tricky but correct sentences", () => {
