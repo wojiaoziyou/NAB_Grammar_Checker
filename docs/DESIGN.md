@@ -208,7 +208,9 @@ LT rules already have explanations and wrong examples. More than half have no ex
 
 This file is part of the tool. Words added on the page later (U6) go into the personal dictionary in the browser.
 
-### First gaps to fill from the sample testing passage
+### Custom rules
+
+1. 16 rules to cover the following initially unfound issues using a quick paragraph written by the developer of NAB Grammar Checker:
 
 | Sentence | Required (section 9 of the requirements) |
 |---|---|
@@ -224,7 +226,16 @@ This file is part of the tool. Words added on the page later (U6) go into the pe
 | Although it was late, but he stayed. | Possible |
 | I bought car. | Possible |
 
-The first 16 extra rules, approved in milestone 6, fill all of these gaps. A test keeps it that way. In 140,000 words of correct texts, they raise one possible issue and no errors. Another 29, approved later, find typos that are real words, such as "form" for "from". 28 of them look at the neighbouring words, and `CUSTOM_RARE_WORD` compares how common the words are. A further 4 cover comma splices, "very like", "open the light" and "felt happily". Another 9 cover the agreement of subject and verb, and words such as "everyone", "both" and "another". The last 4 cover the comma after an introduction, such as "First," or "When he arrived,", and "that" before a plural noun.
+2. 29 rules to cover common typos between a rare word and a neighboring common word with little difference in typing, including `CUSTOM_RARE_WORD` that compares how common the words are
+3. 10 rules to cover the agreement of subject and verb, and agreement between indefinite pronouns and nouns, e.g.: "everyone", "everybody", "each", "every", "another" for singular; "both", "all", "other" for plural
+4. 3 rules to cover countable/uncountable nouns: "few", "fewer", "number", "many" for countable; "less", "amount", "much" for uncountable nouns
+5. other rules:
+  1. comma splice
+  2. comma after an introduction word (e.g.: "First, ")
+  3. "very like" -> "really like"
+  4. "open the light" -> "turn on the light"
+  5. "felt happily" -> "felt happy"
+
 
 ## 7. The page
 

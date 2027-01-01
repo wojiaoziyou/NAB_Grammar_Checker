@@ -336,9 +336,6 @@ commonly confused words:
 332. your, you're
 333. that, which, who: "that" for restrictive clauses, "which" for non-restrictive clauses; "that" and "which" for things, "who" for people
 334. more than, over: "over" for spacial concepts, "more than" for countable things
-335. few, fewer, less: "few" for countable things, "less" for uncountable things
-336. number, amount: "number" for countable things, "amount" for uncountable things
-337. many, much: "many" for countable, "much" for uncountable
-338. farther, further: "farther" for geographical distance, "further" for other additions
+335. farther, further: "farther" for geographical distance, "further" for other additions
 339. among, between: "between" two things/concepts/objects/people, "among" three or more things/concepts/objects/people
 340. to not, not to

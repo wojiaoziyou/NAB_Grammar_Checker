@@ -19684,6 +19684,621 @@
       ],
       "approved": true,
       "checksum": "d37bc754d714dedb"
+    },
+    {
+      "id": "CUSTOM_AMOUNT_NUMBER",
+      "name": "the amount of people (number)",
+      "check": "C5",
+      "category": "GRAMMAR",
+      "confidence": "error",
+      "reference": "https://dictionary.cambridge.org/grammar/british-grammar/amount-of-number-of-or-quantity-of",
+      "origin": "NAB custom addition",
+      "explanation": "Use \"number\" for countable nouns, \"amount\" for uncountable nouns.",
+      "patterns": [
+        {
+          "pattern": {
+            "textunits": [
+              {
+                "text": "amounts?",
+                "regex": true,
+                "exceptions": [
+                  {
+                    "text": "any",
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "of"
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "tag": "NNS",
+                "exceptions": [
+                  {
+                    "tag": "NN(:.+)?",
+                    "tag_regex": true,
+                    "text": "(?!people$).*",
+                    "regex": true
+                  },
+                  {
+                    "text": "goods|clothes|savings|funds|earnings|contents|supplies|means|drugs|data|news|series|species|proceeds|profits|resources|damages|remains|expenses|taxes|wages|winnings|losses|riches|sales|assets|calories|dollars|pounds|euros|cents|carbohydrates|fats|oats|noodles|leftovers|thanks|.*ics",
+                    "regex": true
+                  },
+                  {
+                    "role": "NN|NNS",
+                    "scope": "next"
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              0,
+              1
+            ]
+          },
+          "suggestions": [
+            [
+              {
+                "match": {
+                  "textunit": 1,
+                  "regexp_match": "^amount",
+                  "regexp_replace": "number"
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "textunits": [
+              {
+                "text": "number",
+                "exceptions": [
+                  {
+                    "text": "phone|telephone|serial|a",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "of"
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "tag": "NN:U",
+                "exceptions": [
+                  {
+                    "tag": "NNS|NN|NN:UN|VB.*|JJ",
+                    "tag_regex": true,
+                    "text": "(?!(water|money|time|work|traffic|help|research|furniture|luggage|dust|food|rain|snow|blood|sugar|salt|milk|bread|wood|gold|energy|effort|truth|damage|pain|fear|love|noise|space|power|sleep|attention|evidence|trouble|fun|paper|coffee|tea|wine|air)$).*",
+                    "regex": true
+                  },
+                  {
+                    "role": "NN|NNS",
+                    "scope": "next"
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              0,
+              1
+            ]
+          },
+          "suggestions": [
+            [
+              "amount"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "textunits": [
+              {
+                "text": "a"
+              },
+              {
+                "text": "large|small|huge|great|big|certain|good|significant|considerable|vast|high|low|fair",
+                "regex": true
+              },
+              {
+                "text": "number"
+              },
+              {
+                "text": "of"
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "tag": "NN:U",
+                "exceptions": [
+                  {
+                    "tag": "NNS|NN|NN:UN|VB.*|JJ",
+                    "tag_regex": true,
+                    "text": "(?!(water|money|time|work|traffic|help|research|furniture|luggage|dust|food|rain|snow|blood|sugar|salt|milk|bread|wood|gold|energy|effort|truth|damage|pain|fear|love|noise|space|power|sleep|attention|evidence|trouble|fun|paper|coffee|tea|wine|air)$).*",
+                    "regex": true
+                  },
+                  {
+                    "role": "NN|NNS",
+                    "scope": "next"
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "amount"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "textunits": [
+              {
+                "text": "the|a",
+                "regex": true
+              },
+              {
+                "text": "large|small|huge|great|big|certain|good|significant|considerable|vast|high|low|fair|same|total",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "number"
+              },
+              {
+                "text": "of"
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "text": "time|work|trouble|dust|food|noise|energy|effort|space|hair|interest|fun|stock|cargo|ground",
+                "regex": true,
+                "exceptions": [
+                  {
+                    "role": "NN|NNS",
+                    "scope": "next"
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "amount"
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "A large amount of people came.",
+          "marker": [
+            8,
+            14
+          ],
+          "corrections": [
+            "number"
+          ]
+        },
+        {
+          "text": "The amount of books is huge.",
+          "marker": [
+            4,
+            10
+          ],
+          "corrections": [
+            "number"
+          ]
+        },
+        {
+          "text": "The number of money is small.",
+          "marker": [
+            4,
+            10
+          ],
+          "corrections": [
+            "amount"
+          ]
+        },
+        {
+          "text": "A large number of water was lost.",
+          "marker": [
+            8,
+            14
+          ],
+          "corrections": [
+            "amount"
+          ]
+        }
+      ],
+      "right": [
+        "A large number of people came.",
+        "The amount of water is small.",
+        "A number of water bottles were empty.",
+        "The amount of data is huge.",
+        "Any amount of excuses will not help.",
+        "He gave her small amounts of money."
+      ],
+      "approved": true,
+      "checksum": "a80ec19acf25ebdc"
+    },
+    {
+      "id": "CUSTOM_COUNT_WORDS",
+      "name": "less books (fewer), few time (little)",
+      "check": "C5",
+      "category": "GRAMMAR",
+      "confidence": "error",
+      "reference": "https://dictionary.cambridge.org/grammar/british-grammar/less-or-fewer",
+      "origin": "NAB custom addition",
+      "explanation": "Use \"many\", \"few\", \"fewer\" for countable nouns, \"much\", \"little\", \"less\" for uncountable nouns.",
+      "patterns": [
+        {
+          "pattern": {
+            "textunits": [
+              {
+                "text": "less",
+                "exceptions": [
+                  {
+                    "text": "the|no",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "books|calls|plans|dreams|drinks|guards|guns|jobs|kisses|lights|notes|orders|parties|photos|pictures|plants|promises|questions|rooms|rules|shoes|shops|stores|stories|tables|tears|tests|trips|visits|wishes|words|cars|errors|typos|fights|games|gifts|hugs|jokes|lies|meetings|snacks|songs|toys|places|names|meals",
+                "regex": true,
+                "exceptions": [
+                  {
+                    "role": "NN|NNS",
+                    "scope": "next"
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              0,
+              1
+            ]
+          },
+          "suggestions": [
+            [
+              "fewer"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "textunits": [
+              {
+                "text": "less",
+                "exceptions": [
+                  {
+                    "text": "the|no",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "tag": "NNS",
+                "role": "NNS",
+                "exceptions": [
+                  {
+                    "text": "goods|clothes|savings|funds|earnings|contents|supplies|means|drugs|data|news|series|species|proceeds|profits|resources|damages|remains|expenses|taxes|wages|winnings|losses|riches|sales|assets|calories|dollars|pounds|euros|cents|carbohydrates|fats|oats|noodles|leftovers|thanks|.*ics",
+                    "regex": true
+                  },
+                  {
+                    "text": "people"
+                  },
+                  {
+                    "text": "minutes|hours|days|weeks|months|years|miles|feet|times|points|degrees|inches|works|kilos|grams|meters|metres|kilometers",
+                    "regex": true
+                  },
+                  {
+                    "role": "NN|NNS",
+                    "scope": "next"
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              0,
+              1
+            ]
+          },
+          "suggestions": [
+            [
+              "fewer"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "textunits": [
+              {
+                "text": "few"
+              },
+              {
+                "text": "time",
+                "exceptions": [
+                  {
+                    "role": "NN|NNS",
+                    "scope": "next"
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              0,
+              1
+            ]
+          },
+          "suggestions": [
+            [
+              "little"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "textunits": [
+              {
+                "text": "fewer"
+              },
+              {
+                "text": "time",
+                "exceptions": [
+                  {
+                    "role": "NN|NNS",
+                    "scope": "next"
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              0,
+              1
+            ]
+          },
+          "suggestions": [
+            [
+              "less"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "textunits": [
+              {
+                "text": "much"
+              },
+              {
+                "text": "people"
+              }
+            ],
+            "marker": [
+              0,
+              1
+            ]
+          },
+          "suggestions": [
+            [
+              "many"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "textunits": [
+              {
+                "text": "many"
+              },
+              {
+                "text": "trouble|interest|fun|energy|space|noise|food|effort",
+                "regex": true,
+                "exceptions": [
+                  {
+                    "role": "NN|NNS",
+                    "scope": "next"
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              0,
+              1
+            ]
+          },
+          "suggestions": [
+            [
+              "much"
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "We sold less books this year.",
+          "marker": [
+            8,
+            12
+          ],
+          "corrections": [
+            "fewer"
+          ]
+        },
+        {
+          "text": "There is few time left.",
+          "marker": [
+            9,
+            12
+          ],
+          "corrections": [
+            "little"
+          ]
+        },
+        {
+          "text": "We have fewer time now.",
+          "marker": [
+            8,
+            13
+          ],
+          "corrections": [
+            "less"
+          ]
+        },
+        {
+          "text": "There are too much people here.",
+          "marker": [
+            14,
+            18
+          ],
+          "corrections": [
+            "many"
+          ]
+        },
+        {
+          "text": "He has so many trouble with it.",
+          "marker": [
+            10,
+            14
+          ],
+          "corrections": [
+            "much"
+          ]
+        }
+      ],
+      "right": [
+        "We sold fewer books this year.",
+        "There is little time left.",
+        "I have less time.",
+        "It takes less work.",
+        "Too many people came.",
+        "He had few time travel stories.",
+        "The more he talks, the less people like him."
+      ],
+      "approved": true,
+      "checksum": "c309d2c6c5049f85"
+    },
+    {
+      "id": "CUSTOM_LESS_THAN",
+      "name": "less than ten people (fewer than)",
+      "check": "C5",
+      "category": "GRAMMAR",
+      "confidence": "possible",
+      "reference": "https://dictionary.cambridge.org/grammar/british-grammar/less-or-fewer",
+      "origin": "NAB custom addition",
+      "explanation": "Use \"fewer\" for countable nouns, \"less\" for uncountable nouns.",
+      "patterns": [
+        {
+          "pattern": {
+            "textunits": [
+              {
+                "text": "less",
+                "exceptions": [
+                  {
+                    "text": "no|not|nothing",
+                    "regex": true,
+                    "scope": "previous"
+                  }
+                ]
+              },
+              {
+                "text": "than"
+              },
+              {
+                "role": "CD"
+              },
+              {
+                "role": "JJ",
+                "min": 0
+              },
+              {
+                "tag": "NNS",
+                "role": "NNS",
+                "exceptions": [
+                  {
+                    "text": "minutes?|hours?|days?|weeks?|months?|years?|seconds?|centur(?:y|ies)|decades?|miles?|kilomet(?:er|re)s?|met(?:er|re)s?|feet|foot|inch(?:es)?|yards?|acres?|pounds?|kilos?|kilograms?|grams?|ounces?|tons?|gallons?|lit(?:er|re)s?|dollars?|bucks|euros?|cents|percent|per|degrees?|points?|times?|calories|words|lines|steps|thousand|million|billion|hundred|dozen|knots|volts|watts|paces",
+                    "regex": true
+                  },
+                  {
+                    "text": "goods|clothes|savings|funds|earnings|contents|supplies|means|drugs|data|news|series|species|proceeds|profits|resources|damages|remains|expenses|taxes|wages|winnings|losses|riches|sales|assets|calories|dollars|pounds|euros|cents|carbohydrates|fats|oats|noodles|leftovers|thanks|.*ics",
+                    "regex": true
+                  },
+                  {
+                    "text": "[A-Z].*",
+                    "regex": true,
+                    "case_sensitive": true
+                  }
+                ]
+              }
+            ],
+            "marker": [
+              0,
+              1
+            ]
+          },
+          "suggestions": [
+            [
+              "fewer"
+            ]
+          ]
+        }
+      ],
+      "wrong": [
+        {
+          "text": "Less than ten people came.",
+          "marker": [
+            0,
+            4
+          ],
+          "corrections": [
+            "Fewer"
+          ]
+        },
+        {
+          "text": "We have less than five cars.",
+          "marker": [
+            8,
+            12
+          ],
+          "corrections": [
+            "fewer"
+          ]
+        }
+      ],
+      "right": [
+        "Fewer than ten people came.",
+        "It took less than five minutes.",
+        "It costs less than ten dollars.",
+        "He lives less than two miles away.",
+        "It was less than 20 percent."
+      ],
+      "approved": true,
+      "checksum": "2b5d4cd07a70f914"
     }
   ]
 }
