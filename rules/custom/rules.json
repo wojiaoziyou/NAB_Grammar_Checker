@@ -43060,7 +43060,7 @@
     },
     {
       "id": "CUSTOM_PREDOMINANT_PREDOMINATE",
-      "name": "the predominate view (predominant)",
+      "name": "should predominant (predominate)",
       "check": "C14",
       "category": "CONFUSED_WORDS",
       "confidence": "possible",
@@ -43071,40 +43071,16 @@
           "pattern": {
             "textunits": [
               {
-                "text": "a|the|my|your|his|her|its|our|their|most|more",
+                "text": "will|would|can|could|should|must|may|might|shall|'ll|’ll|cannot",
                 "regex": true
               },
               {
-                "text": "predominate"
-              },
-              {
-                "role": "NN.*|JJ"
-              }
-            ],
-            "marker": [
-              1,
-              2
-            ]
-          },
-          "suggestions": [
-            [
-              "predominant"
-            ]
-          ]
-        },
-        {
-          "pattern": {
-            "textunits": [
-              {
-                "text": "is|was|are|were|be|become|became",
-                "regex": true
-              },
-              {
-                "role": "RB",
+                "text": "not|n't|n’t|also|still|always|never|often|usually|soon|eventually",
+                "regex": true,
                 "min": 0
               },
               {
-                "text": "predominate"
+                "text": "predominant"
               }
             ],
             "marker": [
@@ -43114,28 +43090,171 @@
           },
           "suggestions": [
             [
-              "predominant"
+              "predominate"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "textunits": [
+              {
+                "text": "do|does|did",
+                "regex": true
+              },
+              {
+                "text": "not|n't|n’t",
+                "regex": true
+              },
+              {
+                "text": "predominant"
+              },
+              {
+                "text": "in|over|among|at|here|there|\\.|,|!|\\?|;|:",
+                "regex": true
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "predominate"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "textunits": [
+              {
+                "text": "tend|seem|begin|continue|come|appear|start|likely|expect|use",
+                "regex": true,
+                "inflected": true
+              },
+              {
+                "text": "to"
+              },
+              {
+                "text": "predominant"
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "predominate"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "textunits": [
+              {
+                "text": "they|we",
+                "regex": true
+              },
+              {
+                "text": "still|always|often|usually|also",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "predominant"
+              },
+              {
+                "text": "in|over|among|at|here|there|\\.|,|!|\\?|;|:",
+                "regex": true
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "predominate"
+            ]
+          ]
+        },
+        {
+          "pattern": {
+            "textunits": [
+              {
+                "text": "he|she",
+                "regex": true
+              },
+              {
+                "text": "still|always|often|usually|also",
+                "regex": true,
+                "min": 0
+              },
+              {
+                "text": "predominant"
+              },
+              {
+                "text": "in|over|among|at|here|there|\\.|,|!|\\?|;|:",
+                "regex": true
+              }
+            ],
+            "marker": [
+              2,
+              3
+            ]
+          },
+          "suggestions": [
+            [
+              "predominates"
             ]
           ]
         }
       ],
       "wrong": [
         {
-          "text": "It is the predominate view.",
+          "text": "Reason should predominant in the debate.",
           "marker": [
-            10,
-            21
+            14,
+            25
           ],
           "corrections": [
-            "predominant"
+            "predominate"
+          ]
+        },
+        {
+          "text": "Women tend to predominant in this field.",
+          "marker": [
+            14,
+            25
+          ],
+          "corrections": [
+            "predominate"
+          ]
+        },
+        {
+          "text": "They still predominant in the south.",
+          "marker": [
+            11,
+            22
+          ],
+          "corrections": [
+            "predominate"
           ]
         }
       ],
       "right": [
         "It is the predominant view.",
-        "Reason should predominate in the debate."
+        "It is the predominate view.",
+        "Red was predominate in the picture.",
+        "Reason should predominate in the debate.",
+        "Red should be predominant in the picture.",
+        "He saw in them predominant signs of fear."
       ],
-      "approved": false
+      "approved": true,
+      "checksum": "41d916d21de5be88"
     },
     {
       "id": "CUSTOM_SET_SIT",
