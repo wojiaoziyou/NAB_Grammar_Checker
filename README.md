@@ -36,7 +36,7 @@ Ok, now, seriously, you might be looking for some of these actually useful infor
 
 ## How to use it
 
-Go to [Release](https://github.com/wojiaoziyou/NAB_Grammar_Checker/releases) page and download the script called "nab-grammar-checker.html" there. Double-click it on your computer and open it in the browser, and there you go, do your grammar checking there, everything should be self-explanatory. (Oh, and by the way, disable "Grammarly" if you have it, will ya?)
+Go to [Release](https://github.com/wojiaoziyou/NAB_Grammar_Checker/releases) page and download the script called "**nab-grammar-checker.html**" there. Double-click it on your computer and open it in the browser, and there you go, do your grammar checking there, everything should be self-explanatory. (Oh, and by the way, disable "Grammarly" if you have it, will ya?)
 
 I won't know what you put in there, and that html file doesn't know what you put in there. Everything is just in that opened page. Do it offline if you like (like, if maybe you still don't believe that it doesn't use any AI; no way would it be able to connect to any cloud or remote server if it's working the same when you disconnect the internet, right? And no way it's running any LLM locally on your laptop, you know that, right?). None of the text is saved anywhere, so if you close or refresh the page, all those input texts are lost, so remember to copy-paste everything back to whatever writing tool you use for writing before closing the page. (The settings and your additionally added vocabulary are cached in the local browser for convenience, but better to remember to export them to not lose them, either, for next time to use.)
 
