@@ -1,6 +1,6 @@
 # Commonly confused words (that is difficult for rule-based grammar checker to catch)
 
-(List of commonly confused words that DAB Grammar Checker will not be able to flag, so the writer should use them carefully by themselves.)
+(List of commonly confused words that NAB Grammar Checker will not be able to flag, so the writer should use them carefully by themselves.)
 
 - abdicate, abrogate, arrogate
 - abhorrent, aberrant
