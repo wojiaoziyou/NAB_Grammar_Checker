@@ -660,7 +660,7 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
     };
     const marked = (): Promise<string[]> => highlighted();
     await paste("Harry is mechanic. I recieve “it”. We met Castiel.");
-    assert.deepEqual(await marked(), ["error: mechanic", "error: recieve", "error: “", "error: ”"]);
+    assert.deepEqual(await marked(), ["error: mechanic", "error: recieve", "possible: “", "possible: ”"]);
     await toggle("custom-rules");
     assert.deepEqual(await marked(), ["error: recieve"]);
     await toggle("custom-vocabulary");
@@ -759,7 +759,7 @@ describe("the page", { skip: hasBrowser ? false : "Edge is not installed" }, () 
     const text = (paragraphs: number): string => `${sentence.repeat(20)}\n\n`.repeat(paragraphs);
     // 20,000 words only have to work, 5,000 must also be quick to edit.
     await paste(text(80));
-    assert.equal(await status(), "3200 errors");
+    assert.equal(await status(), "No errors, 3200 possible issues");
     await paste(text(20));
     // Take the best of three, because other programs may use the processor.
     const typing = await browser.run<number>(`(() => {

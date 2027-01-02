@@ -91,7 +91,7 @@
     },
     {
       "id": "CUSTOM_ENGLISH_MARKS", "name": "Straight quotation marks and apostrophes, and three dots, in English text", "check": "C11",
-      "category": "TYPOGRAPHY", "confidence": "error", "source": "Custom rule by the developer of NAB Grammar Checker",
+      "category": "TYPOGRAPHY", "confidence": "possible", "source": "Custom rule by the developer of NAB Grammar Checker",
       "messages": {
         "quote": "Use the English quotation mark (\") in English text, not '{sign}'.",
         "single": "Use the straight mark (') for apostrophes and single quotation marks in English text, not '{sign}'.",

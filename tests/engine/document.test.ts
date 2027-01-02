@@ -85,9 +85,9 @@ describe("signs (C10)", () => {
   });
 
   it("wants English quotation marks and three dots, however common the others are", () => {
-    const quotes = ["“ -> \"", "” -> \""];
+    const quotes = ["“ -> \"?", "” -> \"?"];
     assert.deepEqual(find('“Yes,” he said. “No,” she said. "Why?"'), [...quotes, ...quotes]);
-    assert.deepEqual(find("I waited… and waited……"), ["… -> ...", "…… -> ..."]);
+    assert.deepEqual(find("I waited… and waited……"), ["… -> ...?", "…… -> ...?"]);
     assert.deepEqual(find("He left.. She stayed."), [".. -> ."]);
     assert.deepEqual(find("The sign says “你好……” in red."), []);
   });
@@ -115,9 +115,9 @@ describe("signs (C10)", () => {
   });
 
   it("wants straight apostrophes and single quotation marks, however common the others are", () => {
-    assert.deepEqual(find("I don’t know. She can’t come. He won't go."), ["’ -> '", "’ -> '"]);
-    assert.deepEqual(find("It was Cas’s hat and Cas’ coat."), ["’ -> '", "’ -> '"]);
-    assert.deepEqual(find("They call it a ‘hat’ here."), ["‘ -> '", "’ -> '"]);
+    assert.deepEqual(find("I don’t know. She can’t come. He won't go."), ["’ -> '?", "’ -> '?"]);
+    assert.deepEqual(find("It was Cas’s hat and Cas’ coat."), ["’ -> '?", "’ -> '?"]);
+    assert.deepEqual(find("They call it a ‘hat’ here."), ["‘ -> '?", "’ -> '?"]);
     assert.deepEqual(find("He said ‘你好’ to me."), []);
   });
 

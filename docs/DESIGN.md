@@ -62,7 +62,7 @@ Highlighted text and error list
 
 **8. Merger.** When errors overlap, "error" wins over "possible", then the one with a suggestion wins, then the longer one. The others are hidden, not shown as separate warnings (U8).
 
-**Quotation marks and dots.** In a sentence that is all English, `“ ”`, `‘ ’` and `…` are always errors, with `"`, `'` and `...` as the suggestion. This includes the apostrophe in "don’t". It does not matter how often the text uses them (developer of NAB Grammar Checker's rule). They stay in sentences with Chinese or Japanese. If another problem overlaps one of these marks, that problem is shown first. The false-flag test does not count them, because its texts use them on purpose.
+**Quotation marks and dots.** In a sentence that is all English, `“ ”`, `‘ ’` and `…` are always possible issues, with `"`, `'` and `...` as the suggestion. This includes the apostrophe in "don’t". It does not matter how often the text uses them (developer of NAB Grammar Checker's rule). They stay in sentences with Chinese or Japanese. If another problem overlaps one of these marks, that problem is shown first. The false-flag test does not count them, because its texts use them on purpose.
 
 **Hyphens and dashes.** One hyphen (`-`) joins words or is used as an en-dash for ranges ("well-known", "2020-2024", "pages 15-20"). Two hyphens (`--`) are an em-dash, with a space on both sides in the middle of a sentence, or no space if the usage is a word or sentence breaking off ("What the h--"). Anything else, such as a long dash character, `---` or a single hyphen with spaces, is a possible issue. In headings and lists, a single hyphen with spaces is accepted ("Chapter 1 - The start"). The tool never suggests a long dash character.
 
