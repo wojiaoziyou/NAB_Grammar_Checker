@@ -57,13 +57,19 @@ function hasWord(words: ReadonlySet<string>, word: string): boolean {
   });
 }
 
+/** Return whether the developer's own typos or rules for confused words found the issue. */
+function isOwnWordFix({ ruleId, category }: TextIssue): boolean {
+  if (ruleId.startsWith("CUSTOM_TYPO_")) return true;
+  return ruleId.startsWith("CUSTOM_") && category === "CONFUSED_WORDS";
+}
+
 /**
  * Keep one issue where several overlap (U8).
  *
  * Errors win over possible issues. After that, issues with a suggestion win, and
- * then the developer's own typos, because a grammar rule can misread a typo, and
- * then the longer one, because it takes more of the text into account. The style
- * of a quotation mark comes last, so that it never hides a mistake.
+ * then the developer's own typos and confused words, because a grammar rule can
+ * misread them, and then the longer one, because it takes more of the text into
+ * account. The style of a quotation mark comes last, so that it never hides a mistake.
  */
 export function mergeIssues(issues: readonly TextIssue[]): TextIssue[] {
   const rank = (issue: TextIssue): number =>
@@ -71,7 +77,7 @@ export function mergeIssues(issues: readonly TextIssue[]): TextIssue[] {
       ? -1
       : (issue.confidence === "error" ? 4 : 0) +
         (issue.suggestions.length > 0 ? 2 : 0) +
-        (issue.ruleId.startsWith("CUSTOM_TYPO_") ? 1 : 0);
+        (isOwnWordFix(issue) ? 1 : 0);
   const sorted = [...issues].sort(
     (a, b) => rank(b) - rank(a) || b.end - b.start - (a.end - a.start) || a.start - b.start,
   );

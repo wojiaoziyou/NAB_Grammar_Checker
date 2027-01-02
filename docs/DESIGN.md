@@ -225,20 +225,161 @@ This file is part of the tool. Words added on the page later (U6) go into the pe
 | Although it was late, but he stayed. | Possible |
 | I bought car. | Possible |
 
-1. 16 rules to cover the above initially unfound issues using a quick paragraph written by the developer of NAB Grammar Checker
+1. 16 rules to cover the above initially unfound issues using a draft paragraph written by the developer of NAB Grammar Checker
 2. 29 rules to cover common typos between a rare word and a neighboring common word with little difference in typing, including `CUSTOM_RARE_WORD` that compares how common the words are
 3. 10 rules to cover the agreement of subject and verb, and agreement between indefinite pronouns and nouns, e.g.: "everyone", "everybody", "each", "every", "another" for singular; "both", "all", "other" for plural
 4. 3 rules to cover countable/uncountable nouns: "few", "fewer", "number", "many" for countable; "less", "amount", "much" for uncountable nouns
 5. 2 rules for "toward" (American) or "towards" (British), similarly for "upward", "downward", "backward", "forward" 
-6. other rules:
+6. commonly confused words:
+   1. error:
+      1. a lot, allot
+      2. accept, except
+      3. ado, adieu
+      4. adverse, averse
+      5. affect, effect
+      6. afflict, inflict
+      7. allowed, aloud
+      8. allusion, illusion
+      9. anecdote, antidote
+      10. appraise, apprise
+      11. Arab, Arabic
+      12. bail, bale
+      13. bare, bear
+      14. base, bass
+      15. bazaar, bizarre
+      16. berth, birth
+      17. boarder, border
+      18. born, borne
+      19. breach, breech
+      20. broach, brooch
+      21. buy, by
+      22. cache, cachet, cash
+      23. callus, callous
+      24. canvas, canvass
+      25. capital, capitol
+      26. censor, sensor
+      27. cereal, serial
+      28. chord, cord
+      29. cite, sight, site
+      30. climactic, climatic
+      31. coarse, course
+      32. confident, confidant
+      33. conscience, conscious
+      34. contingent, contingency
+      35. copyright, copywriter
+      36. crotch, crutch
+      37. dear, deer
+      38. decent, descent
+      39. demur, demure
+      40. dual, duel
+      41. elicit, illicit
+      42. eminent, imminent
+      43. entomology, etymology
+      44. exercise, exorcise
+      45. extant, extent
+      46. faint, feint
+      47. faze, phase
+      48. flair, flare
+      49. flesh, flush
+      50. gambit, gamut
+      51. grisly, grizzly
+      52. hail, hale
+      53. hear, here
+      54. hew, hue
+      55. hoard, horde
+      56. hostel, hostile
+      57. indict, indite
+      58. inherent, inherit
+      59. instance, instant
+      60. lead, led
+      61. levee, levy
+      62. lightening, lightning
+      63. loan, lone
+      64. loath, loathe
+      65. lose, loose
+      66. main, mane
+      67. manner, manor
+      68. marinade, marinate
+      69. marital, martial
+      70. medal, meddle, metal, mettle
+      71. militate, mitigate
+      72. moral, morale
+      73. muscle, mussel
+      74. naval, navel
+      75. overdo, overdue
+      76. "part and parcel", partial
+      77. passed, past
+      78. peak, peek
+      79. pedal, peddle, petal
+      80. perquisite, prerequisite
+      81. perspective, prospective
+      82. photogenic, photographic
+      83. plain, plane
+      84. pore, pour
+      85. precede, proceed
+      86. precedent, president
+      87. premier, premiere
+      88. prophet, profit
+      89. prostate, prostrate
+      90. rain, reign, rein
+      91. reek, wreak
+      92. respectfully, respectively
+      93. sense, since
+      94. septic, skeptic
+      95. stationary, stationery
+      96. statue, statute
+      97. steal, steel
+      98. suit, suite
+      99. taut, tout, taught
+      100. their, there
+      101. to, too
+      102. undo, undue
+      103. vain, vein, vane
+      104. waive, wave
+      105. want, won't
+      106. who's, whose
+      107. your, you're
+
+   2. possible
+      1. formerly, formally
+      2. adapt, adopt
+      3. aisle, isle
+      4. all ready, already
+      5. all together, altogether
+      6. ascent, assent
+      7. assure, ensure, insure
+      8. brake, break
+      9. cannon, canon
+      10. complement, compliment
+      11. complementary, complimentary
+      12. council, counsel
+      13. disburse, disperse
+      14. discreet, discrete
+      15. elusive, illusive
+      16. emigrate, immigrate, migrate
+      17. flaunt, flout
+      18. flesh out, flush out
+      19. gig, jig
+      20. hanged, hung
+      21. imply, infer
+      22. lay, lie, laid
+      23. mantel, mantle
+      24. palate, palette, pallet
+      25. parameter, perimeter
+      26. peremptory, preemptive
+      27. personal, personnel
+      28. practice, practise (verb in British English)
+      29. predominant, predominate
+      30. set, sit
+      31. troop, troupe
+
+7. other rules:
    1. comma splice
    2. comma after an introduction word (e.g.: "First, ")
    3. "very like" -> "really like"
    4. "open the light" -> "turn on the light"
    5. "felt happily" -> "felt happy"
    6. "between" for 2 things, "among" for 3+ things
-
-
 
 
 ## 7. The page

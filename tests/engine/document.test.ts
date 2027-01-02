@@ -203,6 +203,16 @@ describe("merging (U8)", () => {
     assert.deepEqual(mergeIssues([other, possible, plain, helpful]), [helpful, other]);
   });
 
+  it("prefers the developer's rules for confused words, but not over an error", () => {
+    const suggestions = [{ label: "a", fix: null }];
+    const longer = issue(0, 9, { suggestions });
+    const own = { ruleId: "CUSTOM_X[1]", suggestions };
+    const confused = issue(4, 6, { ...own, category: "CONFUSED_WORDS" });
+    assert.deepEqual(mergeIssues([longer, confused]), [confused]);
+    assert.deepEqual(mergeIssues([longer, issue(4, 6, { ...own, category: "GRAMMAR" })]), [longer]);
+    assert.deepEqual(mergeIssues([longer, { ...confused, confidence: "possible" }]), [longer]);
+  });
+
   it("reports each mistake once", () => {
     for (const text of ["I have a apple.", "He he left.", "I want to to go.", "I seen it , yes."]) {
       const { issues } = checker.check(text);
