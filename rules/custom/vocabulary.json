@@ -1,0 +1,77 @@
+{
+  "about": "Custom words and typos defined by the developer of NAB Grammar Checker based on common usage during writing. 'words' are always accepted, with a role such as NNP (a name), NN (a noun), NN:U (a noun without a plural), NN:UN (with or without a plural), NNS (a plural noun), JJ (an adjective) or VB, VBP, VBZ, VBD, VBN, VBG (verb forms). A word with several roles has one row for each. Possessives such as Cas's and Cas' are accepted automatically. A word with the style 'informal' follows the setting for informal words of the writing type, and 'standard' is the word to suggest instead. 'typos' are always flagged, with the confidence 'error' or 'possible'.",
+  "words": [
+    {"word": "Cas", "tag": "NNP"},
+    {"word": "Castiel", "tag": "NNP"},
+    {"word": "Destiel", "tag": "NNP"},
+    {"word": "destiel", "tag": "NN:U"},
+    {"word": "fic", "tag": "NN"},
+    {"word": "fics", "tag": "NNS"},
+    {"word": "DeanCas", "tag": "NNP"},
+    {"word": "Ackles", "tag": "NNP"},
+    {"word": "Kripke", "tag": "NNP"},
+    {"word": "Enochian", "tag": "NNP"},
+    {"word": "Enochian", "tag": "JJ"},
+    {"word": "fanfiction", "tag": "NN:UN"},
+    {"word": "fanfictions", "tag": "NNS"},
+    {"word": "fanart", "tag": "NN:UN"},
+    {"word": "fanarts", "tag": "NNS"},
+    {"word": "fanwork", "tag": "NN"},
+    {"word": "fanworks", "tag": "NNS"},
+    {"word": "fanvid", "tag": "NN"},
+    {"word": "fanvids", "tag": "NNS"},
+    {"word": "ficlet", "tag": "NN"},
+    {"word": "ficlets", "tag": "NNS"},
+    {"word": "longfic", "tag": "NN:UN"},
+    {"word": "longfics", "tag": "NNS"},
+    {"word": "headcanon", "tag": "NN:UN"},
+    {"word": "headcanon", "tag": "VB"},
+    {"word": "headcanon", "tag": "VBP"},
+    {"word": "headcanons", "tag": "NNS"},
+    {"word": "headcanons", "tag": "VBZ"},
+    {"word": "headcanoned", "tag": "VBD"},
+    {"word": "headcanoned", "tag": "VBN"},
+    {"word": "headcanoning", "tag": "VBG"},
+    {"word": "omegaverse", "tag": "NN"},
+    {"word": "mpreg", "tag": "NN:U"},
+    {"word": "femslash", "tag": "NN:U"},
+    {"word": "canonverse", "tag": "NN:UN"},
+    {"word": "betaed", "tag": "VBD"},
+    {"word": "betaed", "tag": "VBN"},
+    {"word": "unbetaed", "tag": "JJ"},
+    {"word": "rugaru", "tag": "NN"},
+    {"word": "rugarus", "tag": "NNS"},
+    {"word": "nephilim", "tag": "NN"},
+    {"word": "nephilim", "tag": "NNS"},
+    {"word": "wardings", "tag": "NNS"},
+    {"word": "idjit", "tag": "NN", "style": "informal", "standard": "idiot"},
+    {"word": "idjits", "tag": "NNS", "style": "informal", "standard": "idiots"},
+    {"word": "thru", "tag": "IN", "style": "informal", "standard": "through"}
+  ],
+  "typos": [
+    {
+      "id": "CUSTOM_TYPO_CASS",
+      "wrong": "Cass",
+      "right": "Cas",
+      "confidence": "possible",
+      "explanation": "\"Cass\" is a typo of \"Cas\".",
+      "origin": "the developer of NAB Grammar Checker according to the destiel fandom",
+      "examples": {
+        "wrong": ["Cass is here.", "This is Cass's book.", "This is Cass' book."],
+        "right": ["Cas is here.", "This is Cas's book.", "This is Cas' book."]
+      }
+    },
+    {
+      "id": "CUSTOM_TYPO_ABUT",
+      "wrong": "abut",
+      "right": "about",
+      "confidence": "possible",
+      "explanation": "\"Abut\" means \"to share a border\". It is often a typo of \"about\".",
+      "origin": "the developer of NAB Grammar Checker",
+      "examples": {
+        "wrong": ["Tell me abut it.", "It was abut time.", "Abut ten people came."],
+        "right": ["Tell me about it.", "One garden abuts the other."]
+      }
+    }
+  ]
+}

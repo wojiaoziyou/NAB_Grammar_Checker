@@ -1,0 +1,252 @@
+{
+  "about": "Which LanguageTool 5.9 rules the checker uses. Overrides win over categories. 'numbers' are positions inside a rule group, starting at 1. Without 'numbers', it means the whole group.",
+  "categories": {
+    "CASING": {"keep": true, "reason": "capital letters (C12)"},
+    "TYPOS": {"keep": true, "reason": "typos and confused words (C1, C14)"},
+    "COMPOUNDING": {"keep": true, "reason": "words that are joined or hyphenated (C1)"},
+    "GRAMMAR": {"keep": true, "reason": "grammar (C3 to C9)"},
+    "COLLOCATIONS": {"keep": true, "reason": "word combinations (C9)"},
+    "PUNCTUATION": {"keep": true, "reason": "punctuation (C10)"},
+    "TYPOGRAPHY": {"keep": true, "reason": "punctuation and spacing (C10)"},
+    "CONFUSED_WORDS": {"keep": true, "reason": "commonly confused words (C14)"},
+    "NONSTANDARD_PHRASES": {"keep": true, "reason": "wrong fixed phrases (C9)"},
+    "AMERICAN_ENGLISH": {
+      "keep": true,
+      "confidence": "possible",
+      "reason": "American words in a British text (C15)"
+    },
+    "BRITISH_ENGLISH": {
+      "keep": true,
+      "confidence": "possible",
+      "reason": "British words in an American text (C15)"
+    },
+    "AMERICAN_ENGLISH_STYLE": {
+      "keep": true,
+      "reason": "American punctuation and agreement (C6, C10)"
+    },
+
+    "STYLE": {"keep": false, "reason": "style advice"},
+    "REDUNDANCY": {"keep": false, "reason": "style advice: wordiness"},
+    "PLAIN_ENGLISH": {"keep": false, "reason": "style advice: plain English"},
+    "REPETITIONS_STYLE": {"keep": false, "reason": "style advice: repetition"},
+    "CREATIVE_WRITING": {"keep": false, "reason": "style advice: creative writing"},
+    "TON_ACADEMIC": {"keep": false, "reason": "style advice: academic tone"},
+    "WIKIPEDIA": {"keep": false, "reason": "style advice: Wikipedia"},
+    "BRE_STYLE_OXFORD_SPELLING": {
+      "keep": false,
+      "reason": "style advice: Oxford spelling"
+    },
+    "SEMANTICS": {"keep": false, "reason": "checks meaning, facts, dates or years"}
+  },
+  "overrides": [
+    {
+      "ids": ["ORDINAL_NUMBER_SUFFIX"],
+      "keep": true,
+      "check": "C20",
+      "confidence": "error",
+      "reason": "manually approved: wrong ending of an ordinal number"
+    },
+    {
+      "ids": ["PH_D"],
+      "keep": true,
+      "check": "C1",
+      "confidence": "error",
+      "reason": "manually approved: spelling of PhD"
+    },
+    {
+      "ids": ["BACHELOR_ABBR"],
+      "numbers": [1, 4],
+      "keep": true,
+      "check": "C1",
+      "confidence": "error",
+      "reason": "manually approved: spelling of degree abbreviations"
+    },
+    {
+      "ids": ["BACHELOR_ABBR"],
+      "numbers": [2],
+      "keep": true,
+      "check": "C1",
+      "confidence": "error",
+      "extra_right": ["I have an MSc."],
+      "reason": "manually approved, if it ignores a full stop that ends a sentence"
+    },
+    {
+      "ids": ["SENTENCE_FRAGMENT"],
+      "keep": true,
+      "check": "C19",
+      "group": "fragment",
+      "confidence": "possible",
+      "reason": "incomplete sentences, needed for the writing types"
+    },
+    {
+      "ids": ["MISSING_PAST_TENSE", "PERFECT_TENSE_SINCE"],
+      "keep": true,
+      "check": "C8",
+      "group": "tense",
+      "confidence": "possible",
+      "reason": "tense that conflicts with a time word, needed for the writing types"
+    },
+    {
+      "ids": ["SERIAL_COMMA_ON"],
+      "keep": true,
+      "check": "C10",
+      "confidence": "possible",
+      "reason": "manually approved: comma before the last \"and\" in a list"
+    },
+    {
+      "ids": ["NON_STANDARD_COMMA"],
+      "keep": true,
+      "check": "C11",
+      "reason": "full-width commas, although LanguageTool only checks them in strict mode"
+    },
+    {
+      "ids": ["EITHER_NOR", "DO_MAKE_PRP_VBG", "DT_JJ_NO_NOUN"],
+      "keep": true,
+      "confidence": "possible",
+      "reason": "grammar, although LanguageTool only checks it in strict mode"
+    },
+    {
+      "ids": ["APOSTROPHE_UPPERCASE_LETTER"],
+      "keep": true,
+      "check": "C12",
+      "confidence": "error",
+      "reason": "manually approved: capital letter in a contraction"
+    },
+    {
+      "ids": ["BOTH_ENUM"],
+      "keep": true,
+      "confidence": "possible",
+      "reason": "manually approved: 'both' with three things"
+    },
+    {
+      "ids": ["UNION_JACK"],
+      "variant": "en-GB",
+      "keep": true,
+      "check": "C12",
+      "reason": "capital letters, although LanguageTool files it under Semantics"
+    },
+    {
+      "ids": [
+        "GOTTA", "GONNA", "WANNA", "DUNNO", "DONTCHA", "WHATCHA", "OUTTA", "LEMME",
+        "GIMME", "GOTCHA", "BOUT_TO", "Y_ALL", "PPL", "LUV", "DAT", "DIS", "ANYWAYS"
+      ],
+      "keep": true,
+      "group": "informal",
+      "confidence": "possible",
+      "reason": "informal words, needed for the writing types"
+    },
+    {
+      "ids": ["THRU"],
+      "variant": "en-US",
+      "keep": true,
+      "group": "informal",
+      "confidence": "possible",
+      "reason": "informal words, needed for the writing types"
+    },
+    {
+      "ids": ["TOILET", "MISSING_COMMA_AFTER_YEAR"],
+      "variant": "en-US",
+      "keep": false,
+      "reason": "style advice"
+    },
+    {
+      "ids": [
+        "FASTLY", "USED_TO_COULD", "PREVENT_FROM", "MORE_EASY_N_CLEAR",
+        "TOO_TO_EITHER", "ADVERB_WORD_ORDER", "FOCUS_IN", "BORED_OF", "OURSELF",
+        "IRREGARDLESS", "NEEDS_FIXED", "MOST_OF_OUR_TIMES", "POSSIBILTY_POSSIBLE",
+        "THANK_YOU_MUCH", "AM_PM", "ALINE"
+      ],
+      "keep": true,
+      "confidence": "possible",
+      "reason": "manually approved: grammar or spelling, although filed as style"
+    },
+    {
+      "ids": ["BESTEST"],
+      "keep": false,
+      "reason": "manually rejected"
+    },
+    {
+      "ids": [
+        "COMMA_COMPOUND_SENTENCE", "COMMA_COMPOUND_SENTENCE_2",
+        "COMMA_COMPOUND_SENTENCE_3", "COMMA_COMPOUND_SENTENCE_4",
+        "MISSING_COMMA_AFTER_INTRODUCTORY_PHRASE", "PRP_COMMA", "FINAL_ADVERB_COMMA",
+        "RB_RB_COMMA", "SENT_START_CONJUNCTIVE_LINKING_ADVERB_COMMA", "HUH_COMMA",
+        "INTERJECTIONS_PUNCTUATION", "COMMA_THANKS", "UNNECESSARY_COMMA",
+        "COMMA_AFTER_A_MONTH", "NO_COMMA_BEFORE_INDIRECT_QUESTION"
+      ],
+      "keep": true,
+      "confidence": "possible",
+      "reason": "a comma that many careful writers place differently"
+    },
+    {
+      "ids": [
+        "CAFE_DIACRITIC", "LIGATURES", "BALL_COMPOUNDS", "HEAD_COMPOUNDS",
+        "CROSS_COMPOUNDS", "PROBLEM_SOLVE_HYPHEN", "SECOND_LARGEST_HYPHEN",
+        "FILE_EXTENSIONS_CASE", "SHORT_COMPARATIVES", "KIND_OF_A", "COMPRISED_OF",
+        "MONTH_OF_XXXX", "PHRASE_REPETITION", "FROM_X_Y", "THERE_IS_A_LOT_OF"
+      ],
+      "keep": true,
+      "confidence": "possible",
+      "reason": "another spelling or wording is also correct"
+    },
+    {
+      "ids": ["ANY_MORE", "STREET_LIGHTS_COMPOUND"],
+      "variant": "en-US",
+      "keep": true,
+      "confidence": "possible",
+      "reason": "another spelling or wording is also correct"
+    },
+    {
+      "ids": [
+        "CONFUSION_OF_OUR_OUT", "OTHER_THEN", "RATHER_THEN", "MISSING_GENITIVE",
+        "SIGH_SIGN", "WHERE_AS", "CD_OF_MY_FRIEND", "I_HERD", "PROGRESSIVE_VERBS",
+        "COLLECTIVE_NOUN_VERB_AGREEMENT_VBD", "NON_STANDARD_WORD", "IN_WEBSITE"
+      ],
+      "keep": true,
+      "confidence": "possible",
+      "reason": "flagged correct text in the tuning texts"
+    },
+    {
+      "ids": ["COLLOCATION_ERRORS_BOKOMARU"],
+      "numbers": [141],
+      "keep": true,
+      "confidence": "possible",
+      "reason": "flagged correct text in the tuning texts"
+    },
+    {
+      "ids": ["ITS_TO_IT_S"],
+      "numbers": [5],
+      "keep": true,
+      "confidence": "possible",
+      "reason": "flagged correct text in the tuning texts"
+    },
+    {
+      "ids": ["I_AFRAID"],
+      "numbers": [9],
+      "keep": true,
+      "confidence": "possible",
+      "reason": "flagged correct text in the tuning texts"
+    },
+    {
+      "ids": ["WELL_WILL", "THERE_MISSING_VERB"],
+      "numbers": [3],
+      "keep": true,
+      "confidence": "possible",
+      "reason": "flagged correct text in the tuning texts"
+    },
+    {
+      "ids": ["YOUR_NN", "OTHER_OTHERS", "MUCH_COUNTABLE", "PRP_VB"],
+      "numbers": [1],
+      "keep": true,
+      "confidence": "possible",
+      "reason": "flagged correct text in the tuning texts"
+    },
+    {
+      "ids": ["POSSESSIVE_APOSTROPHE"],
+      "numbers": [2],
+      "keep": true,
+      "confidence": "possible",
+      "reason": "flagged correct text in the tuning texts"
+    }
+  ]
+}

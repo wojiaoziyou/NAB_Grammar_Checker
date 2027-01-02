@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{policy}}">
+<meta name="viewport" content="width=device-width">
+<meta name="google" content="notranslate">
+<title>NAB Grammar Checker</title>
+<link rel="icon" type="image/png" href="{{icon}}">
+<script>{{start}}</script>
+<style>{{style}}</style>
+</head>
+<body>
+<header>
+  <h1>NAB Grammar Checker</h1>
+  <button id="paste" type="button">Paste</button>
+  <button id="open" type="button">Open file…</button>
+  <input id="file" type="file" accept=".md,.markdown,.txt" hidden>
+  <label>Writing type
+    <select id="type">
+      <option value="fiction">Fiction</option>
+      <option value="blog">Blog</option>
+      <option value="technical">Technical</option>
+      <option value="academic">Academic</option>
+      <option value="email">Email</option>
+    </select>
+  </label>
+  <label>English
+    <select id="variant">
+      <option value="auto">Automatic</option>
+      <option value="en-US">American</option>
+      <option value="en-GB">British</option>
+    </select>
+  </label>
+  <p id="detected"></p>
+</header>
+<main>
+  <section id="editor" aria-label="Your text">
+    <div id="text" role="textbox" aria-multiline="true" aria-label="Your text" contenteditable="plaintext-only"
+      data-placeholder="Paste your Markdown text here (Ctrl+V)."
+      spellcheck="false" autocorrect="off" autocapitalize="off" writingsuggestions="false"
+      data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false"></div>
+  </section>
+  <aside aria-label="Problems">
+    <div id="filters">
+      <p id="status" role="status">Loading the rules…</p>
+      <label><input id="possible" type="checkbox"> Show possible issues</label>
+      <div>
+        <span id="category-label">Category</span>
+        <button id="category" type="button" popovertarget="categories" aria-labelledby="category-label category"></button>
+        <div id="categories" popover role="group" aria-label="Categories to show"></div>
+      </div>
+    </div>
+    <ol id="issues"></ol>
+    <details id="choices">
+      <summary>Settings</summary>
+      <h2>Appearance</h2>
+      <ul>
+        <li>
+          <label for="theme">Theme</label>
+          <select id="theme">
+            <option value="system">Same as system (default)</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </li>
+      </ul>
+      <h2 id="levels-title"></h2>
+      <ul id="levels"></ul>
+      <h2>NAB additions</h2>
+      <p class="hint">(Rules and vocabulary added by the developer of NAB Grammar Checker.)</p>
+      <ul>
+        <li>
+          <label for="custom-rules">Use NAB custom rules</label>
+          <input id="custom-rules" type="checkbox">
+        </li>
+        <li>
+          <label for="custom-vocabulary">Use NAB custom vocabulary</label>
+          <input id="custom-vocabulary" type="checkbox">
+        </li>
+      </ul>
+      <h2>Personal dictionary</h2>
+      <p class="hint">(Words will be deleted when the browser is cleared. Save them using the <b>Backup</b> below.)</p>
+      <ul id="words"></ul>
+      <h2>Turned-off rules</h2>
+      <ul id="rules"></ul>
+      <h2>Backup</h2>
+      <p class="hint">(Settings will be deleted when the browser is cleared. <b>Export</b> them to save locally; <b>Import</b> to recover previous settings.)</p>
+      <div class="buttons">
+        <button id="export" type="button" class="quiet">Export settings</button>
+        <button id="import" type="button" class="quiet">Import settings</button>
+        <input id="backup" type="file" accept=".json" hidden>
+      </div>
+    </details>
+  </aside>
+</main>
+<footer>
+  <div>
+    <button id="undo" type="button">Undo</button>
+    <button id="redo" type="button">Redo</button>
+    <p id="count"></p>
+    <button id="view" type="button"></button>
+  </div>
+  <div>
+    <p id="notice" role="status"></p>
+    <button id="copy" type="button" class="main">Copy corrected text</button>
+  </div>
+</footer>
+{{data}}
+<script type="text/plain" id="engine">{{engine}}</script>
+<script>{{page}}</script>
+</body>
+</html>

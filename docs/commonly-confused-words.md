@@ -1,0 +1,132 @@
+# Commonly confused words (that is difficult for rule-based grammar checker to catch)
+
+(List of commonly confused words that NAB Grammar Checker will not be able to flag, so the writer should use them carefully by themselves.)
+
+- abdicate, abrogate, arrogate
+- abhorrent, aberrant
+- acute, chronic
+- aesthetic, ascetic
+- aggravate, irritate
+- aggravate, mitigate
+- algorithm, logarithm
+- ambiguous, ambivalent
+- amicable, amiable
+- amoral, immoral
+- assume, presume
+- aural, oral, verbal
+- aver, avow
+- barter, haggle, banter
+- bemuse, amuse
+- bisect, dissect
+- blatant, flagrant
+- censor (verb), censure
+- complicit, complacent, complaisan
+- conceptional, conceptual, contextual
+- concurrent, consecutive
+- connotation, denotation
+- connote, denote
+- contemptible, contemptuous
+- contiguous, continual, continuous
+- correlation, corollary
+- credible, credulous, gullible
+- crown, tiara
+- depreciate, deprecate
+- dichotomy, difference, discrepancy
+- didactic, pedantic
+- disassemble, dissemble
+- discomfit, discomfort
+- disillusion, dissolution
+- disinterested, uninterested
+- e.g., i.e.
+- economic, economical
+- empathy, sympathy
+- endemic, epidemic, pandemic
+- enervate, energize
+- enormity, enormousness
+- entitle, title
+- envy, jealousy
+- epigram, epigraph
+- epitaph, epithet
+- especially, specially
+- exacerbate, exasperate
+- exalt, exult
+- expedient, expeditious
+- facetious, factious, fatuous, fractious
+- ferment, foment
+- fictional, fictitious, fictive
+- figuratively, literally
+- flounder, founder
+- font, fount
+- formidable, formative
+- fortunate, fortuitous
+- fulsome, full
+- guarantee, guaranty
+- hay, straw
+- hero, protagonist
+- historic, historical
+- home, hone
+- homonym, homophone, homograph
+- hot button, hot topic
+- imitated, intimated
+- incredible, incredulous
+- indeterminate, indeterminable
+- inflammable, inflammatory
+- ingenious, ingenuous
+- insidious, invidious
+- intense, intensive, intent
+- introvert, extrovert
+- irony, satire, sarcasm
+- laudable, laudatory
+- legislature, legislator
+- luxuriant, luxurious
+- maximal, maximum
+- mean, median, average
+- meretricious, meritorious
+- metaphor, simile
+- methodology, method
+- momentary, momentarily
+- morbid, moribund
+- nauseated, nauseous
+- New Age, modern, futuristic: "New Age" means spiritualistic, holistic
+- noisome, noisy
+- nonplussed, unimpressed
+- novice, novitiate
+- objective, subjective
+- opportunism, opportunity
+- optimistic, pessimistic
+- overestimate, underestimate
+- palmed off, pawned off
+- paradox, oxymoron
+- parody, parity
+- persecute, prosecute
+- perspicuity, perspicacity
+- pitiable, pitiful, piteous, pitiless
+- practical, practicable
+- pragmatic, dogmatic
+- pretentious, portentous
+- prevaricate, procrastinate, prognosticate
+- progeny, prodigy, posterity
+- protagonist, proponent
+- quote, quotation
+- rebut, refute
+- regime, regimen, regiment
+- regretful, regrettable
+- reluctant, reticent
+- sac, sack
+- scrimp, skimp
+- sensual, sensuous
+- shirk, shrink
+- simple, simplistic
+- staunch, stanch
+- temblor, trembler
+- tortuous, torturous
+- turbid, turgid
+- unconscionable, unconscious
+- unexceptional, unexceptionable
+- untenable, unbearable
+- use, utilize
+- venal, venial
+- veracious, voracious
+- warrantee, warranty
+- when, whenever
+- where, wherefore

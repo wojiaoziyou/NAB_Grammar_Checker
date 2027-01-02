@@ -1,0 +1,697 @@
+rule	variant	category	reason	message
+EUCLIDEAN_CAPITALIZATION[1]	all	CASING	switched off by default in LanguageTool	The adjective "Euclidean" is typically capitalized.
+OVERT_HE[1]	all	TYPOS	switched off by default in LanguageTool	Did you mean over the?
+TYPO_AN_AND[1]	all	TYPOS	switched off by default in LanguageTool	Did you mean and?
+TYPO_AN_AND[2]	all	TYPOS	switched off by default in LanguageTool	Did you mean and?
+TYPO_ID_IF[1]	all	TYPOS	switched off by default in LanguageTool	Did you mean to write 'if' instead of 'id'?
+TYPO_OR_OF[1]	all	TYPOS	switched off by default in LanguageTool	Did you mean to write 'of' instead of 'or'?
+TYPO_OR_OF[2]	all	TYPOS	switched off by default in LanguageTool	Did you mean to write 'of' instead of 'or'?
+TYPO_OR_OF[3]	all	TYPOS	switched off by default in LanguageTool	Did you mean to write 'of' instead of 'or'?
+TYPO_AS_HAS_WAS[1]	all	TYPOS	switched off by default in LanguageTool	Did you mean to write 'has' or 'was'?
+LOOK_SLIKE[1]	all	TYPOS	switched off by default in LanguageTool	Possibly misplaced space found. Does the 's' belong to the word before?
+CONFUSION_OF_ME_I[3]	all	TYPOS	switched off by default in LanguageTool	Did you mean ?
+CAN_NOT[1]	all	TYPOS	switched off by default in LanguageTool	Did you mean cannot?
+NOW[3]	all	TYPOS	switched off by default in LanguageTool	Did you mean now (=at this moment) instead of 'no' (negation)?
+WHO_WHOM[1]	all	TYPOS	only used in LanguageTool's strict mode	In a formal text, use \3m, not 'who'.
+WHO_WHOM[2]	all	TYPOS	only used in LanguageTool's strict mode	In a formal text, use \2m, not 'who'.
+WHO_WHOM[3]	all	TYPOS	only used in LanguageTool's strict mode	In a formal text, use \3m, not 'who'.
+WHO_WHOM[4]	all	TYPOS	only used in LanguageTool's strict mode	In a formal text, use , not '\2'.
+WHO_WHOM[5]	all	TYPOS	only used in LanguageTool's strict mode	In a formal text, use \1m, not 'who'.
+FLASHPOINT[1]	all	TYPOS	switched off by default in LanguageTool	Did you mean flash point?
+WORD_CONTAINS_UNDERSCORE[1]	all	TYPOS	only used in LanguageTool's strict mode	An underscore (_) within a word is atypical (except in technical contexts, nicknames, etc.). Make sure that the word '\1\2\3' is correct.
+HOW_TO_IT[1]	all	GRAMMAR	switched off by default in LanguageTool	A verb seems to be missing between 'to' and '\3'.
+AVOIDING_TO_INFIN[1]	all	GRAMMAR	switched off by default in LanguageTool	The progressive form of the verb may be more appropriate here.
+DO_NOTHING[1]	all	GRAMMAR	switched off by default in LanguageTool	TBD
+DO_NOTHING[2]	all	GRAMMAR	switched off by default in LanguageTool	TBD
+GOOD_EDUCATED[1]	all	GRAMMAR	switched off by default in LanguageTool	In English, we use "well" to modify participles and adjectives like "educated." Did you mean well-educated?
+BEGINNING_TO_ADDING_BROAD[1]	all	GRAMMAR	switched off by default in LanguageTool	Did you mean ?
+BEGINNING_TO_ADDING_NARROW[1]	all	GRAMMAR	switched off by default in LanguageTool	After certain verbs like "," the verb that follows is usually in the infinitive form. Did you mean to ?
+TALK_NO_PREP[1]	all	GRAMMAR	switched off by default in LanguageTool	The verb '' should be followed by a preposition.
+HAVE_NOT_VBG[1]	all	GRAMMAR	switched off by default in LanguageTool	TBD
+VBP_VBP[1]	all	GRAMMAR	switched off by default in LanguageTool	It appears that only one verb is correct here.
+HOW_IS_ARE[1]	all	GRAMMAR	switched off by default in LanguageTool	Possible agreement error: Did you mean to write 'are'?
+HOW_IS_ARE[2]	all	GRAMMAR	switched off by default in LanguageTool	Possible agreement error: Did you mean to write 'is'?
+THE_CC[1]	all	GRAMMAR	switched off by default in LanguageTool	It appears that a noun is missing after "\1".
+THIS_ALL[1]	all	GRAMMAR	switched off by default in LanguageTool	Did you mean these \3?
+THIS_ALL[2]	all	GRAMMAR	switched off by default in LanguageTool	Did you mean these \3?
+SV_AGREEMENT_CLAUSES_SINGULAR[1]	all	GRAMMAR	switched off by default in LanguageTool	Possible agreement error detected: the verb form '\8' does not seem to match the subject.
+SV_AGREEMENT_CLAUSES_SINGULAR[2]	all	GRAMMAR	switched off by default in LanguageTool	Possible agreement error detected: the verb form '\13' does not seem to match the subject.
+SV_AGREEMENT_CLAUSES_SINGULAR[3]	all	GRAMMAR	switched off by default in LanguageTool	Possible agreement error detected: the verb form '\18' does not seem to match the subject.
+SV_AGREEMENT_CLAUSES_SINGULAR[4]	all	GRAMMAR	switched off by default in LanguageTool	Possible agreement error detected: the verb form '\22' does not seem to match the subject.
+SV_AGREEMENT_CLAUSES_PLURAL[1]	all	GRAMMAR	switched off by default in LanguageTool	Possible agreement error detected: the verb form '\8' does not seem to match the subject.
+SV_AGREEMENT_CLAUSES_PLURAL[2]	all	GRAMMAR	switched off by default in LanguageTool	Possible agreement error detected: the verb form '\13' does not seem to match the subject.
+SV_AGREEMENT_CLAUSES_PLURAL[3]	all	GRAMMAR	switched off by default in LanguageTool	Possible agreement error detected: the verb form '\18' does not seem to match the subject.
+SV_AGREEMENT_CLAUSES_PLURAL[4]	all	GRAMMAR	switched off by default in LanguageTool	Possible agreement error detected: the verb form '\22' does not seem to match the subject.
+WH_PHRASE_AGREEMENT[1]	all	GRAMMAR	switched off by default in LanguageTool	Possible subject-verb agreement error detected.
+WH_PHRASE_AGREEMENT[2]	all	GRAMMAR	switched off by default in LanguageTool	Possible subject-verb agreement error detected.
+WH_PHRASE_AGREEMENT[3]	all	GRAMMAR	switched off by default in LanguageTool	Possible subject-verb agreement error detected.
+WH_PHRASE_AGREEMENT[4]	all	GRAMMAR	switched off by default in LanguageTool	Possible subject-verb agreement error detected.
+SINGULAR_NOUN_THAT_AGREEMENT[1]	all	GRAMMAR	switched off by default in LanguageTool	Possible subject-verb agreement error.
+TYPO_THEY_S[1]	all	GRAMMAR	switched off by default in LanguageTool	Typo detected: Did you mean to write '\1'd' (contracted form of '\1 had' or '\1 would')?
+SINGULAR_THAT_WHICH_WHO_AGREEMENT[1]	all	GRAMMAR	switched off by default in LanguageTool	The verb '\5' does not seem to match the subject.
+SINGULAR_THAT_WHICH_WHO_AGREEMENT[2]	all	GRAMMAR	switched off by default in LanguageTool	The verb '\4' does not seem to match the subject.
+SINGULAR_THAT_WHICH_WHO_AGREEMENT[3]	all	GRAMMAR	switched off by default in LanguageTool	The verb '\4' does not seem to match the subject.
+PLURAL_THAT_WHICH_WHO_AGREEMENT[1]	all	GRAMMAR	switched off by default in LanguageTool	The verb '\5' does not seem to match the subject.
+PLURAL_THAT_WHICH_WHO_AGREEMENT[2]	all	GRAMMAR	switched off by default in LanguageTool	The verb '\4' does not seem to match the subject.
+PLURAL_THAT_WHICH_WHO_AGREEMENT[3]	all	GRAMMAR	switched off by default in LanguageTool	The verb '\4' does not seem to match the subject.
+DT_NNS_AGREEMENT[1]	all	GRAMMAR	switched off by default in LanguageTool	Possible verb agreement error. Did you mean ?
+DT_NNS_AGREEMENT[2]	all	GRAMMAR	switched off by default in LanguageTool	Possible verb agreement error. Did you mean ?
+VERB_HERE_SINCE[1]	all	GRAMMAR	switched off by default in LanguageTool	Possible perfect tense error.
+VERB_HERE_SINCE[2]	all	GRAMMAR	switched off by default in LanguageTool	Possible perfect tense error.
+VERB_HERE_SINCE[3]	all	GRAMMAR	switched off by default in LanguageTool	Possible perfect tense error.
+VERB_HERE_SINCE[4]	all	GRAMMAR	switched off by default in LanguageTool	Possible perfect tense error.
+GOT_IT_DONE[1]	all	GRAMMAR	switched off by default in LanguageTool	Possible tense error. Did you mean the past participle?
+BARE_INFINITIVE_VERB_PRP_VBZ[1]	all	GRAMMAR	switched off by default in LanguageTool	The causative verb '\1' and the object '\2' should be followed by the bare infinitive .
+BARE_INFINITIVE_VERB_PRP_VBZ[2]	all	GRAMMAR	switched off by default in LanguageTool	The verb of perception '\1' and the object '\2' should be followed by the bare infinitive .
+LOOK_FORWARD_NOT_FOLLOWED_BY_TO[1]	all	GRAMMAR	switched off by default in LanguageTool	The phrasal verb '\1 \2' (meaning 'anticipate') is usually followed by 'to' and an indirect object.
+LOOK_FORWARD_NOT_FOLLOWED_BY_TO[2]	all	GRAMMAR	switched off by default in LanguageTool	The phrasal verb '\1 \2' (meaning 'anticipate') is usually followed by 'to' and an indirect object.
+LOOK_FORWARD_NOT_FOLLOWED_BY_TO[3]	all	GRAMMAR	switched off by default in LanguageTool	The phrasal verb '\1 \2' (meaning 'anticipate') is usually followed by 'to' and an indirect object.
+LOOK_FORWARD_NOT_FOLLOWED_BY_TO[4]	all	GRAMMAR	switched off by default in LanguageTool	The phrasal verb '\1 \2' (meaning 'anticipate') is usually followed by 'to' and an indirect object.
+PRP_THE[3]	all	GRAMMAR	switched off by default in LanguageTool	Did you mean if \2? A verb may be missing between "\1" and "\2", or a word may be misspelled.
+DONT_WHAT[1]	all	GRAMMAR	no example of correct text to test it with	A verb may be missing.
+CAN_WHAT[1]	all	GRAMMAR	no example of correct text to test it with	A verb may be missing.
+HAD_VBP[1]	all	GRAMMAR	switched off by default in LanguageTool	Possible agreement error — use the past participle here.
+A_INFINITIVE[4]	all	GRAMMAR	switched off by default in LanguageTool	TBD - check that the article 'the' is correct
+COVID_19[5]	all	GRAMMAR	only used in LanguageTool's strict mode	Did you mean COVID-19 or the alternative spelling Covid-19 (= coronavirus)?
+AGREEMENT_THEIR_HIS[1]	all	GRAMMAR	switched off by default in LanguageTool	'\2' is singular and thus takes a singular pronoun.
+AGREEMENT_THEIR_HIS[2]	all	GRAMMAR	switched off by default in LanguageTool	'Each', 'every', 'either' and 'neither' are used with singular and thus take a singular pronoun.
+AGREEMENT_SENT_START[34]	all	GRAMMAR	switched off by default in LanguageTool	Possible agreement error.
+MASS_AGREEMENT[1]	all	GRAMMAR	switched off by default in LanguageTool	Consider using third-person verb forms for singular and mass nouns.
+MASS_AGREEMENT[2]	all	GRAMMAR	switched off by default in LanguageTool	Consider using third-person verb forms for singular and mass nouns.
+MASS_AGREEMENT[3]	all	GRAMMAR	switched off by default in LanguageTool	Possible agreement error - use third-person verb forms for singular and mass nouns.
+MASS_AGREEMENT[5]	all	GRAMMAR	switched off by default in LanguageTool	Possible agreement error - use third-person verb forms for singular and mass nouns.
+ARTICLE_MISSING[1]	all	GRAMMAR	switched off by default in LanguageTool	The article might be missing before the noun.
+ARTICLE_MISSING[2]	all	GRAMMAR	switched off by default in LanguageTool	The article might be missing before the noun.
+ARTICLE_MISSING[3]	all	GRAMMAR	switched off by default in LanguageTool	The article might be missing before the noun.
+ARTICLE_MISSING[4]	all	GRAMMAR	switched off by default in LanguageTool	The article might be missing before the noun.
+ARTICLE_MISSING[5]	all	GRAMMAR	switched off by default in LanguageTool	The article might be missing before the noun.
+ARTICLE_MISSING[6]	all	GRAMMAR	switched off by default in LanguageTool	The article might be missing before the noun.
+ARTICLE_MISSING[7]	all	GRAMMAR	switched off by default in LanguageTool	The article might be missing before the noun.
+ARTICLE_MISSING[8]	all	GRAMMAR	switched off by default in LanguageTool	The article might be missing before the noun.
+ARTICLE_MISSING[9]	all	GRAMMAR	switched off by default in LanguageTool	The article might be missing before the noun.
+ARTICLE_MISSING[10]	all	GRAMMAR	switched off by default in LanguageTool	The article might be missing before the noun.
+ARTICLE_MISSING[11]	all	GRAMMAR	switched off by default in LanguageTool	The article might be missing before the noun.
+ARTICLE_MISSING[12]	all	GRAMMAR	switched off by default in LanguageTool	The article might be missing before the noun.
+ARTICLE_MISSING[13]	all	GRAMMAR	switched off by default in LanguageTool	The article might be missing before the noun.
+ARTICLE_MISSING[14]	all	GRAMMAR	switched off by default in LanguageTool	The article might be missing before the noun.
+ARTICLE_MISSING[15]	all	GRAMMAR	switched off by default in LanguageTool	The article might be missing before the noun.
+ARTICLE_MISSING[16]	all	GRAMMAR	switched off by default in LanguageTool	The article might be missing before the noun.
+ARTICLE_MISSING[17]	all	GRAMMAR	switched off by default in LanguageTool	The article might be missing before the noun.
+ARTICLE_MISSING[18]	all	GRAMMAR	switched off by default in LanguageTool	The article might be missing before the noun.
+ARTICLE_MISSING[19]	all	GRAMMAR	switched off by default in LanguageTool	The article might be missing before the noun.
+ARTICLE_MISSING[20]	all	GRAMMAR	switched off by default in LanguageTool	The article might be missing before the noun.
+ARTICLE_MISSING[21]	all	GRAMMAR	switched off by default in LanguageTool	The article might be missing before the noun.
+ARTICLE_MISSING[22]	all	GRAMMAR	switched off by default in LanguageTool	The article might be missing before the noun.
+ARTICLE_MISSING[23]	all	GRAMMAR	switched off by default in LanguageTool	The article is probably missing before the noun.
+ARTICLE_MISSING[24]	all	GRAMMAR	switched off by default in LanguageTool	The article is probably missing before the noun.
+ARTICLE_MISSING[25]	all	GRAMMAR	switched off by default in LanguageTool	The article might be missing before the noun.
+ARTICLE_MISSING[26]	all	GRAMMAR	switched off by default in LanguageTool	The article might be missing before the noun.
+ARTICLE_MISSING[27]	all	GRAMMAR	switched off by default in LanguageTool	The article might be missing before the noun.
+ARTICLE_MISSING[28]	all	GRAMMAR	switched off by default in LanguageTool	The article might be missing before the noun.
+ARTICLE_MISSING[29]	all	GRAMMAR	switched off by default in LanguageTool	The article might be missing before the noun.
+ALLOW_TO[2]	all	GRAMMAR	switched off by default in LanguageTool	Did you mean ? Or maybe you should add a pronoun? In active voice, 'allow' + 'to' takes an object, usually a pronoun.
+DID_BASEFORM[2]	all	GRAMMAR	switched off by default in LanguageTool	Make sure that the ambiguous verb form '\3' is correct. (It can either be the base form '\3', or the past tense of a different verb.)
+CANT_HELP_BUT[1]	all	GRAMMAR	switched off by default in LanguageTool	This is sometimes considered a nonstandard phrase. Use .
+CANT_HELP_BUT[2]	all	GRAMMAR	switched off by default in LanguageTool	This is sometimes considered a nonstandard phrase. Use .
+DOES_XX_CAN[2]	all	GRAMMAR	only used in LanguageTool's strict mode	Even though this usage of 'dare' is common and correct, 'dare' is sometimes still considered a modal verb. Would you like to rephrase this sentence?
+DOUBLE_NEGATIVE[12]	all	GRAMMAR	switched off by default in LanguageTool	This word is part of a double negative.
+DOUBLE_NEGATIVE[13]	all	GRAMMAR	switched off by default in LanguageTool	This phrase contains a double negative, or a comma may be missing.
+ARTICLE_UNNECESSARY[1]	all	GRAMMAR	switched off by default in LanguageTool	The indefinite article might be unnecessary before the uncountable noun.
+MISSING_NOUN[1]	all	GRAMMAR	no example of correct text to test it with	Please check whether a word is missing between '\1' and '\2' or whether '\1' is the correct determiner.
+BE_I_BE_GERUND[1]	all	GRAMMAR	no example of correct text to test it with	Possible grammar error. Make sure that '\1 \2\3 \4' is correct.
+DT_DT[2]	all	GRAMMAR	switched off by default in LanguageTool	You've used '\1' twice in a row.
+DT_DT[4]	all	GRAMMAR	switched off by default in LanguageTool	Two determiners in a row. Choose either \1 or \2\3.
+COLLOCATION_ERRORS_BOKOMARU[10]	all	COLLOCATIONS	switched off by default in LanguageTool	The usual collocation for "popular" is "with", not "among".
+COLLOCATION_ERRORS_BOKOMARU[22]	all	COLLOCATIONS	switched off by default in LanguageTool	The usual preposition for "passionate" is "about", not "by".
+COLLOCATION_ERRORS_BOKOMARU[112]	all	COLLOCATIONS	switched off by default in LanguageTool	The usual collocation for "\1" is "into", not "\4". Did you mean \1 \2 \3 into?
+COLLOCATION_ERRORS_BOKOMARU[144]	all	COLLOCATIONS	switched off by default in LanguageTool	The word "for" is missing between "\1" and "\1 \2".
+NEITHER_NOR_SUPERFLUOUS_COMMA[1]	all	PUNCTUATION	switched off by default in LanguageTool	Oops! It doesn't look like a comma belongs there. "Neither...nor" is a correlative conjunction, so a comma should not separate the pair.
+TAG_QUESTIONS_2[1]	all	PUNCTUATION	switched off by default in LanguageTool	In a tag question, the operator (verb) must match the verb '\2'.
+TAG_QUESTIONS_2[2]	all	PUNCTUATION	switched off by default in LanguageTool	In a tag question, the operator (verb) must match the verb '\2'.
+TAG_QUESTIONS_2[3]	all	PUNCTUATION	switched off by default in LanguageTool	In a tag question, the operator (verb) must match '\3'.
+TAG_QUESTIONS_2[4]	all	PUNCTUATION	switched off by default in LanguageTool	In a tag question, the operator (verb) must match '\3'.
+TAG_QUESTIONS_2[5]	all	PUNCTUATION	switched off by default in LanguageTool	In a tag question, the operator (verb) must match the verb '\3'.
+TAG_QUESTIONS_2[6]	all	PUNCTUATION	switched off by default in LanguageTool	In a tag question, the operator (verb) must match the verb '\3'.
+TAG_QUESTIONS_2[7]	all	PUNCTUATION	switched off by default in LanguageTool	In a tag question, the operator (verb) must match the verb ‘am/are’.
+TAG_QUESTIONS_2[8]	all	PUNCTUATION	switched off by default in LanguageTool	In a tag question, the operator (verb) must match the verb ‘was’.
+TAG_QUESTIONS_2[9]	all	PUNCTUATION	switched off by default in LanguageTool	In a tag question, the operator (verb) must match the verb ‘were’.
+TAG_QUESTIONS_2[10]	all	PUNCTUATION	switched off by default in LanguageTool	In a tag question, the operator (verb) must match the verb ‘am’.
+TAG_QUESTIONS_2[11]	all	PUNCTUATION	switched off by default in LanguageTool	In a tag question, the operator (verb) must match the verb ‘was’.
+TAG_QUESTIONS_2[12]	all	PUNCTUATION	switched off by default in LanguageTool	In a tag question, the operator (verb) must match the verb ‘are’.
+TAG_QUESTIONS_2[13]	all	PUNCTUATION	switched off by default in LanguageTool	In a tag question, the operator (verb) must match the verb ‘were’.
+TAG_QUESTIONS_2[14]	all	PUNCTUATION	switched off by default in LanguageTool	In a tag question, the operator (verb) must match the verb ‘is’.
+TAG_QUESTIONS_2[15]	all	PUNCTUATION	switched off by default in LanguageTool	In a tag question, the operator (verb) must match the verb ‘was’.
+TAG_QUESTIONS_2[16]	all	PUNCTUATION	switched off by default in LanguageTool	In a tag question, the operator (verb) must match the verb ‘is’.
+TAG_QUESTIONS_2[17]	all	PUNCTUATION	switched off by default in LanguageTool	In a tag question, the operator (verb) must match the verb ‘was’.
+COMMA_AND_NUMBERS[2]	all	PUNCTUATION	switched off by default in LanguageTool	Please check whether a space is missing or whether the comma should be placed elsewhere.
+COMMA_BEFORE_AND[1]	all	PUNCTUATION	switched off by default in LanguageTool	If the conjunctions 'and', '(n)or, 'so', 'but', or 'yet' separate two independent clauses, a comma must precede them.
+COMMA_WHICH[1]	all	PUNCTUATION	switched off by default in LanguageTool	Probably a comma is missing here: \1, \2. Or if you want to use a restrictive clause, use \1 that.
+DASH_RULE[1]	all	PUNCTUATION	only used in LanguageTool's strict mode	Consider using an em dash and a white space in dialogues and enumerations.
+DASH_RULE[2]	all	PUNCTUATION	only used in LanguageTool's strict mode	Consider using an em dash in dialogues and enumerations.
+DASH_RULE[3]	all	PUNCTUATION	only used in LanguageTool's strict mode	Consider using either an em dash (—) or an en dash (–) if you do not want to join two words.
+DASH_RULE[4]	all	PUNCTUATION	only used in LanguageTool's strict mode	Consider using an en dash (half dash), if you want to indicate numerical ranges or time ranges.
+DASH_RULE[5]	all	PUNCTUATION	only used in LanguageTool's strict mode	If this is a parenthetical clause, finish it with an em dash.
+TWO_HYPHENS[1]	all	PUNCTUATION	only used in LanguageTool's strict mode	Consider using an em dash (—) or an en dash with spaces ( – ) instead of '--'.
+DECREE_DREGEE[1]	all	CONFUSED_WORDS	switched off by default in LanguageTool	Did you mean degree as in the idiom "to some degree"?
+DECREE_DREGEE[2]	all	CONFUSED_WORDS	switched off by default in LanguageTool	Did you mean (= decision, order)?
+DECREE_DREGEE[3]	all	CONFUSED_WORDS	switched off by default in LanguageTool	Did you mean (= decision, order)?
+TO_TOO[20]	all	CONFUSED_WORDS	switched off by default in LanguageTool	Did you mean too?
+THE_PROOF_IS_IN_THE_PUDDING[1]	all	NONSTANDARD_PHRASES	only used in LanguageTool's strict mode	If you don't want to look for proofs hidden in your pudding, you probably meant the proof of the pudding is in the eating.
+I_VE_A[1]	all	NONSTANDARD_PHRASES	switched off by default in LanguageTool	This is a non-standard contraction. Use \1 have \3 or \1've got \3 to express possession.
+I_VE_A[2]	all	NONSTANDARD_PHRASES	switched off by default in LanguageTool	This is a non-standard contraction. Use have \2 or 've got to express possession.
+MORE_THAN_CD_PLUS[1]	all	REDUNDANCY	style advice: wordiness	The "+" seems to be redundant in this sentence. Consider removing it.
+MORE_THAN_CD_PLUS[2]	all	REDUNDANCY	style advice: wordiness	The "+" seems to be redundant in this context. Consider removing it.
+MORE_THAN_CD_PLUS[3]	all	REDUNDANCY	style advice: wordiness	The "+" seems to be redundant in this sentence. Consider removing it.
+IN_A_X_MANNER[1]	all	REDUNDANCY	style advice: wordiness	Consider replacing this phrase with the adverb to avoid wordiness.
+IN_A_X_MANNER[2]	all	REDUNDANCY	style advice: wordiness	Consider replacing this phrase with the adverb to avoid wordiness.
+IN_A_X_MANNER[3]	all	REDUNDANCY	style advice: wordiness	Consider replacing this phrase with the adverb to avoid wordiness.
+IN_A_X_MANNER[4]	all	REDUNDANCY	style advice: wordiness	Consider replacing this phrase with the adverb to avoid wordiness.
+IN_A_X_MANNER[5]	all	REDUNDANCY	style advice: wordiness	Consider replacing "\1 \2 \3 \4" with the adverb for "\3"; e.g., "in a hasty manner" with "hastily".
+TELL_IT[1]	all	REDUNDANCY	style advice: wordiness	This phrasing could be wordy.
+FORMER_ALUMNUS[1]	all	REDUNDANCY	style advice: wordiness	This phrase is redundant. Consider writing an .
+FORMER_ALUMNUS[2]	all	REDUNDANCY	style advice: wordiness	This phrase is redundant. Consider writing .
+SWORN_AFFIDAVIT[1]	all	REDUNDANCY	style advice: wordiness	This phrase is redundant. Consider using an
+SWORN_AFFIDAVIT[2]	all	REDUNDANCY	style advice: wordiness	This phrase is redundant. Consider using
+DIRECTLY_ANTITHETICAL[1]	all	REDUNDANCY	style advice: wordiness	This phrase verges on redundancy. Consider writing .
+APPROXIMATELY_ABOUT[1]	all	REDUNDANCY	style advice: wordiness	This phrase is redundant. Consider using .
+ASSOCIATE_TOGETHER[1]	all	REDUNDANCY	style advice: wordiness	This phrase is redundant. Consider writing .
+ASSOCIATE_TOGETHER[2]	all	REDUNDANCY	style advice: wordiness	This phrase is redundant. Consider writing .
+SUFFICIENT_ENOUGH[1]	all	REDUNDANCY	style advice: wordiness	'Sufficient enough' is redundant. Consider using only sufficient.
+OF_ANY_OF[1]	all	REDUNDANCY	style advice: wordiness	Consider simply using of instead.
+USELESS_THAT[1]	all	REDUNDANCY	style advice: wordiness	"\2" may be unnecessary here.
+SEND_AN_EMAIL[1]	all	REDUNDANCY	style advice: wordiness	Consider using email.
+SENT_AN_EMAIL[1]	all	REDUNDANCY	style advice: wordiness	Consider using emailed.
+SEND_PRP_AN_EMAIL[1]	all	REDUNDANCY	style advice: wordiness	In some texts, you can shorten this phrase. Consider using email \2.
+SEND_PRP_AN_EMAIL[2]	all	REDUNDANCY	style advice: wordiness	In some texts, you can shorten this phrase. Consider using e-mail \2.
+WORLD_AROUND_IT[1]	all	REDUNDANCY	style advice: wordiness	Consider using the world.
+BECAUSE_OF_THE_FACT_THAT[1]	all	REDUNDANCY	style advice: wordiness	This phrase is redundant. Consider using because.
+VERY_SMALL_TINY[1]	all	REDUNDANCY	style advice: wordiness	Consider replacing "\2 \3" with tiny, microscopic, or insignificant.
+ATM_MACHINE[1]	all	REDUNDANCY	style advice: wordiness	This phrase is redundant ('M' stands for 'machine'). Use simply \1.
+HIV_VIRUS[1]	all	REDUNDANCY	style advice: wordiness	This phrase is redundant ('V' stands for 'virus'). Use simply \1.
+PIN_NUMBER[1]	all	REDUNDANCY	style advice: wordiness	This phrase is redundant ('N' stands for 'number'). Consider using \1.
+LCD_DISPLAY[1]	all	REDUNDANCY	style advice: wordiness	This phrase is redundant ('D' stands for 'display'). Consider using \1.
+ADD_AN_ADDITIONAL[1]	all	REDUNDANCY	style advice: wordiness	This phrase might be redundant. Consider either removing or replacing the adjective ''.
+AM_PM_OCLOCK[1]	all	REDUNDANCY	style advice: wordiness	Redundant phrase. Consider using \1 o'clock or \1 \3\4\5.
+AM_PM_OCLOCK[2]	all	REDUNDANCY	style advice: wordiness	Redundant phrase. Consider using \1 o'clock or \1 \3.
+AM_IN_THE_MORNING[1]	all	REDUNDANCY	style advice: wordiness	This is redundant. Consider using \1.
+AM_IN_THE_MORNING[2]	all	REDUNDANCY	style advice: wordiness	This is redundant. Consider using \2.\4.
+PM_IN_THE_EVENING[1]	all	REDUNDANCY	style advice: wordiness	This is redundant. Consider using \1.
+PM_IN_THE_EVENING[2]	all	REDUNDANCY	style advice: wordiness	This is redundant. Consider using \1.
+PM_IN_THE_EVENING[3]	all	REDUNDANCY	style advice: wordiness	This is redundant. Consider using \2.\4.
+PM_IN_THE_EVENING[4]	all	REDUNDANCY	style advice: wordiness	This is redundant. Consider using P.M.
+AND_ALSO[1]	all	REDUNDANCY	style advice: wordiness	Consider using and or also.
+AND_ETC[1]	all	REDUNDANCY	style advice: wordiness	Write the name of the item after '\1' or use only \2.
+ADEQUATE_ENOUGH[1]	all	REDUNDANCY	style advice: wordiness	This phrase might be redundant. Consider using \1.
+ARE_ABLE_TO[1]	all	REDUNDANCY	style advice: wordiness	This expression is wordy. Consider using can.
+ASK_THE_QUESTION[1]	all	REDUNDANCY	style advice: wordiness	Consider using \1 instead.
+AS_OF_YET[1]	all	REDUNDANCY	style advice: wordiness	Consider using yet or as yet.
+AUTOBIOGRAPHY_OF_A_LIFE[1]	all	REDUNDANCY	style advice: wordiness	Consider using \1 or story \2 \3 \4 instead.
+BASIC_FUNDAMENTALS[1]	all	REDUNDANCY	style advice: wordiness	Consider using \2.
+BALD-HEADED[1]	all	REDUNDANCY	style advice: wordiness	Consider using bald.
+BEST_EVER[1]	all	REDUNDANCY	style advice: wordiness	This phrase might be redundant. Consider using \1.
+TEMPORARY_BIVOUAC_BIVOUAC[1]	all	REDUNDANCY	style advice: wordiness	This phrase may be redundant. Consider writing .
+BIVOUAC_CAMP_BIVOUAC[1]	all	REDUNDANCY	style advice: wordiness	This phrase is redundant. Consider writing .
+ADJECTIVE_IN_ATTRIBUTE[1]	all	REDUNDANCY	style advice: wordiness	A more concise phrase may lose no meaning and sound more powerful.
+BITTER_IN_TASTE[1]	all	REDUNDANCY	style advice: wordiness	Consider using \1.
+BLEND_TOGETHER[1]	all	REDUNDANCY	style advice: wordiness	This phrase might be redundant. Consider using \1.
+BRIEF_MOMENT[1]	all	REDUNDANCY	style advice: wordiness	Consider using \2.
+BIOGRAPHY_OF_A_LIFE[1]	all	REDUNDANCY	style advice: wordiness	Consider using \1 or story \2 \3 \4 instead.
+CD_DISC[1]	all	REDUNDANCY	style advice: wordiness	Consider using \1.
+CDROM[1]	all	REDUNDANCY	style advice: wordiness	Consider using CD-ROM.
+ACCUSED_OF_A_CHARGE_CHARGED_WITH[1]	all	REDUNDANCY	style advice: wordiness	This phrase may be redundant. Consider writing: charged with instead.
+CIRCUMSTANCES_SURROUNDING[1]	all	REDUNDANCY	style advice: wordiness	This phrase is redundant. Consider writing of.
+CLOSE_SCRUTINY[1]	all	REDUNDANCY	style advice: wordiness	This is verbose. Consider writing: close to.
+CLOSE_SCRUTINY[2]	all	REDUNDANCY	style advice: wordiness	Consider using \2.
+COMBINE_TOGETHER[1]	all	REDUNDANCY	style advice: wordiness	' ' is redundant. Use
+COMFORTABLE_WITH_VBG[1]	all	REDUNDANCY	style advice: wordiness	Consider using \1 \3.
+COMMUTE_BACK_AND_FORTH[1]	all	REDUNDANCY	style advice: wordiness	Consider using \1.
+CONTINUE_TO_REMAIN[1]	all	REDUNDANCY	style advice: wordiness	Consider using remain.
+DESCEND_DOWN[1]	all	REDUNDANCY	style advice: wordiness	This phrase might be redundant. Consider using \1.
+EACH_AND_EVERY[1]	all	REDUNDANCY	style advice: wordiness	Consider using \1 \4.
+NEGATE_MEANING[1]	all	REDUNDANCY	style advice: wordiness	Consider using in\3.
+NEGATE_MEANING[2]	all	REDUNDANCY	style advice: wordiness	Consider using un\3.
+NEGATE_MEANING[3]	all	REDUNDANCY	style advice: wordiness	Consider using im\3.
+NEGATE_MEANING[4]	all	REDUNDANCY	style advice: wordiness	Consider using ir\3.
+NEGATE_MEANING[5]	all	REDUNDANCY	style advice: wordiness	Consider using too slow.
+NEGATE_MEANING[6]	all	REDUNDANCY	style advice: wordiness	Consider using too small.
+NEGATE_MEANING[7]	all	REDUNDANCY	style advice: wordiness	Consider using too large.
+ALL_OF_THE[1]	all	REDUNDANCY	style advice: wordiness	Consider using \2 \4.
+DROP_DOWN[1]	all	REDUNDANCY	style advice: wordiness	This phrase is redundant. Consider using \1.
+FIRST_OF_ALL[1]	all	REDUNDANCY	style advice: wordiness	Often, this adverbial phrase is redundant. Consider using an alternative.
+GATHER_UP[1]	all	REDUNDANCY	style advice: wordiness	This phrase is redundant. Consider using \1.
+INCREDIBLE_TO_BELIEVE[1]	all	REDUNDANCY	style advice: wordiness	This phrase is redundant. Consider using incredible.
+OUTSIDE_OF[1]	all	REDUNDANCY	style advice: wordiness	This phrase is redundant. Consider using \2.
+PRIVATE_INDUSTRY[1]	all	REDUNDANCY	style advice: wordiness	This phrase is redundant. Consider using \2.
+RIGHT_OVER[1]	all	REDUNDANCY	style advice: wordiness	This phrase is redundant. Consider using \2.
+SELF_ADMITTED[1]	all	REDUNDANCY	style advice: wordiness	This phrase is redundant. Consider using just admitted.
+SOME_OF_THE[1]	all	REDUNDANCY	style advice: wordiness	If the text is a generality, '\3 \4' is not necessary.
+SUBJECT_MATTER[1]	all	REDUNDANCY	style advice: wordiness	This phrase is redundant. Consider using \1 to avoid wordiness.
+TRY_AND[1]	all	REDUNDANCY	style advice: wordiness	"Try and" is common in colloquial speech, but try to is recommended for writing.
+SO_AS_TO[1]	all	REDUNDANCY	style advice: wordiness	'So as to' expresses purpose and is used in formal texts. Consider using to
+FEW_OCCASIONS[1]	all	REDUNDANCY	style advice: wordiness	Consider using occasionally
+ALSO_OTHER[1]	all	REDUNDANCY	style advice: wordiness	Consider using there are other or there are also
+LARGE_NUMBER_OF[1]	all	REDUNDANCY	style advice: wordiness	Specify a number, remove phrase, or simply use many or numerous
+SMALL_NUMBER_OF[1]	all	REDUNDANCY	style advice: wordiness	Specify a number, remove phrase, use a few, or use some
+SUBSEQUENT_TO[1]	all	REDUNDANCY	style advice: wordiness	Consider using after
+WITH_THE_EXCEPTION_OF[1]	all	REDUNDANCY	style advice: wordiness	Consider using except or except for
+EVERY_NOW_AND_THEN[1]	all	REDUNDANCY	style advice: wordiness	Consider an alternative to strengthen your wording.
+ESTABLISHED_FACT[1]	all	REDUNDANCY	style advice: wordiness	Consider using .
+EXACT_SAME[1]	all	REDUNDANCY	style advice: wordiness	Consider using \2.
+EXACT_SAME[2]	all	REDUNDANCY	style advice: wordiness	Consider using \2 \3.
+SUMMER_TIME[1]	all	REDUNDANCY	style advice: wordiness	Consider using summer.
+SUMMER_TIME[2]	all	REDUNDANCY	style advice: wordiness	Consider using summer.
+THE_FALL_SEASON[1]	all	REDUNDANCY	style advice: wordiness	Consider using \2.
+FAMOUS_CELEBRITY[1]	all	REDUNDANCY	style advice: wordiness	Consider using \2.
+SALSA_SAUCE[1]	all	REDUNDANCY	style advice: wordiness	Consider using \1.
+GENERAL_XX[1]	all	REDUNDANCY	style advice: wordiness	Consider using only \2 to avoid wordiness.
+OVER_EXAGGERATED[1]	all	REDUNDANCY	style advice: wordiness	Consider using \2.
+OVER_EXAGGERATED[2]	all	REDUNDANCY	style advice: wordiness	Consider using .
+ORIGINALLY_BORN_IN[1]	all	REDUNDANCY	style advice: wordiness	Consider using \2 \3.
+RETURN_BACK[1]	all	REDUNDANCY	style advice: wordiness	Consider using just \1.
+RETURN_BACK[2]	all	REDUNDANCY	style advice: wordiness	Consider using just \2.
+RETURN_BACK[3]	all	REDUNDANCY	style advice: wordiness	Consider using just \2.
+REPEAT_AGAIN[1]	all	REDUNDANCY	style advice: wordiness	Consider using \1.
+REPEATED_CURRENCY[1]	all	REDUNDANCY	style advice: wordiness	Consider using only; there is no need for the currency symbol because '\2' follows
+REPEATED_CURRENCY[2]	all	REDUNDANCY	style advice: wordiness	Consider using only; there is no need for the currency symbol because '\3' follows.
+MIGHT_PERHAPS[1]	all	REDUNDANCY	style advice: wordiness	Consider using \1, \2.
+AGREE_WITH_THE_FACT[1]	all	REDUNDANCY	style advice: wordiness	Consider using \1 that.
+AGREE_WITH_THE_FACT[2]	all	REDUNDANCY	style advice: wordiness	Consider using \1 agree that.
+AGREE_WITH_THE_FACT[3]	all	REDUNDANCY	style advice: wordiness	Consider using \1 disagree that.
+WILL_IN_THE_FUTURE[1]	all	REDUNDANCY	style advice: wordiness	Consider using will or will eventually.
+WORK_COLLEAGUE[1]	all	REDUNDANCY	style advice: wordiness	Consider using \2.
+NUMEROUS_DIFFERENT[1]	all	REDUNDANCY	style advice: wordiness	Consider using \1.
+WHOLE_LOT[1]	all	REDUNDANCY	style advice: wordiness	Consider using \2.
+FELLOW_CLASSMATE[1]	all	REDUNDANCY	style advice: wordiness	Consider using \2.
+FOREIGN_IMPORT[1]	all	REDUNDANCY	style advice: wordiness	This phrase is redundant. Use simply \2.
+HONEST_TRUTH[1]	all	REDUNDANCY	style advice: wordiness	Consider using \2.
+IN_ORDER_TO[1]	all	REDUNDANCY	style advice: wordiness	This phrase might be considered redundant. Consider using \3.
+INTRODUCE_FOR_THE_FIRST_TIME[1]	all	REDUNDANCY	style advice: wordiness	Consider using \1.
+NOUN_AROUND_IT[1]	all	REDUNDANCY	style advice: wordiness	Consider using the surrounding \2.
+PAST_EXPERIENCE_MEMORY[1]	all	REDUNDANCY	style advice: wordiness	Consider using \2.
+POINT_BEING_IS_THAT[1]	all	REDUNDANCY	style advice: wordiness	Consider using \1 \3 \4 or \1 \2 \4.
+REASON_WHY[1]	all	REDUNDANCY	style advice: wordiness	Consider using \2.
+SO_THEREFORE[1]	all	REDUNDANCY	style advice: wordiness	Consider using \1 or \2.
+THERAPEUTIC_TREATMENT[1]	all	REDUNDANCY	style advice: wordiness	Consider using \2.
+RUSTIC_COUNTRY[1]	all	REDUNDANCY	style advice: wordiness	Consider using \1.
+VERY_UNIQUE[1]	all	REDUNDANCY	style advice: wordiness	Consider using \2.
+WHETHER[1]	all	REDUNDANCY	style advice: wordiness	Wordiness: Consider shortening this phrase.
+WHETHER[2]	all	REDUNDANCY	style advice: wordiness	Wordiness: Consider shortening this phrase.
+WHETHER[3]	all	REDUNDANCY	style advice: wordiness	Wordiness: Consider shortening this phrase.
+WHETHER[4]	all	REDUNDANCY	style advice: wordiness	Wordiness: Consider shortening this phrase.
+WHETHER[5]	all	REDUNDANCY	style advice: wordiness	Consider shortening this phrase to just \3, or rephrase the sentence to avoid "\1 \2".
+WHETHER[6]	all	REDUNDANCY	style advice: wordiness	Consider shortening this phrase to just \3, or rephrase the sentence to avoid "\1 \2".
+WHETHER[7]	all	REDUNDANCY	style advice: wordiness	Consider shortening this phrase to just \1. It is correct though if you mean 'regardless of whether'.
+FEMALE_ACTOR[1]	all	REDUNDANCY	style advice: wordiness	Consider using actress.
+FEMALE_WAITER[1]	all	REDUNDANCY	style advice: wordiness	Consider using waitress.
+FIRST_WOMAN_NOUN[1]	all	REDUNDANCY	style advice: wordiness	Use female.
+FIRST_MAN_NOUN[1]	all	REDUNDANCY	style advice: wordiness	Use male.
+LITTLE_BIT[1]	all	REDUNDANCY	style advice: wordiness	Reduce redundancy by using little or bit.
+LITTLE_BIT[2]	all	REDUNDANCY	style advice: wordiness	Reduce redundancy by only using bit.
+FREE_GIFT[1]	all	REDUNDANCY	style advice: wordiness	This phrase is redundant. Consider using .
+RIO_GRANDE[1]	all	REDUNDANCY	style advice: wordiness	'\1' means river. Simply use \1 \2.
+MOUNT_FUJIYAMA[1]	all	REDUNDANCY	style advice: wordiness	As “Yama” means “mountain” in Japanese, better write Mount Fuji?
+HELP_TO_FIND[1]	all	REDUNDANCY	style advice: wordiness	In informal texts, 'to' is not necessary. Do you mean \1 \2 \4?
+PASSIVE_VOICE_SIMPLE[1]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[2]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[3]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[4]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[5]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[6]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[7]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[8]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[9]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[10]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[11]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[12]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[13]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[14]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[15]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[16]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[17]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[18]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[19]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[20]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[21]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[22]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[23]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[24]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[25]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[26]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[27]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[28]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[29]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[30]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[31]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[32]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[33]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[34]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[35]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+PASSIVE_VOICE_SIMPLE[36]	all	STYLE	style advice	For a more expressive style, consider rephrasing the sentence in the active voice.
+REPEATED_PLEASE[1]	all	STYLE	style advice	This sentence already contains the word "please". Consider removing one of them.
+REPEATED_PLEASE[2]	all	STYLE	style advice	This sentence already contains the adverb "please". Consider removing one of them or using a synonym.
+REPEATED_PLEASE[3]	all	STYLE	style advice	This sentence already contains the adverb "please". Consider removing one of them.
+SUBJECT_DROP[1]	all	STYLE	style advice	Reusing '\2' could be redundant. Try omitting the pronoun.
+USED_FOR_VBG[1]	all	STYLE	style advice	Try using 'for' + the -ing form of the verb.
+WILL_ALLOW[1]	all	STYLE	style advice	Future tense may not be necessary in this context.
+SERIAL_COMMA_OFF[1]	all	STYLE	style advice	Remove the serial comma.
+WHOLE_OTHER[1]	all	STYLE	style advice	The expression 'a whole other' can seem colloquial. Consider replacing it with a more formal alternative.
+WEEK_END_HYPHEN[1]	all	STYLE	style advice	This word might seem dated. Consider spelling it without a hyphen.
+THERE_RE_CONTRACTION_UNCOMMON[1]	all	STYLE	style advice	The contraction '\1\2' is uncommon in written English.
+SENT_START_ARE_NOT_ARENT_FORMAL[1]	all	STYLE	style advice	Questions beginning with '\2 \3' can sound very formal.
+SENT_START_ARE_NOT_ARENT_FORMAL[2]	all	STYLE	style advice	Questions beginning with '\2 \3' can sound very formal.
+SENT_START_ARE_NOT_ARENT_FORMAL[3]	all	STYLE	style advice	Questions beginning with '\2 \3' can sound very formal.
+SENT_START_ARE_NOT_ARENT_FORMAL[4]	all	STYLE	style advice	Questions with '\4 \5' can sound very formal.
+SENT_START_ARE_NOT_ARENT_FORMAL[5]	all	STYLE	style advice	Questions with '\4 \5' can sound very formal.
+SENT_START_ARE_NOT_ARENT_FORMAL[6]	all	STYLE	style advice	Questions with '\4 \5' can sound very formal.
+NOT_SURE_IT_WORKS[1]	all	STYLE	style advice	Consider adding a conjunction to make this sound more formal.
+NOT_SURE_IT_WORKS[2]	all	STYLE	style advice	Consider adding a conjunction to make this sound more formal.
+TIFLIS[1]	all	STYLE	style advice	The capital city of Georgia is today known under the name Tbilisi.
+MISSING_COMMA_WITH_TOO[1]	all	STYLE	style advice	Consider setting off 'too' with commas if you want to emphasize an abrupt change of thought.
+INDIAN_ENGLISH[1]	all	STYLE	style advice	The word "\1" is Indian English. Consider a term that is more suited for an international audience.
+INDIAN_ENGLISH[2]	all	STYLE	style advice	The word "\1" is Indian English. Consider a term that is more suited for an international audience.
+INDIAN_ENGLISH[3]	all	STYLE	style advice	The word "\1" is Indian English. Consider a term that is more suited for an international audience.
+INDIAN_ENGLISH[4]	all	STYLE	style advice	The term "\1 \2" is Indian English. Consider a term that is more suited for an international audience.
+INDIAN_ENGLISH[5]	all	STYLE	style advice	The term "\1" is Indian English. Consider a term that is more suited for an international audience.
+INDIAN_ENGLISH[6]	all	STYLE	style advice	The term "\1" is Indian English. Consider a term that is more suited for an international audience.
+INDIAN_ENGLISH[7]	all	STYLE	style advice	This expression is chiefly Indian English or dated British English. Consider an alternative that is more suited for an international audience.
+INDIAN_ENGLISH[8]	all	STYLE	style advice	This expression is chiefly Indian English. Consider an alternative that is more suited for an international audience.
+INDIAN_ENGLISH[9]	all	STYLE	style advice	This word is chiefly Indian English. Consider an alternative that is more suited for an international audience.
+INDIAN_ENGLISH[10]	all	STYLE	style advice	This word is chiefly Indian English. Consider an alternative that is more suited for an international audience.
+INDIAN_ENGLISH[11]	all	STYLE	style advice	This word is chiefly Indian English. Consider an alternative that is more suited for an international audience.
+INDIAN_ENGLISH[12]	all	STYLE	style advice	This word is chiefly South Asian English. Consider an alternative that is more suited for an international audience.
+RECOMMENDED_COMPOUNDS[1]	all	STYLE	style advice	Nowadays, it's more common to write this as one word.
+RECOMMENDED_COMPOUNDS[2]	all	STYLE	style advice	Nowadays, it's more common to write this as one word.
+RECOMMENDED_COMPOUNDS[3]	all	STYLE	style advice	It's more common to write this as two words.
+RECOMMENDED_COMPOUNDS[4]	all	STYLE	style advice	It's more common to write this as one word.
+RECOMMENDED_COMPOUNDS[5]	all	STYLE	style advice	It's more common nowadays to write this noun as one word.
+RECOMMENDED_COMPOUNDS[6]	all	STYLE	style advice	It's more common nowadays to write this noun as one word.
+REASON_IS_BECAUSE[1]	all	STYLE	style advice	The word "because" means "for the reason that" and thus introduces redundancy.
+REASON_IS_BECAUSE[2]	all	STYLE	style advice	The word "because" means "for the reason that" and thus introduces redundancy.
+BESTEST[1]	all	STYLE	manually rejected	The word "\1" is informal.
+THEMSELF[1]	all	STYLE	style advice	Generally speaking, "themself" is only acceptable when referring to a singular entity (such as the singular usage of "they", which is the preferred pronoun for many non-binary people). If "themself" refers to a plural entity (such as "everybody", or the standard usage of "they"), you should use "themselves".
+MERCHANDIZE[1]	all	STYLE	style advice	Consider using the more commonly used .
+SUPER_BOWL[1]	all	STYLE	style advice	Do you want to use the official name including Roman numerals Super Bowl LIII?
+SUPER_BOWL[2]	all	STYLE	style advice	Do you want to use the official name including Roman numerals Super Bowl LIII?
+SUPER_BOWL[3]	all	STYLE	style advice	Do you want to use the official name including Roman numerals Super Bowl LIV?
+SUPER_BOWL[4]	all	STYLE	style advice	Do you want to use the official name including Roman numerals Super Bowl LIV?
+SUPER_BOWL[5]	all	STYLE	style advice	Do you want to use the official name including Roman numerals Super Bowl LV?
+SUPER_BOWL[6]	all	STYLE	style advice	Do you want to use the official name including Roman numerals Super Bowl LV?
+SUPER_BOWL[7]	all	STYLE	style advice	Do you want to use the official name including Roman numerals Super Bowl LV?
+SUPER_BOWL[8]	all	STYLE	style advice	Do you want to use the official name including Roman numerals Super Bowl LVI?
+SUPER_BOWL[9]	all	STYLE	style advice	Do you want to use the official name including Roman numerals Super Bowl LVI?
+SUPER_BOWL[10]	all	STYLE	style advice	Do you want to use the official name including Roman numerals Super Bowl LVI?
+SUPER_BOWL[11]	all	STYLE	style advice	Do you want to use the official name including Roman numerals Super Bowl LVII?
+SUPER_BOWL[12]	all	STYLE	style advice	Do you want to use the official name including Roman numerals Super Bowl LVII?
+SUPER_BOWL[13]	all	STYLE	style advice	Do you want to use the official name including Roman numerals Super Bowl LVII?
+GONNA_TEMP[1]	all	STYLE	style advice	The phrase '\1 \2 \3' is informal.
+GONNA_TEMP[2]	all	STYLE	style advice	The phrase '\1 \2' is informal.
+GONNA_TEMP[3]	all	STYLE	style advice	The word '\1' is informal.
+TRYNA[1]	all	STYLE	style advice	The word '\1' is informal.
+TRYNA[2]	all	STYLE	style advice	The word '\1\2\3' is informal.
+EXTREME_ADJECTIVES[1]	all	STYLE	style advice	Consider using an extreme adjective for 'angry'.
+EXTREME_ADJECTIVES[2]	all	STYLE	style advice	To strengthen your wording, consider using a synonym for 'bad'.
+EXTREME_ADJECTIVES[3]	all	STYLE	style advice	Consider using an extreme adjective for 'big'.
+EXTREME_ADJECTIVES[4]	all	STYLE	style advice	Consider using an extreme adjective for 'clean'.
+EXTREME_ADJECTIVES[5]	all	STYLE	style advice	Consider using an extreme adjective for 'cold'.
+EXTREME_ADJECTIVES[6]	all	STYLE	style advice	Consider using an extreme adjective for 'crowded'.
+EXTREME_ADJECTIVES[7]	all	STYLE	style advice	Consider using an extreme adjective for 'dirty'.
+EXTREME_ADJECTIVES[8]	all	STYLE	style advice	Consider using an extreme adjective for 'funny'.
+EXTREME_ADJECTIVES[9]	all	STYLE	style advice	Consider using an extreme adjective for 'good'.
+EXTREME_ADJECTIVES[10]	all	STYLE	style advice	Consider using an extreme adjective for 'hungry'.
+EXTREME_ADJECTIVES[11]	all	STYLE	style advice	Consider using an extreme adjective for 'interesting'.
+EXTREME_ADJECTIVES[12]	all	STYLE	style advice	Consider using an extreme adjective for 'old'.
+EXTREME_ADJECTIVES[13]	all	STYLE	style advice	Consider using an extreme adjective for 'pretty'.
+EXTREME_ADJECTIVES[14]	all	STYLE	style advice	Consider using an extreme adjective for 'scary'.
+EXTREME_ADJECTIVES[15]	all	STYLE	style advice	Consider using an extreme adjective for 'small'.
+EXTREME_ADJECTIVES[16]	all	STYLE	style advice	Consider using an extreme adjective for 'surprising'.
+EXTREME_ADJECTIVES[17]	all	STYLE	style advice	Consider using an extreme adjective for 'tired'.
+EXTREME_ADJECTIVES[18]	all	STYLE	style advice	Consider using an extreme adjective for 'ugly'.
+DIFFERENT_THAN[1]	all	STYLE	style advice	Did you mean 'different from'? 'Different than' is often considered colloquial style.
+THAN_I[1]	all	STYLE	style advice	In formal / written English, it is recommended that you use a subject pronoun.
+MOST_EVERYONE[1]	all	STYLE	style advice	Avoid the colloquial phrase '\1 \2' in formal writing. Use almost \2 instead.
+WHEN_WHERE[1]	all	STYLE	style advice	It might be better to use '\1' with the time-relative pronoun 'when'. (Alternatively, use 'in/on which'.)
+WHEN_WHERE[2]	all	STYLE	style advice	It might be better to use '\1' with the time-relative pronoun 'when'. (Alternatively, use 'in/on which'.)
+GOOD_FLUCK[1]	all	STYLE	style advice	This word is considered offensive. Is it possible that you meant to write 'luck'?
+PROFANITY[1]	all	STYLE	style advice	This word is considered offensive.
+PROFANITY[2]	all	STYLE	style advice	This expression can be considered offensive.
+PROFANITY[3]	all	STYLE	style advice	This expression can be considered offensive.
+PROFANITY[4]	all	STYLE	style advice	This phrase is considered offensive.
+PROFANITY[5]	all	STYLE	style advice	The use of "illegal" to describe a person, rather than a person's action, can be regarded as offensive.
+PROFANITY[6]	all	STYLE	style advice	"Fag" is colloquial British English for "cigarette", but in American English, it's a slur for a homosexual man.
+PROFANITY[7]	all	STYLE	style advice	This expression can be considered offensive.
+PROFANITY[8]	all	STYLE	style advice	This expression is informal. Consider a replacement.
+PROFANITY[9]	all	STYLE	style advice	This expression can be considered offensive or cause unclarity.
+PROFANITY[10]	all	STYLE	style advice	This expression can be considered offensive.
+PROFANITY[11]	all	STYLE	style advice	This expression can be considered offensive.
+PROFANITY[12]	all	STYLE	style advice	Make sure you're using this word as a technical term. When it refers to a person, it's considered offensive.
+PROFANITY[13]	all	STYLE	style advice	This word can be considered offensive.
+PROFANITY[14]	all	STYLE	style advice	This expression can be considered offensive.
+PROFANITY[15]	all	STYLE	style advice	This expression can be considered offensive.
+PROFANITY[16]	all	STYLE	style advice	This expression can be considered offensive.
+PROFANITY[17]	all	STYLE	style advice	This expression can be considered offensive.
+PROFANITY[18]	all	STYLE	style advice	This expression can be considered offensive.
+PROFANITY_TYPOS[1]	all	STYLE	style advice	Possible typo detected.
+PROFANITY_TYPOS[2]	all	STYLE	style advice	Possible typo detected.
+CHILDISH_LANGUAGE[1]	all	STYLE	style advice	In some contexts, '\1' may be informal or childish.
+CHILDISH_LANGUAGE[2]	all	STYLE	style advice	In some contexts, '\1' is informal.
+CHILDISH_LANGUAGE[3]	all	STYLE	style advice	In some contexts, '\1' may be informal or childish.
+CHILDISH_LANGUAGE[4]	all	STYLE	style advice	In some contexts, '\1' may be informal or childish.
+CHILDISH_LANGUAGE[5]	all	STYLE	style advice	In some contexts, '\1' may be informal or childish.
+CHILDISH_LANGUAGE[6]	all	STYLE	style advice	In some contexts, `\1` is childish or slang language.
+CHILDISH_LANGUAGE[7]	all	STYLE	style advice	In some contexts, `\1` may be informal or familiar language.
+CHILDISH_LANGUAGE[8]	all	STYLE	style advice	In some contexts, `\1` may be informal or familiar language.
+CHILDISH_LANGUAGE[9]	all	STYLE	style advice	In some contexts, '\1' may be informal.
+RUDE_SARCASTIC[1]	all	STYLE	style advice	Sarcasm can be rude. Consider alternatives.
+RUDE_SARCASTIC[2]	all	STYLE	style advice	This expression can be rude. Consider alternatives.
+AN_INVITE[1]	all	STYLE	style advice	The noun invitation is usually used instead of 'invite' in formal writing.
+SENT_START_CONJUNCTION[1]	all	STYLE	style advice	Starting a sentence with the conjunction '\2' may be considered poor style (unless for dramatic effect).
+SENT_START_NUM[1]	all	STYLE	style advice	Avoid numbers at the start of the sentence. Consider spelling out numbers using words or rephrasing the sentence.
+HOPEFULLY[1]	all	STYLE	style advice	Starting a sentence with 'hopefully' may be considered bad style.
+FOUR_NN[1]	all	STYLE	style advice	Using four (or more) nouns in a row may decrease readability.
+THREE_NN[1]	all	STYLE	style advice	Using three (or more) nouns in a row may decrease readability.
+ALSO_SENT_END[1]	all	STYLE	style advice	'Also' is not used at the end of the sentence. Use as well or too instead.
+ABLE_TO_PASSIVE[1]	all	STYLE	style advice	Avoid the passive voice after 'to be able to'.
+PASSIVE_VOICE[1]	all	STYLE	style advice	The text seems to be in passive voice. To make the text clearer and easier to read, consider active voice.
+PASSIVE_VOICE[2]	all	STYLE	style advice	The text seems to be passive voice. To make the text clearer and easier to read, you can often use the active voice.
+PASSIVE_VOICE[3]	all	STYLE	style advice	The text seems to be passive voice. To make the text clearer and easier to read, you can often use the active voice.
+PASSIVE_VOICE[4]	all	STYLE	style advice	The text seems to be passive voice. To make the text clearer and easier to read, you can often use the active voice.
+PASSIVE_VOICE[5]	all	STYLE	style advice	The text seems to be passive voice. To make the text clearer and easier to read, you can often use the active voice.
+PASSIVE_VOICE[6]	all	STYLE	style advice	The text seems to be passive voice. To make the text clearer and easier to read, you can often use the active voice.
+PASSIVE_VOICE[7]	all	STYLE	style advice	The text seems to be passive voice. To make the text clearer and easier to read, you can often use the active voice.
+OCCASION_TRANSITIVE_VERB_VERY_FORMAL[1]	all	STYLE	style advice	The transitive verb "" is a very formal word choice. Consider a more common synonym.
+ADVERB_WORD_ORDER_10_TEMP[1]	all	STYLE	style advice	The adverb '\2' is usually put between '\3' and '\4'.
+REP_PASSIVE_VOICE[1]	all	REPETITIONS_STYLE	style advice: repetition	You have used the passive voice repeatedly in nearby sentences. To make your writing clearer and easier to read, consider using active voice.
+REP_PASSIVE_VOICE[2]	all	REPETITIONS_STYLE	style advice: repetition	You have used the passive voice repeatedly in nearby sentences. To make your writing clearer and easier to read, consider using active voice.
+REP_PASSIVE_VOICE[3]	all	REPETITIONS_STYLE	style advice: repetition	You have used the passive voice repeatedly in nearby sentences. To make your writing clearer and easier to read, consider using active voice.
+REP_PASSIVE_VOICE[4]	all	REPETITIONS_STYLE	style advice: repetition	You have used the passive voice repeatedly in nearby sentences. To make your writing clearer and easier to read, consider using active voice.
+REP_PASSIVE_VOICE[5]	all	REPETITIONS_STYLE	style advice: repetition	You have used the passive voice repeatedly in nearby sentences. To make your writing clearer and easier to read, consider using active voice.
+REP_PASSIVE_VOICE[6]	all	REPETITIONS_STYLE	style advice: repetition	You have used the passive voice repeatedly in nearby sentences. To make your writing clearer and easier to read, consider using active voice.
+REP_PASSIVE_VOICE[7]	all	REPETITIONS_STYLE	style advice: repetition	You have used the passive voice repeatedly in nearby sentences. To make your writing clearer and easier to read, consider using active voice.
+REP_THANK_YOU_FOR[1]	all	REPETITIONS_STYLE	style advice: repetition	You have already used this expression in nearby sentences. Consider replacing it to add variety to your writing.
+TWELFTH_OF_NEVER[1]	all	SEMANTICS	checks meaning, facts, dates or years	There are only 30 days in \2, are you sure this date is correct?
+TWELFTH_OF_NEVER[2]	all	SEMANTICS	checks meaning, facts, dates or years	There are only 30 days in , are you sure this date is correct?
+TWELFTH_OF_NEVER[3]	all	SEMANTICS	checks meaning, facts, dates or years	There are only 31 days in \2, are you sure this date is correct?
+TWELFTH_OF_NEVER[4]	all	SEMANTICS	checks meaning, facts, dates or years	There are only 30 days in , are you sure this date is correct?
+TWELFTH_OF_NEVER[5]	all	SEMANTICS	checks meaning, facts, dates or years	There are only 30 days in the specified month, are you sure this date is correct?
+TWELFTH_OF_NEVER[6]	all	SEMANTICS	checks meaning, facts, dates or years	There are only 30 days in the specified month, are you sure this date is correct?
+TWELFTH_OF_NEVER[7]	all	SEMANTICS	checks meaning, facts, dates or years	There are only 31 days in the specified month, are you sure this date is correct?
+TWELFTH_OF_NEVER[8]	all	SEMANTICS	checks meaning, facts, dates or years	There are only 31 days in the specified month, are you sure this date is correct?
+TWELFTH_OF_NEVER[9]	all	SEMANTICS	checks meaning, facts, dates or years	There are only 28 days in February, or 29 days during leap years. Are you sure this date is correct?
+TWELFTH_OF_NEVER[10]	all	SEMANTICS	checks meaning, facts, dates or years	There are only 28 days in February, or 29 days during leap years. Are you sure this date is correct?
+TWELFTH_OF_NEVER[11]	all	SEMANTICS	checks meaning, facts, dates or years	There are only 28 days in February, or 29 days during leap years. Are you sure this date is correct?
+TWELFTH_OF_NEVER[12]	all	SEMANTICS	checks meaning, facts, dates or years	There are only 28 days in February, or 29 days during leap years. Are you sure this date is correct?
+TWELFTH_OF_NEVER[13]	all	SEMANTICS	checks meaning, facts, dates or years	\5 is not a leap year, so there are only 28 days in February. Are you sure this date is correct?
+TWELFTH_OF_NEVER[14]	all	SEMANTICS	checks meaning, facts, dates or years	\7 is not a leap year, so there are only 28 days in February. Are you sure this date is correct?
+TWELFTH_OF_NEVER[15]	all	SEMANTICS	checks meaning, facts, dates or years	\5 is not a leap year, so there are only 28 days in February. Are you sure this date is correct?
+TWELFTH_OF_NEVER[16]	all	SEMANTICS	checks meaning, facts, dates or years	\5 is not a leap year, so there are only 28 days in February. Are you sure this date is correct?
+BACHELOR_ABBR[3]	all	SEMANTICS	checks meaning, facts, dates or years	Consider using a more common abbreviation of this university degree.
+YEAR_20001[1]	all	SEMANTICS	checks meaning, facts, dates or years	Did you really mean year \2? Or maybe ?
+WINTER_DDDDD[1]	all	SEMANTICS	checks meaning, facts, dates or years	Did you mean to type a 4-digit year?
+WINTER_DDDDD[2]	all	SEMANTICS	checks meaning, facts, dates or years	Did you mean to type a 4-digit year?
+WINTER_DDDDD[3]	all	SEMANTICS	checks meaning, facts, dates or years	Did you mean to type a 4-digit year?
+DATE_FUTURE_VERB_PAST[1]	all	SEMANTICS	checks meaning, facts, dates or years	The given date is in the future, but the verb is in past tense.
+DATE_FUTURE_VERB_PAST[2]	all	SEMANTICS	checks meaning, facts, dates or years	The given date is in the future, but the verb is in past tense.
+DATE_FUTURE_VERB_PAST[3]	all	SEMANTICS	checks meaning, facts, dates or years	The given date is in the future, but the verb is in past tense.
+DATE_FUTURE_VERB_PAST[4]	all	SEMANTICS	checks meaning, facts, dates or years	The given date is in the future, but the verb is in past tense.
+DATE_FUTURE_VERB_PAST[5]	all	SEMANTICS	checks meaning, facts, dates or years	The given date is in the future, but the verb is in past tense.
+DATE_FUTURE_VERB_PAST[6]	all	SEMANTICS	checks meaning, facts, dates or years	The given date is in the future, but the verb is in past tense.
+DATE_FUTURE_VERB_PAST[7]	all	SEMANTICS	checks meaning, facts, dates or years	The given date is in the future, but the verb is in past tense.
+DATE_FUTURE_VERB_PAST[8]	all	SEMANTICS	checks meaning, facts, dates or years	The given date is in the future, but the verb is in past tense.
+DATE_FUTURE_VERB_PAST[9]	all	SEMANTICS	checks meaning, facts, dates or years	The given date is in the future, but the verb is in past tense.
+DATE_FUTURE_VERB_PAST[10]	all	SEMANTICS	checks meaning, facts, dates or years	The given date is in the future, but the verb is in past tense.
+DATE_FUTURE_VERB_PAST[11]	all	SEMANTICS	checks meaning, facts, dates or years	The given date is in the future, but the verb is in past tense.
+DATE_FUTURE_VERB_PAST[12]	all	SEMANTICS	checks meaning, facts, dates or years	The given date is in the future, but the verb is in past tense.
+DATE_FUTURE_VERB_PAST[13]	all	SEMANTICS	checks meaning, facts, dates or years	The given date is in the future, but the verb is in past tense.
+DATE_FUTURE_VERB_PAST[14]	all	SEMANTICS	checks meaning, facts, dates or years	The given date is in the future, but the verb is in past tense.
+DATE_FUTURE_VERB_PAST[15]	all	SEMANTICS	checks meaning, facts, dates or years	The given date is in the future, but the verb is in past tense.
+DATE_FUTURE_VERB_PAST[16]	all	SEMANTICS	checks meaning, facts, dates or years	The given date is in the future, but the verb is in past tense.
+DATE_NEW_YEAR[1]	all	SEMANTICS	checks meaning, facts, dates or years	A new year has begun. Did you mean \1 \2 {realYear}?
+DATE_NEW_YEAR[2]	all	SEMANTICS	checks meaning, facts, dates or years	A new year has begun. Did you mean \1 \2, {realYear}?
+DATE_NEW_YEAR[3]	all	SEMANTICS	checks meaning, facts, dates or years	A new year has begun. Did you mean \1/\3/{realYear}?
+DATE_NEW_YEAR[4]	all	SEMANTICS	checks meaning, facts, dates or years	A new year has begun. Did you mean \1/\3/{realYear}?
+DATE_NEW_YEAR[5]	all	SEMANTICS	checks meaning, facts, dates or years	A new year has begun. Did you mean {realDate}?
+DATE_WEEKDAY[1]	all	SEMANTICS	checks meaning, facts, dates or years	The date \3 \4 \5 is not a {day}, but a {realDay}.
+DATE_WEEKDAY[2]	all	SEMANTICS	checks meaning, facts, dates or years	The date \3 \4, \6 is not a {day}, but a {realDay}.
+DATE_WEEKDAY[3]	all	SEMANTICS	checks meaning, facts, dates or years	The date \3/\5/\7 is not a {day}, but a {realDay}.
+DATE_WEEKDAY[4]	all	SEMANTICS	checks meaning, facts, dates or years	The date \3/\5/\7 is not a {day}, but a {realDay}.
+DATE_WEEKDAY[5]	all	SEMANTICS	checks meaning, facts, dates or years	The date \3 (YYYY-MM-DD) is not a {day}, but a {realDay}.
+DATE_WEEKDAY_WITHOUT_YEAR[1]	all	SEMANTICS	checks meaning, facts, dates or years	Did you mean to refer to the current year? \3 \4 {currentYear} is not a {day}, but a {realDay}.
+DATE_WEEKDAY_WITHOUT_YEAR[2]	all	SEMANTICS	checks meaning, facts, dates or years	Did you mean to refer to the current year? \3 \4, {currentYear} is not a {day}, but a {realDay}.
+DATE_WEEKDAY_WITHOUT_YEAR[3]	all	SEMANTICS	checks meaning, facts, dates or years	Did you mean to refer to the current year? \3/\5/{currentYear} is not a {day}, but a {realDay}.
+DATE_WEEKDAY_WITHOUT_YEAR[4]	all	SEMANTICS	checks meaning, facts, dates or years	Did you mean to refer to the current year? \3/\5/{currentYear} is not a {day}, but a {realDay}.
+INVALID_DATE[1]	all	SEMANTICS	checks meaning, facts, dates or years	The month of \1 only has 30 days.
+INVALID_DATE[2]	all	SEMANTICS	checks meaning, facts, dates or years	February only has 28 days, or 29 days in leap years.
+INVALID_DATE[3]	all	SEMANTICS	checks meaning, facts, dates or years	The starting day (\2) happens later than the final day (\4).
+INVALID_DATE[4]	all	SEMANTICS	checks meaning, facts, dates or years	The starting day (\3) happens later than the final day (\5).
+LIGHTYEAR[1]	all	SEMANTICS	checks meaning, facts, dates or years	A light-year is a unit of length (not of time) used to express astronomical distances.
+SQUARE_ROOT[1]	all	SEMANTICS	checks meaning, facts, dates or years	Every positive number technically has two square roots.
+TWICE_AS_COLD[1]	all	SEMANTICS	checks meaning, facts, dates or years	Unless this expression refers to the Kelvin scale, it is not defined and probably makes no sense.
+BE_A_X_ONE[1]	all	PLAIN_ENGLISH	style advice: plain English	\1 \3 may be more concise.
+ABUNDANCE[1]	all	PLAIN_ENGLISH	style advice: plain English	Use enough or plenty, or give specific amount.
+ACCEDE_TO[1]	all	PLAIN_ENGLISH	style advice: plain English	Unless it is a throne that is acceded to, change into allow, agree to or give in to.
+ACCELERATE[1]	all	PLAIN_ENGLISH	style advice: plain English	Technical. Elsewhere replace with speed up.
+ACCENTUATE[1]	all	PLAIN_ENGLISH	style advice: plain English	Replace with stress or emphasize.
+ACCOMMODATION[1]	all	PLAIN_ENGLISH	style advice: plain English	room.
+ACCOMPANY[1]	all	PLAIN_ENGLISH	style advice: plain English	If not in musical context, use go with or with.
+ACCOMPLISH[1]	all	PLAIN_ENGLISH	style advice: plain English	Try one of: do or achieve or finish.
+ACCRUE[1]	all	PLAIN_ENGLISH	style advice: plain English	Use add or gain.
+ACCURATE[1]	all	PLAIN_ENGLISH	style advice: plain English	If it is not about aiming, use right; also detailed or correct.
+ACQUIRE[1]	all	PLAIN_ENGLISH	style advice: plain English	A simple get is enough most of the time, sometimes develop.
+ALL_THINGS_CONSIDERED[1]	all	PLAIN_ENGLISH	style advice: plain English	Remove as unnecessary.
+ALONG_THE_LINES_OF[1]	all	PLAIN_ENGLISH	style advice: plain English	Did you mean like?
+AS_A_MATTER_OF_FACT[1]	all	PLAIN_ENGLISH	style advice: plain English	Replace with less wordy in fact or actually, or remove completely.
+AS_PER[1]	all	PLAIN_ENGLISH	style advice: plain English	Business jargon meaning in accordance with. Replace with as or modify the sentence.
+ASSIST_ASSISTANCE[1]	all	PLAIN_ENGLISH	style advice: plain English	Did you mean simpler help?
+AT_ALL_TIMES[1]	all	PLAIN_ENGLISH	style advice: plain English	Simply, always. Pay attention to place in the sentence.
+TIME_NOW[1]	all	PLAIN_ENGLISH	style advice: plain English	Use now, for now, or if you really must, currently
+TIME_NOW[2]	all	PLAIN_ENGLISH	style advice: plain English	Use "now", or if you really must "currently". Sometimes a specific time is meant and "then" is better.
+TIME_NOW[3]	all	PLAIN_ENGLISH	style advice: plain English	Use now, or if you really must currently
+TIME_NOW[4]	all	PLAIN_ENGLISH	style advice: plain English	Use now, or if you really must currently
+AT_YOUR_EARLIEST_CONVENIENCE[1]	all	PLAIN_ENGLISH	style advice: plain English	Overly formal. Did you mean as soon as you can?
+BASIS_ON_A[1]	all	PLAIN_ENGLISH	style advice: plain English	Replace with the proper adverbial form of \3ly.
+BE_ADVISED[1]	all	PLAIN_ENGLISH	style advice: plain English	Remove wordy "\1 \2"
+DUE_TO_THE_FACT[1]	all	PLAIN_ENGLISH	style advice: plain English	Remove wordy "\1 \2 \3 \4 \5"
+BECAUSE[1]	all	PLAIN_ENGLISH	style advice: plain English	Did you mean because of?
+BECAUSE[2]	all	PLAIN_ENGLISH	style advice: plain English	Did you mean because or since?
+BECAUSE[3]	all	PLAIN_ENGLISH	style advice: plain English	Legal term "by reason of insanity" is influencing the use. Did you mean because of?
+BECAUSE[4]	all	PLAIN_ENGLISH	style advice: plain English	Did you mean because?
+BECAUSE[5]	all	PLAIN_ENGLISH	style advice: plain English	Did you mean because?
+BELATED[1]	all	PLAIN_ENGLISH	style advice: plain English	Outdated. Did you mean late?
+BY_MEANS_OF[1]	all	PLAIN_ENGLISH	style advice: plain English	Did you mean by, with or through?
+CLEARLY_OR_OBVIOUSLY[1]	all	PLAIN_ENGLISH	style advice: plain English	Something that is clear to you is not always clear to the reader. Remove "\1" unless it is necessary.
+CURRENTLY[1]	all	PLAIN_ENGLISH	style advice: plain English	Omit or replace with now
+EACH_AND_EVERY_NOUN[1]	all	PLAIN_ENGLISH	style advice: plain English	Replace with \3 \4
+FOR_ALL_INTENTS_AND_PURPOSES[1]	all	PLAIN_ENGLISH	style advice: plain English	See if you could remove this phrase.
+FOR_THE_MOST_PART[1]	all	PLAIN_ENGLISH	style advice: plain English	See if you could remove this phrase.
+FOR_THE_PURPOSE_OF[1]	all	PLAIN_ENGLISH	style advice: plain English	Did you mean to or for?
+HAVE_THE_ABILITY_TO[1]	all	PLAIN_ENGLISH	style advice: plain English	Did you mean can?
+HAVE_A_TENDENCY[1]	all	PLAIN_ENGLISH	style advice: plain English	Did you mean tends?
+IN_A_MANNER_OF_SPEAKING[1]	all	PLAIN_ENGLISH	style advice: plain English	See if you could remove this phrase.
+IN_A_VERY_REAL_SENSE[1]	all	PLAIN_ENGLISH	style advice: plain English	See if you could remove this phrase.
+in_excess_of[1]	all	PLAIN_ENGLISH	style advice: plain English	Better with more than, over, or exceeding
+IN_MY_OPINION[1]	all	PLAIN_ENGLISH	style advice: plain English	See if you could remove this phrase.
+IN_TERMS_OF[1]	all	PLAIN_ENGLISH	style advice: plain English	Change to in or for.
+DESPITE_THE_FACT[1]	all	PLAIN_ENGLISH	style advice: plain English	Did you mean although, even though or though?
+DESPITE_THE_FACT[2]	all	PLAIN_ENGLISH	style advice: plain English	Did you mean although, even though or though?
+IN_THE_AFFIRMATIVE[1]	all	PLAIN_ENGLISH	style advice: plain English	Change to yes or affirmatively.
+IN_THE_CASE_OF[1]	all	PLAIN_ENGLISH	style advice: plain English	Change to about or to and change the word order of the sentence.
+IN_THE_EVENT[1]	all	PLAIN_ENGLISH	style advice: plain English	Did you mean if or in case of?
+IN_THE_FINAL_ANALYSIS[1]	all	PLAIN_ENGLISH	style advice: plain English	Did you mean finally or in conclusion? You could remove the phase, too.
+IN_THE_NATURE_OF[1]	all	PLAIN_ENGLISH	style advice: plain English	Did you mean like?
+IN_THE_NEIGHBORHOOD_OF[1]	all	PLAIN_ENGLISH	style advice: plain English	Can be used as almost, approximately, more or less, around. Often about.
+IN_THE_PROCESS_OF[1]	all	PLAIN_ENGLISH	style advice: plain English	Possibly empty phrase "\1 \2 \3 \4" when it means "currently".
+IT_SEEMS_OR_APPEARS_THAT[1]	all	PLAIN_ENGLISH	style advice: plain English	Possibly empty phrase "\1 \2 \3"
+MAJORITY[1]	all	PLAIN_ENGLISH	style advice: plain English	Majority in the sense of "more than half" is used with countable nouns only (esp. when voting); for uncountable nouns, use most or usually.
+MAKE_DECISIONS_ABOUT[1]	all	PLAIN_ENGLISH	style advice: plain English	Did you mean decide on?
+MAKE_AN_ATTEMPT[1]	all	PLAIN_ENGLISH	style advice: plain English	Can you write try and still be correct?
+NOT_ABLE[1]	all	PLAIN_ENGLISH	style advice: plain English	Avoid using "not". Did you mean unable?
+NOT_ACCEPT[1]	all	PLAIN_ENGLISH	style advice: plain English	Avoid using "not". Did you mean reject?
+NOT_CERTAIN[1]	all	PLAIN_ENGLISH	style advice: plain English	Avoid using "not". Did you mean uncertain?
+NOT_UNLIKE[1]	all	PLAIN_ENGLISH	style advice: plain English	Avoid using "not". Did you mean similar or alike?
+NOT_MANY[1]	all	PLAIN_ENGLISH	style advice: plain English	Avoid using "not". Did you mean few?
+NOT_VERY_OFTEN[1]	all	PLAIN_ENGLISH	style advice: plain English	Avoid using "not". Did you mean seldom, rare or rarely?
+NOT_THE_SAME[1]	all	PLAIN_ENGLISH	style advice: plain English	Avoid using "not". Did you mean different?
+OBTAIN[1]	all	PLAIN_ENGLISH	style advice: plain English	Did you mean simpler get?
+ON_THE_OCCASION_OF[1]	all	PLAIN_ENGLISH	style advice: plain English	Did you mean on? Try also when and because of.
+ON_THE_OTHER_HAND[1]	all	PLAIN_ENGLISH	style advice: plain English	Avoid completely or try but, yet
+ON_TWO_SEPARATE_OCCASIONS[1]	all	PLAIN_ENGLISH	style advice: plain English	Did you mean twice?
+QUESTION_X_WHETHER[1]	all	PLAIN_ENGLISH	style advice: plain English	Verbose. Use whether.
+QUESTION_X_WHETHER[2]	all	PLAIN_ENGLISH	style advice: plain English	Verbose. Use question whether.
+REGARD_AS_BEING[1]	all	PLAIN_ENGLISH	style advice: plain English	Word "being" is redundant. Use \1 \2.
+SOLICIT_FOR[1]	all	PLAIN_ENGLISH	style advice: plain English	Avoid. Use asking for.
+SOONER_RATHER_THAN_LATER[1]	all	PLAIN_ENGLISH	style advice: plain English	Try soon or now meaning sooner than expected.
+STATE-OF-THE-ART[1]	all	PLAIN_ENGLISH	style advice: plain English	Use latest.
+STATE-OF-THE-ART[2]	all	PLAIN_ENGLISH	style advice: plain English	Use latest.
+SUFFICIENT[1]	all	PLAIN_ENGLISH	style advice: plain English	Use enough.
+TAKE_ACTION_TO[1]	all	PLAIN_ENGLISH	style advice: plain English	Remove as verbose.
+THAT_EXISTS[1]	all	PLAIN_ENGLISH	style advice: plain English	Try removing the phrase.
+THE_UNDERSIGNED[1]	all	PLAIN_ENGLISH	style advice: plain English	Legalese. Did you mean I, me or we?
+TYPE_OF[1]	all	PLAIN_ENGLISH	style advice: plain English	Try removing the phrase "\1 \2".
+UNTIL_SUCH_TIME_AS[1]	all	PLAIN_ENGLISH	style advice: plain English	Use until.
+WHAT_I_MEAN_TO_SAY_IS_THAT[1]	all	PLAIN_ENGLISH	style advice: plain English	Try removing the phrase.
+WITH_OR_IN_REFERENCE_OR_REGARD_TO[1]	all	PLAIN_ENGLISH	style advice: plain English	Replace with shorter about, of, on, for, concerning, or regarding.
+WORTHWHILE[1]	all	PLAIN_ENGLISH	style advice: plain English	Weak word. Use something stronger like valuable.
+YOU_ARE_REQUESTED[1]	all	PLAIN_ENGLISH	style advice: plain English	Replace with please
+DRAW_ATTENTION[1]	all	PLAIN_ENGLISH	style advice: plain English	Replace with please see or please note
+DRAW_ATTENTION[2]	all	PLAIN_ENGLISH	style advice: plain English	Replace with point out.
+REFERRING_BACK[1]	all	PLAIN_ENGLISH	style advice: plain English	Legalese. Bad style in any normal text. Remove and explain. Use this or these.
+THE_TRUTH_OR_FACT_IS[1]	all	PLAIN_ENGLISH	style advice: plain English	Remove. Just say what the truth or fact is.
+TIRED_INTENSIFIERS[1]	all	PLAIN_ENGLISH	style advice: plain English	Usually, the word "\1" is not necessary. Remove it unless it is necessary.
+EMPHATIC_REFLEXIVE_PRONOUNS[1]	all	PLAIN_ENGLISH	style advice: plain English	Although '\1 \2' is correct, it is not always necessary. If possible, use only \1.
+EMPHATIC_REFLEXIVE_PRONOUNS[2]	all	PLAIN_ENGLISH	style advice: plain English	Although '\1 \2' is correct, it is not always necessary. If possible, use only \1.
+EMPHATIC_REFLEXIVE_PRONOUNS[3]	all	PLAIN_ENGLISH	style advice: plain English	Although '\1 \2' is correct, it is not always necessary. If possible, use only \1.
+EMPHATIC_REFLEXIVE_PRONOUNS[4]	all	PLAIN_ENGLISH	style advice: plain English	Although '\1 \2' is correct, it is not always necessary. If possible, use only \1.
+EMPHATIC_REFLEXIVE_PRONOUNS[5]	all	PLAIN_ENGLISH	style advice: plain English	Although '\1 \2' is correct, it is not always necessary. If possible, use only \1.
+EMPHATIC_REFLEXIVE_PRONOUNS[6]	all	PLAIN_ENGLISH	style advice: plain English	Although '\1 \2' is correct, it is not always necessary. If possible, use only \1.
+EMPHATIC_REFLEXIVE_PRONOUNS[7]	all	PLAIN_ENGLISH	style advice: plain English	Although '\1 \2' is correct, it is not always necessary. If possible, use only \1.
+HASH_SYMBOL[1]	all	WIKIPEDIA	style advice: Wikipedia	Wikipedia style. Replace "#" with No. or number when referring to numbers or rankings.
+WIKIPEDIA_12_PM[1]	all	WIKIPEDIA	style advice: Wikipedia	Wikipedia style. Replace "12 pm" with noon for clarity.
+WIKIPEDIA_12_AM[1]	all	WIKIPEDIA	style advice: Wikipedia	Wikipedia style. Replace "12 am" with midnight for clarity.
+WIKIPEDIA_CURRENTLY[1]	all	WIKIPEDIA	style advice: Wikipedia	Wikipedia style. Replace "currently" with a specific date, as "currently" will change over time.
+WIKIPEDIA_CONTRACTIONS[1]	all	WIKIPEDIA	style advice: Wikipedia	Wikipedia style. Replace "wasn't" with was not.
+WIKIPEDIA_CONTRACTIONS[2]	all	WIKIPEDIA	style advice: Wikipedia	Wikipedia style. Replace "it's" with it is
+A_LA_DIACRITIC[1]	all	TYPOGRAPHY	switched off by default in LanguageTool	‘A la’ is a foreign expression which originally has a diacritic.
+EN_QUOTES[1]	all	TYPOGRAPHY	only used in LanguageTool's strict mode	Consider using smart opening quotes here.
+EN_QUOTES[2]	all	TYPOGRAPHY	only used in LanguageTool's strict mode	Consider using smart opening quotes here.
+EN_QUOTES[3]	all	TYPOGRAPHY	only used in LanguageTool's strict mode	Use a smart opening quote here.
+EN_QUOTES[4]	all	TYPOGRAPHY	only used in LanguageTool's strict mode	Use a smart closing quote here.
+EN_QUOTES[5]	all	TYPOGRAPHY	only used in LanguageTool's strict mode	Use a smart opening quote here.
+EN_QUOTES[6]	all	TYPOGRAPHY	only used in LanguageTool's strict mode	Possibly wrong smart opening quote.
+ELLIPSIS[1]	all	TYPOGRAPHY	only used in LanguageTool's strict mode	Consider using the typographical ellipsis character here instead.
+TYPOGRAPHICAL_APOSTROPHE[1]	all	TYPOGRAPHY	switched off by default in LanguageTool	Consider using the typographical apostrophe.
+TYPEWRITER_APOSTROPHE[1]	all	TYPOGRAPHY	switched off by default in LanguageTool	Consider using the typewriter apostrophe.
+MULTIPLICATION_SIGN[1]	all	TYPOGRAPHY	only used in LanguageTool's strict mode	Replace with the typographical symbol.
+MULTIPLICATION_SIGN[2]	all	TYPOGRAPHY	only used in LanguageTool's strict mode	Replace with the typographical symbol.
+MULTIPLICATION_SIGN[3]	all	TYPOGRAPHY	only used in LanguageTool's strict mode	Replace with the typographical symbol.
+E_PRIME_STRICT[1]	all	CREATIVE_WRITING	style advice: creative writing	According to E-Prime, avoiding the use of the stative verb 'to be' makes the communication clearer, more accurate, and less dogmatic. Use an alternative verb.
+E_PRIME_LOOSE[1]	all	CREATIVE_WRITING	style advice: creative writing	According to E-Prime, avoiding the use of the stative verb 'to be' makes the communication clearer, more accurate, and less dogmatic. Use an alternative verb.
+IT_IS_OBVIOUS[1]	all	TON_ACADEMIC	style advice: academic tone	If possible, be specific about why that is obvious.
+EG_NO_COMMA[1]	en-US	AMERICAN_ENGLISH_STYLE	only used in LanguageTool's strict mode	A comma is missing here.
+EG_NO_COMMA[2]	en-US	AMERICAN_ENGLISH_STYLE	only used in LanguageTool's strict mode	A comma and a dot are missing here.
+IE_NO_COMMA[1]	en-US	AMERICAN_ENGLISH_STYLE	only used in LanguageTool's strict mode	A comma is missing here.
+IE_NO_COMMA[2]	en-US	AMERICAN_ENGLISH_STYLE	only used in LanguageTool's strict mode	The comma and dots are missing here:i.e.,.
+IE_NO_COMMA[3]	en-US	AMERICAN_ENGLISH_STYLE	only used in LanguageTool's strict mode	The comma and dots are missing here.
+MISSING_COMMA_AFTER_YEAR[1]	en-US	AMERICAN_ENGLISH_STYLE	style advice	Some style guides suggest that commas should set off the year in a month-day-year date.
+TOILET[1]	en-US	AMERICAN_ENGLISH_STYLE	style advice	This expression can be considered mildly offensive (especially in Canadian and American English).
+TOILET[2]	en-US	AMERICAN_ENGLISH_STYLE	style advice	This expression can be considered mildly offensive (especially in Canadian and American English).
+AFTERWARDS_US[1]	en-US	BRITISH_ENGLISH	switched off by default in LanguageTool	In American English, 'afterward' is the preferred variant. 'Afterwards' is more commonly used in British English and other dialects.
+DATE_FUTURE_VERB_PAST_US[1]	en-US	SEMANTICS	checks meaning, facts, dates or years	The given date is in the future, but the verb is in past tense.
+DATE_FUTURE_VERB_PAST_US[2]	en-US	SEMANTICS	checks meaning, facts, dates or years	The given date is in the future, but the verb is in past tense.
+DATE_FUTURE_VERB_PAST_US[3]	en-US	SEMANTICS	checks meaning, facts, dates or years	The given date is in the future, but the verb is in past tense.
+DATE_FUTURE_VERB_PAST_US[4]	en-US	SEMANTICS	checks meaning, facts, dates or years	The given date is in the future, but the verb is in past tense.
+HAPPY_CHRISTMAS[1]	en-US	STYLE	style advice	It's more common to wish someone Merry Christmas.
+GAS_PETROL[1]	en-GB	AMERICAN_ENGLISH	switched off by default in LanguageTool	With the meaning of "gasoline", in British English is more common to use petrol.
+OXFORD_SPELLING_GRAM[1]	en-GB	BRE_STYLE_OXFORD_SPELLING	style advice: Oxford spelling	Oxford Manual of Style, 2002, gives 'gram' as the preferred spelling of these: gram, kilogram, and other units of measurement. Also, UK Weights and Measures Act 1985, section 92 shows that both 'gram' and 'gramme' are permitted in British English, and this spelling is applicable to other units that are compounds of 'gram'. Use .
+OXFORD_SPELLING_GRAM[2]	en-GB	BRE_STYLE_OXFORD_SPELLING	style advice: Oxford spelling	Oxford Manual of Style, 2002, gives 'gram' as the preferred spelling of these: gram, kilogram, and other units of measurement. Also, UK Weights and Measures Act 1985, section 92 shows that both 'gram' and 'gramme' are permitted in British English, and this spelling is applicable to other units that are compounds of 'gram'. Use .
+OXFORD_SPELLING_Z_NOT_S[1]	en-GB	BRE_STYLE_OXFORD_SPELLING	style advice: Oxford spelling	Would you like to use the Oxford spelling ? The spelling '\1' is also correct.
+OXFORD_SPELLING_Z_NOT_S[2]	en-GB	BRE_STYLE_OXFORD_SPELLING	style advice: Oxford spelling	Would you like to use the Oxford spelling ? The spelling '\1' is also correct.
+OXFORD_SPELLING_Z_NOT_S[3]	en-GB	BRE_STYLE_OXFORD_SPELLING	style advice: Oxford spelling	Would you like to use the Oxford spelling ? The spelling '\1' is also correct.
+OXFORD_SPELLING_Z_NOT_S[4]	en-GB	BRE_STYLE_OXFORD_SPELLING	style advice: Oxford spelling	Would you like to use the Oxford spelling ? The spelling '\1' is also correct.
+DATE_FUTURE_VERB_PAST_US[1]	en-GB	SEMANTICS	checks meaning, facts, dates or years	The given date is in the future, but the verb is in past tense.
+DATE_FUTURE_VERB_PAST_US[2]	en-GB	SEMANTICS	checks meaning, facts, dates or years	The given date is in the future, but the verb is in past tense.
+DATE_FUTURE_VERB_PAST_US[3]	en-GB	SEMANTICS	checks meaning, facts, dates or years	The given date is in the future, but the verb is in past tense.
+DATE_FUTURE_VERB_PAST_US[4]	en-GB	SEMANTICS	checks meaning, facts, dates or years	The given date is in the future, but the verb is in past tense.
+FOR_EVER_CA[1]	en-GB	STYLE	style advice	It is more common to spell this adverb as one word.
+AWAKED[1]	en-GB	STYLE	style advice	Although '\1' is British English, the usual spelling is awoke (past tense) or awoken (past participle).
+DT_JJ_NN[1]	all	ROLE_RULE	needs unification, which is not supported	
+DT_NN_SENT_END[1]	all	ROLE_RULE	needs unification, which is not supported	

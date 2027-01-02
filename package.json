@@ -1,0 +1,24 @@
+{
+  "name": "nab-grammar-checker",
+  "version": "1.0.0",
+  "description": "No-AI-Bullshit Grammar Checker: An AI-less serverless offline local English grammar checker",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "typecheck": "tsc",
+    "test": "node --test --test-concurrency=1 \"tests/*/*.test.ts\"",
+    "check-rules": "node scripts/check-rules.ts",
+    "custom-rules": "node scripts/custom-rules.ts",
+    "measure": "node scripts/measure.ts",
+    "false-flags": "node scripts/false-flags.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "about": "Texts for checks that are program code instead of a pattern. The messages and examples come from LanguageTool 5.9 (LGPL 2.1). Where the source says 'adapted', the message of a similar LanguageTool check was changed to name another sign.",
+  "checks": [
+    {
+      "id": "EN_A_VS_AN", "name": "Use of 'a' vs. 'an'", "check": "C2",
+      "category": "GRAMMAR", "confidence": "error", "source": "LanguageTool 5.9",
+      "url": "https://languagetool.org/insights/post/indefinite-articles/",
+      "messages": {
+        "an": "Use {right} instead of '{wrong}' if the following word starts with a vowel sound, e.g. 'an article', 'an hour'.",
+        "a": "Use {right} instead of '{wrong}' if the following word doesn't start with a vowel sound, e.g. 'a sentence', 'a university'."
+      },
+      "examples": {
+        "wrong": [{"text": "The train arrived a hour ago.", "marker": [18, 19], "corrections": ["an"]}],
+        "right": ["The train arrived an hour ago."]
+      }
+    },
+    {
+      "id": "EN_SPELLING", "name": "Possible spelling mistake", "check": "C1",
+      "category": "TYPOS", "confidence": "error", "source": "LanguageTool 5.9",
+      "messages": {"found": "Possible spelling mistake found."},
+      "examples": {
+        "wrong": [{"text": "This sentenc contains a spelling mistake.", "marker": [5, 12], "corrections": ["sentence"]}],
+        "right": ["This sentence contains a spelling mistake."]
+      }
+    },
+    {
+      "id": "EN_OLD_WORD", "name": "Old word", "check": "C1",
+      "category": "TYPOS", "confidence": "possible", "source": "Webster's Unabridged Dictionary, 1913",
+      "group": "old",
+      "messages": {
+        "plain": "An old word: {definition}.",
+        "labelled": "An old word ({label}): {definition}.",
+        "typo": "Possible spelling mistake found. It is also an old word: {definition}."
+      },
+      "examples": {
+        "wrong": [{"text": "The cake was moisty.", "marker": [13, 19], "corrections": ["moist"]}],
+        "right": ["The cake was moist."]
+      }
+    },
+    {
+      "id": "EN_OLD_FORM", "name": "Old verb form", "check": "C1",
+      "category": "TYPOS", "confidence": "possible", "source": "The Complete Poems of Edgar Allan Poe",
+      "group": "old",
+      "messages": {
+        "second": "An old form of \"{verb}\", used with \"thou\".",
+        "third": "An old form of \"{verb}\", used with \"he\", \"she\" or \"it\"."
+      },
+      "examples": {
+        "wrong": [{"text": "He walketh the earth once more.", "marker": [3, 10], "corrections": ["walks"]}],
+        "right": ["He walks the earth once more."]
+      }
+    },
+    {
+      "id": "EN_CONTRACTION_SPELLING", "name": "Spelling of English contractions", "check": "C1",
+      "category": "TYPOS", "confidence": "error", "source": "LanguageTool 5.9",
+      "messages": {"found": "Possible spelling mistake found."},
+      "examples": {
+        "wrong": [{"text": "We havent earned anything.", "marker": [3, 9], "corrections": ["haven't"]}],
+        "right": ["We haven't earned anything."]
+      }
+    },
+    {
+      "id": "EN_OTHER_VARIANT", "name": "British spelling in an American text, or the other way round", "check": "C15",
+      "category": "TYPOS", "confidence": "possible", "source": "LanguageTool 5.9",
+      "messages": {"found": "Possible spelling mistake. '{word}' is {name}."},
+      "examples": {
+        "wrong": [{"text": "The color of the theater and my favorite colour.", "marker": [41, 47], "corrections": ["color"]}],
+        "right": ["The color of the theater and my favorite color."]
+      }
+    },
+    {
+      "id": "EN_VARIANT_WORD", "name": "British word in an American text, or the other way round", "check": "C15",
+      "category": "TYPOS", "confidence": "possible", "source": "LanguageTool 5.9",
+      "messages": {
+        "en-US": "'{word}' is a common British expression. Consider using expressions more common to American English.",
+        "en-GB": "'{word}' is a common American expression. Consider using expressions more common to British English."
+      },
+      "examples": {
+        "wrong": [{"text": "My favorite color. Are baked crisps healthy?", "marker": [29, 35], "corrections": ["chips"]}],
+        "right": ["My favorite color. Are baked chips healthy?"]
+      }
+    },
+    {
+      "id": "EN_WORD_COHERENCY", "name": "Coherent spelling of words with two admitted variants", "check": "C15",
+      "category": "TYPOS", "confidence": "possible", "source": "LanguageTool 5.9",
+      "messages": {"found": "Do not mix variants of the same word ('{word}' and '{other}') within a single text."},
+      "examples": {
+        "wrong": [{"text": "He likes archaeology. Really? She likes archeology, too.", "marker": [40, 50], "corrections": ["archaeology"]}],
+        "right": ["He likes archaeology. Really? She likes archaeology, too."]
+      }
+    },
+    {
+      "id": "CUSTOM_ENGLISH_MARKS", "name": "Straight quotation marks and apostrophes, and three dots, in English text", "check": "C11",
+      "category": "TYPOGRAPHY", "confidence": "possible", "source": "Custom rule by the developer of NAB Grammar Checker",
+      "messages": {
+        "quote": "Use the English quotation mark (\") in English text, not '{sign}'.",
+        "single": "Use the straight mark (') for apostrophes and single quotation marks in English text, not '{sign}'.",
+        "dots": "Use three dots (...) in English text, not '{sign}'."
+      },
+      "examples": {
+        "wrong": [
+          {"text": "He said “yes” to me.", "marker": [8, 9], "corrections": ["\""]},
+          {"text": "I don’t know.", "marker": [5, 6], "corrections": ["'"]},
+          {"text": "I waited… and then I left.", "marker": [8, 9], "corrections": ["..."]},
+          {"text": "I waited…… and then I left.", "marker": [8, 10], "corrections": ["..."]}
+        ],
+        "right": ["\"Yes,\" she said. \"No,\" he said... \"Why don't you?\" she asked.", "The sign says “你好……”."]
+      }
+    },
+    {
+      "id": "CUSTOM_QUOTE_LEVELS", "name": "Double quotation marks outside, single ones inside (American English)", "check": "C11",
+      "category": "TYPOGRAPHY", "confidence": "possible", "source": "Custom rule by the developer of NAB Grammar Checker",
+      "messages": {
+        "outer": "American English uses double quotation marks (\") for speech and quotations. Single ones (') are for a quotation inside another quotation.",
+        "inner": "A quotation inside another quotation needs single quotation marks (') in American English."
+      },
+      "examples": {
+        "wrong": [
+          {"text": "'I am tired,' he said.", "marker": [0, 1], "corrections": ["\""]},
+          {"text": "\"He told me \"go home\" and left,\" she said.", "marker": [12, 13], "corrections": ["'"]}
+        ],
+        "right": ["\"He told me 'go home' and left,\" she said.", "The dogs' bowl is in the boys' room.", "'Twas the '90s, and he was sittin' there."]
+      }
+    },
+    {
+      "id": "CUSTOM_DASHES", "name": "Hyphens (-) for joined words, en-dash (-) for ranges, two hyphens (--) for an em-dash", "check": "C10",
+      "category": "TYPOGRAPHY", "confidence": "possible", "source": "Custom rule by the developer of NAB Grammar Checker",
+      "messages": {
+        "long": "Write an em-dash as two hyphens (--), not as '{sign}'.",
+        "range": "Between numbers, dates and joined words, use one hyphen (-) without spaces as an en-dash.",
+        "spaces": "In the middle of a sentence, put a space on both sides of the em-dash (--).",
+        "single": "One hyphen (-) joins word or words. For an em-dash, use two (--)."
+      },
+      "examples": {
+        "wrong": [
+          {"text": "She had one goal—to win.", "marker": [16, 17], "corrections": [" -- "]},
+          {"text": "He stopped - then he ran.", "marker": [11, 12], "corrections": ["--"]},
+          {"text": "I was going to say--but he left.", "marker": [18, 20], "corrections": [" -- "]},
+          {"text": "See pages 15–20.", "marker": [12, 13], "corrections": ["-"]},
+          {"text": "Wait --- what?", "marker": [5, 8], "corrections": ["--"]}
+        ],
+        "right": ["She had one goal -- to win.", "\"What the h--\" He stopped.", "A well-known author worked there in 2020-2024, see pages 15-20.", "Pre- and post-war houses."]
+      }
+    },
+    {
+      "id": "EN_SPACES", "name": "Use of whitespace before comma and before/after parentheses", "check": "C10",
+      "category": "PUNCTUATION", "confidence": "error", "source": "LanguageTool 5.9",
+      "messages": {
+        "comma": "Put a space after the comma, but not before the comma.",
+        "afterComma": "Put a space after the comma.",
+        "dot": "Don't put a space before the full stop.",
+        "colon": "Don't put a space before the colon.",
+        "semicolon": "Don't put a space before the semicolon.",
+        "opening": "Don't put a space after the opening parenthesis.",
+        "closing": "Don't put a space before the closing parenthesis.",
+        "repeated": "Possible typo: you repeated a whitespace",
+        "dots": "Two consecutive dots",
+        "commas": "Two consecutive commas",
+        "sentences": "Add a space between sentences."
+      },
+      "examples": {
+        "wrong": [
+          {"text": "We had coffee , cheese and crackers.", "marker": [13, 15], "corrections": [","]},
+          {"text": "We had coffee,cheese and crackers.", "marker": [13, 14], "corrections": [", "]},
+          {"text": "This is a test sentence.. It ends here.", "marker": [23, 25], "corrections": [".", "..."]},
+          {"text": "This is a text.And there's the next sentence.", "marker": [14, 15], "corrections": [". "]},
+          {"text": "It is  here.", "marker": [5, 7], "corrections": [" "]}
+        ],
+        "right": [
+          "We had coffee, cheese and crackers.",
+          "This is a text. And there's the next sentence.",
+          "It costs 1,000 or .5 dollars... See www.Example.Com or Node.js :)"
+        ]
+      }
+    },
+    {
+      "id": "EN_FULL_WIDTH", "name": "Full-width punctuation", "check": "C11",
+      "category": "TYPOGRAPHY", "confidence": "error", "source": "LanguageTool 5.9 (adapted)",
+      "messages": {"found": "The character '{sign}' is not a standard {name}, although it can look like one. Use {suggestion}."},
+      "examples": {
+        "wrong": [
+          {"text": "Be careful，this is not a standard comma.", "marker": [10, 11], "corrections": [", "]},
+          {"text": "This is the end。", "marker": [15, 16], "corrections": ["."]}
+        ],
+        "right": ["Be careful, this is a standard comma.", "The sign says 你好，世界。"]
+      }
+    },
+    {
+      "id": "EN_CONTRACTIONS", "name": "Replace 'wasn't' with 'was not'", "check": "C14",
+      "category": "STYLE", "confidence": "possible", "source": "LanguageTool 5.9 (adapted)",
+      "group": "contraction",
+      "messages": {"found": "Formal texts usually avoid contractions. Replace \"{word}\" with the full form."},
+      "examples": {
+        "wrong": [
+          {"text": "It wasn't late.", "marker": [3, 9], "corrections": ["was not"]},
+          {"text": "I can't go.", "marker": [2, 7], "corrections": ["cannot"]},
+          {"text": "Don't you know him?", "marker": [0, 9], "corrections": ["Do you not"]},
+          {"text": "It's been a long day.", "marker": [0, 4], "corrections": ["It has"]}
+        ],
+        "right": ["It was not late.", "Tom's house is his brothers' house."]
+      }
+    },
+    {
+      "id": "EN_AINT", "name": "ain't", "check": "C14",
+      "category": "STYLE", "confidence": "possible", "source": "LanguageTool 5.9",
+      "group": "informal",
+      "messages": {"found": "The word '{word}' is informal."},
+      "examples": {
+        "wrong": [
+          {"text": "She ain't here.", "marker": [4, 9], "corrections": ["isn't"]},
+          {"text": "I ain't ready.", "marker": [0, 7], "corrections": ["I'm not"]}
+        ],
+        "right": ["She isn't here."]
+      }
+    },
+    {
+      "id": "EN_SERIAL_COMMA", "name": "Warn when the serial comma is not used", "check": "C10",
+      "category": "PUNCTUATION", "confidence": "possible", "source": "LanguageTool 5.9",
+      "url": "https://languagetool.org/insights/post/oxford-comma/",
+      "messages": {"found": "The serial comma (Oxford comma, Harvard comma) is missing."},
+      "examples": {
+        "wrong": [
+          {"text": "I like red, green and blue shirts.", "marker": [12, 21], "corrections": ["green, and"]},
+          {"text": "She came in, sat down and started to cry.", "marker": [17, 25], "corrections": ["down, and"]},
+          {"text": "I saw the old man, the young woman and the little dog.", "marker": [29, 38], "corrections": ["woman, and"]}
+        ],
+        "right": [
+          "I like red, green, and blue shirts.",
+          "When it rains, the cat and the dog hide.",
+          "I met Tom, a teacher and a father."
+        ]
+      }
+    },
+    {
+      "id": "EN_UNPAIRED_BRACKETS", "name": "Unpaired braces, brackets, quotation marks and similar symbols", "check": "C10",
+      "category": "PUNCTUATION", "confidence": "error", "source": "LanguageTool 5.9",
+      "messages": {"found": "Unpaired symbol: '{sign}' seems to be missing"},
+      "examples": {
+        "wrong": [{"text": "\"I'm over here, she said.", "marker": [0, 1]}, {"text": "It works (most of the time.", "marker": [9, 10]}],
+        "right": ["\"I'm over here,\" she said.", "Choose a) tea or b) coffee :) He is 5'10\" tall."]
+      }
+    },
+    {
+      "id": "EN_SENTENCE_START", "name": "Checks that a sentence starts with an uppercase letter", "check": "C12",
+      "category": "CASING", "confidence": "error", "source": "LanguageTool 5.9",
+      "messages": {"found": "This sentence does not start with an uppercase letter."},
+      "examples": {
+        "wrong": [{"text": "This house is old. it was built in 1950.", "marker": [19, 21], "corrections": ["It"]}],
+        "right": ["This house is old. It was built in 1950.", "I like it. iPhones are nice. \"Really?\" she asked."]
+      }
+    },
+    {
+      "id": "EN_REPEATED_WORD", "name": "Word repetition (e.g. 'will will')", "check": "C13",
+      "category": "TYPOS", "confidence": "error", "source": "LanguageTool 5.9",
+      "messages": {"found": "Possible typo: you repeated a word"},
+      "examples": {
+        "wrong": [{"text": "This is the the house.", "marker": [8, 15], "corrections": ["the"]}],
+        "right": ["This is the house.", "He had had enough. I know that that is true. It is very very good."]
+      }
+    },
+    {
+      "id": "EN_SPECIFIC_CASE", "name": "Checks upper/lower case spelling of some proper nouns", "check": "C12",
+      "category": "CASING", "confidence": "possible", "source": "LanguageTool 5.9",
+      "url": "https://languagetool.org/insights/post/spelling-capital-letters/",
+      "messages": {
+        "initials": "If the term is a proper noun, use initial capitals.",
+        "other": "If the term is a proper noun, use the suggested capitalization."
+      },
+      "examples": {
+        "wrong": [{"text": "I really like Harry potter.", "marker": [14, 26], "corrections": ["Harry Potter"]}],
+        "right": ["I really like Harry Potter."]
+      }
+    },
+    {
+      "id": "EN_SIMPLE_REPLACE", "name": "Checks for wrong words/phrases", "check": "C1",
+      "category": "TYPOS", "confidence": "error", "source": "LanguageTool 5.9",
+      "messages": {"found": "Did you mean {suggestions}?"},
+      "examples": {
+        "wrong": [{"text": "She likes Barbara Streisand.", "marker": [10, 27], "corrections": ["Barbra Streisand"]}],
+        "right": ["She likes Barbra Streisand."]
+      }
+    },
+    {
+      "id": "EN_CONFUSED_WORD", "name": "commonly confused words (proscribe/prescribe, heroine/heroin etc.)", "check": "C14",
+      "category": "CONFUSED_WORDS", "confidence": "possible", "source": "LanguageTool 5.9",
+      "messages": {
+        "found": "Possibly confused word: Did you mean {suggestions} instead of '{word}'?",
+        "explained": "Possibly confused word: Did you mean {suggestions} (= {rightMeaning}) instead of '{word}' (= {wrongMeaning})?"
+      },
+      "examples": {
+        "wrong": [{"text": "I have proscribed you a course of antibiotics.", "marker": [7, 17], "corrections": ["prescribed"]}],
+        "right": ["I have prescribed you a course of antibiotics."]
+      }
+    }
+  ]
+}
